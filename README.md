@@ -1,6 +1,14 @@
 # all movie
 
-共享电影制作库 · Studio 0.1.0
+共享电影制作库 · Studio 0.2.0
+
+## [《等一分钟》完整镜头工程](films/one-minute/README.md)
+
+[制作技能与验收标准](skills/one-minute/SKILL.md) · [角色和发型](films/one-minute/groom/README.md) · [素材来源](films/one-minute/NOTICE.md)
+
+独立构建 188 秒的配乐字幕版，保留口型数据，未附原对白录音。
+
+## 渡船共享库示例
 
 从 Git 克隆后运行 `python build.py`，打开 `dist/index.html` 查看示例。执行 `python package.py` 生成包含离线预览和源码的压缩包。
 
@@ -30,11 +38,11 @@ python build.py --only fog
 - ferry.js 来自《等一分钟》用到的 cinema/sea.js，含渡船、舷灯和水花。beacon.js、tools.js 从《海底公路》独立出灯塔和造型工具。
 - lens.js 延续 identity/lens.inc 中的调色、景深与颗粒，统一以米计算。water.js 延续 cinema/sea.js 的镜像绘制，独立处理反射与波纹。harbor.js 提供两套试验布景。engine.js 以时间采样，和片名解耦。
 - 新剧情优先从现有库找资产。缺少车辆、隧道、湿地或角色时，在新版本补独立模块。不要复制整部电影后按片名改渲染器。新模块至少进两个不同场景试验，确认材质、动作尺度和光照响应，再考虑转为可交付资产。
-- 父女、发型、服装仍由旧工程 identity 和 groom 管理，未移植。声音、复杂动作、物理流体、离线多重采样和长片时间线也未接入。
+- 父女、发型、服装、声音脚本和长时间线见 films/one-minute，当前独立于渡船库。
 
 ## 变更与复查
 
-0.1.0 是可重现技术版。version.json 锁定共享代码、预设、播放器、打包工具、原有两个基准分镜及六张参考帧的 SHA-256。新镜头放在 shows 下，不改基准镜头。普通构建发现共享内容发生变化会拒绝出包。
+0.2.0 保留原有渡船基准。version.json 锁定共享代码、预设、播放器、打包工具、原有两个基准分镜及六张参考帧的 SHA-256。新镜头放在 shows 下，不改基准镜头。普通构建发现共享内容发生变化会拒绝出包。
 
 当前验证环境为 Linux Chromium、SwiftShader、Python、NumPy、Pillow 和 Playwright。执行 python verify.py，在断网浏览器抽取 0、3、6 秒，比较参考图并往返切换。测试输出在 dist。浏览器/GPU 差异可能引起像素偏差。平均通道差大于 1.5，或超过 1.2% 的通道差大于 18 时要复查。
 

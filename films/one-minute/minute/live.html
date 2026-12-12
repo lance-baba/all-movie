@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>等一分钟 · 实时三维短片</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#223745,#0a1219 80%);min-height:100vh;color:#f7ebdc;font:15px/1.6 system-ui}main{width:min(96%,1060px);margin:auto;padding:4vh 0}header,footer,.bar,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header,footer{margin:15px 4px;color:#bfced4;font-size:13px}a{color:#e9bd87;text-decoration:none}button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:7px}article{background:black;border-radius:9px;overflow:hidden}#view{aspect-ratio:2;position:relative;container-type:inline-size}canvas{width:100%;height:100%;display:block}#cover{position:absolute;inset:0;background:linear-gradient(90deg,#0001,#07122196),url(cover.jpg) center/cover;text-align:center;padding:9% 0 0 18%}h1,#title{font:500 7cqw/1.4 "Songti SC",serif;margin:0;letter-spacing:.12em}small{font-size:1.8cqw;letter-spacing:.25em}#begin{display:block;margin:4% auto;background:#efcd9f;color:#1b2b38;padding:.55em 1.6em;border-radius:40px;font-size:clamp(12px,2cqw,20px)}#sub,#title{position:absolute;text-align:center;width:100%;text-shadow:0 1px 3px black,0 0 6px black;pointer-events:none}#title{top:30%}#sub{bottom:5%;font-size:3.1cqw;color:white;font-weight:500}.bar{padding:5px 10px;font-size:13px;background:#151f26;font-variant-numeric:tabular-nums}.bar input{flex:1;min-width:30px;accent-color:#edbf82}nav button{flex:1;border-top:2px solid #52616a;text-align:left;font-size:14px;padding:10px 1px}nav button.active{color:#efc38b;border-color:currentColor}nav{margin:22px 4px}p{color:#b8c6cc;margin:20px 4px}article:fullscreen,article.full{display:flex;flex-direction:column;justify-content:center;border-radius:0}article.full{position:fixed;inset:0;z-index:1}article.full #view,article:fullscreen #view{width:min(100%,calc(200dvh - 100px));margin:auto}button:disabled{opacity:.7}@media(max-width:540px){main{padding-top:6px}.bar{gap:5px;padding:4px}nav button{font-size:13px}}
+</style>
+<main><header><span>南岛 · 末班船</span><span>实时三维　/　03:08</span></header>
+<article><div id="view"><canvas width="960" height="480"></canvas><div id="title"></div><div id="sub"></div><div id="cover"><h1>等一分钟</h1><small>ONE MORE MINUTE</small><button id="begin" disabled>加载场景中…</button></div></div>
+<div class="bar"><button id="toggle" disabled>播放</button><span id="time">0:00</span><input aria-label="进度" type="range" min="0" max="187.98" value="0" step=".1" disabled><span>3:08</span><button id="full">全屏</button></div></article>
+<p>最后一班渡船上，没有一个乘客。到了开船的时间，父亲还是要再等一分钟。</p>
+<nav><button data-t="0">末班船</button><button data-t="61">两条街</button><button data-t="96">旧账本</button><button data-t="146.5">二十三人</button></nav>
+<footer><span id="status">正在准备三维场景</span><a href="minute.html" download>下载离线 HTML ↓</a></footer></main>
+<script type="module">
+let packed="",sound=""
+const $=s=>document.querySelector(s),audio=new Audio(),canvas=$('canvas'),ctx=canvas.getContext('2d'),seek=$('input'),cover=$('#cover'),play=$('#begin'),toggle=$('#toggle'),status=$('#status'),nav=[...document.querySelectorAll('nav button')]
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),url=(data,type)=>URL.createObjectURL(new Blob([data],{type}))
+const stage=$('article')
+$('#full').onclick=async()=>{if(document.fullscreenElement)return document.exitFullscreen();try{await stage.requestFullscreen()}catch{stage.classList.toggle('full');$('#full').textContent=stage.classList.contains('full')?'退出':'全屏'}}
+try{
+ audio.src=sound?url(bytes(sound),'audio/mp4'):'sound.m4a'
+ audio.preload='auto'
+ let raw=packed?new Response(bytes(packed)):await fetch('scene.dat')
+ const {assets,modules,shots,subs}=await new Response(raw.body.pipeThrough(new DecompressionStream('gzip'))).json()
+ const files={},urls={}
+ for(const [k,[type,b]] of Object.entries(assets))files[k]=url(bytes(b),type)
+ const resolve=p=>files[p.split('/').pop()]||p
+ window.readData=p=>fetch(resolve(p))
+ for(const [k,v] of Object.entries(modules)){
+ urls[k]=url(v.replace(/from\s*'([^']+)'/g,(m,id)=>"from '"+urls[id.split('/').pop()]+"'"),'text/javascript')
+ }
+ const THREE=await import(urls.three)
+ THREE.DefaultLoadingManager.setURLModifier(resolve)
+ play.textContent='正在准备角色…'
+ const [actors,sea,desk,table]=await Promise.all(['actor','sea','desk','table'].map(k=>import(urls[k])))
+ function draw(t){
+ t=Math.min(187.999,Math.max(0,t))
+ const j=shots.findIndex(s=>+s[0]>t)-1,[a,id,...v]=shots[j],local=t-a,u=local/(shots[j+1][0]-a)
+ let img
+ if(id==='D'||id==='F')img=actors.draw(t,local,+(id==='D'),...v.map(Number),j,u)
+ else if(id==='sea'){
+ const q=+v[0]===16?18:+v[0], [name,start,duration]=({15:['title',15,7],18:['title',15,7],22:['tower',22,4],109:['wreck',109,5],163:['lights',163,4.5],196:['dawn',196,5],213:['final',213,5]})[q]
+ const x=Math.min(start+duration-.01,q+local)
+ img=sea.draw(x,(x-start)/duration,id,name)
+ }else if(id==='deck'){
+ let x=+v[0]+local,b=x>=50?50:30
+ img=desk.draw(x,Math.min(1,(x-b)/(b===50?2.5:5)),id,b===50?'needle':'radio')
+ }else img=table.draw(id,t,u)
+ const h=img.width/2
+ ctx.drawImage(img,0,(img.height-h)/2,img.width,h,0,0,960,480)
+ $('#sub').textContent=subs.find(s=>t>=s[0]&&t<s[1])?.[2]||''
+ $('#title').innerHTML=t>7.75&&t<12.24?'等一分钟<br><small>ONE MORE MINUTE</small>':t>=184?'等一分钟<br><small>原创三维短片　/　原声配乐</small>':''
+ seek.value=t;$('#time').textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+ nav.forEach((b,i)=>b.classList.toggle('active',t>=b.dataset.t&&(!nav[i+1]||t<nav[i+1].dataset.t)))
+ canvas.dataset.shot=j
+ }
+ for(let t of [8,19,25,4,0])draw(t)
+ let last=-1,raf
+ function tick(){if(audio.paused)return;let t=audio.currentTime;if(Math.abs(t-last)>=.039){draw(t);last=t}raf=requestAnimationFrame(tick)}
+ function start(){cover.hidden=true;audio.play().catch(()=>{status.textContent='请再次点击播放'})}
+ audio.onplaying=()=>{cancelAnimationFrame(raf);toggle.textContent='暂停';tick()}
+ audio.onpause=()=>{cancelAnimationFrame(raf);toggle.textContent='播放'}
+ audio.onended=()=>{cover.hidden=false;play.textContent='重新播放'}
+ toggle.onclick=()=>audio.paused?start():audio.pause()
+ play.onclick=()=>{audio.currentTime=0;start()}
+ canvas.onclick=toggle.onclick
+ seek.oninput=()=>{cover.hidden=true;audio.currentTime=+seek.value;draw(+seek.value)}
+ nav.forEach(b=>b.onclick=()=>{audio.currentTime=+b.dataset.t;start();draw(+b.dataset.t)})
+ document.onvisibilitychange=()=>{if(document.hidden)audio.pause()}
+ play.disabled=toggle.disabled=seek.disabled=false;play.textContent='播放短片';status.textContent='WebGL · __VOICE__ · 中文字幕'
+ window.inspectFrame=draw
+}catch(e){console.error(e);play.textContent='场景加载失败';status.textContent='请用支持 WebGL 2 的新版浏览器打开'}
+</script></html>

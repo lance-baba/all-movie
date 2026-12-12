@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "files": {
     "build.py": "6b87612fd1423a39664b8220e00126addc97bf450656584c016467589e30ebd7",
     "lib/beacon.js": "ce4a410063e86e60d867516a3f6331499769ad686293ece41b0951170ecde7e3",

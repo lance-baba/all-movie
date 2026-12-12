@@ -1,0 +1,13 @@
+{
+  "characters":[
+    {"id":"father","name":"父亲","shell":"#0d2b59","knit":"#772a14","collar":"#bd9424","wool":"#8d341e","roomAzimuth":-23,"faceLight":[90,219,186],"hand":"L","shellRoughness":0.65},
+    {"id":"daughter","name":"小满","shell":"#76150d","knit":"#b78604","collar":"#71170f","wool":"#b78604","roomAzimuth":23,"faceLight":[-85,216,192],"hand":"R","shellRoughness":0.78}
+  ],
+  "lighting":{
+   "fill":{"color":"#b2cfff","sky":0.65,"floor":"#cc8f70"},
+   "key":{"color":"#ffe2cc","power":2.07},
+   "rim":{"color":"#ffad50","power":7.25,"position":[-163,198,-133]},
+   "window":{"color":"#89bfff","power":2.25,"position":[154,211,-136]},
+   "exposure":1.08
+  }
+}

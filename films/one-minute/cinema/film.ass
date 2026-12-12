@@ -1,0 +1,14 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+WrapStyle: 2
+YCbCr Matrix: TV.709
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Dialogue,Noto Sans CJK SC,87,&H00F6FAFF,&H00000000,&H19221611,&H75221611,0,0,0,0,100,100,2,0,1,3.2,2.3,2,55,55,64,1
+Style: Type,Noto Serif CJK SC,76,&H00CEF1FF,&H00000000,&H521F1611,&H55221611,-1,0,0,0,100,100,5,0,1,0.4,3,5,0,0,0,1
+Style: Fine,Noto Sans CJK SC,42,&H00E4F5FF,&H00000000,&H3C21160C,&H52221611,0,0,0,0,100,100,4,0,1,1.1,1.4,5,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
