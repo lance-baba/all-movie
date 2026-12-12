@@ -1,0 +1,5 @@
+{
+ "title":"归港","set":"harbor","look":"dusk","seed":409,"seconds":6,
+ "subject":"ferry","path":[[-5,0,-2],[2,0,1]],"props":[],
+ "camera":[[-1,1.05,11],[0,1.65,10]],"aim":[[-2,1.39,0],[1,1.49,0]],"fov":32
+}

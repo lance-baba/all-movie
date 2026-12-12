@@ -1,0 +1,5 @@
+{
+ "title":"守夜","set":"coast","look":"blue","seed":930,"seconds":6,
+ "subject":"ferry","path":[[5,0,2],[1,0,-4]],"props":[{"id":"beacon","xyz":[-10,0,-33],"scale":0.76}],
+ "camera":[[1,2.14,12],[3,1.5,10]],"aim":[[1.4,2.40,0],[-1,2.47,0]],"fov":39
+}

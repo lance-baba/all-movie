@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>渡船 · 镜头复用测试</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080f14;color:#e3e6df;font:14px system-ui,sans-serif;display:grid;min-height:100svh;place-items:center}main{width:min(1100px,100%);padding:2vw}header,nav,footer{display:flex;align-items:center;gap:14px;padding:16px 0}b{font-weight:500;letter-spacing:.12em}small,time{font:12px monospace;letter-spacing:.05em;color:#acc0c5}small{margin-left:auto}button{color:#b7cdcf;background:transparent;border:none;cursor:pointer;font:inherit;padding:7px 10px;white-space:nowrap}button.active{color:#ffca89;border-bottom:1px solid}canvas{display:block;width:100%;aspect-ratio:2;background:#0e1d23}input{accent-color:#ffca89;flex:1;min-width:36px}p{margin:0;color:#b5c5c9;line-height:1.8;font-size:13px}a{color:#fbcd97;text-decoration:none}footer{border-top:1px solid #23333d;color:#98aaae;font-size:12px;justify-content:space-between;margin-top:22px}
+@media(max-width:520px){header,nav{gap:6px}main{padding:10px}button{padding:7px 5px}small{font-size:10px}p{font-size:12px}}
+@media(max-height:500px){header,footer,p{display:none}main{width:min(100vw,calc(200svh - 98px));padding:0}nav{padding:6px 0}}
+</style>
+<main><header><b>渡船 / 镜头复用测试</b><small>STUDIO　%%VERSION%%</small></header>
+<canvas></canvas>
+<nav><span id="list"></span><button id="play">播放</button><input aria-label="进度" type="range" min="0" step=".01" value="0"><time></time></nav>
+<p id="note">准备中…</p>
+<footer>无声测试 · 两个镜头共用同一套渲染代码<a href="studio.zip" download>保存工程和预览 ↓</a></footer></main>
+<script type="importmap">%%MAP%%</script>
+<script type="module">
+import {studio} from 'engine'
+const catalog=%%SHOWS%%
+const $=s=>document.querySelector(s),bar=$('input'),buttons={}
+try{
+const render=studio($('canvas'),catalog,innerWidth<640?768:960)
+if(location.protocol==='file:')document.querySelector('footer a').hidden=true
+let shot,rolling=false,base,t,raf
+function stop(){rolling=false;cancelAnimationFrame(raf);$('#play').textContent='播放'}
+function show(id,time){
+ shot=id;t=+time
+ const config=catalog.shots[id]
+ render(id,t);bar.max=config.seconds;bar.value=t
+ for(let key in buttons)buttons[key].className=id===key?'active':''
+ $('time').textContent=t.toFixed(1)+' / '+config.seconds+'s'
+ $('#note').textContent='共用渡船、镜头和水面。当前为'+(config.set==='coast'?'礁岸':'码头')+'场景，'+(config.look==='blue'?'蓝调夜景':'黄昏逆光')+'，摄影机视场角 '+config.fov+'°。'
+}
+for(const id in catalog.shots){
+ const b=document.createElement('button')
+ buttons[id]=b;b.textContent=catalog.shots[id].title
+ b.onclick=()=>{stop();show(id,Math.min(t,catalog.shots[id].seconds))}
+ $('#list').append(b)
+}
+function step(now){
+ const end=+bar.max,tm=Math.min(end,Math.max(0,(now-base)/1000))
+ if(tm-t>=1/30||tm>=end||tm<t)show(shot,tm)
+ if(tm>=end)stop();else raf=requestAnimationFrame(step)
+}
+$('#play').onclick=()=>{if(rolling)return stop();rolling=true;$('#play').textContent='暂停';base=performance.now()-(t>=+bar.max?0:t*1000);raf=requestAnimationFrame(step)}
+bar.oninput=()=>{stop();show(shot,bar.value)}
+show(Object.keys(buttons)[0],0)
+window.cue=(id,t)=>{stop();show(id,t)}
+}catch(e){$('#note').textContent='需要支持 WebGL 2 的浏览器。';throw e}
+</script></html>

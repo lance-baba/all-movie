@@ -1,0 +1,4 @@
+{
+ "dusk":{"fog":"#ae8381","haze":0.009,"sky":"#202c44","glint":"#ffad61","sun":[0.24,0.092,-1],"wind":0.75,"key":"#ffb676","power":2.6,"fill":"#d6deff","strength":0.94,"exposure":1.12},
+ "blue":{"fog":"#2d5266","haze":0.013,"sky":"#0b1226","glint":"#bccbec","sun":[-0.42,0.35,-1],"wind":1.22,"key":"#c9edff","power":1.35,"fill":"#adcfff","strength":0.72,"exposure":1.08}
+}

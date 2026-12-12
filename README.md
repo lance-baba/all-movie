@@ -1,0 +1,47 @@
+# all movie
+
+共享电影制作库 · Studio 0.1.0
+
+从 Git 克隆后运行 `python build.py`，打开 `dist/index.html` 查看示例。执行 `python package.py` 生成包含离线预览和源码的压缩包。
+
+| 归港 | 守夜 |
+| --- | --- |
+| ![黄昏归港](reference/return-3.png) | ![夜间灯塔](reference/watch-3.png) |
+
+这是验证换片复用的技术样片。画风还在实验期。六张参考帧只用来发现退化，不能证明写实程度达到发行要求。
+
+## 使用现有能力
+
+解压后直接打开 index.html。两个无声镜头均为 6 秒，在同一时间切换可以对比同一资产在两种环境下的表现。需要支持 WebGL 2、浮点颜色缓冲和 import map 的浏览器。全部依赖随包分发。
+
+在工程目录运行以下命令。打包只依赖 Python 3.10+ 标准库。按已有镜头创建新片段时只增加一份 JSON。相同编号拒绝覆盖。
+
+```sh
+python new.py fog 雾航 --base watch
+python build.py --only fog
+```
+
+编辑 shows/fog.json 后重新构建。输出在 dist/fog.html。python build.py 会把所有分镜汇总到 dist/index.html。每次交付保存当时的配置、库、版本清单及单文件预览，旧片重建使用该版本的整套工程。
+
+每个镜头用米和秒。path、camera 和 aim 分别为船、机位和视线目标的起止 XYZ，Y 轴向上，水面高度为零。船沿路径自动转向。fov 为垂直视场角。seconds 为时长。seed 固定布景随机细节。可选布景为 harbor 和 coast，可选光色为 dusk 和 blue。当前主体只支持 ferry，可添加 beacon 道具。仅支持直线运动、水面以上机位。没有承诺全题材适用。
+
+## 复用和新增的边界
+
+- ferry.js 来自《等一分钟》用到的 cinema/sea.js，含渡船、舷灯和水花。beacon.js、tools.js 从《海底公路》独立出灯塔和造型工具。
+- lens.js 延续 identity/lens.inc 中的调色、景深与颗粒，统一以米计算。water.js 延续 cinema/sea.js 的镜像绘制，独立处理反射与波纹。harbor.js 提供两套试验布景。engine.js 以时间采样，和片名解耦。
+- 新剧情优先从现有库找资产。缺少车辆、隧道、湿地或角色时，在新版本补独立模块。不要复制整部电影后按片名改渲染器。新模块至少进两个不同场景试验，确认材质、动作尺度和光照响应，再考虑转为可交付资产。
+- 父女、发型、服装仍由旧工程 identity 和 groom 管理，未移植。声音、复杂动作、物理流体、离线多重采样和长片时间线也未接入。
+
+## 变更与复查
+
+0.1.0 是可重现技术版。version.json 锁定共享代码、预设、播放器、打包工具、原有两个基准分镜及六张参考帧的 SHA-256。新镜头放在 shows 下，不改基准镜头。普通构建发现共享内容发生变化会拒绝出包。
+
+当前验证环境为 Linux Chromium、SwiftShader、Python、NumPy、Pillow 和 Playwright。执行 python verify.py，在断网浏览器抽取 0、3、6 秒，比较参考图并往返切换。测试输出在 dist。浏览器/GPU 差异可能引起像素偏差。平均通道差大于 1.5，或超过 1.2% 的通道差大于 18 时要复查。
+
+新功能先保留旧包，在单独工作副本中运行 python verify.py --draft。草稿允许共享代码变化，不更新参考帧。检查完整运动及新旧参考帧，特别留意遮挡、倒影、连续性、船体吃水与构图。仅在接受改动后创建新版本，保留旧版本。若改变了基准视效，先在新版本中明确替换 reference 对应图片，记录原因。然后在新目录运行下面的命令，按实际版本改号，再用 python verify.py 复查。
+
+```sh
+python -c "from build import *; (root/'version.json').write_text(json.dumps(dict(version='0.2.0', files=manifest()),indent=2))"
+```
+
+共享库不自动给叙事、美感或新题材打分。每部片都保留最难的 3–6 秒动态试镜，通过后再做长时间线。若 HTML 实时预算不足，记录降级差异，避免把降级版当作成片基准。

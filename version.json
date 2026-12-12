@@ -1,0 +1,25 @@
+{
+  "version": "0.1.0",
+  "files": {
+    "build.py": "6b87612fd1423a39664b8220e00126addc97bf450656584c016467589e30ebd7",
+    "lib/beacon.js": "ce4a410063e86e60d867516a3f6331499769ad686293ece41b0951170ecde7e3",
+    "lib/engine.js": "904a2b4933937f4ebd327eff77b3a60a78048f33d1621f1d1e5f0c9ba02ba741",
+    "lib/ferry.js": "b3aeb700a2563c5c4002cbd4fe1e59b376d0ef10f0a31edee31c6d052d60f749",
+    "lib/harbor.js": "a840ae911621826da2b87178541762b4ddc18439c7e42773fce63c0d230d3786",
+    "lib/lens.js": "0a9710835adf27762a5811070e2442d30f16a2564fbdfc625abd7e35e07c7b0d",
+    "lib/looks.json": "18c3030475948eb9f79a655e9ec8a650ecc01884ee2831f7b4625cf2744eca10",
+    "lib/tools.js": "b15b065e598b965f3321cbe2c1c04ec915145c4dfa90d9c6593d8cd831d4f7af",
+    "lib/water.js": "bd08493c93213b1bc5959bc7035b670d63718a824929c18f1a94767610f25b3e",
+    "player.html": "6a8beb160dd6cd367dcd7910ecfadb674bd911dee0c26bec57ca4a6b8836f5d3",
+    "reference/return-0.png": "60ce4c6284075cb1bf32972ed96a3f91400a8057f5f25f7bfd81e911c7c8f5be",
+    "reference/return-3.png": "eb493bb930cc68f2a16c11918f439c47003b9bcba4002d5fb1c94006b51c42e9",
+    "reference/return-6.png": "6d2c32779b84a269394875413660da50f7a6545a70f92fdfee67d2b4c9d6ce6a",
+    "reference/watch-0.png": "d294c540af93b0e0277f5002fd40b9f4e7ccca9ff3a4b9298e439c3747ee3c83",
+    "reference/watch-3.png": "daf089c5e81ea7ff0ed0f57b49b1d98ef4b7b7e856d4fb63946ad07c9cf3d3a3",
+    "reference/watch-6.png": "c0aa34b618995d30de37d61f785d39c617a3e296db1da97a15c75e35d5b2d293",
+    "shows/return.json": "8a5b6ae0eefd0379febef2608908d42e2f5e94e482e32ab3f580dd3297657dc6",
+    "shows/watch.json": "43497a6b7dfb776ac736e7c96c4be8d183b06df044e77dd1df2d88088180b2cc",
+    "vendor/LICENSE.txt": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+    "vendor/three.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
+  }
+}
