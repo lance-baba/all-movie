@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101718">
+<title>雨后的山间旧车站 — ALL MOVIE</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;--gold:#f1cc94;--line:#354342;--mute:#adb6a8;background:#101718;color:#f4f0e6;font:15px/1.7 system-ui,-apple-system,sans-serif}
+body{max-width:1232px;margin:auto;padding:0 36px 28px}header,footer,.row,.sub,.labels,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:64px;border-bottom:1px solid var(--line)}header b,.id,small{font:600 12px/1.45 ui-monospace,monospace;letter-spacing:.11em;color:var(--gold)}
+header i{display:inline-block;background:repeating-linear-gradient(90deg,var(--gold) 0 4px,transparent 4px 8px);height:14px;width:24px;transform:skew(-24deg);margin:0 11px -2px 2px}
+header span,.sub,p,footer,.labels{color:var(--mute);font-size:14px}
+a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:500;letter-spacing:.06em;font-size:clamp(28px,3.3vw,42px);line-height:1.3;margin:0}
+h2{font-size:clamp(22px,2.4vw,29px)}.row{margin:20px 0 17px}
+button,select{font:inherit;color:#ced5cb;border:1px solid transparent;background:none;border-radius:4px;padding:7px 16px;cursor:pointer}
+nav{gap:4px}button:hover,select{border-color:var(--line)}select{padding:9px;font-size:14px;background:#1c221e;max-width:55%}
+button[aria-pressed=true]{color:var(--gold);border-color:#97794c;background:#332919}
+[hidden]{display:none!important}
+img{width:100%;display:block;aspect-ratio:2;height:auto;background:#19231c}
+#link{position:relative;display:block}#badge{position:absolute;top:14px;left:14px;background:#0c1410cc;color:#f8f4eb;padding:5px 11px;border-radius:3px;font-size:13px;pointer-events:none}
+.sub{margin:12px 0 0}.sub a{white-space:nowrap}p{margin:6px 0 0}.sub .id{margin-right:12px}
+#rail{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:20px 0 0}
+#rail button{padding:3px 3px 5px;line-height:1.3;min-width:0;font-size:14px;background:none;border-color:var(--line)}
+#rail img{aspect-ratio:2;object-fit:cover;margin:0 0 6px;opacity:.76}#rail button[aria-pressed=true]{border-color:var(--gold);background:#2a251a}
+#rail button[aria-pressed=true] img,#rail button:hover img{opacity:1}
+section{max-width:960px;margin:36px auto 30px;padding-top:8px;border-top:1px solid var(--line)}
+.labels{font-size:13px;margin:0 0 8px}.labels span:last-child{color:var(--gold)}
+#box{position:relative;--pos:45%;touch-action:pan-y;user-select:none;cursor:ew-resize}
+#box img{pointer-events:none}#left{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#line{position:absolute;inset:0 auto 0 var(--pos);width:2px;background:white;box-shadow:0 0 8px #0006;transform:translateX(-1px)}
+#line:after{content:"↔";background:#fbf5e6;color:#121812;display:flex;align-items:center;justify-content:center;font:600 20px/1 monospace;position:absolute;left:1px;top:50%;width:34px;height:34px;border-radius:50%;box-shadow:0 0 12px #0006;transform:translate(-50%,-50%)}
+#wipe{position:absolute;inset:0;height:100%;width:100%;margin:0;cursor:inherit;opacity:0;touch-action:pan-y}
+#box:focus-within{outline:1px solid var(--gold)}
+#tip{color:#d9ded3;margin:13px 0 6px}footer{border-top:1px solid var(--line);padding:18px 0;flex-wrap:wrap}#issue{color:var(--gold)}
+@media(max-width:690px){
+body{padding:0 16px 15px}header{height:50px}header span,.sub,footer{font-size:12px}
+.row{margin:16px 0 14px}h1{font-size:23px;letter-spacing:.035em}
+#sky{gap:2px}#sky button{padding:8px 10px;font-size:13px}
+#link,#box{margin:0 -16px}#badge{font-size:11px;padding:3px 7px;top:8px;left:9px}
+#rail{grid-template-columns:repeat(5,1fr);gap:7px;margin-top:14px}#rail button{font-size:13px}
+#rail img{margin-bottom:5px}
+section{margin:22px auto;padding-top:0}h2{font-size:20px}select{font-size:13px;padding:9px 5px}p{font-size:13px}
+.sub .id{margin-right:5px}#line:after{width:30px;height:30px}footer{gap:10px}
+}
+@media(max-width:360px){h1{font-size:19px}#sky button{padding:8px 6px}header b{font-size:11px}}
+#arrange{font-size:13px;padding:4px 12px;border-color:var(--line);color:var(--gold)}
+#box.stacked{display:flex;flex-direction:column;gap:5px;cursor:auto}
+#box.stacked #left{position:static;clip-path:none;order:-1}
+#box.stacked #line,#box.stacked #wipe{display:none}
+.place{display:flex;align-items:center;gap:12px;margin-top:23px;font:11px ui-monospace,monospace;color:#a9b8b1}
+.place b{background:#214a46;border:1px solid #4b6763;color:#f3f0d9;font:600 12px system-ui,sans-serif;letter-spacing:.22em;padding:3px 5px 3px 8px;border-radius:3px}
+.place i{flex:auto;height:1px;background:var(--line)}
+@media(max-width:690px){.place{margin-top:14px}.row{margin:10px 0 13px}#rail{gap:4px}#rail button{font-size:12px;padding:2px 2px 5px}#rail img{aspect-ratio:1.48}#sky button{padding:7px 8px}}
+@media(max-width:360px){#sky button{font-size:12px;padding:6px 5px}header span{font-size:11px}h1{font-size:18px}.row{gap:5px}}
+</style>
+</head>
+<body>
+<header><b><i></i>ALL MOVIE</b><span>纯代码三维　/　静帧待审</span></header>
+<main>
+<div class="place"><b>青岭站</b><span>Q I N G L I N G</span><i></i><span>01 &nbsp;—&nbsp; 05</span></div>
+<div class="row"><h1>雨后的山间旧车站</h1>
+<nav id="sky" aria-label="光照"><button aria-pressed="true">日光</button><button aria-pressed="false">阴天</button></nav>
+<small id="sunOnly" hidden>青岭站</small></div>
+<a id="link" href="platform.jpg"><img src="platform.webp" id="photo" alt="青岭站月台、站房与山谷" width="1280" height="640" fetchpriority="high"><span id="badge">全景 · 日光</span></a>
+<div class="sub"><span><span class="id" id="index">01 / 05</span><span id="size">2560 × 1280</span></span><a id="full" href="platform.jpg">打开高清原图 ↗</a></div>
+<p id="desc" aria-live="polite">从对面看站房和远山，循着钢轨看向弯道。</p>
+<p id="issue" hidden>预览暂未载入，可直接打开上方高清原图。</p>
+<nav id="rail" aria-label="切换机位"></nav>
+<section>
+<div class="row"><h2>同机位对照</h2><select id="compare" aria-label="选择对照项"></select></div>
+<div class="labels"><span id="leftTitle">左 · 阴天</span><button id="arrange" aria-pressed="false">上下对照</button><span id="rightTitle">右 · 日光</span></div>
+<div id="box">
+<img id="right" src="on.webp" alt="全景日光" loading="lazy"><img id="left" src="flat0.webp" alt="全景阴天" loading="lazy">
+<div id="line"></div><input id="wipe" type="range" min="0" max="100" step=".1" value="45" aria-label="左侧占比">
+</div>
+<p id="tip"></p><p><span id="slideHint">左右拖动分界线。</span>两边都用针孔相机，960 × 480，每像素 9 次采样。上方的票房、钢轨与长椅特写使用薄透镜。</p>
+</section>
+</main>
+<footer><a href="../understory/">北廊近景 ↗</a><span>同一布景 · 五个机位</span><a href="https://github.com/lance-baba/all-movie/tree/main/lab/summit">源码与自审 ↗</a></footer>
+<script>
+const $=id=>document.getElementById(id)
+const views=[
+ [0,'platform','全景','从对面看站房和远山，循着钢轨看向弯道。'],
+ [1,'house','站台','进到檐下，比较站钟、木柱和湿地反光。'],
+ [2,'window','票房','从柜台内侧看出去，窗格里的反射来自同一处站房。'],
+ [3,'track','钢轨','低机位检查轨头反光、锈蚀、枕木与道砟的接触。'],
+ [4,'bench','长椅','近看木料纹路、漆面、盆栽与照进雨棚的斜光。']
+]
+const tests={
+ lamp:['关闭台灯','查看台灯在票据、搪瓷杯、桌面和票柜上的照明。窗外光照不变。'],
+ flat:['阴天','对照组的取景、曝光与几何一致。阴天独立计算散射天光，关闭直射和光束，保留山谷湿霭。'],
+ reflection:['关闭反射','看雨后月台、轨面和玻璃反射。'],
+ surface:['关闭表面细节','看木纹、薄水、油漆磨损和轨腰锈蚀。'],
+ occlusion:['关闭近距遮挡','观察柱脚、道砟和草丛底部的阴影。'],
+ bounce:['关闭反弹光','观察檐下的亮度与颜色。'],
+ mist:['关闭空气散射','观察树木与远山前后的层次。'],
+ direction:['六向光取平均','观察站房背光处的亮度方向。']
+}
+let current=0,cloud=false
+const rail=$('rail'),buttons=views.map(([id,key,name],i)=>{
+ const b=document.createElement('button'),im=new Image()
+ im.alt='';im.src=key+'.webp';im.loading='lazy'
+ b.append(im,name);b.onclick=()=>choose(i,cloud)
+ rail.append(b);return b
+})
+const skies=[...$('sky').children]
+skies.forEach((b,j)=>b.onclick=()=>choose(current,!!j))
+$('wipe').oninput=()=>$('box').style.setProperty('--pos',$('wipe').value+'%')
+$('photo').onerror=()=>$('issue').hidden=false
+$('photo').onload=()=>$('issue').hidden=true
+let stacked=false
+$('arrange').onclick=()=>{
+ stacked=!stacked
+ $('arrange').setAttribute('aria-pressed',stacked)
+ $('arrange').textContent=stacked?'滑动对照':'上下对照'
+ $('box').classList.toggle('stacked',stacked)
+ $('slideHint').hidden=stacked
+ compare()
+}
+function compare(){
+ const [id,key,title]=views[current],kind=$('compare').value
+ const test=tests[kind]
+ const src=kind==='flat'?kind+id:kind
+ $('left').src=src+'.webp';$('right').src=(['on','side','view2','view3','view4','view5'][id])+'.webp'
+ $('left').alt=title+' · '+test[0];$('right').alt=title+' · 日光'
+ $('leftTitle').textContent=(stacked?'上 · ':'左 · ')+test[0];$('rightTitle').textContent=(stacked?'下':'右')+' · 日光'
+ $('tip').textContent=title+'　'+test[1]
+ $('wipe').value=45;$('wipe').oninput()
+}
+$('compare').onchange=compare
+function choose(i,overcast){
+ current=i;const [id,key,title,caption]=views[i]
+ cloud=overcast
+ const path=key+(cloud?'-cloud':'')
+ $('photo').src=path+'.webp';$('full').href=$('link').href=path+'.jpg'
+ $('badge').textContent=$('photo').alt=title+(cloud?' · 阴天':' · 日光')
+ $('index').textContent='0'+(i+1)+' / 05'
+ $('size').textContent=id?'1920 × 960':'2560 × 1280'
+ $('desc').textContent=caption
+ $('sky').hidden=false
+ skies.forEach((b,j)=>b.setAttribute('aria-pressed',cloud===!!j))
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ const options=['flat',...(!id?['reflection','surface','occlusion','bounce','mist','direction']:id===2?['lamp']:[])]
+ $('compare').replaceChildren(...options.map(k=>new Option(tests[k][0],k)))
+ $('compare').value='flat'
+ $('compare').hidden=options.length===1
+ compare()
+ history.replaceState(null,'','#'+path)
+}
+function fromHash(){
+ let name=location.hash.slice(1)
+ let index=views.findIndex(v=>v[1]===name.replace(/-cloud$/,''))
+ choose(Math.max(index,0),name.endsWith('-cloud'))
+}
+window.addEventListener('hashchange',fromHash);fromHash()
+</script>
+</body>
+</html>
