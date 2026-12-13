@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "settings": {
+    "camera": [
+      [
+        -1.45,
+        0.19,
+        0
+      ],
+      [
+        -3.72,
+        0.895,
+        0
+      ],
+      37
+    ],
+    "width": 960,
+    "height": 480,
+    "seed": [
+      573,
+      9,
+      31
+    ],
+    "time": 2.64,
+    "exposure": 1,
+    "viewport": [
+      0,
+      0,
+      960,
+      480
+    ],
+    "scene": "bridge",
+    "browser": "156.0.8078.79",
+    "light_isolation": "ledge: fixed overhead emitters, sky per set, no wet reflection or rain"
+  },
+  "settings_digest": "3087d568a86b3f93967f0f931e0be9ed5a2ade935e0938275ba42891bc652afa",
+  "source_sha256": "e6b024bb713cd55322636f3769570cc60edf676d64ab01283b66e5087a39214a",
+  "regions": {
+    "receivers": [
+      {
+        "id": "underside",
+        "xywh": [
+          440,
+          236,
+          80,
+          9
+        ]
+      }
+    ],
+    "controls": [
+      {
+        "id": "amber",
+        "xywh": [
+          452,
+          173,
+          56,
+          8
+        ]
+      }
+    ]
+  },
+  "limits": {
+    "visible_floor": 3,
+    "control_max": 0.6,
+    "repeat_max": 0.5,
+    "probe_floor": 0.005,
+    "probe_repeat_max": 0.0001
+  },
+  "probe_id": "coping underside near (-3.74,0.90,0) m; normal (0,-1,0); RGBA16F pixel (480,240) GL origin, incident E/pi",
+  "intervention_description": "Road albedo x0.08. Rebake at fixed power. Expect less indirect light underneath, unchanged emissive amber marker.",
+  "runs": {
+    "off": {
+      "image": "bridge-off.png",
+      "sha256": "36be839f2b6185f28c93825ec5f4e43c1a5b91f6249ce64f0f98302089912977",
+      "source_sha256": "e6b024bb713cd55322636f3769570cc60edf676d64ab01283b66e5087a39214a",
+      "settings_digest": "3087d568a86b3f93967f0f931e0be9ed5a2ade935e0938275ba42891bc652afa",
+      "gl_error": 0,
+      "enabled": false,
+      "indirect_rgb": [
+        0,
+        0,
+        0
+      ]
+    },
+    "on": {
+      "image": "bridge-on.png",
+      "sha256": "1c5b96e14b045efbcdbb59bcb0fddbc240862037da318afc5449584142727140",
+      "source_sha256": "e6b024bb713cd55322636f3769570cc60edf676d64ab01283b66e5087a39214a",
+      "settings_digest": "3087d568a86b3f93967f0f931e0be9ed5a2ade935e0938275ba42891bc652afa",
+      "gl_error": 0,
+      "enabled": true,
+      "indirect_rgb": [
+        0.005863189697265625,
+        0.0128326416015625,
+        0.02142333984375
+      ]
+    },
+    "repeat": {
+      "image": "bridge-repeat.png",
+      "sha256": "1c5b96e14b045efbcdbb59bcb0fddbc240862037da318afc5449584142727140",
+      "source_sha256": "e6b024bb713cd55322636f3769570cc60edf676d64ab01283b66e5087a39214a",
+      "settings_digest": "3087d568a86b3f93967f0f931e0be9ed5a2ade935e0938275ba42891bc652afa",
+      "gl_error": 0,
+      "enabled": true,
+      "indirect_rgb": [
+        0.005863189697265625,
+        0.0128326416015625,
+        0.02142333984375
+      ]
+    },
+    "intervention": {
+      "image": "bridge-dark.png",
+      "sha256": "edb65e1895c155aefdc9f4f7451791df384d5eb888092d9ffd380029c877d740",
+      "source_sha256": "e6b024bb713cd55322636f3769570cc60edf676d64ab01283b66e5087a39214a",
+      "settings_digest": "3087d568a86b3f93967f0f931e0be9ed5a2ade935e0938275ba42891bc652afa",
+      "gl_error": 0,
+      "enabled": true,
+      "indirect_rgb": [
+        0.0007390975952148438,
+        0.0016775131225585938,
+        0.002796173095703125
+      ]
+    },
+    "intervention_off": {
+      "image": "bridge-darkOff.png",
+      "sha256": "36be839f2b6185f28c93825ec5f4e43c1a5b91f6249ce64f0f98302089912977",
+      "source_sha256": "e6b024bb713cd55322636f3769570cc60edf676d64ab01283b66e5087a39214a",
+      "settings_digest": "3087d568a86b3f93967f0f931e0be9ed5a2ade935e0938275ba42891bc652afa",
+      "gl_error": 0,
+      "enabled": false,
+      "indirect_rgb": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "direct_rgb": [
+    0,
+    0,
+    0
+  ]
+}

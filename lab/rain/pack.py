@@ -1,7 +1,7 @@
 from pathlib import Path
 import base64,json
 root=Path(__file__).resolve().parent
-out=root.parent.parent/'dist/rain'
+out=root.parent.parent/'dist/light03'
 out.mkdir(parents=True,exist_ok=True)
 def enc(p):return base64.b64encode(p.read_bytes()).decode()
 imports={p.stem:'data:text/javascript;base64,'+enc(p) for p in [root.parent.parent/'vendor/three.js',*sorted(root.glob('*.js'))]}

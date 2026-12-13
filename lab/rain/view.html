@@ -1,40 +1,48 @@
-<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>雨夜公路 · ALL MOVIE</title><link rel="icon" href="data:,">
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>夜行光影 · ALL MOVIE</title><link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}body{background:#090e13;color:#eef1f2;font:14px system-ui,sans-serif;min-height:100svh;display:grid;place-items:center;margin:0}
-main{width:min(1140px,100%);padding:20px}header,nav,section,footer{display:flex;gap:14px;align-items:center}header{padding:0 0 16px;flex-wrap:wrap}b{font-weight:580;font-size:20px;letter-spacing:.09em}small,time{font:12px monospace;letter-spacing:.1em;color:#94a6b6}header small{color:#eba765}nav{margin-left:auto;gap:5px}button{cursor:pointer;border:none;border-radius:5px;background:transparent;font:inherit;padding:9px 13px;color:#abc0cc;white-space:nowrap}button:hover{background:#1f303e}nav button[aria-pressed=true]{background:#263443;color:white}article{background:black;position:relative}canvas{width:100%;display:block;aspect-ratio:2;cursor:pointer}#message{position:absolute;top:45%;width:100%;text-align:center;color:#f0cca1;pointer-events:none}section{background:#101920;padding:8px 10px}input{flex:1;min-width:25px;accent-color:#f5b16e;cursor:pointer}#play{color:#ffc07d}aside{display:flex;align-items:center;gap:8px;margin:14px 0;flex-wrap:wrap}aside button{border:1px solid #2b3a46;color:#bdced7}aside button[aria-pressed=true]{background:#402921;color:#fec693;border-color:#ba7944}p{font-size:13px;line-height:1.6;color:#96acba;min-height:22px;margin:12px 0}footer{border-top:1px solid #22303d;padding-top:13px;justify-content:space-between;font-size:11px;line-height:1.6;color:#8295a4}a{color:inherit}#save{white-space:nowrap;color:#f3b878}
+main{width:min(1140px,100%);padding:20px}header,nav,section,footer{display:flex;gap:14px;align-items:center}header{padding:0 0 16px;flex-wrap:wrap}b{font-weight:580;font-size:20px;letter-spacing:.09em}small,time{font:12px monospace;letter-spacing:.1em;color:#94a6b6}header small{color:#eba765}nav{margin-left:auto;gap:5px}button{cursor:pointer;border:none;border-radius:5px;background:transparent;font:inherit;padding:9px 13px;color:#abc0cc;white-space:nowrap}button:disabled{opacity:.5;cursor:default}button:hover{background:#1f303e}nav button[aria-pressed=true]{background:#263443;color:white}article{background:black;position:relative}canvas{width:100%;display:block;aspect-ratio:2;cursor:pointer}#message{position:absolute;top:45%;width:100%;text-align:center;color:#f0cca1;pointer-events:none}section{background:#101920;padding:8px 10px}input{flex:1;min-width:25px;accent-color:#f5b16e;cursor:pointer}#play{color:#ffc07d}aside{display:flex;align-items:center;gap:8px;margin:14px 0;flex-wrap:wrap}aside button{border:1px solid #2b3a46;color:#bdced7}aside button[aria-pressed=true]{background:#402921;color:#fec693;border-color:#ba7944}p{font-size:13px;line-height:1.6;color:#96acba;min-height:22px;margin:12px 0}footer{border-top:1px solid #22303d;padding-top:13px;justify-content:space-between;font-size:11px;line-height:1.6;color:#8295a4}a{color:inherit}#save{white-space:nowrap;color:#f3b878}
 article:fullscreen,article.wide{position:fixed;inset:0;display:grid;place-content:center;z-index:10;background:black}article:fullscreen canvas,article.wide canvas{width:min(100vw,calc(200dvh - 108px))}
 @media(max-width:610px){main{padding:12px}header{gap:6px}header small{display:none}b{font-size:17px}button{font-size:13px;padding:8px}section{gap:5px;padding:5px}time{font-size:11px}aside{gap:5px}aside small{width:100%}}
 @media(orientation:landscape) and (max-height:510px){main{padding:4px;width:min(100%,calc(200svh - 170px))}header{padding:2px 0 4px}button{padding:5px 10px}section{padding:3px}aside{margin:8px 0}}
 </style>
-<main><header><b>雨夜公路</b><small>ALL MOVIE　/　LAB 01</small><nav><button data-scene="tunnel">沿江明洞</button><button data-scene="bridge">跨海高架</button></nav></header>
+<main><header><b>夜行光影</b><small>ALL MOVIE　/　LAB 03</small><nav><button data-scene="tunnel">沿江明洞</button><button data-scene="bridge">跨海高架</button><button data-scene="garage">地下车库</button></nav></header>
 <article><canvas width="960" height="480"></canvas><div id="message">正在加载三维场景…</div>
 <section><button id="play">▶ 播放</button><input type="range" min="0" max="6" value="0" step=".01" aria-label="时间"><time>0.00 / 6s</time><button id="wide">全屏</button></section></article>
-<aside><small>同帧对照</small><button data-skip="">完整效果</button><button data-skip="rain">关雨丝</button><button data-skip="wet">关积水</button><button data-skip="coat">关材质</button><button data-skip="grade">关后期</button></aside>
+<aside><small>观察机位</small><button data-view="">行车镜头</button><button data-view="wide">全景</button><button data-view="close">车轮</button><button data-view="shadow">俯看车影</button><button data-view="ledge">护栏底面</button></aside>
+<aside><small>同帧对照</small><button data-skip="">完整效果</button><button data-skip="gi">关反弹光</button><button data-skip="shadow">关车影</button><button data-skip="dark">暗色路面</button><button data-skip="rain">关雨丝</button><button data-skip="wet">关积水</button><button data-skip="coat">关材质</button><button data-skip="grade">关后期</button></aside>
 <p id="note"></p>
-<footer><span>Car Concept · Eric Chadwick © 2024 Darmstadt Graphics Group GmbH · <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">原模型</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>提取外壳，校正轮向，重做材质与动画。无声实验镜头。</span><a id="save" href="rain.html" download>保存离线版 ↓</a></footer></main>
+<footer><span>Car Concept · Eric Chadwick © 2024 Darmstadt Graphics Group GmbH · <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">原模型</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>提取外壳，校正轮向，重做材质与动画。无声实验镜头。<br><a id="compare" href="./compare.html">查看轻量对照页 ↗</a></span><a id="save" href="light.html" download>保存离线版 ↓</a></footer></main>
 <script type=importmap>@map</script><script type=module>
 import {create} from 'engine'
 const $=s=>document.querySelector(s),nav=document.querySelectorAll('[data-scene]'),modes=document.querySelectorAll('[data-skip]'),range=$('input'),play=$('#play'),msg=$('#message'),article=$('article')
-let id='tunnel',skip='',t=2.64,raf,start
-if(location.protocol==='file:')$('#save').hidden=true
+const views=document.querySelectorAll('[data-view]')
+let id='garage',view='',skip='',t=2.64,raf,start
+if(location.protocol==='file:')$('#save').hidden=$('#compare').hidden=true
 try{
  const draw=await create($('canvas'),'@car',innerWidth<650?768:960)
- const help={rain:'关闭飘雨和雨滴波纹，保留湿路与车轮水花。',wet:'关闭水膜、镜像倒影和轮胎水花，保留雨丝与路面照明。',coat:'关闭漆面、玻璃、轮毂的材质响应，保留灯具。',grade:'关闭高光压缩、柔光、暗角与颗粒，保留场景照明。'}
+ const tips={ledge:'看橙色路标下方的护栏底面。切换「关反弹光」和「暗色路面」，比较底面亮度，路标本身应保持稳定。',shadow:'固定相机。拖动至 3 秒附近，对比「关车影」。轮胎接触暗部仍然保留。',close:'看轮胎接地、轮毂高光和车漆反射。',wide:'看远处灯列与路面倒影。'}
+ const help={gi:'关闭路面和墙面的一次漫反射。',shadow:'关闭车体对顶灯的遮挡，保留接地压暗。',dark:'路面反照率降到原来的 8%，重新计算反弹光。',rain:'关闭飘雨和雨滴波纹，保留湿路与车轮水花。',wet:'关闭水膜、镜像倒影和轮胎水花，保留雨丝与路面照明。',coat:'关闭漆面、玻璃、轮毂的材质响应，保留灯具。',grade:'关闭高光压缩、柔光、暗角与颗粒，保留场景照明。'}
  function frame(x){
-  t=x;draw(id,t,skip);range.value=t;$('time').textContent=t.toFixed(2)+' / 6s'
+  t=x;draw(id,t,skip,{view,dark:skip==='dark'});$('time').textContent=t.toFixed(2)+' / 6s'
+  play.disabled=view==='ledge';range.disabled=view==='ledge'
+  range.min=view==='shadow'?2.6:0;range.max=view==='shadow'?3.3:6;range.value=t
   for(const b of nav)b.setAttribute('aria-pressed',b.dataset.scene===id)
   for(const b of modes)b.setAttribute('aria-pressed',b.dataset.skip===skip)
-  $('#note').textContent=help[skip]||'前段看车漆与灯带，3.25 秒切后机位，3.75 秒开始制动。切换场景保留时间。'
+  for(const b of views)b.setAttribute('aria-pressed',b.dataset.view===view)
+  for(const b of modes)b.hidden=b.dataset.skip==='rain'&&id==='garage'||view==='ledge'&&['rain','wet','coat','shadow'].includes(b.dataset.skip)
+  $('#note').textContent=(help[skip]||'')+(tips[view]||'3.25 秒切到车尾，3.75 秒开始制动。切换场景保留时间。')
  }
  function stop(){cancelAnimationFrame(raf);raf=null;play.textContent='▶ 播放'}
  function tick(now){if(!start)start=now-t*1000;let x=Math.max(0,(now-start)/1000)
-  if(x>=6){frame(6);stop();return}
+  const end=view==='shadow'?3.3:6;if(x>=end){frame(end);stop();return}
   if(x-t>=.026||x<t)frame(x)
   raf=requestAnimationFrame(tick)
  }
  let first=true
- play.onclick=$('canvas').onclick=()=>{if(raf)return stop();if(t>=6||first)frame(0);first=false;start=0;play.textContent='Ⅱ 暂停';raf=requestAnimationFrame(tick)}
- for(const b of nav)b.onclick=()=>{stop();id=b.dataset.scene;frame(t)}
+ play.onclick=$('canvas').onclick=()=>{if(raf)return stop();if(view==='ledge')return;if(t>=(view==='shadow'?3.3:6)||first||view==='shadow'&&t<2.6)frame(view==='shadow'?2.6:0);first=false;start=0;play.textContent='Ⅱ 暂停';raf=requestAnimationFrame(tick)}
+ for(const b of nav)b.onclick=()=>{stop();id=b.dataset.scene;if(id==='garage'&&skip==='rain')skip='';frame(t)}
+ for(const b of views)b.onclick=()=>{stop();view=b.dataset.view;skip='';first=true;frame(view==='shadow'?3:2.64)}
  for(const b of modes)b.onclick=()=>{stop();skip=b.dataset.skip;frame(t)}
  range.oninput=()=>{first=false;stop();frame(+range.value)}
  document.onvisibilitychange=()=>{if(document.hidden)stop()}

@@ -2,6 +2,8 @@
 
 共享电影制作库 · Studio 0.2.0
 
+本分支新增 [夜行光影 · 0.3 实验与验收记录](lab/rain/README.md) · [手机轻量对照](https://lance-baba.github.io/all-movie/light/compare.html) · [实时三维播放](https://lance-baba.github.io/all-movie/light/)
+
 ## [《等一分钟》完整镜头工程](films/one-minute/README.md)
 
 [制作技能与验收标准](skills/one-minute/SKILL.md) · [角色和发型](films/one-minute/groom/README.md) · [素材来源](films/one-minute/NOTICE.md)

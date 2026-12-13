@@ -1,3 +1,4 @@
+import {transport} from 'transport'
 import * as T from 'three'
 export const {sin,cos,PI}=Math
 export function texture(){
@@ -19,10 +20,7 @@ float fb(vec2 p){return .5*n(p)+.28*n(p*2.07)+.15*n(p*4.39)+.07*n(p*9.3);}
 float sq(float x){return x*x;}
 float lampZ(float z){return mod(z+span*.5,span)-span*.5;}
 vec3 mist(vec3 col){float d=length(P-cameraPosition);return mix(col,fog,1.-exp(-d*(.012+.003*top)));}
-vec3 lightAt(vec3 p){
- vec3 Q=vec3(abs(p.x)-side,p.y-top,lampZ(p.z));
- return lamp*12./(1.5+dot(Q,Q));
-}
+${transport}
 `
 export function shader(uniforms,frag){
  return new T.ShaderMaterial({uniforms,side:T.DoubleSide,vertexShader:`

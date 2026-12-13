@@ -27,7 +27,8 @@ export function road(scene,U){
   vec3 base=mix(vec3(.027,.035,.047),x<0.?vec3(.94,.51,.072):vec3(.69,.74,.74),paint);
   float under=exp(-pow(dx*.85,4.)-pow(abs(z-.16)*.408,4.));
   float tire=exp(-sq((dx-.98)/.21)-sq((abs(z-.085)-1.4)/.45));
-  vec3 c=base*(.26+1.45*aggregate*aggregate+.74*grit)*(vec3(.13,.21,.34)+lightAt(P));
+  base*=groundScale;
+  vec3 c=base*(.26+1.45*aggregate*aggregate+.74*grit)*(skyFill(P,vec3(0.,1.,0.))+direct(P,vec3(0.,1.,0.),false)+indirect(P,vec3(0.,1.,0.)));
   float ring=0.;
   if(d<21.)ring=(impact(p*1.68,clock)+impact(p*2.7+21.,clock*1.33))*weather*(top<5.?smoothstep(2.,6.,P.x):1.)*(1.-smoothstep(7.,21.,d))*pools;
   float r=(.26+.56*(1.-film)+paint*.53)*(1.-pools*.86);
@@ -47,7 +48,7 @@ export function road(scene,U){
   float beam=exp(-sq((dx-.72)/(.23+.19*abs(z))))*smoothstep(1.99,2.5,z)*exp(-abs(z-3.)*.13);
   c+=vec3(.39,.64,.82)*beam*(.16+.32*aggregate+paint);
   c+=vec3(.46,.006,.001)*exp(-sq((z+1.95)/1.08)-sq((dx-.45)/.71))*(.1+brake*.36)*smoothstep(1.55,1.76,-z);
-  c*=1.-.87*under;c*=1.-.98*tire;
+  c*=1.-.38*under;c*=1.-.98*tire;
   gl_FragColor=vec4(mix(mist(c),c,a*fres),1.);
  }`),1.45,0,0)
  obj.rotation.x=-Math.PI/2

@@ -12,8 +12,8 @@ void main(){
  vec3 tint=paint?vec3(.295,.009,.004):trim?vec3(.023,.027,.033):vec3(.009,.012,.016);
  float grains=n(q.xz*940.+q.y*211.);
  float rough=rubber?.74:glass?.07:paint?.125:.33;
- vec3 key=lightAt(P),ambient=vec3(.19,.30,.45)*(.55+.45*A.y);
- vec3 color=tint*(ambient+key*(.6+.4*A.y))*(.87+.26*grains);
+ vec3 key=direct(P,A,true),ambient=skyFill(P,A)+indirect(P,A);
+ vec3 color=tint*(ambient+key)*(.87+.26*grains);
  float delta=top-P.y;
  vec3 roof=P+R*delta/max(.01,R.y);
  float u=abs(abs(roof.x)-side),v=abs(lampZ(roof.z));
@@ -22,7 +22,7 @@ void main(){
  vec3 wall=P+R*((5.96-sign(R.x)*(P.x-1.45))/max(.001,abs(R.x)));
  float h=wall.y;
  vec3 sky=vec3(.098,.17,.28)*smoothstep(-.15,.12,R.y)*(.4+.6*smoothstep(0.,.25,R.y));
- vec3 env=sky+lamp*(stripe*11.+band*1.5)*smoothstep(.01,.25,R.y);
+ vec3 env=sky*skyPower+lamp*(stripe*11.+band*1.5)*smoothstep(.01,.25,R.y);
  env+=vec3(.7,.86,1.)*exp(-sq((h-.81)/(.065+.39*rough)))*(.28+.6*sat(sin(wall.z*1.3)*3.));
  env+=lamp*exp(-sq((h-3.85)/.31))*exp(-sq(lampZ(wall.z)/2.2))*2.1;
  env+=vec3(.14,.27,.36)*exp(-sq((R.y-.19)/.09))*(.41+.59*sat(sin(R.x*25.)));
