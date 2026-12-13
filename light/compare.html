@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夜行光影 · 同帧对照</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{background:#090e13;color:#edf1f4;margin:0 auto;max-width:966px;padding:18px 12px 38px;font:15px/1.65 system-ui,sans-serif}
+a{color:#f5b16e;text-decoration:none}header,nav{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}small{color:#f5b16e;font:12px monospace;letter-spacing:.12em}
+h1{font-size:24px;font-weight:570;margin:6px 0}p{margin:6px 0 14px;color:#a8bcc8;font-size:14px}nav{justify-content:flex-start;margin:10px 0}button{border:1px solid #2b3a46;color:#bbccd7;border-radius:5px;background:none;font:inherit;padding:7px 11px;cursor:pointer}button[aria-pressed=true]{color:#ffca94;border-color:#ad7342;background:#3b271e}
+figure{margin:0;padding:0}img{width:100%;display:block;aspect-ratio:2;background:#101920}
+section{margin:22px 0;border-top:1px solid #263442;padding-top:13px}details img{max-width:480px;margin:8px auto}summary{cursor:pointer;color:#f5b16e}footer{font-size:12px;color:#8498a6}#crop{aspect-ratio:3}#title{font-size:17px;margin-top:10px}
+@media(max-width:540px){button{font-size:14px;padding:7px 9px}body{font-size:14px}h1{font-size:21px}}
+</style>
+<header><small>ALL MOVIE　/　03</small><a href="./">实时 3D 放映 ↗</a></header>
+<h1>夜行光影 · 同帧对照</h1>
+<p>选择场景，再切换同一机位的光照。所有静帧均来自实时渲染器。</p>
+<nav id="scene"><button value="garage">地下车库</button><button value="tunnel">沿江明洞</button><button value="bridge">跨海高架</button></nav>
+<figure><img id="hero" src="garage-normal.webp" alt="行车画面"></figure>
+<nav id="view"><button value="normal">完整效果</button><button value="normalOff">关反弹光</button><button value="rear">制动</button><button value="close">车轮</button><button value="wide">全景</button></nav>
+<p id="story"></p>
+<details><summary>播放三景动图 · 6 秒</summary><img loading="lazy" src="motion.webp" alt="地下车库、沿江明洞、跨海高架连续镜头"><p>480 × 240，10 帧/秒，循环预览。完整动作请看实时 3D 版。</p></details>
+<section><b>01　护栏底面的反弹光</b>
+<p>看橙色路标下方的横向暗面。路面变暗后，反弹到这里的光也应变弱。路标自身发光，亮度应保持稳定。</p>
+<img id="crop" src="garage-on.png" alt="护栏底面局部">
+<nav id="bounce"><button value="on">完整效果</button><button value="off">关反弹光</button><button value="dark">暗色路面</button><button value="darkOff">暗路关反弹</button></nav>
+<p id="readout"></p></section>
+<section><b>02　车体挡住顶灯</b>
+<p>在两个时刻各开关一次车影。留意前轮旁的路面，轮胎接地处始终保留局部压暗。</p>
+<img id="road" src="garage-first.webp" alt="俯看车影">
+<nav id="moment"><button value="first">3.0 秒</button><button value="moved">3.1 秒</button></nav>
+<nav id="occlusion"><button value="">完整效果</button><button value="Off">关车影</button></nav></section>
+<footer><a href="./">实时 3D 放映</a>　·　<a href="https://github.com/lance-baba/all-movie/tree/lab/light-03/lab/rain">技术记录和复现方法</a>　·　<a href="evidence.zip">无损证据包 ↓</a><br>
+预览图经压缩，护栏局部为原尺寸无损裁切。测量使用原始 PNG 和线性浮点读数。<br>
+Car Concept · Eric Chadwick © 2024 Darmstadt Graphics Group GmbH · <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">模型来源</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 调整几何、材质与动画。</footer>
+<script>
+const $=id=>document.getElementById(id),state={},stats={"garage": {"amber": {"on_off": 0.0, "dark_on_off": 0.0, "change": 0.0, "repeat": 0.0}, "underside": {"on_off": 12.9523, "dark_on_off": 2.1329, "change": 10.8194, "repeat": 0.0}, "rejected_14_levels": ["dark", "repeat"], "shadow_xy_pixels": [[512.51, 358.1, 48707], [597.68, 370.46, 40037]], "normal_mae": 1.061, "patches": 1632, "probe_rgb": {"off": [0, 0, 0], "on": [0.018035888671875, 0.027008056640625, 0.0287933349609375], "repeat": [0.018035888671875, 0.027008056640625, 0.0287933349609375], "dark": [0.00185394287109375, 0.0028400421142578125, 0.003025054931640625], "darkOff": [0, 0, 0], "key": [0, 0, 0]}}, "tunnel": {"amber": {"on_off": 0.0, "dark_on_off": 0.0, "change": 0.0, "repeat": 0.0}, "underside": {"on_off": 4.8181, "dark_on_off": 0.7287, "change": 4.0894, "repeat": 0.0}, "rejected_14_levels": ["dark", "repeat"], "shadow_xy_pixels": [[500.3, 354.47, 21161], [579.36, 380.15, 23943]], "normal_mae": 0.6478, "patches": 1536, "probe_rgb": {"off": [0, 0, 0], "on": [0.0166473388671875, 0.0088653564453125, 0.0035037994384765625], "repeat": [0.0166473388671875, 0.0088653564453125, 0.0035037994384765625], "dark": [0.0020923614501953125, 0.001155853271484375, 0.00045609474182128906], "darkOff": [0, 0, 0], "key": [0, 0, 0]}}, "bridge": {"amber": {"on_off": 0.0, "dark_on_off": 0.0, "change": 0.0, "repeat": 0.0}, "underside": {"on_off": 3.6241, "dark_on_off": 0.4931, "change": 3.131, "repeat": 0.0}, "rejected_14_levels": ["dark", "repeat"], "shadow_xy_pixels": [[495.67, 348.58, 32602], [543.47, 374.97, 26051]], "normal_mae": 0.0965, "patches": 1200, "probe_rgb": {"off": [0, 0, 0], "on": [0.005863189697265625, 0.0128326416015625, 0.02142333984375], "repeat": [0.005863189697265625, 0.0128326416015625, 0.02142333984375], "dark": [0.0007390975952148438, 0.0016775131225585938, 0.002796173095703125], "darkOff": [0, 0, 0], "key": [0, 0, 0]}}}
+function show(){
+ const {scene,view,bounce,moment,occlusion}=state,s=stats[scene]
+ $('hero').src=scene+'-'+view+'.webp'
+ $('crop').src=scene+'-'+bounce+'.png'
+ $('road').src=scene+'-'+moment+occlusion+'.webp'
+ $('story').textContent='行车镜头 2.64 秒，开关反弹光的全图平均绝对差为 '+s.normal_mae.toFixed(2)+' 个色阶。制动镜头在 4.75 秒。'
+ $('readout').textContent='开关反弹光，底面平均相差 '+s.underside.on_off.toFixed(2)+' 个色阶。路面反照率降至原来的 8% 后，底面相差 '+s.underside.dark_on_off.toFixed(2)+' 个色阶。两组路标差值均为 0。'
+}
+for(const nav of document.querySelectorAll('nav')){
+ function pick(b){state[nav.id]=b.value;for(const el of nav.children)el.setAttribute('aria-pressed',el===b)}
+ pick(nav.firstElementChild)
+ for(const button of nav.children)button.onclick=()=>{pick(button);show()}
+}
+show()
+</script></html>
