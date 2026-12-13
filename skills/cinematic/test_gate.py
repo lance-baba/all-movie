@@ -1,9 +1,13 @@
+from unittest.mock import patch
 import tempfile,unittest,hashlib,json
 from pathlib import Path
 from gate import check
 
 class Gate(unittest.TestCase):
  def setUp(self):
+  stub=patch("stills.legacy",return_value=True)
+  stub.start()
+  self.addCleanup(stub.stop)
   temp=tempfile.TemporaryDirectory()
   self.addCleanup(temp.cleanup)
   self.root=r=Path(temp.name)

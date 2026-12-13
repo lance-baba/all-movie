@@ -13,6 +13,17 @@ def check(root,mode):
         p=root/name
         require(p.is_file() and p.stat().st_size>0,'missing '+name)
         return p
+    import stills
+    if mode in ('stills','art'):
+        stills.evidence(root,mode=='art')
+        return
+    if not stills.legacy(root):
+        if mode=='setup':
+            stills.pinned(root)
+            return
+        stills.before_motion(root)
+    elif mode=='setup':
+        raise ValueError('historical project')
     lock=read('lock.json')
     for name in ('WORKSHEET.md','profile.json'):
         require(name in lock['files'],'unlocked '+name)
@@ -57,9 +68,9 @@ def check(root,mode):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('project',type=Path)
-    p.add_argument('mode',choices=['plan','preview','release','library'])
+    p.add_argument('mode',choices=['setup','stills','art','plan','preview','release','library'])
     args=p.parse_args()
     try:check(args.project,args.mode)
-    except (KeyError,OSError,ValueError,TypeError) as exc:
+    except (KeyError,OSError,ValueError,TypeError,AttributeError) as exc:
         sys.exit('HOLD '+str(exc))
     print('PASS '+args.mode)

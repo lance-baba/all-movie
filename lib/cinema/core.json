@@ -1,0 +1,31 @@
+{
+  "v08": "8ea895edf49f36720f4792c62f1f6598ebcdf90a",
+  "v09": "54b514080e441d0c106245f986da902731883f80",
+  "tracer": "3aeb3abab0bd1fb19ec32e6b31e5672414dd35d6216a4297ef069e0eba8b262b",
+  "files": {
+    "films/daylight09/build.py": "e00cb09e0139a6243b00dc40aea7d2691085a1a38f349fb235a877ba56622548",
+    "films/daylight09/camera.cpp": "0e8420b449d48d05fe95b744e37804f50b5efe3af67afaf032e4c5c485a9994f",
+    "films/daylight09/resolve.cpp": "dd347efda53f2ca77e4c4358406493b12b6d5cf99d9318cdef65d957739cf024",
+    "lab/daylight/light.h": "95f990f23c5ce5c42563876fb6dab6041930d476a01ef509c062c8cdac26650c",
+    "lab/daylight/model.h": "b4cacb57327fd99ff229761cc9b52c1c47b74f35163ba11a9e5bd3636181c762",
+    "lab/daylight/type.py": "da8d37751804c03eb62c46e1e5d2b45ae3d52577e7f3114e2e887ab19d59cac8",
+    "lib/cinema/bake.mjs": "549afd13886b615dd7bdf7271c67a0e81c42cf59f400dd84357f837a01730cfc",
+    "lib/cinema/build.py": "4a4328f02e9b837c867cc377ceb4d879472353455458ee108e016b6e9ff77afe",
+    "lib/cinema/engine.h": "1ed4ff3c5e76661a7e3c09c8c9c5633045e19d120105208b09f041147b5e298d",
+    "lib/cinema/expected.txt": "05ec2cbf0c4838765a5feb6fcdb6aaf2bf31bd7cda4af08edc2e538cb588ca78",
+    "lib/cinema/v08/baths.js": "ac51b65c0791cb5f504d45dfa84914742bd55e4c60f11612c23ca6ba285b6b82",
+    "lib/cinema/v08/build.py": "595c18c75da550eefc61cf01ddc87d71ca0648f1f4ef856eca45990feb9b0048",
+    "lib/cinema/v08/export.mjs": "c9f570c9c64a6e5147038580e8c30caf08e8ba0281288450b2a567cea8461c24",
+    "lib/cinema/v08/live.html": "a0af7b94071f150fe7c63c7659d3f86e1c21b12fb5ea25e8d2aa91373f64a28d",
+    "lib/cinema/v08/offline.py": "030945e4750768764bbc5ced28bd49542145c2805d9c7e72a926c7a2fb4fc243",
+    "lib/cinema/v08/optics.js": "89160b7218d7094b9e9527d8521a75d7f7b2ceabdcf6870303a17622e103e94c",
+    "lib/cinema/v08/render.js": "01e549f0d781d9e685bc7ef5f40c21732eada7cad4f7c94706929a0451fdadd3",
+    "lib/cinema/v08/transport.js": "f91c036e2d9e508bb9fda4d76f24dd5ff8f07f3aac8f84888266f52b4fd24bf1",
+    "lib/cinema/v08/world.js": "22a37a5e18e6f04a8273fab0dd41bb71cfee58e042e972b31aa331013b5a873c",
+    "lib/cinema/verify.py": "94cade302bf1603c2fba9b78f357d7c8a3fa5b6dbaaf62d2e0dd38f236d73095",
+    "lib/lightfield08/regression.mjs": "06869353dbe98dc049c6c44c09b6fab569d61a07d51dc60a929ebe31d47a33bd",
+    "lib/lightfield08/transport.js": "fa6e2c8921363b10855b241ddb93069e8b9aaf5dd65843565f2905cabe3bc0cf",
+    "lib/v09/baseline.json": "318fba2332652db8e344a0459e93574bf9c596e2e633787611d0c9e6a062119a",
+    "lib/v09/verify.py": "d22eed40c2c8d4585697ae7a12dc1924304be338ab24e02e24b232c24b3b5eca"
+  }
+}

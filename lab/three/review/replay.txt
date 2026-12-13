@@ -1,0 +1,4 @@
+PASS stills
+pump mesh, grid and light bytes match. Differing pixels: 0 max channel delta: 0
+street mesh, grid and light bytes match. Differing pixels: 1 max channel delta: 1
+orbit mesh, grid and light bytes match. Differing pixels: 0 max channel delta: 0
