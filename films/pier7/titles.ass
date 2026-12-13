@@ -1,0 +1,118 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 960
+PlayResY: 480
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: CN,Noto Sans CJK SC,36,&H00F4F6F8,&H00FFFFFF,&H8A100B08,&H750D0904,0,0,0,0,100,100,0,0,1,1.5,1.5,5,0,0,0,1
+Style: Serif,Noto Serif CJK SC,60,&H00F4F6F8,&H00FFFFFF,&HBF0E0B06,&H8A0D0904,-1,0,0,0,100,100,2,0,1,1,2,5,0,0,0,1
+Style: Num,Liberation Sans,58,&H00F6F8FB,&H00FFFFFF,&H920E0B06,&H770D0904,0,0,0,0,100,100,1,0,1,1,1.5,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:03.23,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}沉了二十年的船，要靠岸了。
+Dialogue: 0,0:00:04.09,0:00:07.08,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7\1c&H9BCCF2&}七号码头，这里是白鹭号。
+Dialogue: 0,0:00:07.68,0:00:11.43,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7\1c&H9BCCF2&}雾太大了。请把红灯打开。
+Dialogue: 0,0:00:13.54,0:00:15.77,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}凌晨两点十六分。
+Dialogue: 0,0:00:16.69,0:00:19.98,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}七号码头的靠岸铃，响了三声。
+Dialogue: 0,0:00:21.34,0:00:24.39,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}这是我在这儿，最后一个夜班。
+Dialogue: 0,0:00:25.19,0:00:27.66,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}天一亮，这里就要拆了。
+Dialogue: 0,0:00:29.34,0:00:31.80,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}雷达上，一条船也没有。
+Dialogue: 0,0:00:33.35,0:00:36.67,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}可那个声音，我一下就听出来了。
+Dialogue: 0,0:00:38.34,0:00:40.62,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}是我妈妈的声音。
+Dialogue: 0,0:00:42.24,0:00:44.62,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}她是白鹭号的船长。
+Dialogue: 0,0:00:45.84,0:00:48.77,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}出事那晚，正好是我八岁生日。
+Dialogue: 0,0:00:50.26,0:00:53.77,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}她答应回来，给我煮碗长寿面。
+Dialogue: 0,0:00:55.04,0:00:58.51,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}我在候船室，一直等到天亮。
+Dialogue: 0,0:01:00.24,0:01:02.93,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}等来的，只有一个救生圈。
+Dialogue: 0,0:01:05.18,0:01:07.85,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}那天夜里，码头的红灯坏了。
+Dialogue: 0,0:01:09.08,0:01:11.38,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}船开偏了，直冲着堤岸。
+Dialogue: 0,0:01:12.55,0:01:15.78,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}两点十八分，撞上了防波堤。
+Dialogue: 0,0:01:17.06,0:01:18.74,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}我看了一眼钟。
+Dialogue: 0,0:01:19.45,0:01:21.30,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}还剩四十秒。
+Dialogue: 0,0:01:22.14,0:01:23.52,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}妈，快掉头！
+Dialogue: 0,0:01:24.46,0:01:26.92,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7\1c&H9BCCF2&}七号码头，听得见吗？
+Dialogue: 0,0:01:27.50,0:01:29.10,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}她听不见我。
+Dialogue: 0,0:01:29.64,0:01:31.95,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}可万一，她能看见灯呢？
+Dialogue: 0,0:01:33.04,0:01:35.89,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}我拎起应急电源，冲了出去。
+Dialogue: 0,0:01:38.09,0:01:40.93,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}那盏灯，已经二十年没亮过了。
+Dialogue: 0,0:01:44.21,0:01:46.07,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}插上电，没反应。
+Dialogue: 0,0:01:47.94,0:01:49.58,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}还有十二秒。
+Dialogue: 0,0:01:51.00,0:01:52.68,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}我又按了一次。
+Dialogue: 0,0:01:56.09,0:01:57.84,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7\1c&H9BCCF2&}看见了！左转！
+Dialogue: 0,0:02:05.28,0:02:07.11,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}两点十八分。
+Dialogue: 0,0:02:08.86,0:02:11.09,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}我没听见撞击声。
+Dialogue: 0,0:02:13.35,0:02:15.59,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}只听见，三声汽笛。
+Dialogue: 0,0:02:21.22,0:02:24.74,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7\1c&H9BCCF2&}七号码头，白鹭号已安全进港。
+Dialogue: 0,0:02:25.97,0:02:30.82,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7\1c&H9BCCF2&}麻烦告诉候船室里，穿黄雨衣的小朋友。
+Dialogue: 0,0:02:31.09,0:02:33.26,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7\1c&H9BCCF2&}妈妈回来啦。
+Dialogue: 0,0:02:35.65,0:02:37.03,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}天亮了。
+Dialogue: 0,0:02:38.35,0:02:41.56,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}桌上多了一张，我没拍过的合照。
+Dialogue: 0,0:02:43.45,0:02:45.32,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}怎么又哭了？
+Dialogue: 0,0:02:45.94,0:02:49.99,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}都二十八了，还要妈妈给你煮面。
+Dialogue: 0,0:02:51.02,0:02:52.53,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}妈，你回来啦。
+Dialogue: 0,0:02:52.99,0:02:54.86,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}面里别放葱。
+Dialogue: 0,0:02:55.79,0:02:57.93,CN,,0,0,0,,{\an5\pos(480,423)\fs37\blur1.4\fad(93,125)\bord2.5\blur1.7}知道啦。没放葱。
+Dialogue: 0,0:00:11.54,0:00:16.38,Serif,,0,0,0,,{\an5\pos(490,207)\fs90\blur1.4\fad(690,530)\fsp19}第七码头
+Dialogue: 0,0:00:11.83,0:00:16.37,Num,,0,0,0,,{\an5\pos(482,277)\fs21\blur1.4\fad(630,510)\1c&H9BCCF2&\fsp4}P I E R    0 7
+Dialogue: 0,0:00:29.18,0:00:33.16,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}雷达  /  目标  0
+Dialogue: 0,0:00:29.18,0:00:33.16,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:00:44.85,0:00:48.86,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}二十年前
+Dialogue: 0,0:00:44.85,0:00:48.86,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:01:08.56,0:01:12.44,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}失事当晚  /  航迹示意
+Dialogue: 0,0:01:08.56,0:01:12.44,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:01:08.57,0:01:12.46,CN,,0,0,0,,{\an5\pos(725,82)\fs26\blur1.4\fad(205,205)}进港航道
+Dialogue: 0,0:01:08.57,0:01:12.46,CN,,0,0,0,,{\an5\pos(219,344)\fs26\blur1.4\fad(205,205)\1c&H9BCCF2&}白鹭号
+Dialogue: 0,0:01:08.57,0:01:12.46,CN,,0,0,0,,{\an5\pos(805,269)\fs26\blur1.4\fad(205,205)\1c&H99C7FF&}防波堤
+Dialogue: 0,0:01:17.00,0:01:21.50,CN,,0,0,0,,{\an5\pos(480,156)\fs25\blur1.4\fad(205,205)\1c&H9BCCF2&\fsp5}值班室
+Dialogue: 0,0:01:17.00,0:01:18.00,Num,,0,0,0,,{\an5\pos(480,228)\fs61\blur1.4\fad(0,0)}02:17:17
+Dialogue: 0,0:01:18.00,0:01:19.00,Num,,0,0,0,,{\an5\pos(480,228)\fs61\blur1.4\fad(0,0)}02:17:18
+Dialogue: 0,0:01:19.00,0:01:20.00,Num,,0,0,0,,{\an5\pos(480,228)\fs61\blur1.4\fad(0,0)}02:17:19
+Dialogue: 0,0:01:20.00,0:01:21.00,Num,,0,0,0,,{\an5\pos(480,228)\fs61\blur1.4\fad(0,0)}02:17:20
+Dialogue: 0,0:01:21.00,0:01:21.50,Num,,0,0,0,,{\an5\pos(480,228)\fs61\blur1.4\fad(0,0)}02:17:21
+Dialogue: 0,0:01:17.00,0:01:21.50,CN,,0,0,0,,{\an5\pos(480,309)\fs23\blur1.4\fad(205,205)}事故时间    02:18:00
+Dialogue: 0,0:01:22.00,0:01:23.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:38
+Dialogue: 0,0:01:23.00,0:01:24.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:37
+Dialogue: 0,0:01:24.00,0:01:25.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:36
+Dialogue: 0,0:01:25.00,0:01:26.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:35
+Dialogue: 0,0:01:26.00,0:01:27.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:34
+Dialogue: 0,0:01:27.00,0:01:28.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:33
+Dialogue: 0,0:01:28.00,0:01:29.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:32
+Dialogue: 0,0:01:29.00,0:01:30.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:31
+Dialogue: 0,0:01:30.00,0:01:31.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:30
+Dialogue: 0,0:01:31.00,0:01:32.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:29
+Dialogue: 0,0:01:32.00,0:01:33.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:28
+Dialogue: 0,0:01:33.00,0:01:34.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:27
+Dialogue: 0,0:01:34.00,0:01:35.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:26
+Dialogue: 0,0:01:35.00,0:01:36.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:25
+Dialogue: 0,0:01:36.00,0:01:37.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:24
+Dialogue: 0,0:01:37.00,0:01:38.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:23
+Dialogue: 0,0:01:38.00,0:01:39.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:22
+Dialogue: 0,0:01:39.00,0:01:40.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:21
+Dialogue: 0,0:01:40.00,0:01:41.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:20
+Dialogue: 0,0:01:41.00,0:01:42.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:19
+Dialogue: 0,0:01:42.00,0:01:43.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:18
+Dialogue: 0,0:01:43.00,0:01:44.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:17
+Dialogue: 0,0:01:44.00,0:01:45.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:16
+Dialogue: 0,0:01:45.00,0:01:46.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:15
+Dialogue: 0,0:01:46.00,0:01:47.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:14
+Dialogue: 0,0:01:47.00,0:01:48.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:13
+Dialogue: 0,0:01:48.00,0:01:49.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:12
+Dialogue: 0,0:01:49.00,0:01:50.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)}00:11
+Dialogue: 0,0:01:50.00,0:01:51.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)\1c&H9BCCF2&}00:10
+Dialogue: 0,0:01:51.00,0:01:52.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)\1c&H9BCCF2&}00:09
+Dialogue: 0,0:01:52.00,0:01:53.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)\1c&H9BCCF2&}00:08
+Dialogue: 0,0:01:53.00,0:01:54.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)\1c&H9BCCF2&}00:07
+Dialogue: 0,0:01:54.00,0:01:55.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)\1c&H9BCCF2&}00:06
+Dialogue: 0,0:01:55.00,0:01:56.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)\1c&H9BCCF2&}00:05
+Dialogue: 0,0:01:56.00,0:01:57.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)\1c&H9BCCF2&}00:04
+Dialogue: 0,0:01:57.00,0:01:58.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)\1c&H9BCCF2&}00:03
+Dialogue: 0,0:01:58.00,0:01:59.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)\1c&H9BCCF2&}00:02
+Dialogue: 0,0:01:59.00,0:02:00.00,Num,,0,0,0,,{\an5\pos(866,53)\fs32\blur1.4\fad(0,0)\1c&H9BCCF2&}00:01
+Dialogue: 0,0:02:05.26,0:02:08.80,Num,,0,0,0,,{\an5\pos(842,57)\fs33\blur1.4\fad(205,205)\1c&H9BCCF2&}02:18:00
+Dialogue: 0,0:02:58.25,0:03:00.00,Serif,,0,0,0,,{\an5\pos(480,209)\fs30\blur1.4\fad(130,225)}第七码头    /    ALL MOVIE
+Dialogue: 0,0:02:58.25,0:03:00.00,CN,,0,0,0,,{\an5\pos(480,267)\fs22\blur1.4\fad(130,225)\1c&H9BCCF2&}原创虚构故事   ·   AI 情景图   ·   三维动画   ·   合成配音
