@@ -6,10 +6,14 @@
 
 ## 沿江明洞
 
+![沿江明洞 · 六秒动图](rain/tunnel.gif)
+
 ![前机位](rain/tunnel-2.64-.jpg)
 ![后机位](rain/tunnel-4.75-.jpg)
 
 ## 跨海高架
+
+![跨海高架 · 六秒动图](rain/bridge.gif)
 
 ![前机位](rain/bridge-2.64-.jpg)
 ![后机位](rain/bridge-4.75-.jpg)
