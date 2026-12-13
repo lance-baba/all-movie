@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101411">
+<title>雨停以后 · 北廊 — ALL MOVIE</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#101411;color:#eeeae2;font:16px/1.65 system-ui,-apple-system,sans-serif;--accent:#ebbd7b;--rule:#364038;--soft:#b4bdb4}body{margin:0}main{max-width:1352px;margin:auto;padding:0 36px}header,.bar,footer,.sub,.tabs{display:flex;align-items:center;justify-content:space-between;gap:14px}header{border-bottom:1px solid var(--rule);height:70px}header,a{color:var(--accent);text-decoration:none}header span,small,.sub,footer{font-size:14px;color:var(--soft)}b,small,.number{font:600 12px/1.45 ui-monospace,monospace;letter-spacing:.14em}b{display:flex;align-items:center;gap:12px}b i{height:15px;display:inline-block;width:24px;transform:skew(-24deg);background:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 8px)}
+h1,h2{margin:0;font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:500;letter-spacing:.07em}h1{font-size:clamp(28px,3vw,44px)}h2{font-size:clamp(23px,2.2vw,30px)}.bar{margin:18px 0}.tabs{gap:4px}button,select{font:inherit;font-size:15px;border:1px solid transparent;border-radius:5px;color:var(--soft);background:transparent;padding:8px 16px;cursor:pointer}button:hover,select{border-color:var(--rule);color:#f1f1e9}button[aria-pressed=true]{color:var(--accent);border-color:#806647;background:#2f281c}select{background:#1c231e;padding:9px 10px;max-width:55%}img{width:100%;display:block;height:auto;aspect-ratio:2;background:#1d231e}#link{display:block}.sub{margin-top:12px}.sub a{white-space:nowrap}#desc{margin:7px 0 0;color:var(--soft);font-size:15px}section{border-top:1px solid var(--rule);margin:40px auto 32px;padding-top:12px;max-width:960px}
+#box{position:relative;isolation:isolate;--pos:44%;touch-action:pan-y;cursor:ew-resize;user-select:none}#before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}#line{position:absolute;left:var(--pos);top:0;bottom:0;width:2px;margin-left:-1px;background:#ffffffe6;box-shadow:0 0 8px #0005}#line::after{content:"↔";position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;background:#fbf6ea;color:#1e221f;border:1px solid white;border-radius:50%;font:600 19px/1 monospace;width:36px;height:36px;box-shadow:0 0 12px #0005}
+#box input{position:absolute;margin:0;inset:0;opacity:0;width:100%;height:100%;cursor:inherit;touch-action:pan-y}#box:focus-within{outline:1px solid var(--accent)}#box img{pointer-events:none}.lab{font-size:13px;color:#dee2de;display:flex;justify-content:space-between;padding:11px 0 7px}.lab span:last-child{color:var(--accent)}p{margin:6px 0 0;color:var(--soft);font-size:15px}footer{border-top:1px solid var(--rule);padding:24px 0 36px;flex-wrap:wrap}a:hover{text-decoration:underline}.number{color:var(--accent)}
+@media(max-width:700px){main{padding:0 16px}header{height:52px}header span,small,.sub,footer{font-size:12px}.bar:first-of-type{flex-wrap:wrap}.tabs{width:100%}.tabs button{flex:1;padding:7px 4px}#link,#box{margin:0 -16px}select{font-size:14px;max-width:50%}section{margin:28px auto 22px;padding-top:3px}section .bar{margin-bottom:5px;flex-wrap:nowrap!important}.sub{gap:8px}#desc,p{font-size:14px}footer{gap:7px}h2{font-size:21px}#line::after{width:31px;height:31px}}
+</style>
+<main>
+<header><b><i></i> ALL MOVIE</b><span>纯代码三维　/　静帧实验</span></header>
+<div class="bar"><h1>雨停以后 · 北廊</h1><nav class="tabs" aria-label="选择机位">
+<button aria-pressed="true">中庭</button><button aria-pressed="false">侧廊</button><button aria-pressed="false">石阶</button>
+</nav></div>
+<a id="link" href="nave.jpg"><img id="photo" width="1280" height="640" alt="雨后修道院，枫树和残窗映入积水" src="nave.webp" fetchpriority="high"></a>
+<div class="sub"><span><span class="number" id="no">01 / 03</span>　<span id="size">2560 × 1280</span></span><a id="full" href="nave.jpg">打开高清原图 ↗</a></div>
+<div id="desc" aria-live="polite">贴着水面望向圆窗。阳光从左侧断拱穿进来，落在积水和枫叶上。</div>
+<section>
+<div class="bar"><h2>同机位对照</h2>
+<select aria-label="选择对照项目" id="mode">
+<option value="legacy">旧核心</option><option value="mist">关闭空气散射</option>
+<option value="reflection">关闭反射</option><option value="surface">关闭表面细节</option>
+<option value="occlusion">关闭近距遮挡</option><option value="bounce">关闭反弹光</option>
+<option value="direction">平均六向光照</option></select></div>
+<div class="lab"><span id="label">左 · 旧核心</span><span>右 · 本次实验</span></div>
+<div id="box">
+<img id="after" src="nave-on.webp" loading="lazy" alt="实验方案全开">
+<img id="before" src="nave-legacy.webp" loading="lazy" alt="旧核心">
+<div id="line"></div><input aria-label="控制左侧对照图占比" id="wipe" type="range" min="0" max="100" value="44" step=".2">
+</div>
+<p id="tip" aria-live="polite"></p>
+<p>拖动分界线。下方对照固定使用中庭机位，两边均为 960 × 480，每像素 9 次采样。</p>
+</section>
+<footer><span>雨停以后　/　单一布景 · 三个机位</span><a href="https://github.com/lance-baba/all-movie/tree/main/lab/basalt">源码与审片记录 ↗</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const views=[
+ ['nave','2560 × 1280',$('desc').textContent],
+ ['nave-hdside','1920 × 960','从右侧回望断拱。留意光束的边界，以及逆光里仍能分辨的枝干。'],
+ ['nave-hddetail','1920 × 960','靠近水边的石阶。看落叶、水线、柱脚的接触阴影和深处的林木。']
+]
+document.querySelectorAll('nav button').forEach((button,i,all)=>button.onclick=()=>{
+ all.forEach(b=>b.setAttribute('aria-pressed',b===button))
+ const [file,size,desc]=views[i]
+ $('link').href=$('full').href=file+'.jpg'
+ $('photo').src=file+'.webp'
+ $('photo').alt=desc;$('desc').textContent=desc
+ $('no').textContent='0'+(i+1)+' / 03';$('size').textContent=size
+})
+const tips={
+ legacy:'同一套几何、太阳方向与机位。两边使用不同的整套着色和成像方案，单项影响可在菜单里查看。',
+ mist:'看左侧光束和门外树线。关闭后保留物体上的日照和阴影。',
+ reflection:'看近处水里倒置的拱窗。左侧用固定环境色替代水面反射，水底折射保留。',
+ surface:'比较柱面的风化、水线的深浅和水纹。石块缺角与树叶轮廓仍然保留。',
+ occlusion:'观察柱脚、草丛和石缝。关闭短距离遮挡，太阳直射形成的阴影仍在。',
+ bounce:'比较背光石柱和树冠下的亮度。天空散射光继续参与照明。',
+ direction:'左侧把每个采样点六个方向的光取平均，右侧按表面朝向取光。重点看拱门的内壁。'
+}
+$('mode').onchange=()=>{
+ let s=$('mode'),name=s.selectedOptions[0].textContent
+ $('label').textContent='左 · '+name;$('before').alt=name
+ $('before').src='nave-'+s.value+'.webp';$('tip').textContent=tips[s.value]
+ $('wipe').value=44;$('wipe').oninput()
+}
+$('wipe').oninput=()=>$('box').style.setProperty('--pos',$('wipe').value+'%')
+$('mode').onchange()
+</script>
+</html>
