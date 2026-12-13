@@ -1,0 +1,15 @@
+{
+  "id":"AM-04.1",
+  "aspect":2,
+  "fps":24,
+  "previewWidth":960,
+  "mobileWidth":768,
+  "masterWidth":1920,
+  "shutter":180,
+  "seed":29771,
+  "tone":{"glow":0.31,"edge":0.48,"grain":0.011,"desaturate":0.09},
+  "rooms":{
+    "depot":{"title":"检修库","width":12,"length":26,"height":7.6,"sun":[-1,0.57,-0.49],"key":[6.5,4.55,2.62],"sky":[0.166,0.198,0.249],"haze":[0.042,0.062,0.096],"density":0.021,"windows":[-10,-5,0,5,10],"opening":[1.48,6.8,3.92],"practical":[3.2,3.9,-4]},
+    "pump":{"title":"防汛泵房","width":8,"length":16,"height":4.4,"sun":[-1,0.46,-0.74],"key":[1.7,2.98,4.1],"sky":[0.09,0.141,0.205],"haze":[0.016,0.039,0.065],"density":0.031,"windows":[-5.5,1.4,5.1],"opening":[2.35,3.95,2.68],"practical":[1.78,2.36,-4.62]}
+  }
+}

@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>余迹 · ALL MOVIE</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{background:#0c1114;color:#ecebe6;font:14px/1.6 system-ui,sans-serif;margin:0;display:grid;min-height:100svh;place-items:center}main{width:min(1140px,100vw);padding:15px}header,nav,section,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,footer{justify-content:space-between}nav,footer{margin:12px 0}section{flex-wrap:nowrap;background:#151e22;padding:5px}button{white-space:nowrap;background:transparent;border:1px solid #334248;color:#b5c4cb;border-radius:5px;font:inherit;padding:7px 11px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#443126;color:#ffca96;border-color:#be865a}a,small,#play{color:#f4b87a;text-decoration:none}h1{margin:0;font-weight:550;font-size:21px}time,small{font:12px monospace;letter-spacing:.05em}input{width:10px;flex:1;accent-color:#edb376}canvas{width:100%;aspect-ratio:2;display:block;cursor:pointer;background:#060708}article{position:relative;background:black}article:fullscreen,article.wide{position:fixed;inset:0;z-index:2;display:grid;place-content:center}article:fullscreen canvas,article.wide canvas{width:min(100vw,calc(200dvh - 114px))}p,footer{color:#a5b4bb;font-size:13px}footer{border-top:1px solid #273237;padding:10px 0;font-size:11px}#status{position:absolute;top:36%;width:100%;text-align:center;pointer-events:none}
+@media(max-width:630px){main{padding:10px}nav,section{gap:6px}nav{margin:8px 0}button{font-size:13px;padding:7px 8px}header small{display:none}nav small{width:100%}time{font-size:11px}}
+</style>
+<main>
+<header><h1>余迹　<small>ALL MOVIE　/　04</small></h1><a href="./" id="back">返回样片集 ↗</a></header>
+<nav id="scene"></nav>
+<article><canvas width="960" height="480"></canvas><div id="status">正在准备场景…</div>
+<section><button id="play">▶ 播放</button><input type="range" min="0" max="6" value="2.64" step=".01" aria-label="秒数"><time>2.64 / 6s</time><button id="expand">全屏</button></section></article>
+<nav id="view"><small>选择机位</small></nav>
+<nav id="mode"><small>同帧对照</small></nav>
+<p id="note"></p>
+<footer><span>AM-04.1　·　实时三维 / 6 秒　·　<a href="https://github.com/lance-baba/all-movie/tree/lab/cinema-04/lab/studio">制作标准与素材许可</a><br>Poly Haven · CC0　 /　Car Concept · Eric Chadwick © 2024 Darmstadt Graphics Group GmbH · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 重新制作几何、材质和动画</span><a id="save" download>保存离线版 ↓</a></footer>
+</main>
+<script type="importmap">@map</script><script type=module>
+import {create} from '@engine'
+import profile from 'profile'
+const road=@road,$=s=>document.querySelector(s),input=$('input'),play=$('#play'),canvas=$('canvas')
+const choices={
+ scene:road?{garage:'地下车库',tunnel:'沿江明洞',bridge:'跨海高架'}:{depot:'检修库',pump:'防汛泵房'},
+ view:road?{'':'跟车',wide:'远景',close:'车轮'}:{'':'推进',reverse:'反打',close:'机械特写'},
+ mode:road?{'':'完整效果',legacy:'旧车材质',paint:'旧车漆',glass:'旧玻璃',environment:'关环境采样',wet:'关湿面',shadow:'关车影',grade:'关调色'}:{'':'完整效果',shadows:'关投影',air:'关光束',detail:'关微表面',weathering:'关锈污层',contact:'关接触遮蔽',wet:'关湿面',gi:'关反弹光',torch:'切换手电',grade:'关调色'}
+}
+let scene=new URLSearchParams(location.search).get('scene')
+if(!Object.hasOwn(choices.scene,scene))scene=Object.keys(choices.scene)[0]
+const state={scene,mode:'',view:''}
+$('#save').href=road?'roads.html':'rooms.html'
+if(location.protocol==='file:')$('#save').hidden=$('#back').hidden=true
+let t=2.64,raf,base,first=true
+try{
+ const draw=await create(canvas,@payload,@width||(innerWidth<650?profile.mobileWidth:profile.previewWidth),profile)
+ function frame(v){
+  t=v;input.value=t
+  const {scene,mode,view}=state
+  draw(scene,t,mode==='torch'&&scene==='depot'?'':mode,{view,torch:mode==='torch'&&scene==='depot'})
+  $('time').textContent=t.toFixed(2)+' / 6s'
+  for(let b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',state[b.parentNode.id]===b.value)
+  $('#note').textContent=({depot:'观察窗格投影、尘雾和水面倒影。切换手电可加一盏移动光源。',pump:'沿着光斑看压力表、泵体漆层和地面积水。切换手电可关闭移动光源。',garage:'车漆与玻璃反射来自车外六个方向的取景。',bridge:'观察雨幕中的车身轮廓与制动倒影。',tunnel:'留意顶灯高光经过车身和玻璃的变化。'})[scene]+' 切换时保留当前时间。'
+ }
+ function stop(){cancelAnimationFrame(raf);raf=null;play.textContent='▶ 播放'}
+ function tick(now){if(!base)base=now-t*1000;const x=(now-base)/1000
+  if(x>=6){frame(6);stop();return}
+  if(x-t>=.031)frame(x)
+  raf=requestAnimationFrame(tick)
+ }
+ for(const [key,items] of Object.entries(choices))for(const [k,name] of Object.entries(items)){
+  let b=document.createElement('button');b.value=k;b.textContent=name
+  b.onclick=()=>{stop();state[key]=k;frame(t)}
+  $('#'+key).appendChild(b)
+ }
+ play.onclick=canvas.onclick=()=>{if(raf)return stop();if(t>=6||first)frame(0);first=false;base=null;play.textContent='Ⅱ 暂停';raf=requestAnimationFrame(tick)}
+ input.oninput=()=>{stop();first=false;frame(+input.value)}
+ document.onvisibilitychange=()=>{if(document.hidden)stop()}
+ $('#expand').onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else try{await $('article').requestFullscreen()}catch{$('article').classList.toggle('wide')}}
+ document.onkeydown=e=>{if(e.key==='Escape')$('article').classList.remove('wide')}
+ if(!window.captureOnly)frame(t)
+ $('#status').hidden=true;window.draw=draw
+}catch(e){$('#status').textContent='请使用支持 WebGL 2 和浮点渲染的浏览器，或返回样片集查看静帧。';console.error(e)}
+</script></html>

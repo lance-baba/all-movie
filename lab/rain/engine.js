@@ -5,7 +5,7 @@ import {car} from 'car'
 import {road,precipitation} from 'road'
 import {buildSet,sets} from 'sets'
 import {lens} from 'lens'
-export async function create(canvas,packed,width){
+export async function create(canvas,packed,width,profile=null){
  const data=await new Response(new Response(Uint8Array.from(atob(packed),x=>x.charCodeAt(0))).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
  const h=width/2,renderer=new T.WebGLRenderer({canvas,preserveDrawingBuffer:true})
  renderer.setSize(width,h,false)
@@ -14,7 +14,10 @@ export async function create(canvas,packed,width){
  const U={}
  for(let [k,v] of Object.entries({bounceAtlas:null,power:1,inspect:0,skyPower:0,groundScale:1,wallAlbedo:0,garage:0,useGI:1,castShadow:1,grain:texture(),size:new T.Vector2(width,h),mirror:mirror.texture,clock:0,brake:0,weather:0,grade:1,coat:1,wet:1,speed:0,drift:0,side:0,span:0,top:0,lamp:0,fog:0}))U[k]={value:v}
  if(renderer.capabilities.maxSamples>=4)frame.samples=4
- const finish=lens(renderer,U,frame),scenes={}
+ const finish=lens(renderer,U,frame,profile?.tone),scenes={}
+ const cube=profile?new T.WebGLCubeRenderTarget(128,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}):null
+ const capture=cube?new T.CubeCamera(.08,140,cube):null
+ Object.assign(U,{envMap04:{value:cube?.texture||null},newCoat:{value:0},newGlass:{value:0},captureEnv:{value:0}})
  for(let id in sets){
   let scene=new T.Scene()
   scene.background=new T.Color(...sets[id].fog)
@@ -53,6 +56,18 @@ export async function create(canvas,packed,width){
   cam.lookAt(...target)
   virtual.position.copy(cam.position);virtual.position.y*=-1;virtual.lookAt(target[0],-target[1],target[2])
   if(opt.view==='ledge'){U.wet.value=0;U.weather.value=0}
+  U.newCoat.value=+(profile!==null&&skip!=='paint'&&skip!=='legacy')
+  U.newGlass.value=+(profile!==null&&skip!=='glass'&&skip!=='legacy')
+  U.captureEnv.value=+(profile!==null&&skip!=='environment')
+  if(capture){
+   vehicle.group.visible=rain.visible=false
+   capture.position.set(0,.87,z)
+   const old=U.wet.value
+   U.wet.value=0
+   capture.update(renderer,scene)
+   U.wet.value=old
+   vehicle.group.visible=true
+  }
   floor.visible=rain.visible=false
   if(U.wet.value>0){renderer.setRenderTarget(mirror);renderer.render(scene,virtual)}
   floor.visible=rain.visible=true

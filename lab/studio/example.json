@@ -1,0 +1,64 @@
+{
+  "title": "余迹 · 样片剪辑练习",
+  "kind": "study",
+  "profile": "AM-04.1",
+  "lock": "ad08344586dc8d2d0ff9a039c0af1444320681e59b289cc90127bd3c8468df30",
+  "hook": "检修车尾灯还亮着，车间里却没有人。",
+  "hookFrame": 0,
+  "shots": [
+    {
+      "id": "S01",
+      "scene": "depot",
+      "view": "",
+      "frames": 60,
+      "beat": "无人检修库里两盏红灯还亮着",
+      "continuity": "暖色窗光从左侧进入，轨道指向检修车",
+      "in": 12
+    },
+    {
+      "id": "S02",
+      "scene": "depot",
+      "view": "close",
+      "frames": 36,
+      "beat": "红色手轮引导视线向右",
+      "continuity": "保留工位护栏与窗影",
+      "in": 36
+    },
+    {
+      "id": "S03",
+      "scene": "pump",
+      "view": "",
+      "frames": 48,
+      "beat": "切向泵房，移动的光扫向机器",
+      "continuity": "冷色环境，右侧暖色检修灯",
+      "in": 12
+    },
+    {
+      "id": "S04",
+      "scene": "pump",
+      "view": "close",
+      "frames": 48,
+      "beat": "光斑落在压力表上",
+      "continuity": "沿用机组编号和管道方向",
+      "in": 60
+    },
+    {
+      "id": "S05",
+      "scene": "tunnel",
+      "view": "",
+      "frames": 48,
+      "beat": "转入夜路，车灯接替手电",
+      "continuity": "切至外景，以明洞灯列说明行驶方向",
+      "in": 24
+    },
+    {
+      "id": "S06",
+      "scene": "bridge",
+      "view": "",
+      "frames": 48,
+      "beat": "刹车灯在桥面亮起",
+      "continuity": "由暖入冷，车尾向远处离开",
+      "in": 84
+    }
+  ]
+}

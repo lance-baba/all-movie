@@ -1,0 +1,143 @@
+{
+  "lock": "ad08344586dc8d2d0ff9a039c0af1444320681e59b289cc90127bd3c8468df30",
+  "coverage": {
+    "detail": [
+      "depot",
+      "pump"
+    ],
+    "weathering": [
+      "depot",
+      "pump"
+    ],
+    "air": [
+      "depot",
+      "pump"
+    ],
+    "contact": [
+      "depot",
+      "pump"
+    ],
+    "gi": [
+      "depot",
+      "pump"
+    ],
+    "wet": [
+      "depot",
+      "pump",
+      "garage",
+      "tunnel",
+      "bridge"
+    ],
+    "shadows": [
+      "depot",
+      "pump"
+    ],
+    "grade": [
+      "depot",
+      "pump",
+      "garage",
+      "tunnel",
+      "bridge"
+    ],
+    "torch": [
+      "depot",
+      "pump"
+    ],
+    "paint": [
+      "garage",
+      "tunnel",
+      "bridge"
+    ],
+    "glass": [
+      "garage",
+      "tunnel",
+      "bridge"
+    ],
+    "environment": [
+      "garage",
+      "tunnel",
+      "bridge"
+    ],
+    "shadow": [
+      "garage",
+      "tunnel",
+      "bridge"
+    ],
+    "legacy": [
+      "garage",
+      "tunnel",
+      "bridge"
+    ]
+  },
+  "scores": {
+    "depot": {
+      "change": {
+        "detail": 7.09376,
+        "weathering": 1.65646,
+        "air": 16.13145,
+        "contact": 0.59174,
+        "gi": 1.52204,
+        "wet": 5.04873,
+        "shadows": 24.16024,
+        "grade": 14.07775,
+        "torch": 2.9216
+      },
+      "repeat": 0.0,
+      "movement": 14.15333
+    },
+    "pump": {
+      "change": {
+        "detail": 2.93952,
+        "weathering": 3.51971,
+        "air": 2.45697,
+        "contact": 0.53434,
+        "gi": 0.14069,
+        "wet": 1.07279,
+        "shadows": 36.39323,
+        "grade": 8.33795,
+        "torch": 6.24143
+      },
+      "repeat": 0.0,
+      "movement": 3.51462
+    },
+    "garage": {
+      "change": {
+        "paint": 1.18831,
+        "glass": 0.48674,
+        "environment": 1.47798,
+        "wet": 1.60821,
+        "shadow": 0.2242,
+        "grade": 13.61268,
+        "legacy": 1.65349
+      },
+      "repeat": 0.0,
+      "movement": 12.39644
+    },
+    "tunnel": {
+      "change": {
+        "paint": 0.94849,
+        "glass": 0.47186,
+        "environment": 0.46195,
+        "wet": 2.50624,
+        "shadow": 0.06134,
+        "grade": 12.18809,
+        "legacy": 1.41798
+      },
+      "repeat": 0.0,
+      "movement": 7.80001
+    },
+    "bridge": {
+      "change": {
+        "paint": 0.78066,
+        "glass": 0.43224,
+        "environment": 0.55442,
+        "wet": 2.62609,
+        "shadow": 0.04309,
+        "grade": 13.17021,
+        "legacy": 1.2109
+      },
+      "repeat": 0.0,
+      "movement": 6.4031
+    }
+  }
+}

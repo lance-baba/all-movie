@@ -1,7 +1,8 @@
 import * as T from 'three'
 import {mesh,shader} from 'shared'
 const surface=`
-uniform float id;
+uniform float id,newGlass,newCoat,captureEnv;
+uniform samplerCube envMap04;
 void main(){
  vec3 V=normalize(cameraPosition-P),A=normalize(N);
  if(dot(A,V)<0.)A=-A;
@@ -30,6 +31,30 @@ void main(){
  color+=env*(spec+chrome*.62+f*(rubber?.09:.76))*mix(.99,.58,rough);
  if(rubber)color+=(.006+.012*step(.5,sin(119.*atan(q.y-.36,abs(q.z)-1.4))))*grains;
  color+=vec3(.64,.85,1.)*smoothstep(.89,.99,n(q.xy*230.+q.z*135.))*sat(A.y+.17)*.16;
+ if((paint&&newCoat>.5)||(glass&&newGlass>.5)){
+  // Intersect the reflected ray with the approximate local bounds of the bay.
+  vec3 p=q-vec3(0.,.87,0.);
+  vec3 limit=mix(vec3(-4.,-.87,-12.),vec3(6.84,top-.87,12.),step(vec3(0.),R));
+  vec3 t=(limit-p)/(R+vec3(.00001));
+  vec3 lookup=normalize(p+R*min(t.x,min(t.y,t.z)));
+  vec3 local=mix(R,lookup,.86);
+  float grime=fb(q.xz*17.+q.y*25.);
+  float varnish=glass?.86:1.03+grime*.58;
+  vec3 sharp=textureLod(envMap04,local,varnish).rgb*captureEnv;
+  vec3 soft=textureLod(envMap04,local,3.6).rgb*captureEnv;
+  float fres=pow(1.-sat(dot(V,A)),5.);
+  vec3 incoming=mix(sharp,soft,.16)+.24*lamp*stripe*smoothstep(.05,.21,R.y);
+  if(glass){
+   vec3 interior=vec3(.006,.012,.014)*(.44+sat(A.y)*.72);
+   color=mix(interior,incoming*vec3(.74,.88,.92),.066+.87*fres);
+  }else{
+   vec3 pigment=vec3(.293,.0074,.0055)*(.86+.27*grains);
+   vec3 coatBase=pigment*(ambient+key*.89+soft*.56);
+   color=coatBase*(1.-.6*fres)+incoming*(.056+.87*fres);
+   color+=vec3(.028,.012,.007)*smoothstep(.83,.98,n(q.xy*280.+q.z*115.))*key;
+  }
+  color+=vec3(.19,.23,.25)*sat(A.y+.11)*weather*pow(n(q.xz*149.+q.y*123.),22.)*.41;
+ }
  color*=smoothstep(-.025,.29,P.y);
  color=mix(tint*.46,color,coat);
  if(chrome>.5)color*=.48;
@@ -61,7 +86,7 @@ export function car(scene,U,data){
  }
  group.position.y=-bottom
  const radius=.38376-bottom
- return {pivots,radius,move(z){
+ return {group,pivots,radius,move(z){
   group.position.z=z
   for(const wheel of wheels)wheel.rotation.x=z/radius
  }}

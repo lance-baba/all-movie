@@ -1,0 +1,31 @@
+{
+  "profile": "AM-04.1",
+  "files": {
+    "profile.json": "d81bc945842260aec6b1feb5c5bfe0aa63a96025b1c9c61482c516fbbc91c45f",
+    "materials.js": "40b1f8955c97840a4f14d6e9c0ffb9ec26ae807d7f20202f181a7d704883ac70",
+    "space.js": "86bdcafebf1bc32f3c0949f0485487b19beb99673b93dbe57ff87c655015e5a8",
+    "hall.js": "c3e219bcf469c7a9fde862c070e5707107f1d1f5c51b67542957d1293029f569",
+    "illumination.js": "b6faa1abb6b5725908a7c327a8a2672d401b370539d28816c713d7da37399335",
+    "build.py": "7cd97ba57c1ea29bda1e42606a1a9b415de300b98cc90a060c319aba1654e07b",
+    "player.html": "647cddee35e26a565f1cc259f39f6b6fb7d88c5ec35dcd08b8a3c0cdf9b44324",
+    "film.py": "76c3b761a412cd30a6d8d85294b94e57f811f09d90f1c62c359b8ef00f66dd2e",
+    "../../vendor/three.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "../rain/engine.js": "d7d3967b746894e8b87f2e41afa564f5499234c9779196f300aa9d7a887ed651",
+    "../rain/lens.js": "c178658503f1c0e3fd5834ec0f6f240cfa64048d107b322965302fef786a93df",
+    "../rain/transport.js": "99e0dca9d3fc916afe23583eb9ce50fac14e1642f570d15d85d5d6b70a9dc95a",
+    "../rain/car.gz": "f60960f30996acf8d98254eed2017daab5511173142dc942bfc3fe85d12e7063",
+    "../rain/car.js": "6236c01179dfc530cc18750e224a6212bf4da62d8e8cf64113a76ee57bb96b24",
+    "../rain/shared.js": "6af3b4790caab54884e4cbf5e860d7cedd1448c8e260fd2cad9929470e00e403",
+    "../rain/garage.js": "dc562dce8f3aacffe9fc5a484f8ca2e466d6d6a731d77b77055525c09f5ae0f2",
+    "../rain/road.js": "b9fe2c1ba41e2a0fbccd5e17be72b8a361a6b9e513c792660437d628bb18265c",
+    "../rain/sets.js": "fca6038e69acd03b1aed1eebec06850143ae9dfb17ee79b2840513f86ec33307",
+    "maps/blue-nr.webp": "43d3c84b554ed5b493327993df291e2a3601a3310ea9ab09b478053bf653970e",
+    "maps/blue.webp": "ad41049f7031e96f7a1b4b6a0cea5b7e0a9b70249b0be4ebe9ebc659f0610ff1",
+    "maps/floor-nr.webp": "801bcbcfec31c1b9cb08594624381c5c4ea3c24615404e28e11f33a0e787a3ee",
+    "maps/floor.webp": "ee5acff23782a4884cd95a19db8e7c7ab761992a867651cebaac58e39330eb02",
+    "maps/iron-nr.webp": "38f3d59494bc0b2867e4387100f2ac29340ae6a28cd535d50ea7710fefcca603",
+    "maps/iron.webp": "cbfff5d319ffaa472fbd02cacefac6a4c03475c593d23ecb93c714314276ffbd",
+    "maps/lime-nr.webp": "b521edeadcb607fcddbc0d71ea85931da7f7c44b04fec25c1606a623f3bebd67",
+    "maps/lime.webp": "2a81cfed7811e55b117a87df68cd03b85c642ea0fdc7b3378335a37804f1ebd0"
+  }
+}
