@@ -14,7 +14,7 @@ def code(q):
  return '#version 330\n'+s['prolog'].split('precision highp sampler2DShadow;')[-1]+q
 def shader(v,f):
  p=ctx.program(vertex_shader=code(v),fragment_shader=code(f))
- for i,k in enumerate('grain shadowTex mirrorTex viewTex depthTex _ shore'.split()):
+ for i,k in enumerate('grain shadowTex mirrorTex viewTex depthTex _ shore volume'.split()):
   if k in p:p[k]=i
  return p
 sky=shader(s['screen'],s['fs']+'void main(){outColor=enc(clouds(normalize(ray(uv))));}')
@@ -47,29 +47,30 @@ def draw(p,n=None,m=gl.TRIANGLES):
   else:p[k]=x
  meshes[p].render(m,vertices=-1 if n is None else n)
 def load(i):
- global params,shore,buffer,n
+ global params,shore,buffer,n,volume
  a=s['scenes'][i];sun=unit(np.array(a['sun']))
  buffer=ctx.buffer((tmp/f'mesh{i}').read_bytes());n=buffer.size//40
  shore=tex(ctx.texture((512,512),1,(tmp/f'shore{i}').read_bytes()));shore.use(6)
+ volume=tex(ctx.texture3d((64,40,80),4,(tmp/f'bounce{i}').read_bytes()))
+ volume.repeat_z=False;volume.use(7)
  meshes[material]=ctx.simple_vertex_array(material,buffer,'xyz','n','c','m')
  meshes[occ]=ctx.vertex_array(occ,[(buffer,'3f 28x','xyz')])
  params=dict(light=basis(sun),sun=sun,center=a['center'],span=a['extent'],aspect=2.,res=size,dusk=i)
  ctx.enable(gl.DEPTH_TEST);shadow.use();shadow.clear()
- draw(occ,n-126*i)
-def frame(i,k,t,shafts=1,detail=1):
+ draw(occ,n-798*i)
+def frame(i,k,t,shafts=1,detail=1,bounce=1):
  a,b,c,fov=s['scenes'][i]['shots'][k]
  u=.5-.5*np.cos(np.pi*t/8)
  e=np.array(a)*(1-u)+np.array(b)*u;cam=basis(unit(c-e))
- params.update(time=t,shafts=shafts,detail=detail,focal=1/np.tan(np.deg2rad(fov*.5)))
+ params.update(time=t,bounce=bounce,shafts=shafts,detail=detail,focal=1/np.tan(np.deg2rad(fov*.5)))
  for flip,f in [(-1,refl),(1,view)]:
   params.update(side=flip,eye=e*[1,flip,1],cam=cam*[1,flip,1])
   f.use();f.clear();ctx.disable(gl.DEPTH_TEST);draw(sky,3)
   ctx.enable(gl.DEPTH_TEST);draw(material)
   if flip>0:
    draw(lake,180*180*6)
-   if not i:
-    ctx.enable(gl.BLEND);ctx.blend_func=gl.ONE,gl.ONE
-    f.depth_mask=False;draw(dust,900,gl.POINTS);f.depth_mask=True;ctx.disable(gl.BLEND)
+   ctx.enable(gl.BLEND);ctx.blend_func=gl.ONE,gl.ONE
+   f.depth_mask=False;draw(dust,19000 if i else 900,gl.POINTS);f.depth_mask=True;ctx.disable(gl.BLEND)
  out.use();ctx.disable(gl.DEPTH_TEST);draw(final,3)
  return out.read(components=3,alignment=1)
 def image(data):return Image.frombytes('RGB',size,data).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
@@ -80,13 +81,16 @@ if mode=='film':
 start=time.monotonic()
 for i in range(2):
  load(i)
- if mode=='film':
+ if mode=='quick':
+  for k in range(int(sys.argv[4])):image(frame(i,k,2)).save(dest/f'{i}{k}.jpg',quality=96)
+ elif mode=='film':
   for k in [0,1]:
    for j in range(72):
     t=(j+.5)/24
     enc.stdin.write(frame(i,k,t+(.37 if k==0 else 3.94)))
    print(i,k,time.monotonic()-start,flush=True)
  elif mode=='proof':
+  image(frame(i,0,2,bounce=0)).save(dest/f'{i}-direct.webp',quality=95)
   for k in range(3):
    image(frame(i,k,2)).save(dest/f'{i}{k}.webp',quality=95)
   for label,h,d in [('off',0,1),('bare',1,0)]:

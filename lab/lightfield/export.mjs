@@ -1,6 +1,6 @@
 // Generate intermediate buffers in a disposable directory. No imported meshes or images.
 import fs from 'node:fs'
-const script=['world.js','optics.js','render.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n')
+const script=['world.js','transport.js','optics.js','render.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n')
 const dest=process.argv[2]
 function save(file,array){fs.writeFileSync(dest+'/'+file,array)}
 new Function('save',script+`
@@ -8,6 +8,7 @@ new Function('save',script+`
  save("noise",noiseMap(256))
  for(let id=0;id<2;id++){
   let vertices=geometry(id,scenes[id].seed)
+  save("bounce"+id,lightGrid(vertices,id)(unit(scenes[id].sun)))
   save("mesh"+id,new Uint8Array(vertices.buffer))
   save("shore"+id,shoreField(vertices))
  }

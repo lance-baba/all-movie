@@ -1,50 +1,121 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111516"><link rel="icon" href="data:,">
-<title>光与潮汐 · ALL MOVIE</title>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1415"><link rel="icon" href="data:,">
+<title>光与潮汐 · 同机位对照｜ALL MOVIE</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#111516;color:#e9e8de;font:15px/1.75 system-ui,sans-serif}
-main{max-width:1100px;margin:auto;padding:0 20px}
-header,footer,nav,.line{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap}
-header{margin:20px 0 24px;font-size:11px;letter-spacing:.14em}b{color:#e9bf82;letter-spacing:.19em}
-a{color:#efc98d;text-decoration:none}p,span,small{color:#a2afaf}
-video,img{background:#090f10;aspect-ratio:2;display:block;width:100%;height:auto}
-h1,h2{font-family:"Songti SC",serif;letter-spacing:.12em;font-weight:500;margin:0}
-h1{font-size:clamp(28px,4vw,48px)}h2{font-size:24px}
-nav{margin:15px 0 8px}p{margin:5px 0 18px;font-size:14px}
-.primary{padding:9px 16px;color:#141916;background:#eac58a;border-radius:3px;font-size:14px}
-section,footer{border-top:1px solid #353b38;margin:24px 0;padding-top:20px}
-section .line{margin:0 0 13px}
-.options{display:flex;align-items:center;gap:16px;margin:10px 0 0;flex-wrap:wrap}
-button{background:none;color:#a3aeae;font:inherit;font-size:14px;border:0;border-bottom:2px solid transparent;padding:6px 0;cursor:pointer}button[aria-pressed=true]{color:#ebc68d;border-color:#ebc68d}
-footer{font-size:13px;margin-bottom:40px}footer a:last-child{color:#acb8b7}
-@media(max-width:620px){video,img{margin-left:-20px;width:100vw}.options{justify-content:space-between;gap:4px}button{font-size:13px}.primary{padding:8px 11px}header{font-size:10px}}
-</style>
-<main>
-<header><b>ALL MOVIE　/　06</b><span>纯代码场景研究</span></header>
-<video playsinline controls loop muted preload="none" poster="00.webp" src="study.mp4" aria-label="光与潮汐，十二秒无声试镜"></video>
-<nav><h1>光与潮汐</h1><a class="primary" href="live.html">进入实时场景 ↗</a></nav>
-<p>12 秒无声试镜 · 24 帧 / 秒<br>前六秒穿过石殿，后六秒转向海岸。两处场景共用同一套光照与反射程序。实时版可以移动镜头、转动太阳、改变布景种子。</p>
-<div class="line"><a href="live.html" download="Lightfield.html">下载独立 HTML · 37 KB ↓</a><a href="study.mp4">直接看样片 ↗</a></div>
-<div id="frames"></div>
-<footer><a href="https://github.com/lance-baba/all-movie/tree/lab/code-light/lab/lightfield">查看源码和测试数据 ↗</a><a href="live.html">自由机位 ↗</a></footer>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f2ede2;--amber:#f2cb94;--mute:#acb7b9;--rule:#303839}
+body{margin:0;background:#0f1415;color:var(--ink);font:15px/1.68 system-ui,"PingFang SC",sans-serif}
+main{max-width:1144px;margin:auto;padding:0 24px 26px}
+header,footer,nav,.line,.tabs,.footnote,.links{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{font-size:12px;margin:24px 0 30px;letter-spacing:.11em}
+b{font-weight:600;color:var(--amber);letter-spacing:.22em}
+a{color:var(--amber);text-underline-offset:5px;text-decoration:none}
+a:hover{text-decoration:underline}
+small,header span,p,footer{color:var(--mute)}
+h1,h2{font-weight:500;font-family:"Songti SC",serif;margin:0;line-height:1.36;letter-spacing:.12em}
+h1{font-size:clamp(27px,4vw,43px)}h2{font-size:24px}
+nav{margin:12px 0 16px}.tabs{justify-content:flex-start;gap:18px}
+button{background:none;font:inherit;border:0;padding:6px 0;color:var(--mute);border-bottom:2px solid transparent;cursor:pointer}
+button[aria-pressed=true],button:hover{border-color:var(--amber);color:var(--amber)}
+button:focus-visible,a:focus-visible{outline:1px solid var(--amber)}
+#compare{position:relative;aspect-ratio:2;overflow:hidden;background:#090c0e;--p:45%;isolation:isolate}
+#compare img,#slide,#rail{position:absolute;inset:0;width:100%;height:100%;margin:0;display:block}
+#before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+#slide{cursor:ew-resize;opacity:0;z-index:4;touch-action:pan-y}
+#compare:focus-within{outline:1px solid #65533e}
+#rail{width:1.5px;background:#fcead1;left:var(--p);box-shadow:0 0 2px #0009}
+#rail:after{position:absolute;content:'‹　›';background:#151818bb;border:1px solid #fcead1;border-radius:50%;line-height:35px;width:36px;height:36px;text-align:center;left:50%;top:50%;transform:translate(-50%,-50%);font-size:17px}
+#left,#right{position:absolute;top:12px;left:14px;font-size:12px;padding:3px 9px;background:#0c1114bd;letter-spacing:.08em;color:#faf3e6}
+#right{right:14px;left:auto;color:var(--amber)}
+#loading{position:absolute;top:78%;width:100%;text-align:center;text-shadow:0 1px 4px #000}
+.footnote{font-size:13px;color:#b4bfc0;margin:11px 0 8px}.footnote span{font-variant-numeric:tabular-nums}
+.links{gap:18px}
+p{max-width:53em;margin:9px 0 16px;font-size:14px}
+.action{background:var(--amber);color:#101514;border-radius:3px;padding:9px 16px;font-size:14px;font-weight:500}
+section,footer{border-top:1px solid var(--rule);padding-top:24px;margin-top:23px}
+#cuts{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:34px}
+video{display:block;background:#090b0b;width:100%;aspect-ratio:1;margin:14px 0 0}
+#data{margin-top:16px;border-top:1px solid var(--rule);padding-top:18px}
+dl{margin:0;font-size:14px}dt{color:var(--amber)}dd{margin:4px 0 14px;color:var(--mute)}
+footer{font-size:13px}footer a:last-child{color:var(--mute)}
+@media(max-width:700px){
+main{padding:0 17px 18px}header{margin:16px 0 21px;font-size:10px}
+#compare,video{width:100vw;margin-left:-17px}nav{margin:12px 0 12px}button{font-size:14px}.tabs{gap:14px}.action{padding:8px 11px;font-size:13px}
+#left,#right{font-size:11px;top:7px;padding:2px 6px}#left{left:7px}#right{right:7px}
+#cuts{display:block}aside{margin-top:26px}section{margin-top:20px;padding-top:18px}h2{font-size:21px}
+.footnote{font-size:12px}.links{gap:13px}#tech button{font-size:13px}
+}
+</style></head>
+<body><main>
+<header><b>ALL MOVIE　/　07</b><span>纯代码场景研究　06 → 07</span></header>
+<div class="line"><h1>光与潮汐</h1><a class="action" id="live" href="live.html">进入新版三维场景 ↗</a></div>
+<nav>
+<div class="tabs" id="sites"><button>沉水回廊</button><button>风暴之眼</button></div>
+<div class="tabs" id="angles"><button>主镜头</button><button>侧面</button><button>反打</button></div>
+</nav>
+<div id="compare">
+<img id="after" src="00.webp" alt="新版画面"><img id="before" src="before-00.webp" alt="对照画面">
+<div id="rail"></div><span id="left">06 原版</span><span id="right">07 新版</span>
+<input id="slide" type="range" min="0" max="100" step=".1" value="45" aria-label="左右拖动对比，最左显示新版，最右显示原版">
+<span id="loading" role="status"></span>
+</div>
+<div class="footnote"><span>左右拖动对比　·　第 2 秒</span>
+<div class="links"><a id="a" href="before-00.webp">原版大图</a><a id="b" href="00.webp">新版大图</a></div></div>
+<div id="tech" class="tabs"><button>原版对比</button><button>反弹光</button><button>光束</button><button>材质细节</button></div>
+<p id="caption"></p>
+<section id="cuts">
+<div>
+<div class="line"><h2>同步试镜</h2><small>上原版　/　下新版</small></div>
+<video src="compare.mp4" muted loop controls playsinline poster="poster.webp" preload="none" aria-label="十二秒无声试镜，上方原版下方新版"></video>
+<div class="footnote"><span>12 秒　·　前半石殿，后半海岸</span><a href="study.mp4">单看新版视频 ↗</a></div>
+</div>
+<aside><h2>改变了什么</h2>
+<p>保留原来的镜头路径、太阳方向和场景种子。两版各自渲染，画面没有用到外部图片或现成模型。</p>
+<dl>
+<dt>01　沉水回廊</dt><dd>看圆窗和石阶之间的暖色过渡，再看水面涟漪如何打散窗格的倒影。切到反打，可以看到回廊尽头的树影。</dd>
+<dt>02　风暴之眼</dt><dd>看左侧岩层的缺口、灯塔的剥落漆面，以及浪花沿岸聚集的位置。山体轮廓改变后，落日从缺口露了出来。</dd>
+</dl>
+<div id="data">
+<div class="links"><a href="live.html" download="Lightfield-07.html">下载独立 HTML ↓</a><a href="../lightfield/live.html">原版三维场景 ↗</a></div>
+<p>实时版需要 WebGL 2。下载后可以离线运行，使用“重新布景”改变种子，点击“复位”回到对照机位。</p>
+</div>
+</aside></section>
+<footer><a href="https://github.com/lance-baba/all-movie/tree/lab/lightfield-07/lab/lightfield">源代码、耗时与复现说明 ↗</a><a href="../lightfield/">原版实验 ↗</a></footer>
 </main>
 <script>
-for(const [i,title] of ['沉水回廊','风暴之眼'].entries()){
- const section=document.createElement('section')
- section.innerHTML='<div class="line"><h2>'+title+'</h2><a href="live.html?s='+i+'">进入此景 ↗</a></div><a class="still" href="'+i+'0.webp"><img loading="lazy" src="'+i+'0.webp" alt="'+title+'主镜头"></a><div class="options"></div><p>点击上图看原帧。光束和材质对照均取自主镜头第 2 秒。</p>'
- const group=section.querySelector('.options')
- for(const [key,name] of [['0','主镜头'],['1','侧面'],['2','反打'],['-off','关光束'],['-bare','减材质']]){
-  const b=document.createElement('button')
-  b.textContent=name
-  b.setAttribute('aria-pressed',key==='0')
-  b.onclick=()=>{
-   for(const other of group.children)other.setAttribute('aria-pressed',other===b)
-   const img=section.querySelector('img')
-   img.src=section.querySelector('.still').href=i+key+'.webp';img.alt=title+name
-  }
-  group.appendChild(b)
- }
- document.querySelector('#frames').appendChild(section)
+const el=id=>document.getElementById(id)
+let scene=location.search.includes('s=1')?1:0,angle=0,mode=0,version=0
+const names=['06 原版','关反弹光','关光束','减少材质细节']
+const tips=['','只关闭两次漫反射估计，保留太阳直射、天空遮蔽和局部光源。','关闭雾中的光束，保留表面的光照与投影。','简化表面颜色、凹凸和老化，保留主体几何。']
+function tabs(id,active,fn){
+ Array.from(el(id).children).forEach((e,i)=>{e.setAttribute('aria-pressed',active===i);e.onclick=()=>{fn(i);show()}})
 }
-</script></html>
+function slide(){
+ let p=+el('slide').value
+ el('compare').style.setProperty('--p',p+'%')
+ el('left').hidden=p<24;el('right').hidden=p>78
+}
+async function show(){
+ let seq=++version
+ tabs('sites',scene,i=>{scene=i})
+ tabs('angles',angle,i=>{angle=i;mode=0})
+ tabs('tech',mode,i=>{mode=i;if(i)angle=0})
+ const src=String(scene)+angle+'.webp',old=mode?scene+['','-direct','-off','-bare'][mode]+'.webp':'before-'+src
+ el('loading').textContent='载入中…'
+ el('live').href='live.html?s='+scene
+ try{
+  const imgs=await Promise.all([src,old].map(async path=>{let a=new Image();a.src=path;await a.decode();return a}))
+  if(seq!==version)return
+  el('after').src=el('b').href=imgs[0].src
+  el('before').src=el('a').href=imgs[1].src
+  el('a').textContent=mode?'对照大图':'原版大图'
+  el('left').textContent=names[mode]
+  el('caption').textContent=mode?'新版主镜头单项实验。'+tips[mode]:['观察窗格、柱头和水面反光。下方三个单项实验均使用新版主镜头。','观察远山、漆面和浪花。下方三个单项实验均使用新版主镜头。'][scene]
+  el('loading').textContent=''
+  el('slide').value=45;slide()
+ }catch{if(seq===version)el('loading').textContent='图片加载失败，请重试'}
+}
+el('slide').oninput=slide;show()
+</script></body></html>

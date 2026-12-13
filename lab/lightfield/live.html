@@ -13,21 +13,21 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffe2af}canvas{width:
 label{display:flex;align-items:center;gap:12px;color:#abb5b5;font-size:14px}input[type=range]{width:100%;min-width:45px;accent-color:#e6b977}#light{width:123px}
 input[type=checkbox]{accent-color:#e6b977}#bar{display:flex;align-items:center;gap:12px;margin:14px 0}#bar button,output{white-space:nowrap}output{color:#d8c6a6;font-variant-numeric:tabular-nums}
 footer,p{color:#96a19f;font-size:13px}footer{padding-top:12px;border-top:1px solid #333b39}p{margin:10px 0}
-@media(max-width:650px){header{padding:13px 0;font-size:10px}canvas{width:100vw;margin-left:-19px}button,select{padding:6px 10px;font-size:13px}nav{margin:11px 0}.row{gap:6px}h1{font-size:20px}label{font-size:13px;gap:6px}#light{width:95px}}
+@media(max-width:650px){header{padding:13px 0;font-size:10px}canvas{width:100vw;margin-left:-19px}button,select{padding:6px 10px;font-size:13px}nav{margin:11px 0}.row{gap:6px}h1{font-size:20px}label{font-size:13px;gap:6px}#light{width:80px}nav .row:has(#light){gap:4px}nav .row:has(#light) label{gap:2px;font-size:12px}}
 @media(orientation:landscape) and (max-height:530px){header{display:none}canvas{width:min(100%,175dvh);margin:auto}}
 </style>
 <main>
-<header><b>ALL MOVIE　/　06</b><span>WEBGL 2　·　纯代码实时实验</span></header>
+<header><b>ALL MOVIE　/　07</b><span>WEBGL 2　·　纯代码实时实验</span></header>
 <nav><h1 id="name">光与潮汐</h1><div class="row"><button data-s="0">石殿</button><button data-s="1">灯塔</button><button id="seed">重新布景</button></div></nav>
 <canvas width="800" height="400" aria-label="拖动旋转镜头，双指缩放并平移"></canvas>
 <div id="bar"><button id="play">播放</button><input id="time" aria-label="时间" type="range" min="0" max="8" step=".01" value="2"><output>2.00 s</output></div>
 <nav><div class="row"><button data-v="0">主镜头</button><button data-v="1">侧面</button><button data-v="2">反打</button></div>
-<div class="row"><label>太阳方位<input aria-label="太阳方位" id="light" type="range" min="-85" max="85" value="0"></label><label><input type="checkbox" id="fog" checked>光束</label><label><input type="checkbox" id="tex" checked>材质细节</label></div></nav>
+<div class="row"><label>太阳方位<input aria-label="太阳方位" id="light" type="range" min="-85" max="85" value="0"></label><label><input type="checkbox" id="bounce" checked>反弹光</label><label><input type="checkbox" id="fog" checked>光束</label><label><input type="checkbox" id="tex" checked>材质细节</label></div></nav>
 <nav><div class="row"><button id="back">后退</button><button id="ahead">前进</button><button id="rise">升高</button><button id="drop">降低</button></div><div class="row"><button id="reset">复位</button><button id="save">保存当前帧</button></div></nav>
 <p id="tip">拖动画面转头，双指平移或缩放。电脑可用 WASD 移动，滚轮调焦。自由机位可以穿过墙壁。</p>
 <footer><span id="meter">正在生成几何和阴影…</span><span>外部图像输入　0</span></footer>
 </main>
-<script src="world.js"></script><script src="optics.js"></script><script src="render.js"></script>
+<script src="world.js"></script><script src="transport.js"></script><script src="optics.js"></script><script src="render.js"></script>
 <script>
 const el=q=>document.querySelector(q),canvas=el('canvas'),args=new URLSearchParams(location.search)
 function start(){
@@ -40,7 +40,7 @@ function start(){
   state.t=+el('#time').value
   const id=state.id
   state.lightAngle=+el('#light').value*pi/180
-  state.shafts=+el('#fog').checked;state.detail=+el('#tex').checked
+  state.bounce=+el('#bounce').checked;state.shafts=+el('#fog').checked;state.detail=+el('#tex').checked
   frame=engine.draw({...state,manual})
   el('output').textContent=state.t.toFixed(2)+' s'
   el('#name').textContent=scenes[id].name
@@ -67,7 +67,7 @@ function start(){
  }
  function reset(){
   pause();state.view=0;delete state.seed;manual=null
-  el('#time').value=2;el('#light').value=0;el('#fog').checked=el('#tex').checked=true;update()
+  el('#time').value=2;el('#light').value=0;el('#bounce').checked=el('#fog').checked=el('#tex').checked=true;update()
  }
  for(const b of document.querySelectorAll('[data-s]'))b.onclick=()=>{state.id=+b.dataset.s;reset()}
  for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>{state.view=+b.dataset.v;manual=null;request()}

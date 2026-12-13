@@ -55,7 +55,7 @@ function geometry(id,seed){
   if(id===1&&z> -49&&h>1){
    const seed=R(0,55),wiggle=R(.026,.18)
    // The rock strata break at different heights on adjacent columns.
-   let B=[],N=13,M=9,skew=R(-.19,.19)*h,phase=R(0,6)
+   let B=[],N=10,M=6,skew=R(-.19,.19)*h,phase=R(0,6)
    for(let j=0;j<=M;j++){
     const layer=[],u=j/M,base=1-.25*u-.43*pow(u,8)+.077*sin(j*2.3+seed)
     for(let i=0;i<N;i++){
@@ -91,10 +91,10 @@ function geometry(id,seed){
   let a=R(0,tau)
   for(let i=0;i<7;i++){
    a+=2.4
-   const h=R(.45,1.2)*L,u=[cos(a),0,sin(a)],l=mul([-sin(a),0,cos(a)],.107*h)
+   const h=R(.28,.82)*L,u=[cos(a),0,sin(a)],l=mul([-sin(a),0,cos(a)],.107*h)
    const v=mul(UP,h*(hanging?-.67:.66)),q=add(p,add(v,mul(u,h*.82))),m=add(lerp(p,q,.47),[0,.22*h,0])
    const c=shade(leaf,.44,1.46)
-   quad(p,add(m,l),q,sub(m,l),c,1)
+   quad(p,add(m,l),q,sub(m,l),c,8)
   }
  }
  function vine(p,L){
@@ -120,7 +120,7 @@ function geometry(id,seed){
   for(let i=-10;i<=10;i++)for(let j=-13;j<=14;j++){
    let x=i*1.15,z=j*1.05
    if(abs(i)<3&&R()<.84)continue
-   let y=abs(i)<3?R(-.16,.05):R(.064,.134)
+   let y=abs(i)<3?R(-.21,.012):R(.064,.134)
    box([x,y-.15,z],1.127,.30,1.036,shade(stone,.4,.79),0)
    if(R()<.19)sprig([x,y,z],R(.16,.46))
   }
@@ -176,7 +176,7 @@ function geometry(id,seed){
   }
   // Distant buttresses close the reverse view.
   for(let j=0;j<34;j++){
-   let q=[R(-25,25),-1,R(21,38)],h=R(4,17)
+   let q=[R(-46,46),-1,R(48,72)],h=R(4,17)
    crag(q,R(3,7),h,R(3,6),shade(rock),8,3)
   }
   // Narrow banners with tattered hems, an engraved border and cloth folds.
@@ -202,9 +202,9 @@ function geometry(id,seed){
   for(let j=0;j<6;j++)box([0,.117+j*.176,-10.62-j*.24],8.25,.25,4.5-j*.43,shade(stone))
   for(let j of [-1,1])pillar(j*3.59,-10.44,5.36)
   box([0,1.63,-10.31],2.51,1.23,1.35,stone);box([0,2.3,-10.31],3.14,.23,1.64,cream)
-  for(let i=0;i<14;i++)rod([R(-1,1),2.36,-10],[R(-.98,.98),2.52,-10],.026,gold)
+  for(let i=0;i<28;i++)R()
   for(let i=0;i<420;i++){
-   let x=R(-7,7),z=R(-9,11),r=R(.035,.55)
+   let x=R(-7,7),z=R(-9,11),r=R(.035,.41)
    if(abs(x)<2&&R()<.94)continue
    crag([x,-.12,z],r,r*R(.71,1.54),r*R(.52,1.48),shade(stone,.36,.84),6,1)
    if(i%3==0)sprig([x,.11,z],r*1.45)
@@ -219,19 +219,206 @@ function geometry(id,seed){
   }
   for(let i=0;i<53;i++)vine([R(-4,4),R(10,14),-11.17],R(.2,4.1))
  }
- function cape(){
-  // The tallest point is aligned with the lighthouse platform.
-  for(let layer=0;layer<3;layer++)for(let i=0;i<46;i++){
-   let x=R(-117,120),z=R(-84,-57)-layer*31
-   let h=3+pow(.5+.5*cos(x*.107-layer*2),2)*R(6,21)
-   crag([x,-4,z],R(6,26),h*.73+layer*3,R(6,26),shade(rock),16,7,.57)
+ // Independent random stream keeps decorative changes out of the site layout.
+ function cloister(){
+  const r=rand(seed+3229),bronze=[.244,.111,.034],dark=[.092,.113,.079],fire=[.98,.32,.064]
+  function wreath(x,y,z,rad){
+   for(let j=0;j<12;j++){
+    const u=[cos(j*pi/6),0,sin(j*pi/6)],v=cross(u,UP),a=[x,y,z]
+    const root=add(a,mul(u,rad)),tip=add(add(a,mul(u,rad+.13)),[0,.194,0])
+    let p=add(lerp(root,tip,.53),mul(u,.068))
+    for(let s of [1,-1]){
+     let b=add(p,mul(v,s*.119))
+     tri(root,b,p,cream);tri(tip,p,b,stone)
+    }
+   }
   }
-  for(let k=0;k<5;k++){
-   const [x,z,w,h,d]=[[4,-14,8.4,6.45,8],[-18,-18,6,11,4],[-9,4,4.3,3.4,6],[13,7,5,6,9],[24,-10,7.6,9.1,10]][k]
-   for(let i=0;i<88;i++){
-    const a=i*2.4,t=sqrt(R()),r=R(.61,2.3)
-    let height=h*(1-pow(t,2.7))*R(.63,1.1)
-    crag([x+cos(a)*w*t,-1.4,z+sin(a)*d*t],r,height+1.24,r*R(.7,1.31),shade(rock,.41,1.05),7,5,.26)
+  // The reverse looks out into a flooded cypress garden.
+  for(let j=0;j<52;j++){
+   let x=r(-21,21),z=r(22,47),h=r(5,14)
+   let p=[x,-.45,z],q=add(p,[r(-.45,.45),h,0])
+   rod(p,q,.231,dark,0,7,.042)
+   for(let k=0;k<23;k++){
+    let t=r(.22,.97),b=lerp(p,q,t),rad=h*(1-t)*.23,a=r(0,tau)
+    let e=add(b,[cos(a)*rad,rad*.21,sin(a)*rad])
+    rod(b,e,.049,dark,0,4,.014)
+    let c=mul(leaf,r(.118,.509))
+    for(let f=0;f<7;f++){
+     let u=lerp(b,e,r(.1,1.06)),w=[r(-.61,.61),r(.29,1.7),r(-.61,.61)]
+     for(let side of [-1,1])tri(add(u,w),add(u,[-.58,0,.53*side]),add(u,[.46,0,-.48*side]),c,8)
+    }
+   }
+  }
+  // Arched drip edges, successive bands of worn moulding and the thin
+  // capitals that catch skylight on the shaded side of each pier.
+  for(let s of [-1,1]){
+   let x=s*4.48
+   for(let j=0;j<7;j++){
+    let z=13-j*4.12
+    for(let [y,r0,h,t] of [[.36,.86,.039,stone],[.814,.623,.04,cream],[4.46,.552,.049,cream],[4.55,.572,.062,bronze],[4.83,.628,.034,cream],[5.321,.819,.04,bronze]]){
+     rod([x,y,z],[x,y+h,z],r0,t,0,22,r0+.017)
+    }
+    wreath(x,4.88,z,.563);wreath(x,.66,z,.58)
+    if(j<6){
+     for(let rad of [1.68,1.78,2.11]){
+      arc([x-.624*s,5.36,z-2.06],Z,UP,rad,rad+.052,.136,rad<2?cream:stone,24)
+     }
+     for(let y of [1.73,1.81])box([8.31*s,y,z-2.06],1.39,.086,4.12,cream)
+     for(let side of [-1,1]){
+      for(let a=0;a<3;a++){
+       let h=1.4+a*1.43
+       box([8.31*s,3+h*.5,z-2.06+side*(.32+a*.39)],.19,h+.92,.051,metal)
+      }
+     }
+    }
+   }
+  }
+  // Broken panes and quatrefoils in the rose window.
+  const p=[0,7.29,-12.06],glass=[[.031,.192,.172],[.037,.087,.112],[.31,.096,.028],[.064,.26,.28]]
+  function polar(a,l,b=0){return add(p,[l*cos(a),l*sin(a),b])}
+  for(let j=0;j<16;j++){
+   let a=pi*j/8,l=a+pi/16
+   for(let rr of [.81,1.9,2.89]){
+    let q=polar(l,rr,.127)
+    arc(q,X,UP,rr*.16,rr*.16+.038,.16,bronze,15,0,tau,7)
+   }
+   for(let side of [-1,1]){
+    let m=polar(l,1.113,.22),q=polar(l+side*.132,1.73,.22),b=polar(l,2.11,.22)
+    rod(m,q,.027,bronze,7,5);rod(q,b,.026,bronze,7,5)
+   }
+   for(let [u,v] of [[.62,1.04],[1.04,1.51],[1.51,2.17],[2.17,2.65],[2.69,3.13]]){
+    let c=glass[(j+floor(v*1.7))%4],m=polar(l,(u+v)/2,-.09)
+    let ring=[polar(a,u),polar(a,v),polar(a+pi/8,v),polar(a+pi/8,u)]
+    for(let k=0;k<4;k++)if(r()>.25||u<.8)tri(ring[k],ring[(k+1)%4],m,mul(c,r(.66,1.46)),9)
+   }
+   for(let radius of [3.27,3.79])arc(p,X,UP,radius,radius+.078,1.62,stone,4,a,a+pi/8)
+  }
+  // Votive candles and brass detailing under the window.
+  function candle(x,y,z,h){
+   let q=y+h
+   rod([x,y,z],[x,q,z],.044,cream,0,7)
+   rod([x,q,z],[x,q+.087,z],.014,fire,4,9,.001)
+  }
+  for(let j=0;j<51;j++)candle(r(-1.38,1.38),2.423,r(-10.9,-9.65),r(.065,.42))
+  for(let rad of [.53,.62]){
+   arc([0,3.04,-10.53],X,UP,rad,rad+.033,.074,bronze,40,0,tau,7)
+  }
+  for(let j=0;j<29;j++){
+   let a=tau*j/29,u=[cos(a),sin(a),0],q=[0,3.04,-10.53]
+   rod(add(q,mul(u,.64)),add(q,mul(u,j%2?.92:.76)),.022,gold,7,4,.003)
+  }
+  for(let side of [-1,1]){
+   for(let j=0;j<7;j++){
+    let x=side*r(1.64,3.14),z=-9.31-r(.02,.78),y=1.11
+    rod([x,y,z],[x,y+.26,z],.146,bronze,7,8,.067)
+    candle(x,y+.26,z,r(.14,.67))
+   }
+   for(let j=0;j<3;j++){
+    let z=-7.6+j*4.12,x=side*3.26
+    box([x,.147,z],.53,.4,.58,stone)
+    rod([x,.34,z],[x,.51,z],.25,bronze,7,8,.133)
+    rod([x,.51,z],[x,1.28,z],.058,bronze,7,8)
+    rod([x,1.26,z],[x,1.42,z],.073,bronze,7,8,.231)
+    for(let [y,r] of [[.52,.148],[.67,.091],[1.1,.104],[1.21,.096],[1.42,.252]])rod([x,y,z],[x,y+.048,z],r,metal,0,12,.9*r)
+    for(let k=0;k<3;k++)candle(x+side*(k-1)*.109,1.42,z,r(.055,.235))
+   }
+  }
+  // Creeping vines, fern fronds and leaf litter at the damp edges.
+  for(let s of [-1,1])for(let j=0;j<6;j++){
+   let z=13-j*4.12
+   for(let i=0;i<16;i++){
+    let x=3.87*s,q=z-r(0,4.1),h=r(1,5.7),sag=r(.023,.21)
+    if(j===1&&s===1)h*=.63
+    let at=t=>[x+sag*sin(t*2.1)-s*.041*t,8.18-t,q+.17*cos(t*2.28)]
+    for(let t=0;t<h;t+=.163){
+     let a=at(t),b=at(t+.163)
+     rod(a,b,.009,dark,1,3)
+     let dir=[r(-1,1),-.74,r(-1,1)],w=r(.024,.091),v=mul(unit(cross(dir,UP)),w)
+     let m=add(a,mul(dir,w)),col=mul(leaf,r(.34,1.44))
+     quad(a,add(m,v),add(a,mul(dir,w*2.17)),sub(m,v),col,8)
+    }
+   }
+   for(let c=0;c<22;c++){
+    let x=r(2.38,4.47)*s,q=z-r(0,4.1),p=[x,.04,q]
+    for(let k=0;k<3;k++){
+     let a=r(0,tau),l=r(.23,1.17),u=[cos(a),0,sin(a)],v=cross(u,UP),col=mul(leaf,r(.37,1.51))
+     function stem(t){return add(p,mul(add(mul(u,.73*t),mul(UP,t*(1.46-1.03*t))),l))}
+     for(let i=0;i<9;i++){
+      let t=i/9,m=stem(t),e=stem(t+.137)
+      const w=l*(1.1-t)*.123
+      for(let side of [-1,1]){
+       let tip=add(stem(t+.185),mul(v,w*side))
+       tri(m,e,tip,col,8)
+      }
+     }
+    }
+   }
+  }
+  for(let j=0;j<225;j++){
+   let x=r(-4.8,4.8),z=r(-8,10),p=[x,abs(x)>2.94?.143:.021,z]
+   let a=r(0,tau),u=mul([sin(a),0,cos(a)],r(.037,.143)),v=mul(cross(u,UP),.39)
+   let mid=add(p,mul(u,.48));quad(p,add(mid,v),add(p,u),sub(mid,v),mul(gold,r(.27,1.14)),1)
+  }
+ }
+
+ function cape(){
+  // Distant continuous ridges, built from folded strata and erosive noise.
+  function mountains(){
+   for(let j=0;j<4;j++){
+    let prev
+    for(let i=0;i<=196;i++){
+     let x=(i-98)*1.48+4*sin(i*.075+j),z=-51.-j*25.-6*cos(x*.107+j)
+     let l=x+j*39.18
+     let h=9.5+3.7*j+3.4*sin(l*.167)+5.12*cos(l*.081)+1.33*sin(l*.511)+R(-1.38,1.34)
+     let gap=1-Math.exp(-(((x+(-z+15)*.433)/21)**2))
+     h=(h*.77+2.6*sin(x*.068+j*2.))*(gap*.67+.18)
+     h-=j===0?2:0
+     let row=[]
+     for(let b=0;b<13;b++){
+      let u=b/12,v=1-abs(u*2-1),dx=R(-.6,.6)
+      row.push([x+3.15*v+dx+.71*sin(12*v+i*.39), -1.61+h*pow(v,1.58)+R(-.71,.71)*v,z+33*(u-.5)+2.8*sin(x*.45+v)])
+      if(i&&b)quad(prev[b-1],prev[b],row[b],row[b-1],shade(rock,.31,.91),2)
+     }
+     prev=row
+    }
+   }
+  }
+  mountains()
+  // Slanted sediment shelves are continuous from summit to waterline. Each
+  // ledge also carries its own smaller, angular blocks and eroded scree.
+  function headland(x,z,w,h,d,phase){
+   const n=67,m=32
+   let a=[],skew=R(-.32,.32),freq=R(2.23,5.66)
+   for(let j=0;j<=m;j++){
+    let row=[],u=j/m
+    for(let i=0;i<n;i++){
+     let angle=i*tau/n
+     let v=angle+.11*u+.036*sin(j*.62+angle*3)
+     let g=cos(3*v+phase)*.114+sin(7*v+phase)*.097+cos(13*v-.56)*.05
+     let shelf=sin(u*freq*6.28+2*sin(v*2.))-cos(u*62+v*3.2)
+     let rad=(1.+g+.058*shelf+R(-.031,.045))*(1.-.43*u-.51*pow(u,7))
+     let xx=x+cos(v)*w*rad+u*skew*w,zz=z+sin(v)*d*rad
+     let yy=-1.7+(h+1.7)*u+(.28*sin(3*v+phase)+.14*cos(10*v)+R(-.1,.1))*(1.1-u*.58)+.26*(xx-x)*(1-u)
+     row.push([xx,yy,zz])
+    }
+    for(let i=0;i<n;i++){
+     let k=(i+1)%n,C=shade(rock,.63,1.23)
+     if(j)quad(a[i],a[k],row[k],row[i],C,2)
+     if(j==m)tri(row[i],row[k],[x+w*skew,h+.057,z],C,2)
+     if(j>3&&j<30&&R()<.078){
+      let [a,b,c]=row[i],s=R(.14,.76)
+      crag([a,b-.65*s,c],s*R(1.12,1.83),s*R(.91,1.7),s*R(.72,1.62),C,7,3,.15)
+     }
+    }
+    a=row
+   }
+  }
+  for(let [x,z,w,h,d] of [[4,-14,9.16,6.51,9.43],[-18.74,-18,5.87,6.06,5.7],[-23,-19,4.1,9.4,4.3],[-10.15,4,5.42,2.59,6.27],[13,7,6.72,5.7,8.55],[24,-10,8.31,8.2,10.6]]){
+   headland(x,z,w,h,d,R(0,6))
+   for(let i=0;i<47;i++){
+    const a=R(0,tau),t=R(.47,1.24),r=R(.34,2.06)
+    let Y=h*(1.-pow(t,1.7))*R(.47,1.03)
+    crag([x+cos(a)*w*t,-1.07,z+sin(a)*d*t],r,max(.85,Y+1.21),r*R(.63,1.55),shade(rock,.55,1.15),8,3,.12)
    }
   }
   for(let i=0;i<124;i++){
@@ -263,8 +450,11 @@ function geometry(id,seed){
   for(let j=0;j<5;j++){
    let y=8.13+j*1.69,d=1.89-j*.146
    let u=j%2?[-.84,0,.54]:[-.27,0,.96],A=cross(UP,u),q=add([x,y,z],mul(u,d))
+   box(add(q,[0,.47,0]),.69,.082,.364,cream,0,A,UP,u)
+   for(let side of [-1,1])box(add(q,mul(A,side*.231)),.078,.89,.33,cream,0,A,UP,u)
+   for(let y of [-.16,.16])box(add(add(q,[0,y,0]),mul(u,.156)),.39,.037,.051,metal,0,A,UP,u)
    box(q,.47,.92,.23,metal,0,A,UP,u)
-   box(add(q,mul(u,.13)),.295,.69,.035,j==1?gold:[.008,.009,.009],j==1?4:0,A,UP,u)
+   box(add(q,mul(u,.13)),.295,.69,.035,j%2?gold:[.008,.009,.009],j%2?4:0,A,UP,u)
    box(add(q,[0,-.48,0]),.62,.086,.37,cream,0,A,UP,u)
   }
   // Light keeper's annex and wire run.
@@ -274,6 +464,38 @@ function geometry(id,seed){
    box([7+s*.68,7.49,-11.22],.5,.73,.15,gold,4)
    box([7+s*.68,7.49,-11.13],.056,.77,.054,metal)
    box([7+s*.68,7.49,-11.13],.53,.052,.054,metal)
+  }
+  // Cornices, glazed lights, eaves, chimney, window casements and service rails.
+  for(let [y,r,h] of [[7.7,2.03,.14],[11.18,1.64,.066],[13.38,1.49,.056],[16.15,1.28,.076],[16.47,1.53,.083],[16.68,1.69,.068],[17.04,1.94,.093],[17.36,1.17,.089],[18.71,1.29,.073]]){
+   drum(y,y+h,r,r-.024,metal)
+  }
+  for(let j=0;j<14;j++){
+   let u=[cos(tau*j/14),0,sin(tau*j/14)]
+   rod(add([x,15.84,z],mul(u,1.2)),add([x,16.89,z],mul(u,1.74)),.064,metal,0,6)
+   rod(add([x,18.94,z],mul(u,1.28)),add([x,19.75,z],mul(u,.23)),.025,metal,0,5)
+  }
+  for(let r of [-.7,.7]){
+   box([7+r,7.49,-11.17],.75,.91,.12,metal)
+   box([7+r,6.98,-11.13],.81,.125,.253,cream)
+   box([7+r,8.01,-11.13],.81,.092,.21,cream)
+   for(let s of [-1,1])box([7+r+s*.303,7.49,-11.104],.081,.94,.26,metal)
+  }
+  for(let j=0;j<13;j++)box([7,6.7+.137*j,-11.258],3.012,.024,.072,rock)
+  box([7,8.26,-13],3.49,.096,3.91,metal)
+  box([7,8.55,-13],1.94,.63,3.41,stone,3)
+  box([7.87,9,-13.64],.45,1.77,.63,rock)
+  box([7.87,9.85,-13.64],.61,.18,.74,metal)
+  for(let j=0;j<3;j++){
+   let q=[7.56+j*1.4,8.77-j*1.18,-10+j*.91]
+   box(q,.91,.083,.107,metal)
+   for(let s of [-1,1])rod(add(q,[s*.32,0,0]),add(q,[s*.32,.17,0]),.055,cream)
+  }
+  for(let j=0;j<28;j++){
+   let y=7.73+.306*j,r=1.963-j*.025
+   const v=[.762,0,.648],u=cross(v,UP)
+   let q=add([x,y,z],mul(v,r))
+   rod(add(q,mul(u,-.24)),add(q,mul(u,.24)),.023,metal,0,4)
+   for(let s of [-1,1])rod(add(q,mul(u,.217*s)),add(add(q,mul(u,.217*s)),[-.02,.32,-.018]),.029,metal,0,5)
   }
   crag([7.1,-1.5,-12.96],3.43,7.96,3.41,rock,11,7,0)
   box([6.94,6.32,-12.78],3.91,.42,4.23,rock)
@@ -287,12 +509,16 @@ function geometry(id,seed){
    }
   }
  }
- if(id===0)abbey();else {
+ if(id===0){abbey();cloister()}else {
   cape()
   for(let j=0;j<7;j++)for(let side of [-1,1]){
-   let h=3*j+.01,q=[-.065,h,.37*side]
-   quad([.22,h,0],[-.15,h,0],[-.21,h,.31*side],q,metal,6)
-   tri([-.21,h,.31*side],q,[-.27,h,.74*side],metal,6)
+   let h=3*j+.01
+   function wing(t,front){
+    let u=t/9
+    return [front?.134-.31*u*u:-.108-.147*u+.08*u*u,h+.14*sin(pi*u)-.042*u,side*u*.62]
+   }
+   for(let t=0;t<9;t++)quad(wing(t,true),wing(t,false),wing(t+1,false),wing(t+1,true),metal,6)
+   tri([.34,h-.01,0],[-.26,h,.069*side],[-.19,h-.034,0],metal,6)
   }
  }
  return raw.slice(0,count)
