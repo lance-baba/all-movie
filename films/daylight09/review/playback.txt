@@ -1,0 +1,6 @@
+Local HTTP / Chromium / touch / 390 × 813 / mobile emulation. No real device or human signoff.
+Full playback at 1× reached 15 s, dropped frames 0
+Seek and loop 0–5 passed
+Seek and loop 5–10 passed
+Seek and loop 10–15 passed
+All six images decoded. Wipe and narrow layout passed.

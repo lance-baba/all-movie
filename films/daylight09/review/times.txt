@@ -1,0 +1,52 @@
+PASS plan
+1600080 triangles
+1008 triangles
+665032 triangles
+build 4.07s
+scene 0 at 0 5.04s
+scene 0 at 10 13.80s
+scene 0 at 20 22.22s
+scene 0 at 30 30.07s
+scene 0 at 40 38.71s
+scene 0 at 50 47.84s
+scene 0 at 60 56.98s
+scene 0 at 70 64.89s
+scene 0 at 80 72.27s
+scene 0 at 90 80.12s
+scene 0 at 100 87.71s
+scene 0 at 110 95.05s
+scene 0 at 119 101.74s
+5500287 triangles
+317788 triangles
+build 3.79s
+scene 1 at 0 5.37s
+scene 1 at 10 23.44s
+scene 1 at 20 40.77s
+scene 1 at 30 51.27s
+scene 1 at 40 61.74s
+scene 1 at 50 72.50s
+scene 1 at 60 84.52s
+scene 1 at 70 94.38s
+scene 1 at 80 103.18s
+scene 1 at 90 112.97s
+scene 1 at 100 124.13s
+scene 1 at 110 135.58s
+scene 1 at 119 145.41s
+1774960 triangles
+36 triangles
+20 triangles
+665032 triangles
+build 4.70s
+scene 2 at 0 6.28s
+scene 2 at 10 22.37s
+scene 2 at 20 40.10s
+scene 2 at 30 54.83s
+scene 2 at 40 64.75s
+scene 2 at 50 73.61s
+scene 2 at 60 82.54s
+scene 2 at 70 91.44s
+scene 2 at 80 100.23s
+scene 2 at 90 109.37s
+scene 2 at 100 119.19s
+scene 2 at 110 128.69s
+scene 2 at 119 136.95s

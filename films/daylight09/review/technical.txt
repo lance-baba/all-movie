@@ -1,0 +1,10 @@
+1280x640 · 24 fps · 360 frames · 15 s · H.264 BT.709 · 18952423 bytes · moov before mdat
+No audio stream by design. Full decode and frame differences passed.
+Detected cuts [120, 240] · minimum adjacent luma difference 1.824
+1 · Y 92.39 to 101.56 · max frame mean change 0.509
+2 · Y 136.73 to 138.45 · max frame mean change 0.405
+3 · Y 95.59 to 98.05 · max frame mean change 0.512
+facade · still vs decoded midpoint · Y/HSV S percent 95.86/44.48 vs 96.24/42.80
+lake · still vs decoded midpoint · Y/HSV S percent 134.54/39.88 vs 136.05/38.11
+corner · still vs decoded midpoint · Y/HSV S percent 93.84/39.89 vs 95.54/38.62
+All three loops match the decoded master frame for frame. Fast start on all MP4s.

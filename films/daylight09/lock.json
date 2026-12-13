@@ -1,0 +1,20 @@
+{
+  "engine": "daylight09",
+  "files": {
+    "../../lab/daylight/model.h": "b4cacb57327fd99ff229761cc9b52c1c47b74f35163ba11a9e5bd3636181c762",
+    "../../lab/daylight/light.h": "95f990f23c5ce5c42563876fb6dab6041930d476a01ef509c062c8cdac26650c",
+    "../../lab/daylight/green.h": "1cc27fe441f07871a9862c4d0c56e16673344c8df2b193f6c3a25c3040dfcfac",
+    "../../lab/daylight/park.h": "e8f61f21c1655e6801df6735f40c38adbc0bd5e5d09519a2f18007bdde5ce163",
+    "../../lab/daylight/tower.h": "72b7de96ae9f3c5b8d055a468cf8685923b60f66771f45c086fd54fb4fa49eca",
+    "../../lab/daylight/lane.h": "d6092d4e18f502f00f96e996fb934db2b8e574bd8521ece193d015140bcdf84d",
+    "../../lab/daylight/type.py": "da8d37751804c03eb62c46e1e5d2b45ae3d52577e7f3114e2e887ab19d59cac8",
+    "build.py": "e00cb09e0139a6243b00dc40aea7d2691085a1a38f349fb235a877ba56622548",
+    "rig.h": "8bc1237077637710bd5a376e611b177e61911a6710229b16d22789f8ed4e954f",
+    "camera.cpp": "0e8420b449d48d05fe95b744e37804f50b5efe3af67afaf032e4c5c485a9994f",
+    "wind.h": "f8e8435a7fcc9bb8bf634485a858b40b33f25f6314da8b7812412556d8cc4ad7",
+    "shoot.sh": "2bcec28a1551276a23191ce67c150306fa3e00d6e95384788dea848c32139c03",
+    "WORKSHEET.md": "028e72dc6dad16f807a92711977d3f69211d8c20739e4eb6914baa39585ec0c4",
+    "profile.json": "c25c238fefb4d6a6578cec73e4c66f9bfa286922033261ef2fb7b9a8236b81bd",
+    "lock.py": "635682feb2da716caacc6ce08670afd738cbf5f1c22fcf5aa827237530cceba3"
+  }
+}
