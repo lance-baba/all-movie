@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f1415"><link rel="icon" href="data:,">
-<title>光与潮汐 · 同机位对照｜ALL MOVIE</title>
+<title>余光 · V08 写实研究｜ALL MOVIE</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--ink:#f2ede2;--amber:#f2cb94;--mute:#acb7b9;--rule:#303839}
@@ -47,48 +47,76 @@ main{padding:0 17px 18px}header{margin:16px 0 21px;font-size:10px}
 #cuts{display:block}aside{margin-top:26px}section{margin-top:20px;padding-top:18px}h2{font-size:21px}
 .footnote{font-size:12px}.links{gap:13px}#tech button{font-size:13px}
 }
+
+#duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(415px,100%),1fr));gap:16px;align-items:start}
+#duo[hidden],#tweet:empty{display:none}
+#duo video{width:100%;margin-left:0}
+#duo .tabs{gap:12px}#duo button{font-size:14px}
+#match{max-width:620px;margin:0 auto;width:100%}
+#clip,#film{aspect-ratio:2;margin-top:20px}h2{scroll-margin-top:12px}
+#refs{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));margin-top:18px}
+#refs img{display:block;width:100%;margin-bottom:12px;aspect-ratio:2}
+#refs p{margin-bottom:3px}#refs a{display:block}#tweet{max-width:560px;margin:auto}
+#reference .line{margin-bottom:14px}#reference .links{justify-content:flex-start}
+#sites{gap:16px}#angles{gap:14px}#compare{scroll-margin-top:100px}
+@media(max-width:700px){#sites button{font-size:14px}#sites{gap:13px}#tech{gap:13px}}
 </style></head>
 <body><main>
-<header><b>ALL MOVIE　/　07</b><span>纯代码场景研究　06 → 07</span></header>
-<div class="line"><h1>光与潮汐</h1><a class="action" id="live" href="live.html">进入新版三维场景 ↗</a></div>
+<header><b>ALL MOVIE　/　08</b><span>纯代码影像研究</span></header>
+<div class="line"><h1>余光</h1><div class="links"><a href="#reference">原帖对照</a><a href="#study">前后对比</a><a class="action" href="live.html">自由机位 ↗</a></div></div>
+<video id="film" src="baths.mp4" muted loop controls playsinline poster="20.webp" preload="none" aria-label="白瓷浴场与地下机房的六个镜头"></video>
+<div class="footnote"><span>白瓷浴场　/　地下机房　·　18 秒，无声</span><a href="baths.mp4">单独播放 ↗</a></div>
+<section>
+<div class="line"><h2 id="study">同机位对照</h2><a id="live" href="live.html">在三维场景中查看 ↗</a></div>
 <nav>
-<div class="tabs" id="sites"><button>沉水回廊</button><button>风暴之眼</button></div>
+<div class="tabs" id="sites"><button>白瓷浴场</button><button>地下机房</button><button>沉水回廊</button><button>风暴之眼</button></div>
 <div class="tabs" id="angles"><button>主镜头</button><button>侧面</button><button>反打</button></div>
 </nav>
 <div id="compare">
-<img id="after" src="00.webp" alt="新版画面"><img id="before" src="before-00.webp" alt="对照画面">
-<div id="rail"></div><span id="left">06 原版</span><span id="right">07 新版</span>
-<input id="slide" type="range" min="0" max="100" step=".1" value="45" aria-label="左右拖动对比，最左显示新版，最右显示原版">
+<img id="after" src="20.webp" alt="V08 完整渲染"><img id="before" alt="同机位对照">
+<div id="rail"></div><span id="left"></span><span id="right">V08 完整</span>
+<input id="slide" type="range" min="0" max="100" step=".1" value="45" aria-label="左右拖动对比，最左显示完整画面">
 <span id="loading" role="status"></span>
 </div>
-<div class="footnote"><span>左右拖动对比　·　第 2 秒</span>
-<div class="links"><a id="a" href="before-00.webp">原版大图</a><a id="b" href="00.webp">新版大图</a></div></div>
-<div id="tech" class="tabs"><button>原版对比</button><button>反弹光</button><button>光束</button><button>材质细节</button></div>
-<p id="caption"></p>
-<section id="cuts">
-<div>
-<div class="line"><h2>同步试镜</h2><small>上原版　/　下新版</small></div>
-<video src="compare.mp4" muted loop controls playsinline poster="poster.webp" preload="none" aria-label="十二秒无声试镜，上方原版下方新版"></video>
-<div class="footnote"><span>12 秒　·　前半石殿，后半海岸</span><a href="study.mp4">单看新版视频 ↗</a></div>
-</div>
-<aside><h2>改变了什么</h2>
-<p>保留原来的镜头路径、太阳方向和场景种子。两版各自渲染，画面没有用到外部图片或现成模型。</p>
+<div class="footnote"><span>拖动中线　·　第 2 秒</span><div class="links"><a id="a">对照大图</a><a id="b">完整大图</a></div></div>
+<div id="tech" class="tabs"><button>基础对比</button><button>反弹光</button><button>光束</button><button>材质细节</button><button hidden>礁石细分</button></div>
+<p id="caption" aria-live="polite"></p>
+</section>
+<section id="cuts"><div>
+<div class="line"><h2>旧景复拍</h2><small>上 V07　/　下 V08</small></div>
+<video src="compare.mp4" muted loop controls playsinline poster="poster.webp" preload="none" aria-label="十二秒同机位复拍，上方 V07 下方 V08"></video>
+<div class="footnote"><span>12 秒　·　石殿与海岸</span><a href="study.mp4">单看 V08 ↗</a></div></div>
+<aside><h2>旧镜头能受益吗？</h2>
+<p>两版用相同种子、运镜、焦距、太阳方向和采样时间。布景细节有变化，静帧区可以单独关闭光照或材质，检查每项的作用。</p>
 <dl>
-<dt>01　沉水回廊</dt><dd>看圆窗和石阶之间的暖色过渡，再看水面涟漪如何打散窗格的倒影。切到反打，可以看到回廊尽头的树影。</dd>
-<dt>02　风暴之眼</dt><dd>看左侧岩层的缺口、灯塔的剥落漆面，以及浪花沿岸聚集的位置。山体轮廓改变后，落日从缺口露了出来。</dd>
+<dt>沉水回廊</dt><dd>看右边柱列的暗部、台阶边缘和水面倒影。暖色反光更明显，圆窗、红幡的对称布局依旧有舞台感。</dd>
+<dt>风暴之眼</dt><dd>看礁石轮廓、白浪与塔身旧漆。近岸破碎感增加，远山和整片岩层仍能看出重复的形状。</dd>
 </dl>
-<div id="data">
-<div class="links"><a href="live.html" download="Lightfield-07.html">下载独立 HTML ↓</a><a href="../lightfield/live.html">原版三维场景 ↗</a></div>
-<p>实时版需要 WebGL 2。下载后可以离线运行，使用“重新布景”改变种子，点击“复位”回到对照机位。</p>
-</div>
+<div class="links" id="data"><a href="?s=0#study">石殿六图</a><a href="?s=1#study">海岸六图</a><a href="../lightfield-07/">V07 原页 ↗</a></div>
 </aside></section>
-<footer><a href="https://github.com/lance-baba/all-movie/tree/lab/lightfield-07/lab/lightfield">源代码、耗时与复现说明 ↗</a><a href="../lightfield/">原版实验 ↗</a></footer>
+<section id="reference">
+<div class="line"><h2>与 Afterlight 对照</h2><a href="https://x.com/Dimillian/status/2131676819099361417" target="_blank" rel="noopener">打开 Dimillian 的原帖 ↗</a></div>
+<p>依照原帖 30 秒视频的时间，比较三个相近的光照条件。下图均为 V08 原创场景，构图和空间不同。原帖视频只通过 X 官方播放器查看。</p>
+<div class="links"><button id="load">在本页加载 X 原帖</button><button id="loop">循环查看 V08 对应镜头</button><a target="_blank" rel="noopener" href="https://afterlight-piscine-des-ormes.openai.chatgpt.site/">原作者交互演示 ↗</a></div>
+<div id="duo" hidden>
+<div id="tweet"></div>
+<div id="match"><video id="clip" loop controls muted playsinline preload="none" poster="20.webp" aria-label="V08 对照镜头循环"></video>
+<div class="tabs"><button data-t="0">拱窗</button><button data-t="12">手电</button><button data-t="3">池壁</button><small>V08 单镜循环</small></div>
+<p id="seek"></p></div></div>
+<div id="refs">
+<article><a href="20.webp"><img loading="lazy" src="20.webp" alt="V08 拱窗逆光">00–04 秒　/　拱窗与湿地</a><p>原帖里，窗光在不平整的湿地和碎砖上断开。这里可以看到倒影随水面起伏，池边的石条和钢扶梯还太整齐。</p></article>
+<article><a href="31.webp"><img loading="lazy" src="31.webp" alt="V08 手电扫过仪表">15–22 秒　/　手电扫光</a><p>原帖手电扫过纸张、墙皮和管道时，暗部有很多细小轮廓。这里的表针、锈蚀和管道阴影能随扫光显现，阀门的形状和间距仍很规则。</p></article>
+<article><a href="21.webp"><img loading="lazy" src="21.webp" alt="V08 池壁阴影">23–30 秒　/　池壁水线</a><p>原帖偏干涸，缺砖、沉积物和杂物打破了池底轮廓。这里保留浅水，重点看瓷砖、潮痕和日光倒影。真实缺口和碎屑堆积还偏少。</p></article>
+</div></section>
+<footer><a href="live.html" download="Lightfield-08.html">下载独立 HTML ↓</a><a href="https://github.com/lance-baba/all-movie/tree/lab/lightfield-08/lab/lightfield">源码及复现说明 ↗</a><span>三维版需 WebGL 2</span></footer>
 </main>
 <script>
-const el=id=>document.getElementById(id)
-let scene=location.search.includes('s=1')?1:0,angle=0,mode=0,version=0
-const names=['06 原版','关反弹光','关光束','减少材质细节']
-const tips=['','只关闭两次漫反射估计，保留太阳直射、天空遮蔽和局部光源。','关闭雾中的光束，保留表面的光照与投影。','简化表面颜色、凹凸和老化，保留主体几何。']
+const el=id=>document.getElementById(id),order=[2,3,0,1]
+const arg=new URLSearchParams(location.search).get('s')
+let scene=/^[0-3]$/.test(arg)?+arg:2,angle=0,mode=0,version=0
+const names=['','关反弹光','关光束','减少材质细节','无细分']
+const tips=['','只关闭三次漫反射近似，保留天空遮蔽、直射和局部光源。','关闭空气中的散射，保留物体表面的投影。','简化表面颜色、凹凸和老化，保留实际几何。','只改变礁石几何，使用同一套 V08 光照、材质和后期。']
+const notes=['看右边石柱和水边的植物。','看近岸泡沫与礁石的缺口。','看日光下的湿砖、池壁和剥落墙皮。','看潮湿地面、仪表和墙上的反光。']
 function tabs(id,active,fn){
  Array.from(el(id).children).forEach((e,i)=>{e.setAttribute('aria-pressed',active===i);e.onclick=()=>{fn(i);show()}})
 }
@@ -99,23 +127,64 @@ function slide(){
 }
 async function show(){
  let seq=++version
- tabs('sites',scene,i=>{scene=i})
- tabs('angles',angle,i=>{angle=i;mode=0})
- tabs('tech',mode,i=>{mode=i;if(i)angle=0})
- const src=String(scene)+angle+'.webp',old=mode?scene+['','-direct','-off','-bare'][mode]+'.webp':'before-'+src
+ el('tech').lastElementChild.hidden=scene!==1
+ if(scene!==1&&mode===4)mode=0
+ tabs('sites',order.indexOf(scene),i=>{scene=order[i]})
+ tabs('angles',angle,i=>{angle=i;if(mode!==4)mode=0})
+ tabs('tech',mode,i=>{mode=i;if(i&&i!==4)angle=0})
+ const src=String(scene)+angle+'.webp',old=mode===4?'coarse-'+src:mode?scene+['','-direct','-off','-bare'][mode]+'.webp':'before-'+src
  el('loading').textContent='载入中…'
- el('live').href='live.html?s='+scene
+ el('live').href='live.html?s='+scene+'&v='+angle
  try{
   const imgs=await Promise.all([src,old].map(async path=>{let a=new Image();a.src=path;await a.decode();return a}))
   if(seq!==version)return
   el('after').src=el('b').href=imgs[0].src
   el('before').src=el('a').href=imgs[1].src
-  el('a').textContent=mode?'对照大图':'原版大图'
-  el('left').textContent=names[mode]
-  el('caption').textContent=mode?'新版主镜头单项实验。'+tips[mode]:['观察窗格、柱头和水面反光。下方三个单项实验均使用新版主镜头。','观察远山、漆面和浪花。下方三个单项实验均使用新版主镜头。'][scene]
+  el('tech').children[0].textContent=scene<2?'V07 对比':'基础对比'
+  el('left').textContent=mode?names[mode]:scene<2?'V07':'V08 基础'
+  el('caption').textContent=mode?(mode===4?'':'V08 主镜头。')+tips[mode]:(scene<2?'左侧为 V07 发布原图。':'左侧是 V08 同场景关闭反弹光、光束和材质细节的结果。')+notes[scene]
   el('loading').textContent=''
   el('slide').value=45;slide()
  }catch{if(seq===version)el('loading').textContent='图片加载失败，请重试'}
 }
 el('slide').oninput=slide;show()
+const clip=el('clip')
+let start=0
+function pair(t,play){
+ el('duo').hidden=false
+ const path='clip-'+t+'.mp4'
+ if(clip.getAttribute('src')!==path){
+  clip.poster=({0:'20',12:'31',3:'21'})[t]+'.webp'
+  clip.src=path
+ }
+ start=t
+ const seek={0:'00–04',12:'15–22',3:'23–30'}
+ el('seek').textContent='请将原帖视频手动移到 '+seek[t]+' 秒。'
+ for(const b of document.querySelectorAll('[data-t]'))b.setAttribute('aria-pressed',+b.dataset.t===t)
+ if(play)clip.play().catch(()=>{})
+}
+for(const b of document.querySelectorAll('[data-t]'))b.onclick=()=>pair(+b.dataset.t,true)
+el('loop').onclick=()=>pair(start,true)
+for(const v of document.querySelectorAll('video'))v.onplay=()=>{
+ for(const other of document.querySelectorAll('video'))if(other!==v)other.pause()
+}
+el('load').onclick=()=>{
+ pair(start,false)
+ el('load').disabled=true
+ el('load').textContent='正在连接 X…'
+ const script=document.createElement('script')
+ const fail=()=>{el('load').textContent='播放器不可用，请打开上方原帖'}
+ let timeout=setTimeout(fail,15000)
+ script.onerror=fail
+ script.onload=async()=>{
+  try{
+   const post=await twttr.widgets.createTweet('2131676819099361417',el('tweet'),{theme:'dark',dnt:true,conversation:'none'})
+   clearTimeout(timeout)
+   if(post)el('load').hidden=true
+   else fail()
+  }catch{fail()}
+ }
+ script.src='https://platform.twitter.com/widgets.js'
+ document.head.append(script)
+}
 </script></body></html>

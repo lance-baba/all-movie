@@ -8,10 +8,22 @@ const basis=d=>{let r=unit(cross(d,UP));return [...r,...cross(r,d),...d]}
 const lerp=(a,b,t)=>add(mul(a,1-t),mul(b,t))
 function rand(seed){return (a=0,b=1)=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return a+(b-a)*(seed/4294967296)}}
 const stone=[.52,.445,.335],cream=[.74,.67,.51],metal=[.083,.083,.075],gold=[.48,.259,.065],leaf=[.13,.26,.052],rock=[.135,.147,.16]
-function geometry(id,seed){
+function geometry(id,seed,splitRocks=true){
  const R=rand(seed),shade=(c,a=.72,b=1.15)=>mul(c,R(a,b))
  let raw=new Float32Array(1<<21),count=0
  function tri(a,b,c,col,k=0,ns){
+  if(splitRocks&&id===1&&k===2&&max(a[2],b[2],c[2])> -39&&min(a[2],b[2],c[2])> -44){
+   // Shared edges generate the same displaced midpoint in either winding.
+   function seam(a,b){
+    const m=lerp(a,b,.5),d=sub(a,b),l=min(.135,.103*sqrt(dot(d,d)))
+    let t=dot(m,[47.34,33.923,71.617])
+    return add(m,[l*sin(t),.74*l*cos(3.12*t),l*sin(8.624*t)])
+   }
+   const x=seam(a,b),y=seam(b,c),z=seam(c,a)
+   face(a,x,z,col,k);face(x,b,y,col,k);face(z,y,c,col,k);face(x,y,z,col,k)
+  }else face(a,b,c,col,k,ns)
+ }
+ function face(a,b,c,col,k,ns){
   if(count+30>raw.length){const t=new Float32Array(raw.length*2);t.set(raw);raw=t}
   let n=ns||unit(cross(sub(b,a),sub(c,a)))
   for(const v of [a,b,c]){
@@ -509,7 +521,20 @@ function geometry(id,seed){
    }
   }
  }
- if(id===0){abbey();cloister()}else {
+ if(id>=2)baths({id,seed,R,shade,tri,quad,prism,box,rod,arc,crag,vine,sprig});else if(id===0){abbey();cloister()
+  for(let s of [-1,1])for(let j=0;j<9;j++){
+   let z=R(-9,9),x=s*R(2.41,3.09)
+   for(let k=0;k<27;k++){
+    let r=R(.024,.199),q=[x+R(-.52,.52),-.068,z+R(-.68,.68)]
+    crag(q,r,R(.087,.224),r*.72,shade(stone),5,1)
+    if(k%3===0)sprig(add(q,[0,.13,0]),R(.21,.72))
+   }
+  }
+  for(let s of [-1,1])for(let i=0;i<5;i++){
+   let x=3.78*s,z=9.1-i*4.12
+   for(let j=0;j<4;j++)vine([x+R(-.32,.32),6.54,z+R(-.16,.16)],R(.69,4.87))
+  }
+ }else {
   cape()
   for(let j=0;j<7;j++)for(let side of [-1,1]){
    let h=3*j+.01

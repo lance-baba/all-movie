@@ -28,9 +28,9 @@ function renderer(canvas){
   gl.attachShader(p,shader(gl.VERTEX_SHADER,v));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,f));gl.linkProgram(p)
   if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p))
   gl.useProgram(p)
-  for(let [i,name] of ['grain','shadowTex','mirrorTex','viewTex','depthTex','_','shore','volume'].entries())gl.uniform1i(gl.getUniformLocation(p,name),i)
+  for(let [i,name] of ['grain','shadowTex','mirrorTex','viewTex','depthTex','_','shore','volume','deckTex'].entries())gl.uniform1i(gl.getUniformLocation(p,name),i)
   let loc={}
-  for(let key of ['cam','eye','light','sun','center','time','focal','aspect','res','span','dusk','side','detail','shafts','bounce'])loc[key]=gl.getUniformLocation(p,key)
+  for(let key of ['cam','eye','light','sun','center','time','focal','aspect','res','span','dusk','side','setId','detail','shafts','bounce'])loc[key]=gl.getUniformLocation(p,key)
   return params=>{
    gl.useProgram(p)
    for(let k in params){
@@ -45,7 +45,8 @@ function renderer(canvas){
  }
  const sky=program(screen,fs+'void main(){outColor=enc(clouds(normalize(ray(uv))));}'),
  dust=program(dustVS,dustFS),object=program(solid,surface),lake=program(waterVS,water),grade=program(screen,post),
- occlude=program('layout(location=0) in vec3 xyz;void main(){gl_Position=vec4(2.*lightPos(xyz)-1.,1.);}','void main(){}')
+ mirror=program(solid,"#define DECK_PASS\n"+surface),
+ occlude=program(caster,'void main(){}')
  const T=gl.TEXTURE_2D,F=gl.FRAMEBUFFER
  function tex(slot,w,h,depth=false,data=null){
   let t=gl.createTexture()
@@ -70,7 +71,7 @@ function renderer(canvas){
    gl.framebufferTexture2D(F,gl.COLOR_ATTACHMENT0,T,c,0)
   }else{gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE)}
   if(gl.checkFramebufferStatus(F)!=gl.FRAMEBUFFER_COMPLETE)throw Error('Framebuffer')
-  return {f,w,h,free(){gl.deleteTexture(c);gl.deleteTexture(d);gl.deleteFramebuffer(f)}}
+  return {f,w,h,c,free(){gl.deleteTexture(c);gl.deleteTexture(d);gl.deleteFramebuffer(f)}}
  }
  const distance=gl.createTexture()
  gl.activeTexture(gl.TEXTURE6);gl.bindTexture(T,distance)
@@ -84,49 +85,66 @@ function renderer(canvas){
  const shadows=target(1,2048,2048)
  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf)
  for(let i=0;i<4;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,i==3?1:3,gl.FLOAT,false,40,i*12)}
- let reflect,frame,key='',size='',n=0,lightKey='',vertices
+ let reflect,deck,frame,key='',size='',n=0,lightKey='',vertices
  function begin(o){
   gl.bindFramebuffer(F,o.f);gl.viewport(0,0,o.w,o.h)
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST)
  }
- function draw({id=0,t=0,view=0,width=880,seed=scenes[id].seed,detail=1,bounce=1,shafts=1,lightAngle=0,manual=null}={}){
-  const H=width/2,S=scenes[id],sid=id+'-'+seed
+ function draw({id=0,t=0,view=0,width=880,seed=scenes[id].seed,detail=1,bounce=1,shafts=1,lightAngle=0,manual=null,splitRocks=true}={}){
+  const H=width/2,S=scenes[id],sid=id+'-'+seed+'-'+splitRocks
   if(width!==size){
-   if(frame){frame.free();reflect.free()}
+   if(frame){frame.free();deck.free();reflect.free()}
    size=canvas.width=width;canvas.height=H
+   deck=target(8,Math.round(width*.7),Math.round(H*.7))
    frame=target(3,width,H);reflect=target(2,Math.round(width*.75),Math.round(H*.75))
   }
   if(key!==sid){
-   vertices=geometry(id,seed);solve=lightGrid(vertices,id)
+   vertices=geometry(id,seed,splitRocks);solve=lightGrid(vertices,id)
    gl.activeTexture(gl.TEXTURE6);gl.bindTexture(T,distance)
    gl.texImage2D(T,0,gl.R8,512,512,0,gl.RED,gl.UNSIGNED_BYTE,shoreField(vertices))
    n=vertices.length/10
    gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);key=sid
   }
   const [a,b,c,fov]=S.shots[view],u=.5-.5*cos(pi*t/8)
-  const e=manual?manual.eye:lerp(a,b,u),d=manual?manual.dir:unit(sub(c,e)),cam=basis(d)
+  const e=manual?manual.eye:lerp(a,b,u)
+  if(!manual&&id>=2){
+   const k=id===3?1:.33
+   e[0]+=k*.042*sin(t*4.1);e[1]+=k*.025*sin(t*8.2);e[2]+=k*.023*cos(t*4.1)
+  }
+  const d=manual?manual.dir:unit(sub(c,e)),cam=basis(d)
   let [x,y,z]=S.sun,L=lightAngle
   const sun=unit([x*cos(L)-z*sin(L),y,z*cos(L)+x*sin(L)])
-  const params={center:S.center,span:S.extent,light:basis(sun),sun,time:t,dusk:id,bounce,detail,shafts,aspect:2,focal:1/Math.tan((manual?manual.fov:fov)*pi/360),res:[width,H]}
+  const params={center:S.center,span:S.extent,light:basis(sun),sun,time:t,setId:id,dusk:id===1?1:0,bounce,detail,shafts,aspect:2,focal:1/Math.tan((manual?manual.fov:fov)*pi/360),res:[width,H]}
   if(lightKey!==sid+':'+L){
    gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_3D,vol)
    gl.texImage3D(gl.TEXTURE_3D,0,gl.RGBA8,...volumeSize,0,gl.RGBA,gl.UNSIGNED_BYTE,solve(sun))
-   begin(shadows);occlude(params);gl.drawArrays(gl.TRIANGLES,0,n-(id===1?798:0))
    lightKey=sid+':'+L
+   if(id!==3){begin(shadows);occlude(params);gl.drawArrays(gl.TRIANGLES,0,n-(id===1?798:0))}
   }
-  for(let side of [-1,1]){
+  if(id===3){
+   begin(shadows);occlude({...params,cam,eye:e,side:1});gl.drawArrays(gl.TRIANGLES,0,n)
+  }
+  if(id>=2){
+   begin(deck)
+   params.side=-1;params.eye=[e[0],(id===2?3.28:.031)-e[1],e[2]];params.cam=cam.map((v,k)=>k%3===1?-v:v)
+   gl.disable(gl.DEPTH_TEST);sky(params);gl.drawArrays(gl.TRIANGLES,0,3)
+   gl.enable(gl.DEPTH_TEST);mirror(params);gl.drawArrays(gl.TRIANGLES,0,n)
+  }
+  for(let side of (id===3?[1]:[-1,1])){
    begin(side<0?reflect:frame)
    params.side=side;params.eye=[e[0],side*e[1],e[2]];params.cam=cam.map((v,k)=>k%3===1?v*side:v)
    gl.disable(gl.DEPTH_TEST);sky(params);gl.drawArrays(gl.TRIANGLES,0,3)
    gl.enable(gl.DEPTH_TEST);object(params);gl.drawArrays(gl.TRIANGLES,0,n)
-   if(side>0){lake(params);gl.drawArrays(gl.TRIANGLES,0,180*180*6)
+   if(side>0){if(id!==3){lake(params);gl.drawArrays(gl.TRIANGLES,0,180*180*6)}
     {
      gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE)
-     dust(params);gl.drawArrays(gl.POINTS,0,id?19000:900)
+     dust(params);gl.drawArrays(gl.POINTS,0,id===1?19000:id===3?420:900)
      gl.disable(gl.BLEND);gl.depthMask(true)
     }}
   }
   begin({f:null,w:width,h:H});gl.disable(gl.DEPTH_TEST)
+  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(T,frame.c)
+  gl.generateMipmap(T);gl.texParameteri(T,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
   grade(params);gl.drawArrays(gl.TRIANGLES,0,3)
   return {triangles:n/3,eye:e,dir:d,fov}
  }
