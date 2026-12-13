@@ -1,6 +1,6 @@
 # 二十天后见 · 混合剪辑试片
 
-[播放](https://lance-baba.github.io/all-movie/hybrid/) · [省流](https://lance-baba.github.io/all-movie/hybrid/?lite=1) · [静态版](https://lance-baba.github.io/all-movie/twenty/) · [三维版](https://lance-baba.github.io/all-movie/gongga/) · [逐镜记录](review/REVIEW.md) · [候选技能](../../skills/hybrid-edit/SKILL.md)
+[播放](https://lance-baba.github.io/all-movie/hybrid/) · [省流](https://lance-baba.github.io/all-movie/hybrid/?lite=1) · [静态版](https://lance-baba.github.io/all-movie/twenty/) · [三维版](https://lance-baba.github.io/all-movie/gongga/) · [逐镜记录](review/REVIEW.md) · [混合剪辑 1.0](https://github.com/lance-baba/all-movie/blob/hybrid-edit-v1.0.0/skills/hybrid-edit/SKILL.md)
 
 “背包找到了。人呢？” 观众先看到泥里的扣具，在问出“人呢”时看到头灯下拿着对讲机的人。直到两个多月前的告别、暴雨和两轮搜寻连起来，观众才知道那句普通的告别意味着什么。
 
@@ -39,7 +39,7 @@
 - 行走测试固定镜位和时刻，只改变步态及其关联的头灯位置。[夜雨关](review/4off.webp) / [夜雨开](review/4on.webp)，[白昼关](review/7off.webp) / [白昼开](review/7on.webp)。两处重复渲染相同状态逐字节相等。像素差只证明动作生效。初稿的俯视边缘漏底、脚底过亮和石块高光过硬已调整。
 - 人物仍是简化的远景骨架，膝部用双段求解，脚按坡面高度落地，没有逐块石头的碰撞、面部表演和完整穿戴模拟。新远景使用独立雾光和单帧采样。侧面队列的步态仍偏整齐。水面用顶点和纹理模拟，浪峰有时偏碎，三维与静态画面的质感仍有落差。
 - [旁白](script.json) 使用 Kokoro-82M-v1.1-zh 预设男声 zm_011。用 SenseVoice 回转写 35 句后修订两处，仍有同音字和个别误识，专名以字幕为准。没有做真人全片实时听审、独立观众测试或 iPhone 真机长播。
-- 本次只作为一个题材的混合剪辑试验。两种照明下能重复播放，不代表已经具备跨题材写实人物能力。正式入库和固定流程待定。
+- 本片为混合剪辑 1.0 的首部基准片。选镜与验收流程已经定版。两种照明下的行走和水面效果仍为单片实验，跨题材复用待验证。
 
 ## 复现
 
