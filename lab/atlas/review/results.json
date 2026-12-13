@@ -1,0 +1,212 @@
+{
+  "scenes": {
+    "rail": {
+      "chart": {
+        "control": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "receiver": [
+          84.156357,
+          15.779271,
+          68.377083,
+          0.0,
+          0.0
+        ],
+        "probe_delta": [
+          0.380615234375,
+          0.232086181640625,
+          0.09726715087890625
+        ]
+      },
+      "repeat": 0.0,
+      "movement": 10.14111,
+      "switches": {
+        "aging": 1.922506,
+        "props": 1.210368,
+        "gi": 1.971886,
+        "air": 10.88207,
+        "wet": 3.162564,
+        "bevel": 0.18094,
+        "contact": 0.99679,
+        "particles": 0.007852,
+        "dof": 1.885817,
+        "detail": 6.033893,
+        "shadows": 23.599697,
+        "grade": 14.752639,
+        "reflection": 2.840245,
+        "waterMotion": 0.455336,
+        "torch": 1.354519
+      },
+      "negative_controls_rejected": 2,
+      "parts": 6574
+    },
+    "fuel": {
+      "chart": {
+        "control": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "receiver": [
+          54.982082,
+          18.325001,
+          36.657082,
+          0.0,
+          0.0
+        ],
+        "probe_delta": [
+          0.0601806640625,
+          0.10894775390625,
+          0.136962890625
+        ]
+      },
+      "repeat": 0.0,
+      "movement": 3.69889,
+      "switches": {
+        "aging": 1.362109,
+        "props": 0.036871,
+        "gi": 0.33724,
+        "air": 3.712287,
+        "wet": 4.656485,
+        "bevel": 0.901327,
+        "contact": 0.199341,
+        "particles": 0.229532,
+        "dof": 1.306435,
+        "detail": 1.376396,
+        "shadows": 0.816434,
+        "grade": 13.167407,
+        "reflection": 4.361645,
+        "waterMotion": 0.672072,
+        "torch": 1.584796
+      },
+      "negative_controls_rejected": 2,
+      "parts": 1038
+    },
+    "works": {
+      "chart": {
+        "control": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "receiver": [
+          10.206146,
+          2.616771,
+          7.589375,
+          0.0,
+          0.0
+        ],
+        "probe_delta": [
+          0.023578643798828125,
+          0.013957977294921875,
+          0.014621734619140625
+        ]
+      },
+      "repeat": 0.0,
+      "movement": 3.05991,
+      "switches": {
+        "aging": 2.401919,
+        "props": 0.033126,
+        "gi": 0.49222,
+        "air": 3.712315,
+        "wet": 0.898306,
+        "bevel": 0.0,
+        "contact": 0.328571,
+        "particles": 1.594835,
+        "dof": 0.466731,
+        "detail": 1.43598,
+        "shadows": 10.345741,
+        "grade": 10.093168,
+        "reflection": 0.805401,
+        "waterMotion": 0.133607,
+        "torch": 3.042613
+      },
+      "negative_controls_rejected": 2,
+      "parts": 2235
+    }
+  },
+  "coverage": {
+    "aging": [
+      "rail",
+      "fuel",
+      "works"
+    ],
+    "props": [
+      "rail",
+      "fuel",
+      "works"
+    ],
+    "gi": [
+      "rail",
+      "fuel",
+      "works"
+    ],
+    "air": [
+      "rail",
+      "fuel",
+      "works"
+    ],
+    "wet": [
+      "rail",
+      "fuel",
+      "works"
+    ],
+    "bevel": [
+      "rail",
+      "fuel"
+    ],
+    "contact": [
+      "rail",
+      "fuel",
+      "works"
+    ],
+    "particles": [
+      "rail",
+      "fuel",
+      "works"
+    ],
+    "dof": [
+      "rail",
+      "fuel",
+      "works"
+    ],
+    "detail": [
+      "rail",
+      "fuel",
+      "works"
+    ],
+    "shadows": [
+      "rail",
+      "fuel",
+      "works"
+    ],
+    "grade": [
+      "rail",
+      "fuel",
+      "works"
+    ],
+    "reflection": [
+      "rail",
+      "fuel",
+      "works"
+    ],
+    "waterMotion": [
+      "rail",
+      "fuel",
+      "works"
+    ],
+    "torch": [
+      "rail",
+      "fuel",
+      "works"
+    ]
+  }
+}

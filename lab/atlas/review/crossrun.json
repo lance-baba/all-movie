@@ -1,0 +1,168 @@
+{
+  "scene": "rail",
+  "identical": 27,
+  "images": {
+    "card-off": {
+      "previous": "dbae294b182de8a5f127e6b6587e0eaa690883ee24248be983d25c2df36719cc",
+      "current": "dbae294b182de8a5f127e6b6587e0eaa690883ee24248be983d25c2df36719cc",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "card-on": {
+      "previous": "5d2f2b307cbee27aff5f37cbae06f1bda6643bb8d94dd33ae8a3674960cf73a2",
+      "current": "5d2f2b307cbee27aff5f37cbae06f1bda6643bb8d94dd33ae8a3674960cf73a2",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "card-again": {
+      "previous": "5d2f2b307cbee27aff5f37cbae06f1bda6643bb8d94dd33ae8a3674960cf73a2",
+      "current": "5d2f2b307cbee27aff5f37cbae06f1bda6643bb8d94dd33ae8a3674960cf73a2",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "card-dark": {
+      "previous": "822296e014c32e94341077df8f25bb467ac01ee365b14913add167d41eb17f31",
+      "current": "822296e014c32e94341077df8f25bb467ac01ee365b14913add167d41eb17f31",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "card-darkOff": {
+      "previous": "dbae294b182de8a5f127e6b6587e0eaa690883ee24248be983d25c2df36719cc",
+      "current": "dbae294b182de8a5f127e6b6587e0eaa690883ee24248be983d25c2df36719cc",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "main": {
+      "previous": "50df87e98e73b106c6a34d8b8dede0f90defa6d56e039ca0fa81d5f122f7f74b",
+      "current": "50df87e98e73b106c6a34d8b8dede0f90defa6d56e039ca0fa81d5f122f7f74b",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "close": {
+      "previous": "d8cdc925123d6022d8ec463a35a37b83d4150fdff8d2db7f355743b294c710a7",
+      "current": "d8cdc925123d6022d8ec463a35a37b83d4150fdff8d2db7f355743b294c710a7",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "reverse": {
+      "previous": "24d40b8fb64386131c3f906570687eede1365b6a2e9a023f40f7aa064a4bf0a8",
+      "current": "24d40b8fb64386131c3f906570687eede1365b6a2e9a023f40f7aa064a4bf0a8",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "aging": {
+      "previous": "e3b6413c08c097a79fb01f358d7edb0706765b9232121deb5b1afa6284a34cf9",
+      "current": "e3b6413c08c097a79fb01f358d7edb0706765b9232121deb5b1afa6284a34cf9",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "props": {
+      "previous": "c42c8c40300a899be16bb5dc7994e8af12c2cd58561e6dcaad5375a7835ccfaa",
+      "current": "c42c8c40300a899be16bb5dc7994e8af12c2cd58561e6dcaad5375a7835ccfaa",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "gi": {
+      "previous": "022bc3bec119cc6faa18d9bc03bb5fe4f32fba817af019a1fb148bd3946eda8e",
+      "current": "022bc3bec119cc6faa18d9bc03bb5fe4f32fba817af019a1fb148bd3946eda8e",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "air": {
+      "previous": "8adf9c3f1d844aa66f122b2495a2aa29dd7393bb0c31f2abe9380b27f34947c4",
+      "current": "8adf9c3f1d844aa66f122b2495a2aa29dd7393bb0c31f2abe9380b27f34947c4",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "wet": {
+      "previous": "957bbe808b83f9e9f88e3e79f709f1d53fa0923402ed9e15481e9657b34fd9bb",
+      "current": "957bbe808b83f9e9f88e3e79f709f1d53fa0923402ed9e15481e9657b34fd9bb",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "bevel": {
+      "previous": "b1a13c5af20b6d75f1b44566446b6e21f7c117336d60a3bdd4c862dc4dcecbbc",
+      "current": "b1a13c5af20b6d75f1b44566446b6e21f7c117336d60a3bdd4c862dc4dcecbbc",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "contact": {
+      "previous": "56bf061e5d7d3f65c47fedcb53d34069b56ebf0fe1945c1b105b4615e7e0db7f",
+      "current": "56bf061e5d7d3f65c47fedcb53d34069b56ebf0fe1945c1b105b4615e7e0db7f",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "particles": {
+      "previous": "71f049e352bdca40ba47101c5c66855ab465d665e3da5266738390a5b3d493ed",
+      "current": "71f049e352bdca40ba47101c5c66855ab465d665e3da5266738390a5b3d493ed",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "dof": {
+      "previous": "7cdbf7f1ce051452a2ec268d32ba63699cbdf41ad21534f1595f166face10ef7",
+      "current": "7cdbf7f1ce051452a2ec268d32ba63699cbdf41ad21534f1595f166face10ef7",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "detail": {
+      "previous": "4909d951822ea83c2f915476e42399dd4e6b2bac2009165e7cdb56aa7a031ba8",
+      "current": "4909d951822ea83c2f915476e42399dd4e6b2bac2009165e7cdb56aa7a031ba8",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "shadows": {
+      "previous": "1c5490000b813128f634b1caccab6d6ec0c50bae1b4b3d6985826e44d987b279",
+      "current": "1c5490000b813128f634b1caccab6d6ec0c50bae1b4b3d6985826e44d987b279",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "grade": {
+      "previous": "edcbb3443671677956b5fd464ad5d96a2a50b12f4e491b98ceaeda01c8e5823c",
+      "current": "edcbb3443671677956b5fd464ad5d96a2a50b12f4e491b98ceaeda01c8e5823c",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "reflection": {
+      "previous": "906bc06a0eb1f0f4965c77b67d77d3bb4be3f66532c5798578f2c9b4895ddf90",
+      "current": "906bc06a0eb1f0f4965c77b67d77d3bb4be3f66532c5798578f2c9b4895ddf90",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "waterMotion": {
+      "previous": "3d403b3398d2e86f290a0e441087429952bc8f590f7f980331b7f8868a8a70d1",
+      "current": "3d403b3398d2e86f290a0e441087429952bc8f590f7f980331b7f8868a8a70d1",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "torch": {
+      "previous": "5bc8d885cdd47ceec92e4e2d9f2011f5ff230f935fd00f9ec6efdeca0d33d0a2",
+      "current": "5bc8d885cdd47ceec92e4e2d9f2011f5ff230f935fd00f9ec6efdeca0d33d0a2",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "repeat": {
+      "previous": "50df87e98e73b106c6a34d8b8dede0f90defa6d56e039ca0fa81d5f122f7f74b",
+      "current": "50df87e98e73b106c6a34d8b8dede0f90defa6d56e039ca0fa81d5f122f7f74b",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "start": {
+      "previous": "0b1adbda881ff1eb9840129392b914837e0b904faa751eae3fee4550dc352b07",
+      "current": "0b1adbda881ff1eb9840129392b914837e0b904faa751eae3fee4550dc352b07",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "end": {
+      "previous": "20063a89e06c25922cced1f335a860251b2ae712761abd6f59b1c365809be529",
+      "current": "20063a89e06c25922cced1f335a860251b2ae712761abd6f59b1c365809be529",
+      "mae": 0.0,
+      "max_abs": 0
+    },
+    "next": {
+      "previous": "b17edc976b9f3ab6a499c33ce88bfaa0395141000e6f1c5794716cdf492f916d",
+      "current": "b17edc976b9f3ab6a499c33ce88bfaa0395141000e6f1c5794716cdf492f916d",
+      "mae": 0.0,
+      "max_abs": 0
+    }
+  }
+}

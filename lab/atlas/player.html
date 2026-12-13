@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>夜班之后 · ALL MOVIE</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{background:#0c1114;color:#ecebe6;font:14px/1.6 system-ui,sans-serif;margin:0;display:grid;min-height:100svh;place-items:center}main{width:min(1140px,100vw);padding:15px}header,nav,section,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,footer{justify-content:space-between}nav,footer{margin:12px 0}section{flex-wrap:nowrap;background:#151e22;padding:5px}button{white-space:nowrap;background:transparent;border:1px solid #334248;color:#b5c4cb;border-radius:5px;font:inherit;padding:7px 11px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#443126;color:#ffca96;border-color:#be865a}a,small,#play{color:#f4b87a;text-decoration:none}h1{margin:0;font-weight:550;font-size:21px}time,small{font:12px monospace;letter-spacing:.05em}input{width:10px;flex:1;accent-color:#edb376}canvas{width:100%;aspect-ratio:2;display:block;cursor:pointer;background:#060708}article{position:relative;background:black}article:fullscreen,article.wide{position:fixed;inset:0;z-index:2;display:grid;place-content:center}article:fullscreen canvas,article.wide canvas{width:min(100vw,calc(200dvh - 114px))}p,footer{color:#a5b4bb;font-size:13px}footer{border-top:1px solid #273237;padding:10px 0;font-size:11px}#status{position:absolute;top:36%;width:100%;text-align:center;pointer-events:none}
+@media(max-width:630px){main{padding:10px}nav,section{gap:6px}nav{margin:8px 0}button{font-size:13px;padding:7px 8px}header small{display:none}nav small{width:100%}time{font-size:11px}}
+</style>
+<main>
+<header><h1>夜班之后　<small>ALL MOVIE　/　05</small></h1><a href="./" id="back">返回样片集 ↗</a></header>
+<nav id="scene"></nav>
+<article><canvas width="960" height="480"></canvas><div id="status">正在准备场景…</div>
+<section><button id="play">▶ 播放</button><input type="range" min="0" max="6" value="2.64" step=".01" aria-label="秒数"><time>2.64 / 6s</time><button id="expand">全屏</button></section></article>
+<nav id="view"><small>选择机位</small></nav>
+<nav id="mode"><small>同帧对照</small></nav>
+<p id="note"></p>
+<footer><span>AM-05.1　·　实时三维 / 6 秒　·　<a href="https://github.com/lance-baba/all-movie/tree/lab/atlas-05/lab/atlas">制作标准与素材许可</a><br>Poly Haven · CC0　 /　Car Concept · Eric Chadwick © 2024 Darmstadt Graphics Group GmbH · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 重新制作几何、材质和动画</span><a id="save" download>保存离线版 ↓</a></footer>
+</main>
+<script type="importmap">@map</script><script type=module>
+import {create} from 'engine'
+import profile from 'profile'
+const scene='@name',$=s=>document.querySelector(s),input=$('input'),play=$('#play'),canvas=$('canvas')
+const choices={view:{main:'主镜头',close:'特写',reverse:'反打'},mode:{'':'完整效果',aging:'关老化',props:'关散置物',bevel:'关倒角',gi:'关反弹光',dark:'暗色地面',air:'关光束',wet:'关湿面',particles:'关粒子',torch:'切换手电',dof:'关景深',detail:'关微表面',shadows:'关投影',grade:'关调色'}}
+const state={mode:'',view:'main'}
+$('#save').href=scene+'.html'
+document.title=profile.rooms[scene].name+' · AM 05'
+$('h1').textContent=profile.rooms[scene].name+'　/　05'
+for(let [key,r] of Object.entries(profile.rooms)){
+ const a=document.createElement('a');a.href=key+'.html';a.textContent=r.name
+ if(scene===key)a.style.color='white'
+ $('#scene').appendChild(a)
+}
+if(location.protocol==='file:')$('#scene').hidden=$('#save').hidden=$('#back').hidden=true
+let t=2.64,raf,base,first=true
+try{
+ const draw=await create(canvas,scene,@payload,@width||(innerWidth<650?profile.mobileWidth:profile.previewWidth))
+ function frame(v){
+  t=v;input.value=t
+  const {mode,view}=state
+  draw(t,mode==='torch'&&scene!=='works'?'':mode,{view,dark:mode==='dark',torch:mode==='torch'&&scene!=='works'})
+  $('time').textContent=t.toFixed(2)+' / 6s'
+  for(let b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',state[b.parentNode.id]===b.value)
+  $('#note').textContent=({rail:'看钢架、站钟的影子和行李箱边角的磨损。',fuel:'看雨棚边缘、雨滴和便利店的倒影。',works:'看手电掠过阀门、压力表和法兰。'})[scene]+' 切换时保持机位和时刻。暗色地面将反照率降至 8%。'
+ }
+ function stop(){cancelAnimationFrame(raf);raf=null;play.textContent='▶ 播放'}
+ function tick(now){if(!base)base=now-t*1000;const x=(now-base)/1000
+  if(x>=6){frame(6);stop();return}
+  if(x-t>=.031)frame(x)
+  raf=requestAnimationFrame(tick)
+ }
+ for(const [key,items] of Object.entries(choices))for(const [k,name] of Object.entries(items)){
+  let b=document.createElement('button');b.value=k;b.textContent=name
+  b.onclick=()=>{stop();state[key]=k;frame(t)}
+  $('#'+key).appendChild(b)
+ }
+ play.onclick=canvas.onclick=()=>{if(raf)return stop();if(t>=6||first)frame(0);first=false;base=null;play.textContent='Ⅱ 暂停';raf=requestAnimationFrame(tick)}
+ input.oninput=()=>{stop();first=false;frame(+input.value)}
+ document.onvisibilitychange=()=>{if(document.hidden)stop()}
+ $('#expand').onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else try{await $('article').requestFullscreen()}catch{$('article').classList.toggle('wide')}}
+ document.onkeydown=e=>{if(e.key==='Escape')$('article').classList.remove('wide')}
+ if(!window.captureOnly)frame(t)
+ $('#status').hidden=true;window.draw=draw
+}catch(e){$('#status').textContent='请使用支持 WebGL 2 和浮点渲染的浏览器，或返回样片集查看静帧。';console.error(e)}
+</script></html>

@@ -1,0 +1,64 @@
+{
+  "title": "夜班之后 · 镜头表练习",
+  "kind": "study",
+  "profile": "AM-05.1",
+  "lock": "3674c3868e7cef49bc0a824fd6b6b1d1ead74c8dd20f03e56a6bdc7f77859fbf",
+  "hookFrame": 0,
+  "hook": "荒废站台留有时间不一致的钟和显示牌。",
+  "shots": [
+    {
+      "id": "A01",
+      "scene": "rail",
+      "view": "main",
+      "frames": 50,
+      "beat": "站台已经荒废，时钟却和列车显示牌相差几个小时。",
+      "continuity": "站钟偏右，日光从左侧进入。",
+      "in": 18
+    },
+    {
+      "id": "A02",
+      "scene": "rail",
+      "view": "close",
+      "frames": 46,
+      "beat": "座位旁留下了贴着旅行标签的皮箱。",
+      "continuity": "同一长椅与皮箱，保持窗格方向。",
+      "in": 32
+    },
+    {
+      "id": "A03",
+      "scene": "fuel",
+      "view": "main",
+      "frames": 60,
+      "beat": "暴雨中只有便利店和一辆车亮着灯。",
+      "continuity": "用站牌和雨棚的横线完成方向转换。",
+      "in": 18
+    },
+    {
+      "id": "A04",
+      "scene": "fuel",
+      "view": "close",
+      "frames": 36,
+      "beat": "油量停在 48.21 升，四周无人。",
+      "continuity": "镜头越过加油机看向同一辆红车。",
+      "in": 38
+    },
+    {
+      "id": "A05",
+      "scene": "works",
+      "view": "main",
+      "frames": 51,
+      "beat": "应急灯忽明忽暗，光束移向设备。",
+      "continuity": "红色车身和红色阀门衔接。",
+      "in": 20
+    },
+    {
+      "id": "A06",
+      "scene": "works",
+      "view": "close",
+      "frames": 45,
+      "beat": "光束照出表针和锈迹。",
+      "continuity": "画面停在同一组阀门和法兰。",
+      "in": 30
+    }
+  ]
+}

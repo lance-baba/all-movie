@@ -1,8 +1,12 @@
 # all movie
 
-共享电影制作库 · Studio 0.2.0
+共享电影制作库 · Studio 0.5 研发候选
 
-本分支入口 · [余迹五景放映室](https://lance-baba.github.io/all-movie/cinema/) · [AM-04.1 制作标准](lab/studio/README.md) · [后续短片制作技能](skills/cinematic/SKILL.md)
+[夜班之后 · 手机看三景](https://lance-baba.github.io/all-movie/atlas/) · [AM-05.1 制作标准与原始证据](lab/atlas/README.md) · [布景复用手册](lab/atlas/REUSE.md) · [逐镜审片单](lab/atlas/REVIEW.md) · [短片制作技能](skills/cinematic/SKILL.md)
+
+主库保留原有项目。本实验分支新增三套独立空间和九条机位轨迹，共用布景构件、材料、静态漫反射烘焙和拍摄流程。下方保留早期版本与渡船示例。
+
+上一版 · [余迹五景放映室](https://lance-baba.github.io/all-movie/cinema/) · [AM-04.1 制作标准](lab/studio/README.md) · [后续短片制作技能](skills/cinematic/SKILL.md)
 
 上一轮实验 [夜行光影 · 0.3 实验与验收记录](lab/rain/README.md) · [手机轻量对照](https://lance-baba.github.io/all-movie/light/compare.html) · [实时三维播放](https://lance-baba.github.io/all-movie/light/)
 

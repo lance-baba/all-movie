@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101416"><link rel="icon" href="data:,">
+<title>夜班之后 · ALL MOVIE 放映室</title>
+<style>
+:root{color-scheme:dark;--bg:#101416;--ink:#eeeae0;--brass:#ecb673;--fine:#303637;--quiet:#adb5b5}*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);max-width:1152px;margin:auto;padding:26px 28px 44px;font:15px/1.7 system-ui,sans-serif}
+header,section,main,nav,footer,.controls,.scenes,.details{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{border-bottom:1px solid var(--fine);padding-bottom:15px}
+header b{letter-spacing:.2em;font-size:13px}header b:before{content:'';display:inline-block;background:var(--brass);height:12px;width:7px;margin-right:10px}
+small,time{font:12px/1.4 ui-monospace,monospace;letter-spacing:.082em;color:var(--quiet)}a{color:var(--brass);text-decoration:none}a:hover{text-decoration:underline}
+section{margin:16px 0 13px}h1,h2,p,figure{margin:0}h1{font:500 32px/1.4 'Songti SC',serif;letter-spacing:.13em}
+button{border:0;background:none;cursor:pointer;color:inherit;font:inherit;padding:0}button:focus-visible,a:focus-visible{outline:2px solid var(--brass)}
+section button{color:var(--brass)}section button:before{content:'▶';font-size:.8em;margin-right:.62em}
+section button[aria-pressed=true]:before{content:'■'}figure{position:relative;background:#05090b}figure img{width:100%;display:block;aspect-ratio:2;object-fit:contain}#hero{cursor:zoom-in}
+.controls{padding:12px 1px 15px;border-bottom:1px solid var(--fine)}nav{gap:19px;justify-content:flex-start}nav button{color:var(--quiet);border-bottom:1px solid transparent}button:hover,nav button[aria-pressed=true]{color:var(--brass);border-color:var(--brass)}
+.scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0 21px;gap:14px}
+.scenes button{position:relative;display:grid;gap:8px;text-align:left}.scenes img{width:100%;aspect-ratio:2;opacity:.63;border:1px solid transparent}.scenes button[aria-pressed=true] img{opacity:1;border-color:var(--brass)}.scenes button:hover img{opacity:.92}
+.scenes button[aria-pressed=true] span{color:var(--brass)}.scenes small{margin-right:10px}
+main{align-items:flex-start;gap:20px}main>div:first-child{max-width:68%}h2{font-size:21px;font-weight:560;letter-spacing:.08em}
+p{color:var(--quiet);font-size:14px;margin-top:6px}.details{justify-content:start;gap:8px;margin-top:14px}
+.details button,#open{padding:7px 13px;border:1px solid #414b4b;font-size:14px;border-radius:4px}
+#open{background:#e9b574;color:#161916;border-color:transparent;display:block;text-align:center}#open+small{display:block;margin-top:9px;letter-spacing:normal;text-align:center}
+.details button[aria-pressed=true]{border-color:var(--brass);color:var(--brass)}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--fine);font-size:13px}footer p{font-size:11px;color:#96a09e;width:100%}
+@media(max-width:650px){body{padding:16px 12px 28px}header{padding-bottom:11px}header b{font-size:11px}small,time{font-size:10px}h1{font-size:24px}section{margin:13px 0}section button{font-size:13px}nav{gap:12px}nav button,.controls a{font-size:13px}.controls{padding:10px 0}
+.scenes{gap:7px;margin:15px 0}.scenes button{gap:4px;font-size:13px}.scenes small{display:none}main>div:first-child{max-width:100%}main{gap:13px}h2{font-size:18px}main>div:last-child{width:100%}.details button{padding:5px 9px;font-size:13px}.details{margin-top:11px}footer{gap:9px;margin-top:20px}}
+</style></head>
+<body>
+<header><b>ALL MOVIE</b><small>STUDIO　/　05.1</small></header>
+<section><h1>夜班之后</h1><button id="play">6 秒联映</button></section>
+<figure><a id="hero" href="rail-main.webp"><img id="screen" fetchpriority="high" src="rail-main.webp" alt="站台主镜头"></a></figure>
+<div class="controls"><nav id="views"><button value="main">主镜头</button><button value="close">特写</button><button value="reverse">反打</button></nav><a id="expand" href="rail-main.webp">单独查看 ↗</a></div>
+<div class="scenes" id="scenes" aria-label="选择场景"></div>
+<main>
+<div><h2 id="title">末班站台</h2><p id="note"></p><div class="details" id="variants"></div></div>
+<div><a id="open" href="rail.html">进入实时 3D ↗</a><small id="size"></small></div>
+</main>
+<footer><a href="compare.html">同机位盲看 ↗</a><a href="rail-1920.png">站台高清原帧 ↗</a><a href="fuel-1920.png">雨夜高清原帧 ↗</a><a href="works-1920.png">阀门高清原帧 ↗</a><a href="https://github.com/lance-baba/all-movie/tree/lab/atlas-05/lab/atlas">制作标准与实测记录 ↗</a><a href="../cinema/">上一版样片 ↗</a>
+<p>预览图 960 × 480。高清原帧 1920 × 960，取自镜头表的三个不同时间点。联映动图 432 × 216，每秒 10 帧，仅供观察调度。实时版需要 WebGL 2，三个场景独立加载。<br>Poly Haven · CC0　/　Car Concept · Eric Chadwick © 2024 Darmstadt Graphics Group GmbH · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 外壳、材质与动画有调整。</p>
+</footer>
+<script>
+const scenes={
+ rail:['末班站台','站钟下留着一只旧皮箱。观察钢架投影如何落在长椅、积水和站台边缘。','同一机位，比较皮箱包角、长椅边缘和周围磨损。','从站台另一侧看向窗框，注意背光物体和远处的光束。'],
+ fuel:['雨线以北','雨棚外的水洼映着便利店的暖光。切换湿面，看看灯带、车辆和玻璃怎样改变路面的层次。','看计量表、软管、车窗和背后货架的虚实关系。','换到车的另一侧，观察冷光反射在水面上的位置。'],
+ works:['负三层','应急灯在排水沟尽头闪动。观察手电、格栅光束和管道在积水中的倒影。','看法兰螺栓下方的流痕、阀门漆层和表盘。','迎着格栅的透光方向，看柜门和管道如何遮住光线。']
+}
+const titles={main:'主镜头',close:'特写',reverse:'反打'}
+const alt={gi:'关反弹光',wet:'关湿面',air:'关光束',aging:'关老化'}
+const $=k=>document.getElementById(k)
+let scene='rail',mode='main',view='main'
+for(let [k,d] of Object.entries(scenes)){
+ let b=document.createElement('button');b.value=k
+ let i=Object.keys(scenes).indexOf(k)+1
+ b.innerHTML='<img src="'+k+'-main.webp" alt=""><span><small>0'+i+'</small>'+d[0]+'</span>'
+ b.onclick=()=>{scene=k;show('main')}
+ $('scenes').appendChild(b)
+}
+for(let b of $('views').children)b.onclick=()=>show(b.value)
+function show(tag){
+ mode=tag
+ const reel=tag==='reel',d=scenes[scene]
+ view=tag==='aging'?'close':Object.hasOwn(alt,tag)?'main':tag
+ const url=(reel?'reel':scene+'-'+tag)+'.webp'
+ $('screen').src=$('hero').href=$('expand').href=url
+ $('screen').alt=reel?'三景联映':d[0]+' '+(alt[tag]||titles[view])
+ $('play').textContent=reel?'停止联映':'6 秒联映'
+ $('play').setAttribute('aria-pressed',reel)
+ $('title').textContent=reel?'三景联映':d[0]+(alt[tag]?'　·　'+alt[tag]:'')
+ $('note').textContent=reel?'每处取一个推进镜头和一个特写。点击下方任意场景，单独查看静帧和实时演示。':d[view==='main'?1:view==='close'?2:3]
+ $('open').href=scene+'.html'
+ $('open').textContent='进入'+d[0]+' 3D ↗'
+ $('size').textContent='单独加载约 '+(scene==='fuel'?'3.9':'1.7')+' MiB'
+ for(let b of $('views').children)b.setAttribute('aria-pressed',view===b.value)
+ for(let b of $('scenes').children)b.setAttribute('aria-pressed',!reel&&scene===b.value)
+ $('variants').replaceChildren()
+ const choices=view==='main'?['gi','wet','air']:view==='close'?['aging']:[]
+ for(let k of choices){
+  let b=document.createElement('button')
+  b.textContent=tag===k?'恢复完整效果':alt[k]
+  b.setAttribute('aria-pressed',tag===k)
+  b.onclick=()=>show(tag===k?view:k)
+  $('variants').appendChild(b)
+ }
+}
+$('play').onclick=()=>show(mode==='reel'?'main':'reel')
+show('main')
+</script></body></html>

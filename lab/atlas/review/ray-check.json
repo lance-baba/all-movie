@@ -1,0 +1,35 @@
+{
+  "rail": {
+    "equal_cache": true,
+    "max_bin_difference": 0,
+    "baseline": 0.0744919404387474,
+    "dark_rebake": 0.054569728672504425,
+    "direct_occlusion_removed": 0.2854899764060974,
+    "mean_second": 0.00582490861415863,
+    "float_error": 1.1468033467298966e-10,
+    "texture_error": 0.00042399082820220317,
+    "p99_texture_error": 0.0014864207288503017
+  },
+  "fuel": {
+    "equal_cache": true,
+    "max_bin_difference": 0,
+    "baseline": 0.028167998418211937,
+    "dark_rebake": 0.016527028754353523,
+    "direct_occlusion_removed": 0.04477974399924278,
+    "mean_second": 0.0016375447157770395,
+    "float_error": 7.753891279049796e-11,
+    "texture_error": 0.00020574458077174862,
+    "p99_texture_error": 0.000980356862980652
+  },
+  "works": {
+    "equal_cache": true,
+    "max_bin_difference": 0,
+    "baseline": 0.014295742847025394,
+    "dark_rebake": 0.009651744738221169,
+    "direct_occlusion_removed": 0.06904686242341995,
+    "mean_second": 0.0017408215207979083,
+    "float_error": 2.8714581060129696e-11,
+    "texture_error": 0.00017759703332521004,
+    "p99_texture_error": 0.0005523142009685857
+  }
+}
