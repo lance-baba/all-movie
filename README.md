@@ -2,6 +2,12 @@
 
 共享电影制作库 · Studio 0.2.0
 
+## 新片默认流程 · 混合剪辑 1.0
+
+[制作技能](skills/hybrid-edit/SKILL.md) · [新片工作表](skills/hybrid-edit/WORKSHEET.md) · [《二十天后见》成片](https://lance-baba.github.io/all-movie/hybrid/)
+
+物件细节和情绪特写优先用静态画面，行动与空间变化优先用三维镜头，路线与时间差可用动态示意图。根据故事逐镜判断，保留纯静态和纯动态两种选择。流程版本与 Studio 渲染器版本分别管理。
+
 ## [《等一分钟》完整镜头工程](films/one-minute/README.md)
 
 [制作技能与验收标准](skills/one-minute/SKILL.md) · [角色和发型](films/one-minute/groom/README.md) · [素材来源](films/one-minute/NOTICE.md)
