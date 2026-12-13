@@ -10,7 +10,9 @@
 
 ## 纯代码动态三维
 
-[三处光景 · 新静帧审片](https://lance-baba.github.io/all-movie/three/) · [工程及技术对照](lab/three/)
+[三处光景 · 第二轮新旧对照与运镜截帧](https://lance-baba.github.io/all-movie/patina/) · [纯代码布景与复核](lab/patina/)
+
+[三处光景 · 第一轮静帧](https://lance-baba.github.io/all-movie/three/) · [工程及技术对照](lab/three/)
 
 新片的纯代码写实路线以 [V09](lib/v09/README.md) 为正式基线。开工前从仓库根目录运行 `python lib/v09/verify.py`，先审关键帧再渲染动态。新三维工程须核对 [V08 与 V09 核心](lib/cinema/) 并执行 [静帧写实审核](skills/cinematic/REALISM.md)。
 

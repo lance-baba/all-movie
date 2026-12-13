@@ -1,0 +1,136 @@
+{
+  "tracer_and_letters_match": true,
+  "sets": {
+    "pump": {
+      "frames": {
+        "hero": {
+          "different": 10,
+          "max": 1,
+          "rerun": "5fdcfd9532fac7cfbd3b93a56a3fd4a5bd66a5b4c6178014bc0b343b6d5bc6ee"
+        },
+        "side": {
+          "different": 1,
+          "max": 1,
+          "rerun": "d85db145b0bb52b5a3b1c266e92077c18ba8c7b21278473e2d970f495d9d5634"
+        },
+        "on": {
+          "different": 0,
+          "max": 0,
+          "rerun": "29d71b8660417f78230d998b691b30090586cb2968022505913db1cd0b56c23d"
+        },
+        "reflection": {
+          "different": 0,
+          "max": 0,
+          "rerun": "d54cd5841a68299ee70d359570a8a9473cc2313e0d22c0efe48bce7b558318e6"
+        },
+        "surface": {
+          "different": 0,
+          "max": 0,
+          "rerun": "d91fa5be5ebc3b5ba09cf6d132649af5bba578fc6b198013856379deb59711f8"
+        },
+        "occlusion": {
+          "different": 1,
+          "max": 1,
+          "rerun": "825c979cf3f3fb4d5f64b184c901da127d763733126cc6ce5dfcfdf9a76ab0d0"
+        },
+        "bounce": {
+          "different": 0,
+          "max": 0,
+          "rerun": "74e0980075e9542b7540fd88c6ac64355dd26ef0988603577937f07e0bc62bc2"
+        },
+        "mist": {
+          "different": 2,
+          "max": 1,
+          "rerun": "cfd1ff42594cfa52857c7a0efd5c1a0d6acaad0825dd3e58186d9d5a10c00104"
+        }
+      },
+      "volume.bin": "exact",
+      "mesh.bin": "exact",
+      "volume.cfg": "exact"
+    },
+    "street": {
+      "frames": {
+        "hero": {
+          "different": 0,
+          "max": 0,
+          "rerun": "602e80b460281fbccfff60ee82a10e079df80c9d494381d92ce8eb91a7fb19b5"
+        },
+        "side": {
+          "different": 0,
+          "max": 0,
+          "rerun": "8cd414c2e1f8cbbb3eb92ad07c55aecac0a62a4df83de59ada75e4ca767bc448"
+        },
+        "on": {
+          "different": 0,
+          "max": 0,
+          "rerun": "5d24103e76cade6113003a870ced293349a0162201fbbd5d9bdf31a5b972ecfe"
+        },
+        "reflection": {
+          "different": 0,
+          "max": 0,
+          "rerun": "81ce63cd5422aec6744237756302ffe3530c91e0fc091019eccd6877a1a3ed31"
+        },
+        "surface": {
+          "different": 0,
+          "max": 0,
+          "rerun": "5d0e43f75d90832aa94a09de92769ce90f577ee5d72cfb7e47e25cc00c27636d"
+        },
+        "occlusion": {
+          "different": 0,
+          "max": 0,
+          "rerun": "5b608d559da6a4beb3ecb8883c9f0218ef4aebc907f030b841725e6917c8eea9"
+        },
+        "bounce": {
+          "different": 0,
+          "max": 0,
+          "rerun": "2d5bd9d660cb21dc9a568f3c21fc254c1fbbba91a7dd2d5d0e0d9ce03be9b6ca"
+        }
+      },
+      "volume.bin": "exact",
+      "mesh.bin": "exact",
+      "volume.cfg": "exact"
+    },
+    "orbit": {
+      "frames": {
+        "hero": {
+          "different": 0,
+          "max": 0,
+          "rerun": "27dc146d459affbc012693f4c50f84049db241b70d34ba0b4573d7f4eef858b6"
+        },
+        "side": {
+          "different": 0,
+          "max": 0,
+          "rerun": "993ff1aa09ab89613b8ded630f9ee2cf042199ba5d12d4491531f041e3ecd549"
+        },
+        "on": {
+          "different": 0,
+          "max": 0,
+          "rerun": "f24439b93774acb5fbfd8b76f119ca7aa8ad4ba419c0d6ee4e8616e779789fa0"
+        },
+        "reflection": {
+          "different": 0,
+          "max": 0,
+          "rerun": "5d858a5c0f533959111a96a42eacc82304c768c639d2fb22b6ff847bcf4a7413"
+        },
+        "surface": {
+          "different": 0,
+          "max": 0,
+          "rerun": "abb91e41ab1626c3e11a016bac2fa0c7c98ac18610d2ca32126e43da23b92ff6"
+        },
+        "occlusion": {
+          "different": 0,
+          "max": 0,
+          "rerun": "286a1d6f06134fb54f5f944e59d87296e6e7cdb5a0e12f9e646baa3925c2778c"
+        },
+        "bounce": {
+          "different": 0,
+          "max": 0,
+          "rerun": "16e758b963578e910f45affa2a95c87a973e9c4375f070657eb4cacf3619a6c0"
+        }
+      },
+      "volume.bin": "exact",
+      "mesh.bin": "exact",
+      "volume.cfg": "exact"
+    }
+  }
+}

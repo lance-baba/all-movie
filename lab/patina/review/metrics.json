@@ -1,0 +1,88 @@
+{
+  "pump": {
+    "frames": {
+      "hero": "de8443baf91ac4c76f7c5384531a7b43cfff607a545473ec91e16f6b381b008c",
+      "side": "5b4acd1aa89c80bfeae5468ea9961bc58fee515c80471f2d8f9bd0a4f66c890a",
+      "on": "6e9be265151e746409e50f7114bad38039ccc1b18367a4b63f524e3c49ebdb56",
+      "reflection": "8918351af0428501ad92e7738f0ebcf1b475853b8fd72e5cba8ac419e1f91ea6",
+      "surface": "083a0ca7939392232ff0ffe496b7ad176f5cd28cd7c05dcd5f0832bb5aaa9099",
+      "occlusion": "a92aeb7618d9174051d321b27088e3ede21fb351d32a5c4ca5334f4246a1c845",
+      "bounce": "6a24ede78f89b46c8169e2ae6e15b12648d3fe1fbccb5e928e7440dcb99d8d93",
+      "mist": "be3def58493dfcfb35bee1702d8ae56d4cd2036053e24e241856170e49c36a85"
+    },
+    "reflection": [
+      7.765544891357422,
+      0.18503689236111112
+    ],
+    "surface": [
+      15.103593826293945,
+      0.7679622395833333
+    ],
+    "occlusion": [
+      3.0065464973449707,
+      0.48133463541666666
+    ],
+    "bounce": [
+      5.022033214569092,
+      0.5815494791666667
+    ],
+    "mist": [
+      27.498628616333008,
+      0.9861480034722222
+    ]
+  },
+  "street": {
+    "frames": {
+      "hero": "cef9934e66bc66a4fa6f68e869cd006bf9be080c1d0df104582be4b3e195fd2a",
+      "side": "0e2ed0cfccb8051c8738e13ff0c6b8a891df7fc56cdefbebe9ff3f354e43075f",
+      "on": "6867083770654065d40f8a417fed01b643f36d231182cb92e91adeef9716be67",
+      "reflection": "dc3d7a3f52529029fc7402ca55ba38e6ff7574759467ea089131fbbc80c3eec0",
+      "surface": "51a2ff74eeab5971294fb20a7b177070d645f9589a19fdb02216dee6097fbe76",
+      "occlusion": "434e94d9a3f4979b6434dc3ebfddbf197ff008df294dc2315ea816ddfa9b66b6",
+      "bounce": "25618549b0a62a74df20354e249d7009996a4737b2c5840a0fd0bfd7a145d6cc"
+    },
+    "reflection": [
+      4.895660400390625,
+      0.24323133680555556
+    ],
+    "surface": [
+      3.454019069671631,
+      0.31417534722222223
+    ],
+    "occlusion": [
+      9.140510559082031,
+      0.7774522569444444
+    ],
+    "bounce": [
+      8.257586479187012,
+      0.7277669270833333
+    ]
+  },
+  "orbit": {
+    "frames": {
+      "hero": "86e02b7f3ee910b8d0b7087aa76750b14518db001340e3ec81214fec958c8a75",
+      "side": "ce8544ccea97dfd7bb431b07d1a2728e5a0310055e2cd1f32de5546f690f1380",
+      "on": "c4cede7966cb2861462f5b62f06c4a7694b33071575f5375d6a03a504e4f4768",
+      "reflection": "24154526b6a2ce372269a3136e9448b2ed6b8bfcf3df2ced75ea525049abe33a",
+      "surface": "352de2e4d7fe935dc7542157134aaa7ab77acfddbe0656e6c486e938a44aca0f",
+      "occlusion": "bd45b5e944161f30608598e36d8ea1aed84ed3aac3bda483bc8819b24f5132b2",
+      "bounce": "7611c968b798eb0ad4dc6bd2d701493df620eb06df7a46fc12af310d22ff590d"
+    },
+    "reflection": [
+      7.640318870544434,
+      0.35885850694444443
+    ],
+    "surface": [
+      4.407352924346924,
+      0.3356293402777778
+    ],
+    "occlusion": [
+      7.351620197296143,
+      0.6877907986111111
+    ],
+    "bounce": [
+      3.720633029937744,
+      0.4411501736111111
+    ]
+  }
+}

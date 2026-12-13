@@ -1,0 +1,20 @@
+{
+  "engine": "cinema-08-09",
+  "core": "126090caf69f94beccb07cadd84b497aac55ccaf123f5b102e32b21364cdb05e",
+  "files": {
+    "WORKSHEET.md": "b1ab9a13c36750a46e82860be56318cd2604b4db1965882b9eb10cf967d7bc14",
+    "profile.json": "ad462c5897bd3320b04ddc4ca2713ebce8fe08c3431db676381cbe8a9179867b",
+    "index.html": "e259b140f78b9037595a21ddd555bd9b38ecb14c2f04fbc15395cdb87135d0fe",
+    "go": "5df7edba115c97827b9dffdf0c763bf8823be76593da9d9a855fa09555496e39",
+    "factory.h": "e2c9e0a662e63e6d1864041a5cf1d21cfa83516ff37feef90b026d576f7f6922",
+    "finish.h": "5cfabc6daf1775222fdcf711ec2721088894d66b7be480ba8cd4839ba1c8f9d4",
+    "fittings.h": "7663fb620cf5920952f0b08718cd4e0050ce7dac155c0789b54e195ffcd84be4",
+    "letters.py": "ec407b580c18c1d50ef9ab251065a405777794be6186308781b073edba9c2427",
+    "main.cpp": "664bafcd34f5e8b9c6a8dc5e513105febe48a29a3f965e76321e8d7a15245d09",
+    "mobile.py": "1b31bf8097c9ae013ff4bc27985cddce96d9693d28a31221082f650aefcf6e37",
+    "pack.py": "ad84390d151cf31707d17d1924e607fccff53cca74a630a9d3344cff29435a7d",
+    "port.h": "5ac84d7dce296d9d47fa9910887d505a295d47d13221c65f17a891608ecdf289",
+    "shoot.py": "385484816cf94d254ac67af25805281a100e4e81cbe04d359e1d649d7568d3b1",
+    "street.h": "5b2edc685a9c148d29b7c3e3b0bbee0c98802e5e8d827ad95eca50fbfd89f3e4"
+  }
+}

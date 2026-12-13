@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101315">
+<title>三处光景 · 第二轮对照 | All Movie</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f1eee8;background:#101315;font:16px/1.7 system-ui,-apple-system,sans-serif}
+main{max-width:1400px;margin:auto;padding:26px 5% 44px}
+header,.bar,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{color:#b9c0c4;font-size:13px}
+header{border-bottom:1px solid #343739;padding-bottom:17px;letter-spacing:.1em}
+strong{font:600 13px monospace;letter-spacing:.2em;color:#e6c88d}
+a{color:#d9e1e5;text-decoration:none}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:500}
+h1{font-size:clamp(38px,5.5vw,72px);margin:26px 0 0;letter-spacing:.13em;line-height:1.4}
+p{color:#b7c0c5;margin:6px 0 22px;font-size:15px}
+nav{justify-content:flex-start;gap:24px;font-size:14px}
+nav a:hover,footer a:hover{color:#e6c88d}
+article{padding-top:32px;margin-bottom:19px}
+h2{font-size:clamp(23px,3vw,34px);margin:0}
+small{font:13px monospace;color:#e6c88d;letter-spacing:.09em;margin-right:14px}
+.bar a{font-size:14px;color:#edcf98}
+.image{display:block;position:relative;width:100%;aspect-ratio:2;margin:12px 0 16px;background:#1b2024}
+img{display:block;width:100%;height:100%}
+.buttons{display:flex;gap:7px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;min-height:40px;cursor:pointer;border:1px solid #404448;padding:7px 14px;color:#d9e1e5;background:#191d21;border-radius:4px}
+button[aria-pressed=true]{background:#efd094;color:#131619;border-color:#efd094}
+output{font-size:14px;color:#c2cbd0;display:block;margin-top:12px;min-height:26px}
+footer{margin-top:38px;border-top:1px solid #343739;padding-top:20px}
+@media(max-width:620px){main{padding:18px 4% 30px}.image{margin:9px -4.35% 15px;width:108.7%}p,nav{font-size:14px}article{margin:0;padding-top:24px}button{font-size:13px;padding:7px 9px}.buttons{gap:6px}nav{gap:19px}header{font-size:11px}small{margin-right:8px}}
+details{margin-top:14px;border-top:1px solid #30363b;padding-top:13px}
+summary{cursor:pointer;color:#bfc7ca;font-size:14px}
+details .buttons{margin-top:12px}
+h1{font-size:clamp(34px,5.2vw,64px)}
+nav{gap:16px;flex-wrap:wrap}
+nav a{color:#efcf92}
+footer{flex-wrap:wrap}
+a:focus-visible,button:focus-visible{outline:2px solid white}
+.image{overflow:hidden}
+#pump img{transform-origin:91% 81%}
+#street img{transform-origin:86% 53%}
+#orbit img{transform-origin:90% 70%}
+.zoom img{transform:scale(2.7)}
+.zoomControl{cursor:pointer;color:#f0cb8a;white-space:nowrap;font-size:14px}
+.zoomControl input{accent-color:#edcf98;margin-right:5px}
+</style>
+<main>
+<header><strong>ALL MOVIE</strong><span>V08 × V09　/　对照 02</span></header>
+<h1>三处光景</h1>
+<p>同机位，换细节。切换新旧两版看变化，点图放大。运镜截帧取自相机经过主图位置的那一帧。</p>
+<nav><a href="#pump">01　旧泵房</a><a href="#street">02　街角</a><a href="#orbit">03　观测舱</a></nav>
+<section></section>
+<noscript><a href="pump.jpg">旧泵房</a>　<a href="street.jpg">街角</a>　<a href="orbit.jpg">观测舱</a></noscript>
+<footer><span>纯代码三维 · 静帧审片</span><a href="../three/">上一轮原页 ↗</a><a href="https://github.com/lance-baba/all-movie/tree/main/lab/patina">源码与复查记录 ↗</a></footer>
+</main>
+<script>
+const rows=[
+ ['pump','旧泵房','看右侧阀轮的磨损和检修牌，再看配电柜与地面湿痕。'],
+ ['street','澜川街角','对比橱窗的木百叶和柜台，以及左侧树后的低层门面。'],
+ ['orbit','轨道观测舱','右侧机架换成滤风面板、束带与软包。注意布面折痕和边缘。']
+]
+const labels={hero:'本轮',old:'上一轮',motion:'运镜截帧',side:'侧机位',raw:'单帧未合成',fusion:'合成未编码',first:'起幅',last:'落幅',on:'对照全开',bounce:'关反弹光',reflection:'关反射',occlusion:'关遮挡',surface:'关材质细节',mist:'关光束'}
+for(const [i,[id,title,desc]] of rows.entries()){
+ const box=document.createElement('article')
+ box.id=id
+ box.innerHTML='<div class="bar"><h2><small>0'+(i+1)+'</small>'+title+'</h2><label class="zoomControl"><input type="checkbox">局部放大</label><a href="'+id+'.jpg">原图 ↗</a></div><a class="image" href="'+id+'.jpg"><img alt="'+title+'" src="'+id+'.webp"></a><div class="buttons"></div><output aria-live="polite">'+desc+'</output><details><summary>展开采样、运镜和光照测试</summary><div class="buttons"></div></details>'
+ const photo=box.querySelector('img'),link=box.querySelector('.image'),out=box.querySelector('output')
+ box.querySelector('input').onchange=e=>link.classList.toggle('zoom',e.target.checked)
+ const notes={hero:desc,old:'上一轮同机位。点图可查看原版高清图。',side:'同一布景改变视角，检查遮挡和接触。',motion:'第 31 帧 · 1280 × 640，H.264 解码后截取。与本轮静帧比较细节。',raw:'第 31 帧 · 每像素 2 次采样，未叠加邻帧。',fusion:'第 31 帧 · 前后各 6 帧参与合成，尚未压缩。',first:'相机起点 · 第 1 帧',last:'相机终点 · 第 60 帧'}
+ for(const [key,label] of Object.entries(labels)){
+  if(key==='mist'&&id!=='pump')continue
+  const btn=document.createElement('button')
+  btn.textContent=label
+  btn.setAttribute('aria-pressed',String(key==='hero'))
+  btn.onclick=()=>{
+   for(const b of box.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===btn))
+   const src=id+(key==='hero'?'':'-'+key)+'.webp'
+   photo.src=src
+   photo.alt=title+' · '+label
+   link.href=key==='hero'?id+'.jpg':key==='old'?'../three/'+id+'.jpg':src
+   out.textContent=notes[key]||label+' · 960 × 480 同机位测试。请与“对照全开”切换比较。'
+  }
+  box.querySelector(['hero','old','motion','side'].includes(key)?'.buttons':'details .buttons').appendChild(btn)
+ }
+ photo.onerror=()=>{out.textContent='图片加载失败，可点右上方本轮原图。'}
+ document.querySelector('section').appendChild(box)
+}
+</script>
+</html>

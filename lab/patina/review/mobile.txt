@@ -1,0 +1,1 @@
+Chromium localhost 390x844 simulated touch. Width 390, 3 zoom toggles, 40 views decoded. No iOS hardware test.
