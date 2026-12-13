@@ -1,0 +1,7 @@
+{
+ "engine":"cinema-08-09","media":"stills","width":2560,"strata":5,
+ "controlWidth":960,"controlStrata":3,"directions":144,
+ "switches":{"reflection":1,"surface":2,"occlusion":4,"bounce":8},
+ "extra":{"mist":16,"direction":32},"lamp":512,"overcast":128,"aperture":256,
+ "views":["platform","house","window","track","bench"],"sets":{"summit":6}
+}

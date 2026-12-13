@@ -10,6 +10,8 @@
 
 ## 纯代码动态三维
 
+[雨后的山间旧车站 · 五个机位与双天气对照](https://lance-baba.github.io/all-movie/summit/) · [北廊跨场景复用与自审](lab/summit/)（V10 候选静帧，待审）
+
 [北廊 · 雨后近看 · 六机位与日光、阴天对照](https://lance-baba.github.io/all-movie/understory/) · [近景实验与自审](lab/understory/)（独立研究，待审）
 
 [雨停以后 · 北廊 · 三机位静帧与对照](https://lance-baba.github.io/all-movie/basalt/) · [渲染实验与原作研究](lab/basalt/)（独立研究，待审）

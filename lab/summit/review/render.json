@@ -1,0 +1,213 @@
+{
+  "tracer": "3aeb3abab0bd1fb19ec32e6b31e5672414dd35d6216a4297ef069e0eba8b262b",
+  "letters": "b215f3f518871bd163fe1b9e777e35638085d6fb93296a1dea380e0ea407d6c5",
+  "grid": "28e1d732bf681a20959876d04e0f028c0dae28d73e3a4b699168641842f2fbd4",
+  "mountain": "3ae369b351f7ecd736deb6146954e9041ac570909bb15d378a38fd190173efc2",
+  "comparisons": {
+    "lamp": "view2",
+    "flat0": "on",
+    "flat1": "side",
+    "flat2": "view2",
+    "flat3": "view3",
+    "flat4": "view4"
+  },
+  "sets": {
+    "summit": {
+      "mesh.bin": "49d15fc7b1744890c5ed0247b1b01d5121a8f7647b7f3ab3493297b76d9d0970",
+      "volume.bin": "dc0f304f005bbcbc2c4b3fa20625dcaffa396f5062ef3f344cba41f0d7f938e7",
+      "volume.cfg": "c5d596350bbf34369dc3f6bc6898bc0230a78a3e4f2fbccb9e1c3078df01c54c",
+      "direction.bin": "3562ebd76f09cb96b7be9ff9101312e6b35b8ac7ca4ef22df2a5775892ff9b98",
+      "view3": "2cfbcf0ba44a57c9feab54bf4218849c96caa93fb4826ba8fae88bd5a35405dd",
+      "flat3": "515921a69773a3cf22b699832581783e75f4dbcec1b55c11bd3d9a7e1cc050eb",
+      "on": "28539b070a05f990dd101777bc5829b326ae0f8bb3b5ff91e2d44dc6134c6942",
+      "flat0": "1b27f95d20fbdc4b5988829ec3a7443f1dd0fa8187703d428388251c6beca05f",
+      "side": "f9e95b27cf084325e123e0b71ce3665ea94d1c31214feeec42db33eab5be88c8",
+      "flat1": "bf89c0cfcd54e011edd661fc68179a286f29bf707eef893a4c95b7825c3d256d",
+      "view2": "ebd026bcf6380d092205454856b0b78565d1a215796c43ab19ad25ddab1d0032",
+      "flat2": "58fab5b803353dffbb593b32d36beb506a321f4e86787790e60d4a4373c6610b",
+      "view4": "e2ed985f23d759f2d8441afc8d1cfae8aa76f58d35125e745f75c142f91e0a24",
+      "flat4": "f6915a4d4667e4cbd88ed0fecdf40d8613890d7a250a74dd69d2adde7412952c",
+      "lamp": "ca9de4b529c6a207620df78f4a38423232c6d02ed318d599b132bc88ed5f1195",
+      "reflection": "f046cbf406ae3bce7deb356e89e87bf79e8741e63241ce54e26dc276eeba8416",
+      "surface": "c09ff126440f237ef8180b18bff2d0d400251f0ed03da09e2b8133910ec2cb54",
+      "occlusion": "191a96fea6026462025010b469a24098e6c9c89ef45a391358114317ef1c4d3c",
+      "bounce": "0b2fe53f25c656d466877fa3f44fcaaa62fd8dc0ef478ad52d04747c1b14f5ce",
+      "mist": "433a253d8fdf8fac3253b49e0da606c073fddbc8b476e5cf55bf6551ffebaf7e",
+      "direction": "bfcc64065a6c07032b670bdbdd28f997d0f108bf8399e872ec612e0f093e3aff",
+      "hero": "20f9703d18c400bb1170245395766902669ee21f66c1b2f028d87820cbebf8ad",
+      "sky0": "2d980db6467cb19230e47e221cfe1cafa0c7b839f162a67694a15ddfac0a012c",
+      "hd3": "ef6fe379abf6ad042eade261c1587c95185d30c602f1ebd1fb3998899ce5765b",
+      "sky3": "cd8dc5c2329df8c665089e3dba9591b2e460661ea849d2f01eb6fb263d534ece",
+      "hd4": "f82fd5cec71e9e58524e1222236e4ff5fcfe9440be618144ef57ec54f5a40d3b",
+      "sky4": "43b6d7595327665703d634a195956e02776967ed632525f0db6e73215adf66ef",
+      "hd1": "945f9a6dc7fb68eb495fd1b094ce3f9e1964300a8b4010f61722e33afbea161b",
+      "sky1": "ace1102fefaf152093b6041dc2d958b7f6caf4bd5bb28000fedeacbf6f4ae696",
+      "hd2": "e976dd1b21fdbe84f7e7b3f5ba9dbfae239bad223c10170a380c7205e3f92cb1",
+      "sky2": "ae9e38ae2a452a6e48cf81f09f1a33cc9bdc080b48e59505519cd0333b38016f"
+    }
+  },
+  "queue": {
+    "view3": [
+      960,
+      3,
+      3,
+      0
+    ],
+    "flat3": [
+      960,
+      3,
+      3,
+      128
+    ],
+    "on": [
+      960,
+      3,
+      0,
+      0
+    ],
+    "flat0": [
+      960,
+      3,
+      0,
+      128
+    ],
+    "side": [
+      960,
+      3,
+      1,
+      0
+    ],
+    "flat1": [
+      960,
+      3,
+      1,
+      128
+    ],
+    "view2": [
+      960,
+      3,
+      2,
+      0
+    ],
+    "flat2": [
+      960,
+      3,
+      2,
+      128
+    ],
+    "view4": [
+      960,
+      3,
+      4,
+      0
+    ],
+    "flat4": [
+      960,
+      3,
+      4,
+      128
+    ],
+    "lamp": [
+      960,
+      3,
+      2,
+      512
+    ],
+    "reflection": [
+      960,
+      3,
+      0,
+      1
+    ],
+    "surface": [
+      960,
+      3,
+      0,
+      2
+    ],
+    "occlusion": [
+      960,
+      3,
+      0,
+      4
+    ],
+    "bounce": [
+      960,
+      3,
+      0,
+      8
+    ],
+    "mist": [
+      960,
+      3,
+      0,
+      16
+    ],
+    "direction": [
+      960,
+      3,
+      0,
+      32
+    ],
+    "hero": [
+      2560,
+      5,
+      0,
+      0
+    ],
+    "sky0": [
+      2560,
+      5,
+      0,
+      128
+    ],
+    "hd3": [
+      1920,
+      4,
+      3,
+      256
+    ],
+    "sky3": [
+      1920,
+      4,
+      3,
+      384
+    ],
+    "hd4": [
+      1920,
+      4,
+      4,
+      256
+    ],
+    "sky4": [
+      1920,
+      4,
+      4,
+      384
+    ],
+    "hd1": [
+      1920,
+      4,
+      1,
+      0
+    ],
+    "sky1": [
+      1920,
+      4,
+      1,
+      128
+    ],
+    "hd2": [
+      1920,
+      4,
+      2,
+      256
+    ],
+    "sky2": [
+      1920,
+      4,
+      2,
+      384
+    ]
+  }
+}

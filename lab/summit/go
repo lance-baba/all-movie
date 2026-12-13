@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eu
+: "${D:?use a new absolute path outside the repository}"
+mkdir -p "$D"
+test "$D" = "$(realpath "$D")" && test -z "$(ls -A "$D")" || exit 2
+export OMP_NUM_THREADS=${OMP_NUM_THREADS:-4}
+unset CONTACT
+python ../../skills/cinematic/gate.py . setup
+python shoot.py
+python pack.py
+python review/check.py --site "$D/site"
+python ../../skills/cinematic/gate.py . stills
