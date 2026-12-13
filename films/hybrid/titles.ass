@@ -1,0 +1,198 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 960
+PlayResY: 480
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: CN,Noto Sans CJK SC,36,&H00F4F6F8,&H00FFFFFF,&H8A100B08,&H750D0904,0,0,0,0,100,100,0,0,1,1.5,1.5,5,0,0,0,1
+Style: Serif,Noto Serif CJK SC,60,&H00F4F6F8,&H00FFFFFF,&HBF0E0B06,&H8A0D0904,-1,0,0,0,100,100,2,0,1,1,2,5,0,0,0,1
+Style: Num,Liberation Sans,58,&H00F6F8FB,&H00FFFFFF,&H920E0B06,&H770D0904,0,0,0,0,100,100,1,0,1,1,1.5,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.12,0:00:01.58,CN,,0,0,0,,{\an5\pos(480,420)\fs38\blur1.4\fad(75,70)}背包找到了。
+Dialogue: 0,0:00:01.62,0:00:02.96,CN,,0,0,0,,{\an5\pos(480,420)\fs39\blur1.4\fad(40,100)}人呢？
+Dialogue: 0,0:00:03.56,0:00:07.06,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}小贡嘎山脚下，人们又找了一遍。
+Dialogue: 0,0:00:08.56,0:00:12.78,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}这个年轻人，原本只打算离开二十天。
+Dialogue: 0,0:00:15.06,0:00:19.24,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}二零二四年，七月十号，四川，野人沟。
+Dialogue: 0,0:00:20.06,0:00:24.49,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}中午，二十四岁的松客，对着镜头挥了挥手。
+Dialogue: 0,0:00:25.06,0:00:29.46,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}他留下了一句话。  “大家二十天后再见。”
+Dialogue: 0,0:00:30.06,0:00:32.74,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}从野人沟，到两岔河营地。
+Dialogue: 0,0:00:34.16,0:00:37.79,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}按他的估算，全程四百多公里。
+Dialogue: 0,0:00:38.56,0:00:41.62,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}沿途，他还打算登上五座雪山。
+Dialogue: 0,0:00:43.26,0:00:46.75,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}光是他背的行李，就有七十斤。
+Dialogue: 0,0:00:48.36,0:00:51.44,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}当天傍晚，他到了两岔河营地。
+Dialogue: 0,0:00:53.16,0:00:57.57,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}第二天，早上八点左右，松客独自出发了。
+Dialogue: 0,0:00:58.36,0:01:01.64,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}小贡嘎，是他计划里的第一座山。
+Dialogue: 0,0:01:03.96,0:01:07.60,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}从这儿往后，再也没有他的消息。
+Dialogue: 0,0:01:10.16,0:01:14.10,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}他离开营地的第二天，山里下起了雨。
+Dialogue: 0,0:01:15.06,0:01:18.94,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}雨水顺着山谷往下走，汇进了河里。
+Dialogue: 0,0:01:20.51,0:01:24.23,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}河道里的水位，迅速上升。
+Dialogue: 0,0:01:25.16,0:01:28.43,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}七月二十四号，家人报了警。
+Dialogue: 0,0:01:29.71,0:01:33.41,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}离他说好的二十天，还有六天。
+Dialogue: 0,0:01:34.96,0:01:38.23,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}搜寻的人，面对的是一场接一场的雨。
+Dialogue: 0,0:01:40.56,0:01:43.78,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}水位猛涨，搜寻变得异常艰难。
+Dialogue: 0,0:01:45.26,0:01:48.91,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}一天，两天。一个星期过去了。
+Dialogue: 0,0:01:50.36,0:01:53.85,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}二十天的约定，已经过了。
+Dialogue: 0,0:01:54.66,0:01:57.41,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}谁也没能把他带回来。
+Dialogue: 0,0:01:59.96,0:02:03.77,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}直到九月十三号，事情有了转机。
+Dialogue: 0,0:02:04.96,0:02:08.77,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}一位驴友，在山脚下发现了那个红色的包。
+Dialogue: 0,0:02:10.26,0:02:14.10,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}帐篷，睡袋，相机，还有吃的，都在里面。
+Dialogue: 0,0:02:15.96,0:02:18.39,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}搜救队，再次进山。
+Dialogue: 0,0:02:20.86,0:02:24.55,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}这一次，他们从发现背包的地方找起。
+Dialogue: 0,0:02:26.16,0:02:30.27,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}可搜寻结束，依然没有找到松客。
+Dialogue: 0,0:02:31.76,0:02:34.79,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}他为什么会和背包分开？
+Dialogue: 0,0:02:35.81,0:02:38.34,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}那天山里发生了什么？
+Dialogue: 0,0:02:40.41,0:02:43.46,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}再看出发时的那段视频。
+Dialogue: 0,0:02:44.66,0:02:47.70,CN,,0,0,0,,{\an5\pos(480,422)\fs36\blur1.4\fad(100,135)\bord2.3\blur2.2}他挥了挥手，说的是……
+Dialogue: 0,0:02:49.33,0:02:53.65,Serif,,0,0,0,,{\an5\pos(480,381)\fs43\blur1.4\fad(510,770)\fsp3}“大家，二十天后再见。”
+Dialogue: 0,0:00:00.05,0:00:03.56,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}小贡嘎山脚    /    情景重构
+Dialogue: 0,0:00:00.05,0:00:03.56,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:00:14.82,0:00:19.78,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}2024.07.10    四川 · 野人沟
+Dialogue: 0,0:00:14.82,0:00:19.78,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:00:38.72,0:00:42.81,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}计划连攀    /    五座雪山
+Dialogue: 0,0:00:38.72,0:00:42.81,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:00:43.65,0:00:47.89,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}负重    约 35 kg
+Dialogue: 0,0:00:43.65,0:00:47.89,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:00:48.16,0:00:50.92,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}07.10    傍晚 · 两岔河营地
+Dialogue: 0,0:00:48.16,0:00:50.92,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:00:51.28,0:00:53.95,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}07.11    清晨
+Dialogue: 0,0:00:51.28,0:00:53.95,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:00:58.20,0:01:03.80,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}首个目标    /    小贡嘎方向
+Dialogue: 0,0:00:58.20,0:01:03.80,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:01:08.12,0:01:12.86,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}07.12    雨起
+Dialogue: 0,0:01:08.12,0:01:12.86,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:01:35.10,0:01:37.90,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}第一次搜寻
+Dialogue: 0,0:01:35.10,0:01:37.90,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:01:45.20,0:01:47.96,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}搜寻持续一周
+Dialogue: 0,0:01:45.20,0:01:47.96,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:02:00.20,0:02:04.88,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}09.13    小贡嘎山脚
+Dialogue: 0,0:02:00.20,0:02:04.88,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:02:09.90,0:02:15.36,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}背包内物品    /    示意
+Dialogue: 0,0:02:09.90,0:02:15.36,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:02:15.60,0:02:18.70,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}第二次搜寻
+Dialogue: 0,0:02:15.60,0:02:18.70,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:02:40.44,0:02:45.93,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}回到出发那天    /    情景重构
+Dialogue: 0,0:02:40.44,0:02:45.93,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:00:08.93,0:00:14.04,CN,,0,0,0,,{\an5\pos(480,128)\fs23\blur1.4\fad(580,440)\1c&H9BCCF2&\fsp1}小 贡 嘎    /    2 0 2 4
+Dialogue: 0,0:00:09.10,0:00:14.14,Serif,,0,0,0,,{\an5\pos(480,203)\fs79\blur1.4\fad(750,480)\fsp8\t(0,5010,\fsp12)}二十天后见
+Dialogue: 0,0:00:09.51,0:00:13.94,Num,,0,0,0,,{\an5\pos(480,270)\fs15\blur1.4\fad(850,560)\fsp4}SEE YOU IN TWENTY DAYS
+Dialogue: 0,0:00:09.10,0:00:14.10,CN,,0,0,0,,{\an6\pos(911,364)\fs20\blur1.4\fad(205,205)}情景重构  ·  非现场影像
+Dialogue: 0,0:00:30.00,0:00:38.49,CN,,0,0,0,,{\an6\pos(913,56)\fs23\blur1.4\fad(205,205)}位置示意  ·  非实际轨迹
+Dialogue: 0,0:00:54.00,0:00:57.99,CN,,0,0,0,,{\an6\pos(913,56)\fs23\blur1.4\fad(205,205)}位置示意  ·  非实际轨迹
+Dialogue: 0,0:02:18.75,0:02:21.74,CN,,0,0,0,,{\an6\pos(913,56)\fs23\blur1.4\fad(205,205)}位置示意  ·  非实际轨迹
+Dialogue: 0,0:00:30.00,0:00:34.40,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}07.10    首日行程
+Dialogue: 0,0:00:30.00,0:00:34.40,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:00:34.52,0:00:38.42,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}计划全程    400 多公里
+Dialogue: 0,0:00:34.52,0:00:38.42,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:00:54.06,0:00:57.87,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}07.11    约 08:00
+Dialogue: 0,0:00:54.06,0:00:57.87,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:02:18.80,0:02:21.70,CN,,0,0,0,,{\an4\pos(45,54)\fs26\blur1.4\fad(205,205)\fsp1.25}搜索范围示意
+Dialogue: 0,0:02:18.80,0:02:21.70,CN,,0,0,0,,{\an7\pos(46,77)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 38 0 38 2 0 2
+Dialogue: 0,0:00:30.00,0:00:38.46,Serif,,0,0,0,,{\an5\pos(139,259)\fs35\blur1.4\fad(310,140)}野人沟
+Dialogue: 0,0:00:30.00,0:00:38.46,CN,,0,0,0,,{\an5\pos(139,344)\fs23\blur1.4\fad(205,205)\1c&H9BCCF2&\fsp1}出发
+Dialogue: 0,0:00:31.88,0:00:38.46,Serif,,0,0,0,,{\an5\pos(459,188)\fs35\blur1.4\fad(310,140)}两岔河
+Dialogue: 0,0:00:31.88,0:00:38.46,CN,,0,0,0,,{\an5\pos(459,273)\fs23\blur1.4\fad(205,205)\1c&H9BCCF2&\fsp1}当晚扎营
+Dialogue: 0,0:00:36.17,0:00:38.46,Serif,,0,0,0,,{\an5\pos(789,111)\fs35\blur1.4\fad(310,140)}小贡嘎
+Dialogue: 0,0:00:36.17,0:00:38.46,CN,,0,0,0,,{\an5\pos(789,196)\fs23\blur1.4\fad(205,205)\1c&H9BCCF2&\fsp1}计划目标
+Dialogue: 0,0:00:54.00,0:00:57.94,Serif,,0,0,0,,{\an5\pos(227,246)\fs35\blur1.4\fad(310,140)}两岔河
+Dialogue: 0,0:00:54.00,0:00:57.94,CN,,0,0,0,,{\an5\pos(227,331)\fs23\blur1.4\fad(205,205)\1c&H9BCCF2&\fsp1}离开营地
+Dialogue: 0,0:00:55.97,0:00:57.94,Serif,,0,0,0,,{\an5\pos(733,120)\fs35\blur1.4\fad(310,140)}小贡嘎
+Dialogue: 0,0:00:55.97,0:00:57.94,CN,,0,0,0,,{\an5\pos(733,205)\fs23\blur1.4\fad(205,205)\1c&H9BCCF2&\fsp1}计划方向
+Dialogue: 0,0:02:19.00,0:02:21.60,Serif,,0,0,0,,{\an5\pos(458,196)\fs30\blur1.4\fad(205,205)}背包发现处
+Dialogue: 0,0:01:25.68,0:01:28.96,CN,,0,0,0,,{\an4\pos(75,143)\fs29\blur1.4\fad(205,205)\1c&H9BCCF2&\fsp2}家人报警
+Dialogue: 0,0:01:25.68,0:01:28.96,CN,,0,0,0,,{\an7\pos(76,172)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 171 0 171 1 0 1
+Dialogue: 0,0:01:25.68,0:01:28.96,CN,,0,0,0,,{\an4\pos(76,302)\fs23\blur1.4\fad(205,205)}二〇二四年
+Dialogue: 0,0:01:25.68,0:01:28.96,Num,,0,0,0,,{\an4\pos(72,235)\fs83\blur1.4\fad(205,205)}07 / 24
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an4\pos(75,143)\fs29\blur1.4\fad(205,205)\1c&H9BCCF2&\fsp2}距离约定还有
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(76,172)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 171 0 171 1 0 1
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an4\pos(76,302)\fs23\blur1.4\fad(205,205)}天
+Dialogue: 0,0:01:29.36,0:01:32.48,Num,,0,0,0,,{\an4\pos(72,235)\fs83\blur1.4\fad(205,205)}06
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(76,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(76,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(91,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.44,0:01:32.48,CN,,0,0,0,,{\an7\pos(91,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(106,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.53,0:01:32.48,CN,,0,0,0,,{\an7\pos(106,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(121,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.61,0:01:32.48,CN,,0,0,0,,{\an7\pos(121,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(136,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.70,0:01:32.48,CN,,0,0,0,,{\an7\pos(136,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(151,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.78,0:01:32.48,CN,,0,0,0,,{\an7\pos(151,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(166,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.86,0:01:32.48,CN,,0,0,0,,{\an7\pos(166,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(181,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.95,0:01:32.48,CN,,0,0,0,,{\an7\pos(181,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(196,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:30.03,0:01:32.48,CN,,0,0,0,,{\an7\pos(196,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(211,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:30.12,0:01:32.48,CN,,0,0,0,,{\an7\pos(211,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(226,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:30.20,0:01:32.48,CN,,0,0,0,,{\an7\pos(226,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(241,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:30.28,0:01:32.48,CN,,0,0,0,,{\an7\pos(241,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(256,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:30.37,0:01:32.48,CN,,0,0,0,,{\an7\pos(256,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(271,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:30.45,0:01:32.48,CN,,0,0,0,,{\an7\pos(271,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(286,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(301,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(316,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(331,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(346,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:29.36,0:01:32.48,CN,,0,0,0,,{\an7\pos(361,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an4\pos(75,143)\fs29\blur1.4\fad(205,205)\1c&H9BCCF2&\fsp2}约定的期限
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(76,172)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 171 0 171 1 0 1
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an4\pos(76,302)\fs23\blur1.4\fad(205,205)}天已过
+Dialogue: 0,0:01:50.34,0:01:54.72,Num,,0,0,0,,{\an4\pos(72,235)\fs83\blur1.4\fad(205,205)}20
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(76,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(76,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(91,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.42,0:01:54.72,CN,,0,0,0,,{\an7\pos(91,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(106,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.51,0:01:54.72,CN,,0,0,0,,{\an7\pos(106,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(121,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.59,0:01:54.72,CN,,0,0,0,,{\an7\pos(121,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(136,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.68,0:01:54.72,CN,,0,0,0,,{\an7\pos(136,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(151,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.76,0:01:54.72,CN,,0,0,0,,{\an7\pos(151,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(166,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.84,0:01:54.72,CN,,0,0,0,,{\an7\pos(166,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(181,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.93,0:01:54.72,CN,,0,0,0,,{\an7\pos(181,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(196,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:51.01,0:01:54.72,CN,,0,0,0,,{\an7\pos(196,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(211,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:51.10,0:01:54.72,CN,,0,0,0,,{\an7\pos(211,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(226,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:51.18,0:01:54.72,CN,,0,0,0,,{\an7\pos(226,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(241,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:51.26,0:01:54.72,CN,,0,0,0,,{\an7\pos(241,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(256,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:51.35,0:01:54.72,CN,,0,0,0,,{\an7\pos(256,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(271,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:51.43,0:01:54.72,CN,,0,0,0,,{\an7\pos(271,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(286,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:51.52,0:01:54.72,CN,,0,0,0,,{\an7\pos(286,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(301,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:51.60,0:01:54.72,CN,,0,0,0,,{\an7\pos(301,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(316,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:51.68,0:01:54.72,CN,,0,0,0,,{\an7\pos(316,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(331,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:51.77,0:01:54.72,CN,,0,0,0,,{\an7\pos(331,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(346,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:51.85,0:01:54.72,CN,,0,0,0,,{\an7\pos(346,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:50.34,0:01:54.72,CN,,0,0,0,,{\an7\pos(361,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H776D61&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:01:51.94,0:01:54.72,CN,,0,0,0,,{\an7\pos(361,348)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 8 0 8 4 0 4
+Dialogue: 0,0:02:54.57,0:02:59.96,Serif,,0,0,0,,{\an5\pos(480,117)\fs39\blur1.4\fad(205,205)}松客  ·  小贡嘎失踪事件
+Dialogue: 0,0:02:54.73,0:02:59.87,CN,,0,0,0,,{\an7\pos(453,163)\fs16\blur1.4\fad(250,220)\p1\bord0\shad0\blur0\1c&H9BCCF2&}m 0 0 l 54 0 54 1 0 1
+Dialogue: 0,0:02:54.65,0:02:59.96,CN,,0,0,0,,{\an5\pos(480,211)\fs28\blur1.4\fad(205,205)}原片所述的搜寻未能找到松客，失踪原因尚不明确。
+Dialogue: 0,0:02:54.77,0:02:59.92,CN,,0,0,0,,{\an5\pos(480,275)\fs23\blur1.4\fad(205,205)}取材于神秘园《松客小贡嘎失踪事件》
+Dialogue: 0,0:02:54.80,0:02:59.90,CN,,0,0,0,,{\an5\pos(480,314)\fs21\blur1.4\fad(205,205)}AI 情景图与三维重构   /   合成旁白   /   非现场影像
+Dialogue: 0,0:02:54.92,0:02:59.83,Num,,0,0,0,,{\an5\pos(480,394)\fs15\blur1.4\fad(205,205)\1c&H9BCCF2&\fsp3}ALL MOVIE    ·    GONGGA

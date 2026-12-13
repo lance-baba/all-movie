@@ -1,0 +1,2066 @@
+{
+ "plan": {
+  "title": "二十天后见 · 混合剪辑",
+  "profile": "AM-05.1-Gongga.Edit.1",
+  "kind": "short",
+  "hookFrame": 0,
+  "hook": "扣具还在，人呢？切向搜救人员",
+  "lock": "87b8df0ef6caac0700ff4ae9df7c0051d532ffafd35d9081b85235f53d37c5ce",
+  "shots": [
+   {
+    "id": "H01",
+    "scene": "P32",
+    "view": "main",
+    "frames": 39,
+    "beat": "湿泥嵌进红色织带，包还在",
+    "continuity": "扣具离开中心，雨向右",
+    "in": 0
+   },
+   {
+    "id": "H02",
+    "scene": "P82",
+    "view": "main",
+    "frames": 48,
+    "beat": "人呢？头灯下只有雨",
+    "continuity": "对讲机靠近嘴边，光朝右",
+    "in": 0
+   },
+   {
+    "id": "H03",
+    "scene": "W1",
+    "view": "main",
+    "frames": 63,
+    "beat": "人沿石坡向右搜寻",
+    "continuity": "承接灯光，远景跟拍",
+    "in": 0
+   },
+   {
+    "id": "H04",
+    "scene": "P12",
+    "view": "main",
+    "frames": 54,
+    "beat": "向下是看不到底的峡谷",
+    "continuity": "切到队员的视野，向下看",
+    "in": 0
+   },
+   {
+    "id": "H05",
+    "scene": "G03",
+    "view": "main",
+    "frames": 144,
+    "beat": "云开露出峰顶，二十天的约定",
+    "continuity": "向西穿云",
+    "in": 0
+   },
+   {
+    "id": "H06",
+    "scene": "G04",
+    "view": "main",
+    "frames": 72,
+    "beat": "回到出发的山谷",
+    "continuity": "从暗向亮越过前山",
+    "in": 0
+   },
+   {
+    "id": "H07",
+    "scene": "P21",
+    "view": "main",
+    "frames": 60,
+    "beat": "从山口看进谷地",
+    "continuity": "前景石路引向右上",
+    "in": 0
+   },
+   {
+    "id": "H08",
+    "scene": "P81",
+    "view": "main",
+    "frames": 84,
+    "beat": "出发那天，他朝镜头告别",
+    "continuity": "人物在右，侧逆光",
+    "in": 0
+   },
+   {
+    "id": "H09",
+    "scene": "P22",
+    "view": "main",
+    "frames": 60,
+    "beat": "盛夏的野花",
+    "continuity": "顺光切到同色高光",
+    "in": 0
+   },
+   {
+    "id": "H10",
+    "scene": "W2",
+    "view": "main",
+    "frames": 96,
+    "beat": "独行者走向山脊",
+    "continuity": "侧逆光，人向右，逐渐拉远",
+    "in": 0
+   },
+   {
+    "id": "H11",
+    "scene": "M1",
+    "view": "main",
+    "frames": 108,
+    "beat": "野人沟出发，当日到两岔河",
+    "continuity": "自左向右连到实心营地节点",
+    "in": 0
+   },
+   {
+    "id": "H12",
+    "scene": "M2",
+    "view": "main",
+    "frames": 96,
+    "beat": "四百多公里是全程估算，首峰只是计划",
+    "continuity": "虚线向右，首峰用空心节点",
+    "in": 0
+   },
+   {
+    "id": "H13",
+    "scene": "P52",
+    "view": "main",
+    "frames": 60,
+    "beat": "山峰沿地平线铺开",
+    "continuity": "左肩的晨光越过山顶",
+    "in": 0
+   },
+   {
+    "id": "H14",
+    "scene": "G09",
+    "view": "main",
+    "frames": 60,
+    "beat": "穿过前山看到更远的山壁",
+    "continuity": "向南绕行",
+    "in": 36
+   },
+   {
+    "id": "H15",
+    "scene": "P80",
+    "view": "main",
+    "frames": 42,
+    "beat": "负重落在湿透的靴子上",
+    "continuity": "近切，下一步踏向右",
+    "in": 0
+   },
+   {
+    "id": "H16",
+    "scene": "W3",
+    "view": "main",
+    "frames": 66,
+    "beat": "重装一人走在坡上",
+    "continuity": "从侧后上方看登山杖随步伐落下",
+    "in": 0
+   },
+   {
+    "id": "H17",
+    "scene": "P50",
+    "view": "main",
+    "frames": 72,
+    "beat": "天黑时两岔河边亮起一盏灯",
+    "continuity": "溪流在左，帐篷在右",
+    "in": 0
+   },
+   {
+    "id": "H18",
+    "scene": "P51",
+    "view": "main",
+    "frames": 72,
+    "beat": "第二天清早，从帐篷里看山",
+    "continuity": "反打至开口，日光变暖",
+    "in": 0
+   },
+   {
+    "id": "H19",
+    "scene": "M3",
+    "view": "main",
+    "frames": 96,
+    "beat": "离开营地，从此只有目标方向",
+    "continuity": "起点退去，营地到首峰保留虚线",
+    "in": 0
+   },
+   {
+    "id": "H20",
+    "scene": "G13",
+    "view": "main",
+    "frames": 78,
+    "beat": "从地形示意切到山脊的侧面",
+    "continuity": "向西北露出背坡",
+    "in": 0
+   },
+   {
+    "id": "H21",
+    "scene": "P10",
+    "view": "main",
+    "frames": 66,
+    "beat": "第一座计划攀登的雪山",
+    "continuity": "山顶露出最后一线光",
+    "in": 0
+   },
+   {
+    "id": "H22",
+    "scene": "G14",
+    "view": "main",
+    "frames": 96,
+    "beat": "云盖住山脊，消息断在这里",
+    "continuity": "继续向北，亮度逐渐降到黑",
+    "in": 24
+   },
+   {
+    "id": "H23",
+    "scene": "P40",
+    "view": "main",
+    "frames": 72,
+    "beat": "雨幕开始遮住森林",
+    "continuity": "降雨向右下，视线落入山谷",
+    "in": 0
+   },
+   {
+    "id": "H24",
+    "scene": "G15",
+    "view": "main",
+    "frames": 48,
+    "beat": "雨线穿过山口",
+    "continuity": "斜雨落向右",
+    "in": 48
+   },
+   {
+    "id": "H25",
+    "scene": "G16",
+    "view": "main",
+    "frames": 78,
+    "beat": "低空追随汇水的方向",
+    "continuity": "沿谷底向下",
+    "in": 0
+   },
+   {
+    "id": "H26",
+    "scene": "P41",
+    "view": "main",
+    "frames": 36,
+    "beat": "浑水撞上岸边的树枝",
+    "continuity": "树枝从左方探入",
+    "in": 0
+   },
+   {
+    "id": "H27",
+    "scene": "G17",
+    "view": "main",
+    "frames": 84,
+    "beat": "山洪冲向镜头",
+    "continuity": "沿水面下降",
+    "in": 12
+   },
+   {
+    "id": "H28",
+    "scene": "P86",
+    "view": "main",
+    "frames": 54,
+    "beat": "水淹没了路面",
+    "continuity": "在路面高度看向右前方",
+    "in": 0
+   },
+   {
+    "id": "H29",
+    "scene": "G18",
+    "view": "close",
+    "frames": 48,
+    "beat": "浪头漫到脚边",
+    "continuity": "迎向右岸，切黑",
+    "in": 24
+   },
+   {
+    "id": "H30",
+    "scene": "P60",
+    "view": "main",
+    "frames": 84,
+    "beat": "七月二十四，视线回到山外",
+    "continuity": "街灯落在湿路上",
+    "in": 0
+   },
+   {
+    "id": "H31",
+    "scene": "P61",
+    "view": "main",
+    "frames": 84,
+    "beat": "电话就在桌上，没有来电",
+    "continuity": "镜头留在桌面右侧",
+    "in": 0
+   },
+   {
+    "id": "H32",
+    "scene": "P42",
+    "view": "main",
+    "frames": 60,
+    "beat": "窗光切到河对岸的三束光",
+    "continuity": "由窗灯转到河边的头灯",
+    "in": 0
+   },
+   {
+    "id": "H33",
+    "scene": "W4",
+    "view": "main",
+    "frames": 72,
+    "beat": "救援队穿雨横切山坡",
+    "continuity": "领队在右，跟队依次入画",
+    "in": 0
+   },
+   {
+    "id": "H34",
+    "scene": "P87",
+    "view": "main",
+    "frames": 48,
+    "beat": "搜救人员检查河边的障碍",
+    "continuity": "越肩镜头，视线落到断木上",
+    "in": 0
+   },
+   {
+    "id": "H35",
+    "scene": "G22",
+    "view": "reverse",
+    "frames": 60,
+    "beat": "河水阻断前路",
+    "continuity": "反轴俯冲，水远离镜头",
+    "in": 0
+   },
+   {
+    "id": "H36",
+    "scene": "P83",
+    "view": "main",
+    "frames": 60,
+    "beat": "两个人停在水边观察",
+    "continuity": "从背影拉开到河谷",
+    "in": 0
+   },
+   {
+    "id": "H37",
+    "scene": "G23",
+    "view": "main",
+    "frames": 72,
+    "beat": "时间流过山脊，七天过去",
+    "continuity": "云影加速向东",
+    "in": 0
+   },
+   {
+    "id": "H38",
+    "scene": "W5",
+    "view": "main",
+    "frames": 54,
+    "beat": "搜寻还在继续",
+    "continuity": "俯视沿坡走过的队列",
+    "in": 0
+   },
+   {
+    "id": "H39",
+    "scene": "P62",
+    "view": "main",
+    "frames": 108,
+    "beat": "二十天走完，雨还没停",
+    "continuity": "焦点停在雨窗，灯火在远处",
+    "in": 0
+   },
+   {
+    "id": "H40",
+    "scene": "W6",
+    "view": "main",
+    "frames": 72,
+    "beat": "脚步渐远，头灯仍在扫地",
+    "continuity": "队列逐渐远去",
+    "in": 0
+   },
+   {
+    "id": "H41",
+    "scene": "P70",
+    "view": "main",
+    "frames": 54,
+    "beat": "山路只剩下被雨淋湿的花",
+    "continuity": "花在右下，收暗转季节",
+    "in": 0
+   },
+   {
+    "id": "H42",
+    "scene": "G26",
+    "view": "main",
+    "frames": 72,
+    "beat": "九月，山壁重见阳光",
+    "continuity": "仰视向左靠近",
+    "in": 0
+   },
+   {
+    "id": "H43",
+    "scene": "P12",
+    "view": "close",
+    "frames": 48,
+    "beat": "从高处俯视山脚",
+    "continuity": "视线沿右下碎石带搜寻",
+    "in": 0
+   },
+   {
+    "id": "H44",
+    "scene": "P31",
+    "view": "close",
+    "frames": 114,
+    "beat": "驴友发现包，第一次交代它在坡上的大小",
+    "continuity": "红点位于右下，停在中远景",
+    "in": 0
+   },
+   {
+    "id": "H45",
+    "scene": "P84",
+    "view": "main",
+    "frames": 72,
+    "beat": "物品还在，帐篷与睡袋",
+    "continuity": "俯视全貌，物品为示意",
+    "in": 0
+   },
+   {
+    "id": "H46",
+    "scene": "P88",
+    "view": "main",
+    "frames": 66,
+    "beat": "相机和食物也没带走",
+    "continuity": "反打至熄灭的相机屏幕",
+    "in": 0
+   },
+   {
+    "id": "H47",
+    "scene": "W7",
+    "view": "main",
+    "frames": 78,
+    "beat": "第二次进山，人员开始分开",
+    "continuity": "白昼横越石坡，队形拉宽",
+    "in": 0
+   },
+   {
+    "id": "H48",
+    "scene": "M4",
+    "view": "main",
+    "frames": 72,
+    "beat": "搜索从发现位置向周围展开",
+    "continuity": "从点到扇区，只示意空间关系",
+    "in": 0
+   },
+   {
+    "id": "H49",
+    "scene": "P85",
+    "view": "main",
+    "frames": 60,
+    "beat": "俯身查看石缝",
+    "continuity": "顺视线向右下看",
+    "in": 0
+   },
+   {
+    "id": "H50",
+    "scene": "W8",
+    "view": "main",
+    "frames": 84,
+    "beat": "从上空看人和石坡的尺度",
+    "continuity": "拉高，队员分散在坡上",
+    "in": 0
+   },
+   {
+    "id": "H51",
+    "scene": "G31",
+    "view": "main",
+    "frames": 78,
+    "beat": "山脊再次隐没，搜寻没有结果",
+    "continuity": "向西穿云",
+    "in": 30
+   },
+   {
+    "id": "H52",
+    "scene": "P71",
+    "view": "main",
+    "frames": 108,
+    "beat": "人与物为何分开仍无从判断",
+    "continuity": "远处光束照向空无一人的冰川",
+    "in": 0
+   },
+   {
+    "id": "H53",
+    "scene": "G33",
+    "view": "main",
+    "frames": 108,
+    "beat": "事发当天的经历无法得知",
+    "continuity": "退入云里，淡出",
+    "in": 0
+   },
+   {
+    "id": "H54",
+    "scene": "P21",
+    "view": "close",
+    "frames": 66,
+    "beat": "回到出发的那条路",
+    "continuity": "回到暖色，远方山口居中",
+    "in": 0
+   },
+   {
+    "id": "H55",
+    "scene": "P81",
+    "view": "close",
+    "frames": 78,
+    "beat": "再次看见那只手",
+    "continuity": "熟悉的画幅切近，留出停顿",
+    "in": 0
+   },
+   {
+    "id": "H56",
+    "scene": "P72",
+    "view": "main",
+    "frames": 72,
+    "beat": "暮色降进山谷",
+    "continuity": "向天空留白，远处灯火亮起",
+    "in": 0
+   },
+   {
+    "id": "H57",
+    "scene": "G36",
+    "view": "main",
+    "frames": 132,
+    "beat": "只留下出发时的告别",
+    "continuity": "峰顶的光消失",
+    "in": 0
+   },
+   {
+    "id": "H58",
+    "scene": "G37",
+    "view": "main",
+    "frames": 132,
+    "beat": "交代取材范围与重构边界",
+    "continuity": "渐黑到片尾",
+    "in": 0
+   }
+  ]
+ },
+ "edit": [
+  {
+   "t": 0,
+   "src": "P32",
+   "beat": "湿泥嵌进红色织带，包还在",
+   "continuity": "扣具离开中心，雨向右",
+   "offset": 0,
+   "camera": [
+    1.08,
+    1.015,
+    0.52,
+    0.54
+   ],
+   "fx": [
+    0,
+    0.37
+   ],
+   "view": "main",
+   "frames": 39
+  },
+  {
+   "t": 1.625,
+   "src": "P82",
+   "beat": "人呢？头灯下只有雨",
+   "continuity": "对讲机靠近嘴边，光朝右",
+   "offset": 0,
+   "camera": [
+    1.06,
+    1.01,
+    0.6,
+    0.4
+   ],
+   "fx": [
+    0,
+    0.37
+   ],
+   "view": "main",
+   "frames": 48
+  },
+  {
+   "t": 3.625,
+   "src": "W1",
+   "beat": "人沿石坡向右搜寻",
+   "continuity": "承接灯光，远景跟拍",
+   "offset": 0,
+   "camera": {
+    "eye": [
+     13,
+     7,
+     13
+    ],
+    "end": [
+     10,
+     6.4,
+     14
+    ],
+    "f": 4.11,
+    "people": 3
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 63
+  },
+  {
+   "t": 6.25,
+   "src": "P12",
+   "beat": "向下是看不到底的峡谷",
+   "continuity": "切到队员的视野，向下看",
+   "offset": 0,
+   "camera": [
+    1.17,
+    1.04,
+    0.34,
+    0.03
+   ],
+   "fx": [
+    0.25,
+    0
+   ],
+   "view": "main",
+   "frames": 54
+  },
+  {
+   "t": 8.5,
+   "src": "G03",
+   "beat": "云开露出峰顶，二十天的约定",
+   "continuity": "向西穿云",
+   "offset": 0,
+   "camera": {
+    "start": 8.5,
+    "scene": "storm",
+    "eye": [
+     245,
+     405,
+     6500
+    ],
+    "end": [
+     222,
+     386,
+     6530
+    ],
+    "look": [
+     148,
+     412,
+     6880
+    ],
+    "target": [
+     148,
+     412,
+     6740
+    ],
+    "angle": 32,
+    "event": "云层让开山峰，片名出现",
+    "how": "向西穿云",
+    "tag": "二十天后见",
+    "view": "main"
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 144
+  },
+  {
+   "t": 14.5,
+   "src": "G04",
+   "beat": "回到出发的山谷",
+   "continuity": "从暗向亮越过前山",
+   "offset": 0,
+   "camera": {
+    "start": 14.5,
+    "scene": "dawn",
+    "eye": [
+     312,
+     242,
+     4600
+    ],
+    "end": [
+     276,
+     226,
+     4910
+    ],
+    "look": [
+     197,
+     179,
+     5420
+    ],
+    "target": [
+     197,
+     179,
+     5780
+    ],
+    "angle": 38,
+    "event": "晨光照进出发地所在的山谷",
+    "how": "从暗向亮，左侧主光",
+    "tag": "2024.07.10    四川 · 野人沟",
+    "view": "main"
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 72
+  },
+  {
+   "t": 17.5,
+   "src": "P21",
+   "beat": "从山口看进谷地",
+   "continuity": "前景石路引向右上",
+   "offset": 0,
+   "camera": [
+    1.14,
+    1.03,
+    0.33,
+    0.79
+   ],
+   "fx": [
+    0.08,
+    0
+   ],
+   "view": "main",
+   "frames": 60
+  },
+  {
+   "t": 20,
+   "src": "P81",
+   "beat": "出发那天，他朝镜头告别",
+   "continuity": "人物在右，侧逆光",
+   "offset": 0,
+   "camera": [
+    1.01,
+    1.09,
+    0.69,
+    0.44
+   ],
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 84
+  },
+  {
+   "t": 23.5,
+   "src": "P22",
+   "beat": "盛夏的野花",
+   "continuity": "顺光切到同色高光",
+   "offset": 0,
+   "camera": [
+    1.1,
+    1.03,
+    0.33,
+    0.35
+   ],
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 60
+  },
+  {
+   "t": 26,
+   "src": "W2",
+   "beat": "独行者走向山脊",
+   "continuity": "侧逆光，人向右，逐渐拉远",
+   "offset": 0,
+   "camera": {
+    "eye": [
+     -6,
+     1.3,
+     17
+    ],
+    "end": [
+     -7,
+     1.5,
+     23
+    ],
+    "f": 3.65,
+    "people": 1
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 96
+  },
+  {
+   "t": 30,
+   "src": "M1",
+   "beat": "野人沟出发，当日到两岔河",
+   "continuity": "自左向右连到实心营地节点",
+   "offset": 0,
+   "camera": {
+    "baseShot": 7,
+    "offsetSeconds": 0,
+    "overlay": "route.frag"
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 108
+  },
+  {
+   "t": 34.5,
+   "src": "M2",
+   "beat": "四百多公里是全程估算，首峰只是计划",
+   "continuity": "虚线向右，首峰用空心节点",
+   "offset": 0,
+   "camera": {
+    "baseShot": 8,
+    "offsetSeconds": 0,
+    "overlay": "route.frag"
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 96
+  },
+  {
+   "t": 38.5,
+   "src": "P52",
+   "beat": "山峰沿地平线铺开",
+   "continuity": "左肩的晨光越过山顶",
+   "offset": 0,
+   "camera": [
+    1.17,
+    1.025,
+    0.18,
+    0.42
+   ],
+   "fx": [
+    0.08,
+    0
+   ],
+   "view": "main",
+   "frames": 60
+  },
+  {
+   "t": 41,
+   "src": "G09",
+   "beat": "穿过前山看到更远的山壁",
+   "continuity": "向南绕行",
+   "offset": 36,
+   "camera": {
+    "start": 38.5,
+    "scene": "dawn",
+    "eye": [
+     216,
+     260,
+     7530
+    ],
+    "end": [
+     186,
+     278,
+     7100
+    ],
+    "look": [
+     158,
+     399,
+     6520
+    ],
+    "target": [
+     148,
+     412,
+     6500
+    ],
+    "angle": 34,
+    "event": "五峰连攀的计划",
+    "how": "南望群峰，右侧暖光",
+    "tag": "计划连攀   /   五座雪山",
+    "view": "main"
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 60
+  },
+  {
+   "t": 43.5,
+   "src": "P80",
+   "beat": "负重落在湿透的靴子上",
+   "continuity": "近切，下一步踏向右",
+   "offset": 0,
+   "camera": [
+    1.08,
+    1.01,
+    0.28,
+    0.6
+   ],
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 42
+  },
+  {
+   "t": 45.25,
+   "src": "W3",
+   "beat": "重装一人走在坡上",
+   "continuity": "从侧后上方看登山杖随步伐落下",
+   "offset": 0,
+   "camera": {
+    "eye": [
+     1.2,
+     9,
+     9
+    ],
+    "end": [
+     -2.5,
+     13,
+     9
+    ],
+    "f": 4.85,
+    "people": 1
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 66
+  },
+  {
+   "t": 48,
+   "src": "P50",
+   "beat": "天黑时两岔河边亮起一盏灯",
+   "continuity": "溪流在左，帐篷在右",
+   "offset": 0,
+   "camera": [
+    1.025,
+    1.19,
+    0.96,
+    0.59
+   ],
+   "fx": [
+    0.08,
+    0
+   ],
+   "view": "main",
+   "frames": 72
+  },
+  {
+   "t": 51,
+   "src": "P51",
+   "beat": "第二天清早，从帐篷里看山",
+   "continuity": "反打至开口，日光变暖",
+   "offset": 0,
+   "camera": [
+    1.02,
+    1.16,
+    0.47,
+    0.45
+   ],
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 72
+  },
+  {
+   "t": 54,
+   "src": "M3",
+   "beat": "离开营地，从此只有目标方向",
+   "continuity": "起点退去，营地到首峰保留虚线",
+   "offset": 0,
+   "camera": {
+    "baseShot": 19,
+    "offsetSeconds": 0.45,
+    "overlay": "route.frag"
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 96
+  },
+  {
+   "t": 58,
+   "src": "G13",
+   "beat": "从地形示意切到山脊的侧面",
+   "continuity": "向西北露出背坡",
+   "offset": 0,
+   "camera": {
+    "start": 58,
+    "scene": "dawn",
+    "eye": [
+     250,
+     132,
+     5600
+    ],
+    "end": [
+     222,
+     139,
+     6020
+    ],
+    "look": [
+     159,
+     108,
+     6130
+    ],
+    "target": [
+     159,
+     108,
+     6190
+    ],
+    "angle": 29,
+    "event": "第一座计划攀登的山",
+    "how": "向西北掠过山坡",
+    "tag": "首个目标    /    小贡嘎",
+    "view": "main"
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 78
+  },
+  {
+   "t": 61.25,
+   "src": "P10",
+   "beat": "第一座计划攀登的雪山",
+   "continuity": "山顶露出最后一线光",
+   "offset": 0,
+   "camera": [
+    1.04,
+    1.13,
+    0.74,
+    0.18
+   ],
+   "fx": [
+    0.12,
+    0
+   ],
+   "view": "main",
+   "frames": 66
+  },
+  {
+   "t": 64,
+   "src": "G14",
+   "beat": "云盖住山脊，消息断在这里",
+   "continuity": "继续向北，亮度逐渐降到黑",
+   "offset": 24,
+   "camera": {
+    "start": 63,
+    "scene": "storm",
+    "eye": [
+     177,
+     166,
+     5960
+    ],
+    "end": [
+     157,
+     138,
+     6350
+    ],
+    "look": [
+     156,
+     108,
+     6120
+    ],
+    "target": [
+     144,
+     87,
+     5950
+    ],
+    "angle": 39,
+    "event": "低云遮住山脊",
+    "how": "继续向北，失去参照",
+    "tag": "",
+    "view": "main"
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 96
+  },
+  {
+   "t": 68,
+   "src": "P40",
+   "beat": "雨幕开始遮住森林",
+   "continuity": "降雨向右下，视线落入山谷",
+   "offset": 0,
+   "camera": [
+    1.035,
+    1.21,
+    0.52,
+    0.5
+   ],
+   "fx": [
+    0.21,
+    0.78
+   ],
+   "view": "main",
+   "frames": 72
+  },
+  {
+   "t": 71,
+   "src": "G15",
+   "beat": "雨线穿过山口",
+   "continuity": "斜雨落向右",
+   "offset": 48,
+   "camera": {
+    "start": 68,
+    "scene": "storm",
+    "eye": [
+     237,
+     116,
+     6760
+    ],
+    "end": [
+     262,
+     114,
+     5860
+    ],
+    "look": [
+     163,
+     140,
+     5170
+    ],
+    "target": [
+     192,
+     172,
+     4610
+    ],
+    "angle": 42,
+    "event": "风暴开始",
+    "how": "下探，斜雨向右",
+    "tag": "",
+    "view": "main"
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 48
+  },
+  {
+   "t": 73,
+   "src": "G16",
+   "beat": "低空追随汇水的方向",
+   "continuity": "沿谷底向下",
+   "offset": 0,
+   "camera": {
+    "start": 73,
+    "scene": "storm",
+    "eye": [
+     279,
+     195,
+     5130
+    ],
+    "end": [
+     314,
+     172,
+     4100
+    ],
+    "look": [
+     396,
+     167,
+     2650
+    ],
+    "target": [
+     423,
+     179,
+     2220
+    ],
+    "angle": 42,
+    "event": "俯冲河谷",
+    "how": "从山腰顺谷东下",
+    "tag": "",
+    "view": "main"
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 78
+  },
+  {
+   "t": 76.25,
+   "src": "P41",
+   "beat": "浑水撞上岸边的树枝",
+   "continuity": "树枝从左方探入",
+   "offset": 0,
+   "camera": [
+    1.04,
+    1.1,
+    0.31,
+    0.44
+   ],
+   "fx": [
+    0,
+    0.52
+   ],
+   "view": "main",
+   "frames": 36
+  },
+  {
+   "t": 77.75,
+   "src": "G17",
+   "beat": "山洪冲向镜头",
+   "continuity": "沿水面下降",
+   "offset": 12,
+   "camera": {
+    "start": 78,
+    "scene": "river",
+    "eye": [
+     -0.95,
+     1.35,
+     3.6
+    ],
+    "end": [
+     0.41,
+     0.88,
+     0.27
+    ],
+    "look": [
+     0.72,
+     0.02,
+     0.7
+    ],
+    "target": [
+     -0.69,
+     0.03,
+     -1.16
+    ],
+    "angle": 33,
+    "event": "水沿石头冲向镜头",
+    "how": "迎水压低，雨向右",
+    "tag": "",
+    "view": "main"
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 84
+  },
+  {
+   "t": 81.25,
+   "src": "P86",
+   "beat": "水淹没了路面",
+   "continuity": "在路面高度看向右前方",
+   "offset": 0,
+   "camera": [
+    1.025,
+    1.095,
+    0.39,
+    0.56
+   ],
+   "fx": [
+    0.045,
+    0.42
+   ],
+   "view": "main",
+   "frames": 54
+  },
+  {
+   "t": 83.5,
+   "src": "G18",
+   "beat": "浪头漫到脚边",
+   "continuity": "迎向右岸，切黑",
+   "offset": 24,
+   "camera": {
+    "start": 82.5,
+    "scene": "river",
+    "eye": [
+     0.29,
+     0.56,
+     0.9
+    ],
+    "end": [
+     0.63,
+     0.49,
+     -0.16
+    ],
+    "look": [
+     1.16,
+     0.01,
+     -0.14
+    ],
+    "target": [
+     1.35,
+     0.05,
+     -0.8
+    ],
+    "angle": 39,
+    "event": "水花撞上岸边",
+    "how": "沿右岸上行",
+    "tag": "",
+    "view": "close"
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "close",
+   "frames": 48
+  },
+  {
+   "t": 85.5,
+   "src": "P60",
+   "beat": "七月二十四，视线回到山外",
+   "continuity": "街灯落在湿路上",
+   "offset": 0,
+   "camera": [
+    1.11,
+    1.015,
+    0.33,
+    0.7
+   ],
+   "fx": [
+    0.07,
+    0.51
+   ],
+   "view": "main",
+   "frames": 84
+  },
+  {
+   "t": 89,
+   "src": "P61",
+   "beat": "电话就在桌上，没有来电",
+   "continuity": "镜头留在桌面右侧",
+   "offset": 0,
+   "camera": [
+    1.01,
+    1.27,
+    0.8,
+    0.71
+   ],
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 84
+  },
+  {
+   "t": 92.5,
+   "src": "P42",
+   "beat": "窗光切到河对岸的三束光",
+   "continuity": "由窗灯转到河边的头灯",
+   "offset": 0,
+   "camera": [
+    1.19,
+    1.03,
+    0.57,
+    0.5
+   ],
+   "fx": [
+    0.13,
+    0.54
+   ],
+   "view": "main",
+   "frames": 60
+  },
+  {
+   "t": 95,
+   "src": "W4",
+   "beat": "救援队穿雨横切山坡",
+   "continuity": "领队在右，跟队依次入画",
+   "offset": 0,
+   "camera": {
+    "eye": [
+     -3,
+     1.3,
+     17
+    ],
+    "end": [
+     1,
+     1.5,
+     17
+    ],
+    "f": 4.2,
+    "people": 3
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 72
+  },
+  {
+   "t": 98,
+   "src": "P87",
+   "beat": "搜救人员检查河边的障碍",
+   "continuity": "越肩镜头，视线落到断木上",
+   "offset": 0,
+   "camera": [
+    1.03,
+    1.11,
+    0.33,
+    0.58
+   ],
+   "fx": [
+    0,
+    0.45
+   ],
+   "view": "main",
+   "frames": 48
+  },
+  {
+   "t": 100,
+   "src": "G22",
+   "beat": "河水阻断前路",
+   "continuity": "反轴俯冲，水远离镜头",
+   "offset": 0,
+   "camera": {
+    "start": 100,
+    "scene": "river",
+    "eye": [
+     -1.26,
+     1.75,
+     -2.45
+    ],
+    "end": [
+     0.63,
+     2.36,
+     -1.72
+    ],
+    "look": [
+     0.06,
+     0.04,
+     -0.88
+    ],
+    "target": [
+     -0.05,
+     0.04,
+     -0.29
+    ],
+    "angle": 36,
+    "event": "反看涨水的河面",
+    "how": "逆轴俯视，水远离镜头",
+    "tag": "",
+    "view": "reverse"
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "reverse",
+   "frames": 60
+  },
+  {
+   "t": 102.5,
+   "src": "P83",
+   "beat": "两个人停在水边观察",
+   "continuity": "从背影拉开到河谷",
+   "offset": 0,
+   "camera": [
+    1.12,
+    1.018,
+    0.28,
+    0.78
+   ],
+   "fx": [
+    0.15,
+    0.53
+   ],
+   "view": "main",
+   "frames": 60
+  },
+  {
+   "t": 105,
+   "src": "G23",
+   "beat": "时间流过山脊，七天过去",
+   "continuity": "云影加速向东",
+   "offset": 0,
+   "camera": {
+    "start": 105,
+    "scene": "storm",
+    "eye": [
+     132,
+     206,
+     6940
+    ],
+    "end": [
+     169,
+     212,
+     6970
+    ],
+    "look": [
+     208,
+     171,
+     5890
+    ],
+    "target": [
+     217,
+     150,
+     5820
+    ],
+    "angle": 25,
+    "event": "云影加速经过，搜寻一周",
+    "how": "从西向东越过峰前",
+    "tag": "搜寻持续一周",
+    "view": "main"
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 72
+  },
+  {
+   "t": 108,
+   "src": "W5",
+   "beat": "搜寻还在继续",
+   "continuity": "俯视沿坡走过的队列",
+   "offset": 0,
+   "camera": {
+    "eye": [
+     7,
+     14,
+     8
+    ],
+    "end": [
+     4,
+     17,
+     8
+    ],
+    "f": 4.55,
+    "people": 3
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 54
+  },
+  {
+   "t": 110.25,
+   "src": "P62",
+   "beat": "二十天走完，雨还没停",
+   "continuity": "焦点停在雨窗，灯火在远处",
+   "offset": 0,
+   "camera": [
+    1.03,
+    1.1,
+    0.47,
+    0.7
+   ],
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 108
+  },
+  {
+   "t": 114.75,
+   "src": "W6",
+   "beat": "脚步渐远，头灯仍在扫地",
+   "continuity": "队列逐渐远去",
+   "offset": 0,
+   "camera": {
+    "eye": [
+     -13,
+     3.5,
+     14
+    ],
+    "end": [
+     -19,
+     5.2,
+     19
+    ],
+    "f": 3.1,
+    "people": 3
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 72
+  },
+  {
+   "t": 117.75,
+   "src": "P70",
+   "beat": "山路只剩下被雨淋湿的花",
+   "continuity": "花在右下，收暗转季节",
+   "offset": 0,
+   "camera": [
+    1.16,
+    1.035,
+    0.8,
+    0.69
+   ],
+   "fx": [
+    0.1,
+    0.21
+   ],
+   "view": "main",
+   "frames": 54
+  },
+  {
+   "t": 120,
+   "src": "G26",
+   "beat": "九月，山壁重见阳光",
+   "continuity": "仰视向左靠近",
+   "offset": 0,
+   "camera": {
+    "start": 120,
+    "scene": "dawn",
+    "eye": [
+     105,
+     339,
+     6430
+    ],
+    "end": [
+     95,
+     367,
+     6750
+    ],
+    "look": [
+     148,
+     412,
+     6890
+    ],
+    "target": [
+     148,
+     412,
+     7090
+    ],
+    "angle": 37,
+    "event": "时间转到九月",
+    "how": "由暗切入暖色山壁",
+    "tag": "09.13    小贡嘎山脚",
+    "view": "main"
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 72
+  },
+  {
+   "t": 123,
+   "src": "P12",
+   "beat": "从高处俯视山脚",
+   "continuity": "视线沿右下碎石带搜寻",
+   "offset": 0,
+   "camera": [
+    1.4,
+    1.26,
+    0.87,
+    0.81
+   ],
+   "fx": [
+    0.13,
+    0
+   ],
+   "view": "close",
+   "frames": 48
+  },
+  {
+   "t": 125,
+   "src": "P31",
+   "beat": "驴友发现包，第一次交代它在坡上的大小",
+   "continuity": "红点位于右下，停在中远景",
+   "offset": 0,
+   "camera": [
+    1.04,
+    1.36,
+    0.94,
+    0.68
+   ],
+   "fx": [
+    0.1,
+    0
+   ],
+   "view": "close",
+   "frames": 114
+  },
+  {
+   "t": 129.75,
+   "src": "P84",
+   "beat": "物品还在，帐篷与睡袋",
+   "continuity": "俯视全貌，物品为示意",
+   "offset": 0,
+   "camera": [
+    1.02,
+    1.085,
+    0.35,
+    0.68
+   ],
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 72
+  },
+  {
+   "t": 132.75,
+   "src": "P88",
+   "beat": "相机和食物也没带走",
+   "continuity": "反打至熄灭的相机屏幕",
+   "offset": 0,
+   "camera": [
+    1.035,
+    1.145,
+    0.36,
+    0.56
+   ],
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 66
+  },
+  {
+   "t": 135.5,
+   "src": "W7",
+   "beat": "第二次进山，人员开始分开",
+   "continuity": "白昼横越石坡，队形拉宽",
+   "offset": 0,
+   "camera": {
+    "eye": [
+     -10,
+     3.8,
+     17
+    ],
+    "end": [
+     -7,
+     4.3,
+     16
+    ],
+    "f": 4.3,
+    "people": 3
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 78
+  },
+  {
+   "t": 138.75,
+   "src": "M4",
+   "beat": "搜索从发现位置向周围展开",
+   "continuity": "从点到扇区，只示意空间关系",
+   "offset": 0,
+   "camera": {
+    "baseShot": 24,
+    "offsetSeconds": 0,
+    "overlay": "route.frag"
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 72
+  },
+  {
+   "t": 141.75,
+   "src": "P85",
+   "beat": "俯身查看石缝",
+   "continuity": "顺视线向右下看",
+   "offset": 0,
+   "camera": [
+    1.035,
+    1.13,
+    0.63,
+    0.65
+   ],
+   "fx": [
+    0.07,
+    0
+   ],
+   "view": "main",
+   "frames": 60
+  },
+  {
+   "t": 144.25,
+   "src": "W8",
+   "beat": "从上空看人和石坡的尺度",
+   "continuity": "拉高，队员分散在坡上",
+   "offset": 0,
+   "camera": {
+    "eye": [
+     4,
+     15,
+     8
+    ],
+    "end": [
+     6,
+     28,
+     11
+    ],
+    "f": 4.35,
+    "people": 3
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 84
+  },
+  {
+   "t": 147.75,
+   "src": "G31",
+   "beat": "山脊再次隐没，搜寻没有结果",
+   "continuity": "向西穿云",
+   "offset": 30,
+   "camera": {
+    "start": 145.5,
+    "scene": "storm",
+    "eye": [
+     321,
+     335,
+     6550
+    ],
+    "end": [
+     323,
+     308,
+     7180
+    ],
+    "look": [
+     208,
+     336,
+     6200
+    ],
+    "target": [
+     178,
+     335,
+     5810
+    ],
+    "angle": 34,
+    "event": "第二次搜寻没有结果",
+    "how": "西望，群峰再次隐入云中",
+    "tag": "",
+    "view": "main"
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 78
+  },
+  {
+   "t": 151,
+   "src": "P71",
+   "beat": "人与物为何分开仍无从判断",
+   "continuity": "远处光束照向空无一人的冰川",
+   "offset": 0,
+   "camera": [
+    1.17,
+    1.03,
+    0.6,
+    0.28
+   ],
+   "fx": [
+    0.11,
+    0
+   ],
+   "view": "main",
+   "frames": 108
+  },
+  {
+   "t": 155.5,
+   "src": "G33",
+   "beat": "事发当天的经历无法得知",
+   "continuity": "退入云里，淡出",
+   "offset": 0,
+   "camera": {
+    "start": 155.5,
+    "scene": "storm",
+    "eye": [
+     255,
+     137,
+     6280
+    ],
+    "end": [
+     212,
+     117,
+     6510
+    ],
+    "look": [
+     158,
+     108,
+     5980
+    ],
+    "target": [
+     160,
+     108,
+     6100
+    ],
+    "angle": 28,
+    "event": "留下未解的问题",
+    "how": "沿最初的方向西行，风声变弱",
+    "tag": "",
+    "view": "main"
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 108
+  },
+  {
+   "t": 160,
+   "src": "P21",
+   "beat": "回到出发的那条路",
+   "continuity": "回到暖色，远方山口居中",
+   "offset": 0,
+   "camera": [
+    1.39,
+    1.23,
+    0.53,
+    0.21
+   ],
+   "fx": [
+    0.05,
+    0
+   ],
+   "view": "close",
+   "frames": 66
+  },
+  {
+   "t": 162.75,
+   "src": "P81",
+   "beat": "再次看见那只手",
+   "continuity": "熟悉的画幅切近，留出停顿",
+   "offset": 0,
+   "camera": [
+    1.34,
+    1.42,
+    0.77,
+    0.36
+   ],
+   "fx": [
+    0,
+    0
+   ],
+   "view": "close",
+   "frames": 78
+  },
+  {
+   "t": 166,
+   "src": "P72",
+   "beat": "暮色降进山谷",
+   "continuity": "向天空留白，远处灯火亮起",
+   "offset": 0,
+   "camera": [
+    1.09,
+    1.025,
+    0.63,
+    0.22
+   ],
+   "fx": [
+    0.17,
+    0
+   ],
+   "view": "main",
+   "frames": 72
+  },
+  {
+   "t": 169,
+   "src": "G36",
+   "beat": "只留下出发时的告别",
+   "continuity": "峰顶的光消失",
+   "offset": 0,
+   "camera": {
+    "start": 169,
+    "scene": "dawn",
+    "eye": [
+     88,
+     381,
+     7230
+    ],
+    "end": [
+     111,
+     361,
+     7600
+    ],
+    "look": [
+     148,
+     412,
+     7190
+    ],
+    "target": [
+     148,
+     412,
+     7050
+    ],
+    "angle": 26,
+    "event": "再听一次二十天后再见",
+    "how": "从西北看亮面，片尾前淡出",
+    "tag": "",
+    "view": "main"
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 132
+  },
+  {
+   "t": 174.5,
+   "src": "G37",
+   "beat": "交代取材范围与重构边界",
+   "continuity": "渐黑到片尾",
+   "offset": 0,
+   "camera": {
+    "start": 174.5,
+    "scene": "dawn",
+    "eye": [
+     112,
+     360,
+     7600
+    ],
+    "end": [
+     127,
+     344,
+     7700
+    ],
+    "look": [
+     148,
+     412,
+     7040
+    ],
+    "target": [
+     148,
+     412,
+     6910
+    ],
+    "angle": 26,
+    "event": "取材和情景重构声明",
+    "how": "承接最后一道光，渐黑",
+    "tag": "end",
+    "view": "main"
+   },
+   "fx": [
+    0,
+    0
+   ],
+   "view": "main",
+   "frames": 132
+  }
+ ]
+}
