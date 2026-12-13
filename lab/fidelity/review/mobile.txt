@@ -1,0 +1,1 @@
+Chromium, local HTTP. Simulated 390x844 touch. 55 paired views, three sliders and three zoom toggles. Also checked page width at 360, 430 and 1280. No physical iPhone test.

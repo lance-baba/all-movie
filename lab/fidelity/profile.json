@@ -1,0 +1,11 @@
+{
+  "engine":"cinema-08-09",
+  "media":"stills",
+  "width":2560,
+  "strata":8,
+  "controlWidth":960,
+  "controlStrata":4,
+  "switches":{"reflection":1,"surface":2,"occlusion":4,"bounce":8},
+  "sets":{"pump":3,"street":2,"orbit":4},
+  "offsets":{"pump":1.85,"street":-2.15,"orbit":1.14}
+}

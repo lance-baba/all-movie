@@ -1,0 +1,9 @@
+#!/bin/bash
+set -eu
+ROOT=$PWD
+mkdir -p "$D/$1"
+cd "$D/$1"
+../lens "$1"
+node "$ROOT/../../lib/cinema/bake.mjs"
+../lens "$1" "${2:-800}" "${3:-2}" test.ppm 0
+ffmpeg -v error -y -i test.ppm -q:v 2 "$D/$1.jpg"
