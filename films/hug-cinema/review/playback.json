@@ -1,0 +1,25 @@
+{
+  "hug.mp4": {
+    "local_seek_seconds": [
+      0,
+      7.5,
+      19.8,
+      25.7
+    ],
+    "physical_phone_test": false
+  },
+  "mobile.mp4": {
+    "local_seek_seconds": [
+      0,
+      7.5,
+      19.8,
+      25.7
+    ],
+    "physical_phone_test": false
+  },
+  "ffplay": {
+    "seconds": 26.2,
+    "display": "SDL dummy, software, no frame drop",
+    "listened": false
+  }
+}

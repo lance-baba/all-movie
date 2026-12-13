@@ -1,0 +1,8 @@
+{
+ "proof":"6e8e6c3b75341c7391ff34bb17bc14e1206aca6aab55f09f3d320e8e59929488",
+ "scope":"委托人整体认可 0.2 试景并要求更换人脸后开拍。两组字段记录整体验收范围，未对单个技术项分别打分。新面部和动态片另审。",
+ "sets":{
+  "suite":{"reviewer":"项目委托人","feedback":"没问题人脸换成日系动漫风格，然后去做视频吧","scale":true,"surface":true,"lighting":true,"composition":true,"realism":true,"passed":true},
+  "wool":{"reviewer":"项目委托人","feedback":"没问题人脸换成日系动漫风格，然后去做视频吧","scale":true,"surface":true,"lighting":true,"composition":true,"realism":true,"passed":true}
+ }
+}

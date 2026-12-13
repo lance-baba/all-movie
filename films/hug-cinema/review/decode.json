@@ -1,0 +1,26 @@
+{
+  "hug.mp4": {
+    "frames": 624,
+    "size": [
+      720,
+      1280
+    ],
+    "seconds": 26.0,
+    "audio": 26.0,
+    "faststart": true,
+    "bytes": 9340093,
+    "sha256": "55af611f16c4bcd587f0a9cdd9ccfdc6b9a03bbdaf6146d997d6dabeea965add"
+  },
+  "mobile.mp4": {
+    "frames": 624,
+    "size": [
+      360,
+      640
+    ],
+    "seconds": 26.0,
+    "audio": 26.005,
+    "faststart": true,
+    "bytes": 3065282,
+    "sha256": "b40919cf2010e328f52d2ef15302e618ed7162f179d9dd24dae46e4593712b61"
+  }
+}
