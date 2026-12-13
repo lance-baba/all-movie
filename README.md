@@ -10,6 +10,8 @@
 
 ## 纯代码动态三维
 
+[澜川 · 晴日 三张近景静帧](https://lance-baba.github.io/all-movie/daylight/) · [离线渲染实验与分项复查](lab/daylight/README.md)
+
 [制作与验收 1.1](skills/cinematic/SKILL.md) · [Lightfield 08 共享候选模块](lib/lightfield08/README.md) · [《澜川》同机位复拍实验](films/lanchuan-08/README.md) · [新旧对照](https://lance-baba.github.io/all-movie/lanchuan-08/)
 
 ## [《等一分钟》完整镜头工程](films/one-minute/README.md)

@@ -1,0 +1,20 @@
+{
+  "facade": {
+    "meanHSV_S": 0.449,
+    "yStd": 52.19,
+    "black": 0.0,
+    "white": 0.0
+  },
+  "lake": {
+    "meanHSV_S": 0.4031,
+    "yStd": 57.67,
+    "black": 0.0,
+    "white": 0.0
+  },
+  "corner": {
+    "meanHSV_S": 0.4011,
+    "yStd": 61.01,
+    "black": 0.0,
+    "white": 0.0
+  }
+}
