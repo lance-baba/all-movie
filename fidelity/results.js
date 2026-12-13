@@ -1,0 +1,1 @@
+window.evidence={"pump": {"error": "3.98 → 3.82", "residual": "0.781 → 0.747"}, "street": {"error": "7.35 → 6.99", "residual": "1.445 → 1.407"}, "orbit": {"error": "5.46 → 4.89", "residual": "1.163 → 1.179"}}

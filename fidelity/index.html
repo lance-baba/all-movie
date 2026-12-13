@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101416">
+<title>三处光景 · 运镜细节与实物结构 | All Movie</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101416;color:#eeeae0;font:16px/1.6 system-ui,sans-serif;margin:0}
+main{max-width:1400px;margin:auto;padding:22px 5% 50px}
+header,footer,.bar,.strip{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header,footer{font-size:13px;color:#aab9c0}
+header{border-bottom:1px solid #344048;padding-bottom:16px;letter-spacing:.08em}
+b,.num{font:600 13px monospace;color:#f5cf90;letter-spacing:.18em}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:500;line-height:1.26}
+h1{font-size:clamp(32px,5vw,60px);margin:30px 0 14px}
+h2{font-size:clamp(23px,3vw,34px);margin:0}
+p{color:#bdc5c6;font-size:15px;margin:10px 0}
+nav{display:flex;gap:22px;font-size:14px;margin:18px 0 22px}
+a{color:#efce98;text-decoration:none}
+article{border-top:1px solid #314046;padding:28px 0 32px}
+button{font:inherit;cursor:pointer;background:#192125;border:1px solid #39464b;color:#dce6e9;min-height:38px;letter-spacing:.015em;border-radius:5px;padding:7px 14px}
+button[aria-pressed=true]{background:#eed19b;border-color:#eed19b;color:#181820}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #fff}
+.bar{font-size:14px}
+.bar label{margin-left:auto;color:#ecd19a;cursor:pointer;padding:8px 12px}
+input{accent-color:#efcf98}
+.num{margin-right:13px}
+.strip{justify-content:flex-start;font-size:14px;margin:15px 0 12px}
+.view{position:relative;background:#1d282b;aspect-ratio:2;overflow:hidden;--cut:50%;isolation:isolate}
+.layer,.divider,.range{position:absolute;inset:0}
+.old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+img{width:100%;height:100%;display:block;transform-origin:var(--origin);user-select:none}
+.zoom img{transform:scale(2.6)}
+.divider{left:var(--cut);right:auto;width:2px;background:#fff9e5;box-shadow:0 0 5px #1119;transform:translateX(-1px)}
+.divider:after{content:'‹ ›';position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);background:#101416b8;color:white;font:22px/34px system-ui;width:34px;border-radius:50%;text-align:center;border:1px solid white}
+.range{opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:pan-y}
+.view:focus-within{outline:2px solid #efcf98}
+.tag{position:absolute;top:10px;padding:3px 9px;font-size:12px;letter-spacing:.06em;background:#071012c9;border-radius:4px;color:#fff}
+.left{left:10px}.right{right:10px}
+.report{font-size:14px;display:flex;gap:20px;color:#c6d2d6;flex-wrap:wrap}
+.report em{font:500 15px monospace;color:#ebce97}
+output{font-size:14px;color:#bbc6c9;display:block}
+details{margin:14px 0 0;color:#b3bfc3;font-size:14px}summary{cursor:pointer}
+footer{border-top:1px solid #344048;padding-top:20px}
+@media(max-width:640px){
+main{padding:18px 4% 32px}article{padding:22px 0}
+.view{margin:0 -4.348%}button{padding:6px 9px}
+header{font-size:11px}p,nav{font-size:14px}.strip{gap:5px;font-size:13px}.report{gap:4px 14px}
+.report em{font-size:13px}.report,output,details,.bar{font-size:13px}.bar label{padding:6px}
+.tag{font-size:11px;top:6px}.left{left:7px}.right{right:7px}
+}
+</style>
+<main>
+<header><b>ALL MOVIE</b><span>V08 × V09　 /　研究 03</span></header>
+<h1>运镜时，细节还在吗？</h1>
+<p>左右拖动分界线。默认对比同一布景、同一视角、接近相同文件大小的运镜截帧。切到「模型返修」可看静态布景的变化。</p>
+<nav><a href="#orbit">01　观测舱</a><a href="#street">02　街角</a><a href="#pump">03　旧泵房</a></nav>
+<section></section>
+<noscript><a href="orbit.jpg">观测舱</a>　<a href="street.jpg">街角</a>　<a href="pump.jpg">泵房</a></noscript>
+<p>像素误差一栏为三个位置的 RGB 平均绝对差。波动一栏为五处视角对齐后的亮度残差，均为 0–255 色阶。数值越低，误差越小。两项都不能代替正常速度审片。</p>
+<footer><span>三维技术研究 · 仅静帧</span><a href="../patina/">上一轮 ↗</a><a href="https://github.com/lance-baba/all-movie/tree/main/lab/fidelity">工程与复查 ↗</a></footer>
+</main>
+<script src="results.js"></script>
+<script>
+const scenes=[
+ ['orbit','轨道观测舱','86% 55%','看右侧接头、软包束带和检修字样。','右侧改了通风管、阀组和端口，左侧补了夹板与笔。'],
+ ['street','澜川街角','19% 31%','看树叶缝隙、候车亭和楼顶轮廓。','街钟、窗帘、菜单和桌上花瓶为新建几何。'],
+ ['pump','旧泵房','89% 70%','看泵体高光、压力表和检修吊牌。','改了表盘量程、铸造手轮和横梁下的检修葫芦。']
+]
+for(const [index,[id,title,origin,look,model]] of scenes.entries()){
+ const el=document.createElement('article')
+ el.id=id
+ el.style.setProperty('--origin',origin)
+ el.innerHTML='<div class="bar"><h2><span class="num">0'+(index+1)+'</span>'+title+'</h2><label><input type="checkbox"> 放大局部</label><a href="'+id+'.jpg">返修原图 ↗</a></div><div class="strip tabs"></div><div class="view"><div class="layer new"><img></div><div class="layer old"><img></div><div class="divider"></div><span class="tag left"></span><span class="tag right"></span><input type="range" class="range" min="0" max="100" value="50" aria-label="左右对照"></div><div class="strip frames"></div><output></output><p class="report"></p><details><summary>采样与光照测试</summary><div class="strip aux"></div></details>'
+ const q=x=>el.querySelector(x)
+ const view=q('.view'),ctrl=q('.range'),left=q('.old img'),right=q('.new img')
+ const pos=()=>{view.style.setProperty('--cut',ctrl.value+'%');q('.left').hidden=+ctrl.value<18;q('.right').hidden=+ctrl.value>82;q('.divider').hidden=+ctrl.value===0||+ctrl.value===100}
+ ctrl.oninput=pos
+ q('[type=checkbox]').onchange=e=>view.classList.toggle('zoom',e.target.checked)
+ let mode='motion',frame=30
+ const results=window.evidence[id]
+ function button(where,key,label,cb){
+  const b=document.createElement('button')
+  b.dataset.key=key;b.textContent=label;b.onclick=()=>{cb();draw()}
+  q(where).append(b)
+ }
+ const tabs={motion:'运镜对照',ref:'对照静帧',model:'模型返修',side:'侧机位'}
+ for(const [key,label] of Object.entries(tabs))button('.tabs',key,label,()=>{mode=key;if(mode==='ref'&&(frame===0||frame===59))frame=30})
+ for(const n of [0,8,30,52,59])button('.frames',n,['起幅','第 9 帧','第 31 帧','第 53 帧','落幅'][[0,8,30,52,59].indexOf(n)],()=>frame=n)
+ const aux={fine:'分点对齐',quiet:'稳定处理',bounce:'关反弹光',reflection:'关反射',occlusion:'关遮挡',surface:'关材质',mist:'关光束'}
+ for(const [key,label] of Object.entries(aux))if(key!=='mist'||id==='pump')button('.aux',key,label,()=>mode=key)
+ function draw(){
+  const isMotion=mode==='motion'||mode==='ref'
+  q('.frames').style.display=isMotion?'':'none'
+  for(const b of el.querySelectorAll('button')){
+   const key=b.dataset.key
+   b.setAttribute('aria-pressed',String(key===mode||isMotion&&key===String(frame)))
+   b.hidden=mode==='ref'&&(key==='0'||key==='59')
+  }
+  let a='old'+frame,b='quality'+frame,al='上轮运镜',bl='本轮运镜',desc=look
+  if(mode==='ref'){a='ref'+frame;al='静态参考';desc='同一位置的独立静态渲染，右侧是解码截帧。'}
+  else if(mode==='model'){a='old';b='';al='上轮模型';bl='本轮模型';desc=model}
+  else if(mode==='side'){a='side';b='on';al='侧机位';bl='主机位';desc='返修后的布景，使用相同采样。两幅图视角不同。'}
+  else if(mode==='fine'){a='pooled';b='fine';al='先合并';bl='分点对齐';desc='同一组四次采样，两种合成方式。均未压缩。'}
+  else if(mode==='quiet'){a='fine';b='quiet';al='稳定前';bl='稳定后';desc='第 31 帧，观察细线和纹理平滑程度。均未压缩。'}
+  else if(mode!=='motion'){a='on';b=mode;al='全开';bl=aux[mode];desc='返修后的模型，单独关闭一项光照或材质效果。'}
+  const src=k=>id+(k?'-'+k:'')+'.webp'
+  left.alt=title+al;right.alt=title+bl
+  left.src=src(a);right.src=src(b)
+  q('.left').textContent=al;q('.right').textContent=bl
+  q('output').textContent=desc
+  q('.report').hidden=!isMotion
+  q('.report').style.display=isMotion?'':'none'
+  q('.report').innerHTML='<span>像素误差　<em>'+results.error+'</em></span><span>波动　<em>'+results.residual+'</em></span>'
+  ctrl.value=50;pos()
+ }
+ for(const im of [left,right])im.onerror=()=>q('output').textContent='加载失败，请检查网络后重试。'
+ document.querySelector('section').append(el)
+ draw()
+}
+</script>
+</html>
