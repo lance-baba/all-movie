@@ -1,0 +1,9 @@
+{
+ "engine":"cinema-08-09","media":"stills",
+ "width":2560,"strata":5,"controlWidth":960,"controlStrata":3,
+ "switches":{"reflection":1,"surface":2,"occlusion":4,"bounce":8},
+ "directions":144,"altWidth":1920,"altStrata":4,"macroWidth":1600,"macroStrata":5,
+ "extra":{"mist":16,"direction":32},"overcast":128,"aperture":256,
+ "views":["nave","aisle","landing","root","stair","pool"],
+ "sets":{"nave":5}
+}

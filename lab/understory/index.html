@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101411">
+<title>北廊 · 雨后近看 — ALL MOVIE</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;--gold:#efc88d;--line:#394139;--mute:#adb6a8;background:#101411;color:#f4f0e6;font:15px/1.7 system-ui,-apple-system,sans-serif}
+body{max-width:1232px;margin:auto;padding:0 36px 28px}header,footer,.row,.sub,.labels,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:64px;border-bottom:1px solid var(--line)}header b,.id,small{font:600 12px/1.45 ui-monospace,monospace;letter-spacing:.11em;color:var(--gold)}
+header i{display:inline-block;background:repeating-linear-gradient(90deg,var(--gold) 0 4px,transparent 4px 8px);height:14px;width:24px;transform:skew(-24deg);margin:0 11px -2px 2px}
+header span,.sub,p,footer,.labels{color:var(--mute);font-size:14px}
+a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:500;letter-spacing:.06em;font-size:clamp(28px,3.3vw,42px);line-height:1.3;margin:0}
+h2{font-size:clamp(22px,2.4vw,29px)}.row{margin:20px 0 17px}
+button,select{font:inherit;color:#ced5cb;border:1px solid transparent;background:none;border-radius:4px;padding:7px 16px;cursor:pointer}
+nav{gap:4px}button:hover,select{border-color:var(--line)}select{padding:9px;font-size:14px;background:#1c221e;max-width:55%}
+button[aria-pressed=true]{color:var(--gold);border-color:#97794c;background:#332919}
+[hidden]{display:none!important}
+img{width:100%;display:block;aspect-ratio:2;height:auto;background:#19231c}
+#link{position:relative;display:block}#badge{position:absolute;top:14px;left:14px;background:#0c1410cc;color:#f8f4eb;padding:5px 11px;border-radius:3px;font-size:13px;pointer-events:none}
+.sub{margin:12px 0 0}.sub a{white-space:nowrap}p{margin:6px 0 0}.sub .id{margin-right:12px}
+#rail{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:20px 0 0}
+#rail button{padding:3px 3px 5px;line-height:1.3;min-width:0;font-size:14px;background:none;border-color:var(--line)}
+#rail img{aspect-ratio:2;object-fit:cover;margin:0 0 6px;opacity:.76}#rail button[aria-pressed=true]{border-color:var(--gold);background:#2a251a}
+#rail button[aria-pressed=true] img,#rail button:hover img{opacity:1}
+section{max-width:960px;margin:36px auto 30px;padding-top:8px;border-top:1px solid var(--line)}
+.labels{font-size:13px;margin:0 0 8px}.labels span:last-child{color:var(--gold)}
+#box{position:relative;--pos:45%;touch-action:pan-y;user-select:none;cursor:ew-resize}
+#box img{pointer-events:none}#left{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#line{position:absolute;inset:0 auto 0 var(--pos);width:2px;background:white;box-shadow:0 0 8px #0006;transform:translateX(-1px)}
+#line:after{content:"↔";background:#fbf5e6;color:#121812;display:flex;align-items:center;justify-content:center;font:600 20px/1 monospace;position:absolute;left:1px;top:50%;width:34px;height:34px;border-radius:50%;box-shadow:0 0 12px #0006;transform:translate(-50%,-50%)}
+#wipe{position:absolute;inset:0;height:100%;width:100%;margin:0;cursor:inherit;opacity:0;touch-action:pan-y}
+#box:focus-within{outline:1px solid var(--gold)}
+#tip{color:#d9ded3;margin:13px 0 6px}footer{border-top:1px solid var(--line);padding:18px 0;flex-wrap:wrap}#issue{color:var(--gold)}
+@media(max-width:690px){
+body{padding:0 16px 15px}header{height:50px}header span,.sub,footer{font-size:12px}
+.row{margin:16px 0 14px}h1{font-size:25px;letter-spacing:.035em}
+#sky{gap:2px}#sky button{padding:8px 10px;font-size:13px}
+#link,#box{margin:0 -16px}#badge{font-size:11px;padding:3px 7px;top:8px;left:9px}
+#rail{grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}#rail button{font-size:13px}
+#rail img{margin-bottom:5px}
+section{margin:22px auto;padding-top:0}h2{font-size:20px}select{font-size:13px;padding:9px 5px}p{font-size:13px}
+.sub .id{margin-right:5px}#line:after{width:30px;height:30px}footer{gap:10px}
+}
+@media(max-width:360px){h1{font-size:21px}#sky button{padding:8px 6px}header b{font-size:11px}}
+#arrange{font-size:13px;padding:4px 12px;border-color:var(--line);color:var(--gold)}
+#box.stacked{display:flex;flex-direction:column;gap:5px;cursor:auto}
+#box.stacked #left{position:static;clip-path:none;order:-1}
+#box.stacked #line,#box.stacked #wipe{display:none}
+</style>
+</head>
+<body>
+<header><b><i></i>ALL MOVIE</b><span>纯代码三维　/　静帧 02</span></header>
+<main>
+<div class="row"><h1>北廊 · 雨后近看</h1>
+<nav id="sky" aria-label="光照"><button aria-pressed="true">日光</button><button aria-pressed="false">阴天</button></nav>
+<small id="sunOnly" hidden>原机位 · 日光</small></div>
+<a id="link" href="stair.jpg"><img src="stair.webp" id="photo" alt="雨后磨损的台阶" width="1280" height="640" fetchpriority="high"><span id="badge">石阶 · 日光</span></a>
+<div class="sub"><span><span class="id" id="index">01 / 06</span><span id="size">1600 × 800</span></span><a id="full" href="stair.jpg">打开高清原图 ↗</a></div>
+<p id="desc" aria-live="polite">看踏面磨损、前沿缺口和缝隙里长出的苔藓。</p>
+<p id="issue" hidden>预览暂未载入，可直接打开上方高清原图。</p>
+<nav id="rail" aria-label="切换机位"></nav>
+<section>
+<div class="row"><h2>同机位对照</h2><select id="compare" aria-label="选择对照项"></select></div>
+<div class="labels"><span id="leftTitle">左 · 上一轮</span><button id="arrange" aria-pressed="false">上下对照</button><span id="rightTitle">右 · 本轮</span></div>
+<div id="box">
+<img id="right" src="view4.webp" alt="本轮石阶" loading="lazy"><img id="left" src="before4.webp" alt="上一轮石阶" loading="lazy">
+<div id="line"></div><input id="wipe" type="range" min="0" max="100" step=".1" value="45" aria-label="左侧占比">
+</div>
+<p id="tip"></p><p><span id="slideHint">左右拖动分界线。</span>两边都用针孔相机，960 × 480，每像素 9 次采样。上方高清特写使用薄透镜。</p>
+</section>
+</main>
+<footer><a href="../basalt/">上一轮北廊 ↗</a><span>同一布景 · 六个机位</span><a href="https://github.com/lance-baba/all-movie/tree/main/lab/understory">源码与自审 ↗</a></footer>
+<script>
+const $=id=>document.getElementById(id)
+const views=[
+ [4,'stair','石阶','看踏面磨损、前沿缺口和缝隙里长出的苔藓。'],
+ [3,'root','树根','留意根系怎样绕过石头，蕨叶和藤蔓怎样接到土壤与树干。'],
+ [5,'pool','浅水','沿岸看石头没入水面的边界、飘落的叶片和水下卵石。'],
+ [0,'nave','中庭','回到上一轮的低机位，比较前景岸线、树冠和窗洞。'],
+ [1,'aisle','侧廊','从树的另一侧看斜光穿过断拱，再落在水面上。'],
+ [2,'landing','窗下','从水边看整排石阶、后墙和拱门外的树林。']
+]
+const tests={
+ before:['上一轮','前后两版共享日光方向、取景和曝光。对照的是整套场景变化。'],
+ flat:['阴天','同一批几何与表面，单独求解漫射天空。阴天关闭直射阳光、光束和距离雾。'],
+ plain:['关闭表面细节','左边保留几何起伏，去掉程序化表面细节和水纹。'],
+ reflection:['关闭反射','主要观察水面、湿石和叶片的反光。'],
+ surface:['关闭表面细节','观察柱面污痕、岸边苔藓和水纹。'],
+ occlusion:['关闭近距遮挡','观察柱脚、石缝和草丛底部的阴影。'],
+ bounce:['关闭反弹光','观察背光处的亮度与颜色变化。'],
+ mist:['关闭空气散射','观察门外林地与拱门的层次。'],
+ direction:['六向光取平均','看背光石柱的内外侧差异。']
+}
+let current=0,cloud=false
+const rail=$('rail'),buttons=views.map(([id,key,name],i)=>{
+ const b=document.createElement('button'),im=new Image()
+ im.alt='';im.src=key+'.webp';im.loading='lazy'
+ b.append(im,name);b.onclick=()=>choose(i,cloud&&id>=3)
+ rail.append(b);return b
+})
+const skies=[...$('sky').children]
+skies.forEach((b,j)=>b.onclick=()=>choose(current,!!j))
+$('wipe').oninput=()=>$('box').style.setProperty('--pos',$('wipe').value+'%')
+$('photo').onerror=()=>$('issue').hidden=false
+$('photo').onload=()=>$('issue').hidden=true
+let stacked=false
+$('arrange').onclick=()=>{
+ stacked=!stacked
+ $('arrange').setAttribute('aria-pressed',stacked)
+ $('arrange').textContent=stacked?'滑动对照':'上下对照'
+ $('box').classList.toggle('stacked',stacked)
+ $('slideHint').hidden=stacked
+ compare()
+}
+function compare(){
+ const [id,key,title]=views[current],kind=$('compare').value
+ const test=tests[kind]
+ const src=kind==='before'||kind==='flat'||kind==='plain'?kind+id:kind
+ $('left').src=src+'.webp';$('right').src=(['on','side','view2','view3','view4','view5'][id])+'.webp'
+ $('left').alt=title+' · '+test[0];$('right').alt=title+' · 本轮日光'
+ $('leftTitle').textContent=(stacked?'上 · ':'左 · ')+test[0];$('rightTitle').textContent=(stacked?'下':'右')+' · 本轮日光'
+ $('tip').textContent=title+'　'+test[1]
+ $('wipe').value=45;$('wipe').oninput()
+}
+$('compare').onchange=compare
+function choose(i,overcast){
+ current=i;const [id,key,title,caption]=views[i]
+ cloud=overcast&&id>=3
+ const path=key+(cloud?'-cloud':'')
+ $('photo').src=path+'.webp';$('full').href=$('link').href=path+'.jpg'
+ $('badge').textContent=$('photo').alt=title+(cloud?' · 阴天':' · 日光')
+ $('index').textContent='0'+(i+1)+' / 06'
+ $('size').textContent=id>=3?'1600 × 800':id?'1920 × 960':'2560 × 1280'
+ $('desc').textContent=caption
+ $('sky').hidden=id<3;$('sunOnly').hidden=id>=3
+ skies.forEach((b,j)=>b.setAttribute('aria-pressed',cloud===!!j))
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ const options=['before',...(id>=3?['flat','plain']:!id?['reflection','surface','occlusion','bounce','mist','direction']:[])]
+ $('compare').replaceChildren(...options.map(k=>new Option(tests[k][0],k)))
+ $('compare').value=cloud?'flat':'before'
+ $('compare').hidden=options.length===1
+ compare()
+ history.replaceState(null,'','#'+path)
+}
+function fromHash(){
+ let name=location.hash.slice(1)
+ let index=views.findIndex(v=>v[1]===name.replace(/-cloud$/,''))
+ choose(Math.max(index,0),name.endsWith('-cloud'))
+}
+window.addEventListener('hashchange',fromHash);fromHash()
+</script>
+</body>
+</html>
