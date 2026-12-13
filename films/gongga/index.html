@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1116"><link rel="icon" href="data:,">
+<meta property="og:image" content="https://lance-baba.github.io/all-movie/gongga/poster.webp">
+<title>二十天后见 · 三维动态版 | ALL MOVIE</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1116;color:#f4f1e9;margin:0;font:15px/1.8 system-ui,"PingFang SC",sans-serif}
+main{max-width:1024px;margin:auto;padding:0 22px}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:68px;font-size:12px;color:#aebcc8;letter-spacing:.12em}b{letter-spacing:.26em;color:#e6c592}
+video{display:block;width:100%;aspect-ratio:2;background:#020507;object-fit:contain}a,button{color:#ebcc9b;font:inherit;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer}button{border:none;background:none;padding:9px 0}nav{font-size:14px;border-bottom:1px solid #27333d;min-height:58px}.info{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 20px;margin:26px 0 12px}h1{font:500 clamp(27px,4.5vw,40px)/1.2 "Songti SC",serif;letter-spacing:.1em;margin:0}.info span{font-size:12px;letter-spacing:.1em;color:#b3bfcb}
+p{color:#b9c6d0;margin:11px 0;max-width:45em}.minor,footer{color:#909faa;font-size:13px}.minor a,footer a{color:inherit}footer{border-top:1px solid #27333d;margin:25px 0;padding-top:17px;flex-wrap:wrap}
+@media(max-width:650px){header{height:53px;font-size:10px}video{margin-left:-22px;width:100vw}nav{font-size:13px}footer{font-size:12px}}@media(orientation:landscape) and (max-height:550px){header{display:none}video{width:100%;max-height:100dvh;margin:0}}
+</style></head>
+<body><main>
+<header><b>ALL MOVIE</b><span>三维动态版　/　03′00″</span></header>
+<video controls playsinline preload="none" poster="poster.webp" src="gongga.mp4" aria-label="二十天后见，普通话旁白和中文字幕"></video>
+<nav><button id="switch">切换省流版</button><a download="二十天后见-动态版.mp4" href="gongga.mp4">下载完整版 ↓</a></nav>
+<div class="info"><h1>二十天后见</h1><span>小贡嘎　/　2024</span></div>
+<p>出发前，松客向镜头挥了挥手，约好二十天后再见。两个月后，一位驴友在山脚下发现了他的红背包。</p>
+<p class="minor">取材于<a href="https://www.bilibili.com/video/BV1imaN6tEK3/">神秘园的讲述</a>。程序化三维情景重构，画面、物件和灯光均为示意。地形未标示个人轨迹。片中搜寻结果仅限原片记述。</p>
+<p class="minor">普通话合成旁白　·　中文字幕　·　原创配乐与拟音</p>
+<footer><a href="../twenty/">静态叙事版 ↗</a><a href="https://github.com/lance-baba/all-movie/tree/film/gongga-motion/films/gongga">制作记录 ↗</a><a href="https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh">Kokoro 中文配音</a><a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">地形 © Mapzen contributors</a></footer>
+</main>
+<script>
+const video=document.querySelector('video'),button=document.querySelector('button')
+let lite=false
+function change(){
+ const play=!video.paused,position=video.ended?0:video.currentTime
+ lite=!lite
+ video.pause()
+ video.src=lite?'lite.mp4':'gongga.mp4'
+ if(position>0)video.currentTime=position
+ if(play)video.play().catch(()=>{})
+ button.textContent=lite?'切回完整版':'切换省流版'
+ history.replaceState(null,'',lite?'?lite=1':location.pathname)
+}
+button.onclick=change
+if(new URLSearchParams(location.search).get('lite')==='1')change()
+</script></body></html>

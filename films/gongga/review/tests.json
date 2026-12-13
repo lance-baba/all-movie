@@ -1,0 +1,44 @@
+[
+ {
+  "id": 1,
+  "time": 1.86,
+  "off": 1.3515,
+  "repeat": 0.0,
+  "nextFrame": 4.096
+ },
+ {
+  "id": 6,
+  "time": 26.86,
+  "off": 6.9448,
+  "repeat": 0.0,
+  "nextFrame": 3.5434
+ },
+ {
+  "id": 11,
+  "time": 49.86,
+  "off": 0.7755,
+  "repeat": 0.0,
+  "nextFrame": 0.6448
+ },
+ {
+  "id": 17,
+  "time": 79.86,
+  "off": 10.5009,
+  "repeat": 0.0,
+  "nextFrame": 10.0005
+ },
+ {
+  "id": 21,
+  "time": 96.86,
+  "off": 17.6061,
+  "repeat": 0.0,
+  "nextFrame": 5.1661
+ },
+ {
+  "id": 30,
+  "time": 142.36,
+  "off": 22.9102,
+  "repeat": 0.0,
+  "nextFrame": 4.4819
+ }
+]

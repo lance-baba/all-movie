@@ -1,0 +1,17 @@
+{
+ "maps/Diffuse.jpg": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_dry/rock_boulder_dry_diff_1k.jpg",
+  "size": 859211,
+  "md5": "da794cd9be3db91e3160cf081109f322"
+ },
+ "maps/nor_gl.jpg": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_dry/rock_boulder_dry_nor_gl_1k.jpg",
+  "size": 802497,
+  "md5": "6f1c575ceed560ae253f65518cf748e2"
+ },
+ "maps/AO.jpg": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_dry/rock_boulder_dry_ao_1k.jpg",
+  "size": 532861,
+  "md5": "2feb57a8cbb3ee0c5d82df9476c5718c"
+ }
+}

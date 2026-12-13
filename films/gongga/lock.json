@@ -1,0 +1,40 @@
+{
+ "upstream": "3674c3868e7cef49bc0a824fd6b6b1d1ead74c8dd20f03e56a6bdc7f77859fbf",
+ "profile": {
+  "id": "AM-05.1-Gongga.1",
+  "seed": 67213,
+  "fps": 24,
+  "aspect": 2,
+  "shutter": 180,
+  "previewWidth": 960,
+  "mobileWidth": 720,
+  "masterWidth": 1920,
+  "tone": {
+   "glow": 0.31,
+   "edge": 0.48,
+   "grain": 0.011,
+   "desaturate": 0.09
+  },
+  "rooms": {
+   "dawn": "日照雪线",
+   "storm": "风暴山谷",
+   "chart": "立体地形图",
+   "scree": "山脚石滩",
+   "trail": "出发的山路",
+   "river": "峡谷急流",
+   "search": "夜间搜寻",
+   "camp": "营地"
+  }
+ },
+ "files": {
+  "story.py": "b5f9b75b1fc38e28255f0bfc66c7019a1f7ffad3660a81c880fe413684a17bfd",
+  "render.py": "40b85889df8f045edc0592de4eb51195561878b75542189edbe4bfa6484a883c",
+  "mesh.py": "6d37ddae754be713800cb21fda40b730a3cfd92e4c8a619905860e6cfaa3da13",
+  "bake.py": "cbd5cb23d6793be7e692e735d7f454a6417dfcaa42bc5d199c64e384f134727d",
+  "world.vert": "1fa645ea8d0f3cf5b17ab5d005dd199c64cdbea3063fd09beff53dce7907dd15",
+  "world.frag": "fe6437ec506714f706106eb80863874c0cd97f500f950c20624313927d6fd8fd",
+  "screen.frag": "9da953d12de37fc828b6c2b5c320ca7d2d76ce4eda8d35521feda68a47c565fc",
+  "script.json": "17524cfa66610a3edd7a417bea1f439505c8569ab9db4c1580cebecbbff4ac2d",
+  "../twenty/assets/gongga.bin": "000f8e996235640c1925e57e882424c7479e212b628767af8f8e54b80e614e2d"
+ }
+}
