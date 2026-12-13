@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f6f0">
+<link rel="icon" href="data:,">
+<title>澜川 · 晴日 ／ 15 秒动态试拍</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f0;color:#112f38;font:15px/1.7 system-ui,sans-serif}
+main{width:min(100%,1232px);padding:0 clamp(14px,4vw,42px);margin:auto}
+header,.row,footer{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+header{padding:22px 0 14px;border-bottom:1px solid #becdca}
+b,small{font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.13em;color:#166d69}
+small{color:#476168;letter-spacing:.07em}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:500;letter-spacing:.05em;margin:0}
+h1{font-size:clamp(32px,5vw,62px);line-height:1.35}
+h2{font-size:clamp(22px,3vw,33px)}
+.row{margin:20px 0 14px}
+p{margin:8px 0;color:#465f63}
+a{color:#146762;text-underline-offset:4px}
+video,.image{display:block;width:100%;aspect-ratio:2;background:#16292e}
+nav{display:flex;gap:5px;margin:14px 0}
+button{color:#215357;cursor:pointer;background:transparent;border:1px solid #b9c8c3;padding:12px 4px;flex:1;font:inherit;border-radius:3px}
+button[aria-pressed=true]{background:#135d59;color:white;border-color:#135d59}
+button:focus-visible{outline:3px solid #cc6621}
+section{border-top:1px solid #becdca;margin:30px 0;padding-top:22px}
+.image{position:relative;overflow:hidden}
+img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+#still{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.line{position:absolute;left:var(--pos);width:2px;top:0;bottom:0;box-shadow:0 0 4px #042223;background:white}
+input{position:absolute;top:0;left:-14px;width:calc(100% + 28px);height:100%;appearance:none;-webkit-appearance:none;background:transparent;margin:0;cursor:ew-resize;touch-action:pan-y}
+input::-webkit-slider-thumb{-webkit-appearance:none;background:#fff;border:7px solid #187669;border-radius:50%;width:28px;height:28px;box-shadow:0 1px 4px #06363b}
+input::-moz-range-thumb{background:white;border:6px solid #187669;border-radius:50%;width:16px;height:16px}
+.tag{position:absolute;bottom:8px;font-size:12px;background:#051f27ca;color:#fff;padding:3px 9px}
+footer{border-top:1px solid #becdca;padding:20px 0 42px;flex-wrap:wrap}
+@media(max-width:600px){.bleed{margin:0 -14px}body{font-size:14px}b,small{font-size:10px}button{padding:11px 1px;font-size:13px}header{padding-top:17px}}
+</style>
+<main>
+<header><b>ALL MOVIE &nbsp; / &nbsp; DAYLIGHT</b><small>V09　动态实验</small></header>
+<div class="row"><h1>澜川 · 晴日</h1><small>15 秒　24 帧/秒　无声</small></div>
+<div class="bleed"><video playsinline muted controls preload="metadata" src="daylight.mp4" poster="shot2.webp"></video></div>
+<nav aria-label="播放范围" id="play"><button aria-pressed="true">全片</button><button>玻璃转角</button><button>柳岸望桥</button><button>柳汀路口</button></nav>
+<div class="row"><small id="status">点击场景可单独循环 5 秒</small><a href="daylight.mp4">直接打开视频 ↗</a></div>
+<section>
+<h2>原图与动态中帧</h2>
+<p>拖动白线，对比相同机位下的玻璃、枝叶和店招。</p>
+<nav id="tabs" aria-label="切换比较场景"><button aria-pressed="true">玻璃转角</button><button>柳岸望桥</button><button>柳汀路口</button></nav>
+<div class="bleed"><div class="image" style="--pos:50%">
+<img id="frame" src="shot0.webp" alt="从发布视频解码的中帧">
+<img id="still" src="still0.webp" alt="原版静态渲染">
+<span class="tag" style="left:8px">原图</span><span class="tag" style="right:8px">视频</span>
+<span class="line"></span>
+<input type="range" aria-label="原图占比" min="0" max="100" value="50">
+</div></div>
+<p id="note"></p>
+</section>
+<footer><a href="../daylight/">查看三张高清静帧 ↗</a><a href="https://github.com/lance-baba/all-movie/tree/main/films/daylight09">源码与复查记录 ↗</a></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),video=$('video')
+const notes=['横移时，玻璃里的对楼与背后的百叶帘向不同方向移动。','镜头从石岸向水面推进，注意左侧柳枝与桥下的碎光。','沿街靠近咖啡店，留意遮阳篷、细车辐和树影的边缘。']
+function press(id,i){document.querySelectorAll(id+' button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+function compare(i){
+ press('#tabs',i)
+ $('#still').src='still'+i+'.webp'
+ $('#frame').src='shot'+i+'.webp'
+ $('#note').textContent=notes[i]
+}
+$('input').oninput=e=>$('.image').style.setProperty('--pos',e.target.value+'%')
+
+function play(i){
+ const loop=i-1;press('#play',i)
+ if(loop>=0)compare(loop)
+ $('#status').textContent=loop<0?'播放全片 · 15 秒':'单镜循环 · 5 秒'
+ video.loop=loop>=0
+ video.poster='shot'+(loop<0?2:loop)+'.webp'
+ const src=loop<0?'daylight.mp4':'loop'+loop+'.mp4'
+ if(video.getAttribute('src')!==src)video.src=src
+ else video.currentTime=0
+ video.play().catch(e=>{if(e.name!=='AbortError')$('#status').textContent='请点击画面播放'})
+}
+for(const [id,handler] of [['#play',play],['#tabs',compare]])document.querySelectorAll(id+' button').forEach((el,i)=>el.onclick=()=>handler(i))
+compare(0)
+</script>
+</html>
