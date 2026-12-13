@@ -2,11 +2,11 @@
 
 共享电影制作库 · Studio 0.2.0
 
-## 先别费劲 · 程序化生活短剧 0.1
+## 先别费劲 · 程序化生活短剧 0.2
 
-[《就抱一下》婚房与粘毛滚筒试景](lab/bridal/) · [小场景制作技能](skills/motion-comedy/SKILL.md) · [拍摄单](skills/motion-comedy/TEMPLATE.md)
+[《就抱一下》角色复拍](lab/embrace/) · [同机位对比](lab/embrace/compare.jpg) · [小场景制作技能](skills/motion-comedy/SKILL.md) · [拍摄单](skills/motion-comedy/TEMPLATE.md)
 
-本分支先看 V08/V09 的布景与道具接触，人物与猫保留风格化。图像供审片，尚未进入三维动态拍摄。
+沿用 V08/V09 婚房灯光和滚筒，新郎与猫改用自然比例。先看[抬头这一眼](lab/embrace/bond.jpg)和[握持](lab/embrace/grip.jpg)。新版静帧待审，保留[0.1 试景](lab/bridal/)供对照。
 
 ## 新片默认流程 · 混合剪辑 1.0
 

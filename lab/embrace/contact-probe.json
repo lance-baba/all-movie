@@ -1,0 +1,10 @@
+{
+  "set": "wool",
+  "roller": "ffedcb",
+  "fabric": "373e51",
+  "center_xy_m": [-0.097, 1.18],
+  "direction": [1, -0.237],
+  "span_m": 0.13,
+  "points": 33,
+  "tolerance_mm": 0.3
+}
