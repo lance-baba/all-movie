@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101416"><link rel="icon" href="data:,">
+<title>同机位盲看 · 夜班之后</title>
+<style>
+*{box-sizing:border-box}body{color-scheme:dark;margin:0 auto;max-width:980px;padding:20px 14px;background:#101416;color:#eeeae0;font:15px/1.65 system-ui,sans-serif}
+a{color:#ecb673;text-decoration:none}header,nav,.vote{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding-bottom:14px;border-bottom:1px solid #414b4b;letter-spacing:.09em;font-size:13px}h1{font:500 24px/1.4 serif;letter-spacing:.1em;margin:14px 0 8px}
+p{color:#aeb7b6;font-size:14px;margin:10px 0}#frame{display:grid;background:#080a0b;aspect-ratio:2;position:relative;cursor:pointer}
+img{grid-area:1/1;display:block;width:100%;aspect-ratio:2}#marker{position:absolute;right:8px;top:8px;background:#101416d9;padding:3px 11px;border-radius:2px;font:18px monospace;color:#fff}
+button,input,textarea{font:inherit;color:inherit;border:1px solid #414b4b;background:#161d1e;border-radius:5px;padding:9px}
+button{cursor:pointer;flex:1}button:disabled{opacity:.5;cursor:wait}button[aria-pressed=true],button:active{color:#141616;background:#e9b574;border-color:#e9b574}
+nav{margin:12px 0}label{font-size:13px;color:#b8c3c3}input,textarea{width:100%;font-size:16px}input{margin:5px 0 12px}
+textarea{min-height:18em;font:13px/1.55 monospace}.vote{margin-bottom:16px}.vote button{border-color:#987348;color:#e9b574}.vote button:active{color:#151919}
+small{color:#aeb7b6}#status{font:14px monospace}
+</style>
+</head>
+<body>
+<header><b>ALL MOVIE　/　05.1</b><a href="./">返回放映室 ↗</a></header>
+<main id="quiz">
+<h1>哪张更像实拍？</h1>
+<p id="status" aria-live="polite"></p>
+<div id="frame"><img alt="画面 A" id="a"><img alt="画面 B" id="b"><span id="marker"></span></div>
+<nav><button id="showA">看 A</button><button id="showB">看 B</button></nav>
+<p>点画面可以来回切换。看过两张后再选择，提交后进入下一组。</p>
+<label for="note">你注意到的细节或穿帮处（选填）</label>
+<input id="note" maxlength="180" autocomplete="off" placeholder="写下第一眼的印象">
+<div class="vote"><button value="A">A 更真</button><button value="B">B 更真</button><button value="=">看不出</button></div>
+<small>每组只改一项效果。顺序随机，不记录身份。答案仅在本页保留，刷新后重置。</small>
+</main>
+<section hidden id="done">
+<h1>审片记录</h1><p id="summary"></p><p>每组一张保留完整效果，另一张关闭一项。下方可查看对应关系。结果只留在当前页面。</p>
+<textarea id="record" aria-label="审片明细" readonly></textarea>
+<nav><button id="select">选中记录</button><button id="reset">重新盲看</button></nav>
+</section>
+<script>
+const $=id=>document.getElementById(id)
+const random=n=>Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*n)
+const names={rail:'站台',fuel:'加油站',works:'设备层'},modes={gi:'反弹光',wet:'湿面',air:'光束',aging:'老化'}
+const trials=[],scores=[],seen=new Set(),buttons=Array.from(document.querySelectorAll('.vote button'))
+for(const s in names)for(const k in modes)trials.push({s,k,full:random(2)?'A':'B'})
+for(let i=trials.length-1;i>0;i--){const j=random(i+1);[trials[i],trials[j]]=[trials[j],trials[i]]}
+let ready=false,last=''
+function present(v){
+ if(!ready)return
+ last=v
+ for(const version of ['A','B']){
+   $(version.toLowerCase()).style.visibility=version===v?'visible':'hidden'
+   $('show'+version).setAttribute('aria-pressed',version===v)
+ }
+ $('marker').textContent=v
+ seen.add(v)
+ buttons.forEach(b=>b.disabled=seen.size<2)
+}
+async function next(){
+ ready=false
+ last=''
+ seen.clear()
+ buttons.forEach(b=>b.disabled=true)
+ $('note').value=''
+ if(scores.length===trials.length){
+   $('quiz').hidden=true
+   $('done').hidden=false
+   const same=scores.filter(x=>x.choice==='=').length,full=scores.filter(x=>x.choice===x.full).length
+   $('summary').textContent='完整效果获选 '+full+' 次，关闭单项获选 '+(scores.length-same-full)+' 次，看不出 '+same+' 次。'
+   $('record').value=['AM-05.1　同机位静帧盲看', $('summary').textContent,...scores.map(({s,k,full,choice,note},i)=>
+   (i+1)+'　'+names[s]+'　'+modes[k]+'　完整 '+full+'　'+(choice==='='?'看不出':'选 '+choice)+(note?'　'+note:''))].join('\n')
+   return
+ }
+ const {s,k,full}=trials[scores.length]
+ $('status').textContent=(scores.length+1)+' / '+trials.length
+ $('marker').textContent='…'
+ try{
+   await Promise.all(['A','B'].map(async v=>{
+     const img=$(v.toLowerCase())
+     img.style.visibility='hidden'
+     img.src=s+'-'+(v===full?(k==='aging'?'close':'main'):k)+'.webp'
+     await img.decode()
+   }))
+   ready=true
+   present('A')
+ }catch(e){$('status').textContent='加载失败，点画面重试。';last='error'}
+}
+$('showA').onclick=()=>present('A')
+$('showB').onclick=()=>present('B')
+$('frame').onclick=()=>last==='error'?next():present(last==='A'?'B':'A')
+for(const b of buttons)b.onclick=()=>{
+ if(!ready||seen.size<2)return
+ scores.push({...trials[scores.length],choice:b.value,note:$('note').value.trim()})
+ next()
+}
+$('select').onclick=()=>{$('record').focus();$('record').select()}
+$('reset').onclick=()=>location.reload()
+next()
+</script></body></html>
