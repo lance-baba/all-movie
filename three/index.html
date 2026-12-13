@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101315">
+<title>三处光景 · All Movie</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f1eee8;background:#101315;font:16px/1.7 system-ui,-apple-system,sans-serif}
+main{max-width:1400px;margin:auto;padding:26px 5% 44px}
+header,.bar,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{color:#b9c0c4;font-size:13px}
+header{border-bottom:1px solid #343739;padding-bottom:17px;letter-spacing:.1em}
+strong{font:600 13px monospace;letter-spacing:.2em;color:#e6c88d}
+a{color:#d9e1e5;text-decoration:none}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:500}
+h1{font-size:clamp(38px,5.5vw,72px);margin:26px 0 0;letter-spacing:.13em;line-height:1.4}
+p{color:#b7c0c5;margin:6px 0 22px;font-size:15px}
+nav{justify-content:flex-start;gap:24px;font-size:14px}
+nav a:hover,footer a:hover{color:#e6c88d}
+article{padding-top:32px;margin-bottom:19px}
+h2{font-size:clamp(23px,3vw,34px);margin:0}
+small{font:13px monospace;color:#e6c88d;letter-spacing:.09em;margin-right:14px}
+.bar a{font-size:14px;color:#edcf98}
+.image{display:block;position:relative;width:100%;aspect-ratio:2;margin:12px 0 16px;background:#1b2024}
+img{display:block;width:100%;height:100%}
+.buttons{display:flex;gap:7px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;min-height:40px;cursor:pointer;border:1px solid #404448;padding:7px 14px;color:#d9e1e5;background:#191d21;border-radius:4px}
+button[aria-pressed=true]{background:#efd094;color:#131619;border-color:#efd094}
+output{font-size:14px;color:#c2cbd0;display:block;margin-top:12px;min-height:26px}
+footer{margin-top:38px;border-top:1px solid #343739;padding-top:20px}
+@media(max-width:620px){main{padding:18px 4% 30px}.image{margin:9px -4.35% 15px;width:108.7%}p,nav{font-size:14px}article{margin:0;padding-top:24px}button{font-size:13px;padding:7px 9px}.buttons{gap:6px}nav{gap:19px}header{font-size:11px}small{margin-right:8px}}
+</style>
+<main>
+<header><strong>ALL MOVIE</strong><span>V08 × V09　静帧审片</span></header>
+<h1>三处光景</h1>
+<p>纯代码三维渲染。轻点画面查看 2560 × 1280 原图，横屏看细节。</p>
+<nav><a href="#pump">01　旧泵房</a><a href="#street">02　街角</a><a href="#orbit">03　观测舱</a></nav>
+<section></section>
+<noscript><a href="pump.jpg">旧泵房</a>　<a href="street.jpg">街角</a>　<a href="orbit.jpg">观测舱</a></noscript>
+<footer><span>三组静态实验 · 待审</span><a href="https://github.com/lance-baba/all-movie/tree/main/lab/three">源码与复查记录 ↗</a></footer>
+</main>
+<script>
+const rows=[
+ ['pump','旧泵房','看窗格投影怎样越过管道，落到有积水的地面。'],
+ ['street','澜川街角','看橱窗里的街景倒影、树影和店内的货架。'],
+ ['orbit','轨道观测舱','看舷窗内侧的反光、线缆接头和面板的材质。']
+]
+const labels={hero:'主图',side:'侧机位',on:'对照全开',bounce:'关反弹光',reflection:'关反射',occlusion:'关遮挡',surface:'关材质细节',mist:'关光束'}
+for(const [i,[id,title,desc]] of rows.entries()){
+ const box=document.createElement('article')
+ box.id=id
+ box.innerHTML='<div class="bar"><h2><small>0'+(i+1)+'</small>'+title+'</h2><a href="'+id+'.jpg">高清原图 ↗</a></div><a class="image" href="'+id+'.jpg"><img alt="'+title+'" src="'+id+'.webp"></a><div class="buttons"></div><output>'+desc+'</output>'
+ const photo=box.querySelector('img'),link=box.querySelector('.image'),out=box.querySelector('output')
+ for(const [key,label] of Object.entries(labels)){
+  if(key==='mist'&&id!=='pump')continue
+  const btn=document.createElement('button')
+  btn.textContent=label
+  btn.setAttribute('aria-pressed',String(key==='hero'))
+  btn.onclick=()=>{
+   for(const b of box.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===btn))
+   const src=id+(key==='hero'?'':'-'+key)+'.webp'
+   photo.src=src
+   photo.alt=title+' · '+label
+   link.href=key==='hero'?id+'.jpg':src
+   out.textContent=key==='hero'?desc:key==='side'?'同一布景改变视角，检查遮挡和接触。':label+' · 960 × 480 同机位测试。请与“对照全开”切换比较。'
+  }
+  box.querySelector('.buttons').appendChild(btn)
+ }
+ photo.onerror=()=>{out.textContent='图片加载失败，可点右上方高清原图。'}
+ document.querySelector('section').appendChild(box)
+}
+</script>
+</html>
