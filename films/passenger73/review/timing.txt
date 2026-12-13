@@ -1,0 +1,28 @@
+lite.mp4: all 4320 PTS within 0.3333 µs of 24 fps (ffprobe, rounded).
+p1.mp4: all 720 PTS within 0.3333 µs of 24 fps (ffprobe, rounded).
+p2.mp4: all 720 PTS within 0.3333 µs of 24 fps (ffprobe, rounded).
+p3.mp4: all 720 PTS within 0.3333 µs of 24 fps (ffprobe, rounded).
+p4.mp4: all 720 PTS within 0.3333 µs of 24 fps (ffprobe, rounded).
+p5.mp4: all 720 PTS within 0.3333 µs of 24 fps (ffprobe, rounded).
+p6.mp4: all 720 PTS within 0.3333 µs of 24 fps (ffprobe, rounded).
+passenger73.mp4: all 4320 PTS within 0.3333 µs of 24 fps (ffprobe, rounded).
+p1 mono audio versus matched full AAC segment, zero-lag correlation 1.000000
+p2 mono audio versus matched full AAC segment, zero-lag correlation 0.999690
+p3 mono audio versus matched full AAC segment, zero-lag correlation 0.999704
+p4 mono audio versus matched full AAC segment, zero-lag correlation 0.999687
+p5 mono audio versus matched full AAC segment, zero-lag correlation 0.999845
+p6 mono audio versus matched full AAC segment, zero-lag correlation 0.999574
+  0.18s knock 80ms RMS -13.6 dBFS. Preceding 80ms -78.4 dBFS.
+  0.59s knock 80ms RMS -13.0 dBFS. Preceding 80ms -30.2 dBFS.
+  1.01s knock 80ms RMS -13.8 dBFS. Preceding 80ms -29.1 dBFS.
+ 60.08s knock 80ms RMS -16.4 dBFS. Preceding 80ms -23.6 dBFS.
+ 60.41s knock 80ms RMS -18.7 dBFS. Preceding 80ms -22.9 dBFS.
+ 60.74s knock 80ms RMS -18.4 dBFS. Preceding 80ms -24.7 dBFS.
+ 64.38s knock 80ms RMS -16.3 dBFS. Preceding 80ms -23.9 dBFS.
+ 64.75s knock 80ms RMS -16.8 dBFS. Preceding 80ms -23.4 dBFS.
+157.75s knock 80ms RMS -14.1 dBFS. Preceding 80ms -35.9 dBFS.
+158.14s knock 80ms RMS -13.3 dBFS. Preceding 80ms -28.5 dBFS.
+158.55s knock 80ms RMS -14.1 dBFS. Preceding 80ms -28.0 dBFS.
+165.62s knock 80ms RMS -13.5 dBFS. Preceding 80ms -65.8 dBFS.
+166.14s knock 80ms RMS -13.0 dBFS. Preceding 80ms -30.6 dBFS.
+Wait 161–165s RMS -40.2 dBFS

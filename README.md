@@ -12,6 +12,8 @@
 
 新片的纯代码写实路线以 [V09](lib/v09/README.md) 为正式基线。开工前从仓库根目录运行 `python lib/v09/verify.py`，先审关键帧再渲染动态。
 
+[《第七十三位乘客》三分钟全片审片版](https://lance-baba.github.io/all-movie/passenger73/) · [41 镜纯代码工程](films/passenger73/) · [技术复查](films/passenger73/REVIEW.md)
+
 [澜川 · 晴日 V09 动态试拍](https://lance-baba.github.io/all-movie/daylight09/) · [动态实现与复查](films/daylight09/README.md)
 
 [澜川 · 晴日 三张近景静帧](https://lance-baba.github.io/all-movie/daylight/) · [离线渲染实验与分项复查](lab/daylight/README.md)

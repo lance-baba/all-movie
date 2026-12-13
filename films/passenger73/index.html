@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>第七十三位乘客 · All Movie</title>
+<meta name="theme-color" content="#090e16">
+<meta name="description" content="七十二人，全员登艇。气闸外却响起三下敲门声。原创科幻短片，片长三分钟。">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 0%,#172a3e,transparent 63%),#080d14;color:#f1f4f7;font:15px/1.65 system-ui,sans-serif;min-height:100vh}main{width:min(1040px,92%);margin:auto;padding:clamp(18px,4vw,48px) 0}
+header,section,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{color:#9cc5da;letter-spacing:.16em;font:600 12px monospace}header span:first-child{display:flex;align-items:center;gap:12px}i{border-radius:50%;background:#eac798;width:18px;height:18px;display:inline-block;position:relative;transform:rotate(-24deg);margin-left:7px}i:after{content:"";border:1px solid #ffe8be;border-top-color:transparent;position:absolute;inset:5px -8px;border-radius:50%}
+h1{margin:24px 0 5px;font:600 clamp(31px,5vw,54px)/1.4 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.08em}p{margin:0 0 20px;color:#c8d6e2}video{display:block;width:100%;aspect-ratio:2/1;background:#000;border-radius:6px;box-shadow:0 12px 42px #0005}section{margin:16px 0 26px}a,button{font:inherit;cursor:pointer;color:#c7e5f6;text-decoration:none;touch-action:manipulation}button,nav a{border:1px solid #2d3f51;border-radius:6px;background:#111e2b;padding:9px 15px}button[aria-pressed=true]{color:#13191f;background:#eaca98;border-color:#eaca98;font-weight:600}a:hover{text-decoration:underline}h2{font-size:14px;color:#bacbd9;font-weight:500;margin:8px 0 12px}nav{display:grid;grid-template-columns:repeat(6,1fr)}nav a{font:14px monospace;text-align:center;padding:14px 0}footer{border-top:1px solid #253343;margin-top:25px;padding:16px 0;font-size:13px;color:#9aafc1;flex-wrap:wrap}
+@media(max-width:650px){nav{grid-template-columns:repeat(3,1fr)}section,button,p{font-size:14px}button{padding:10px 12px}video{width:100vw;margin-left:calc(50% - 50vw);border-radius:0}}@media(orientation:landscape) and (max-height:510px){main{max-width:180vh}video{max-height:98vh}}
+</style>
+<main>
+<header><span><i></i> ALL MOVIE</span><span>V09 &nbsp; / &nbsp; 03′00″</span></header>
+<h1>第七十三位乘客</h1>
+<p>七十二人，全员登艇。气闸外却响起三下敲门声。</p>
+<video controls playsinline preload="metadata" poster="poster.jpg" src="lite.mp4" aria-label="短片 第七十三位乘客"></video>
+<section><div>
+<button aria-pressed="true" data-src="lite.mp4">省流</button>
+<button aria-pressed="false" data-src="passenger73.mp4">高清</button></div>
+<a id="direct" href="lite.mp4">直接打开 MP4 ↗</a></section>
+<h2>分段观看　每段 30 秒</h2>
+<nav aria-label="分段播放">
+<a href="p1.mp4">00:00</a><a href="p2.mp4">00:30</a><a href="p3.mp4">01:00</a>
+<a href="p4.mp4">01:30</a><a href="p5.mp4">02:00</a><a href="p6.mp4">02:30</a>
+</nav>
+<footer><span>原创科幻 · 中文旁白及字幕 · 全片审片版</span>
+<a href="https://github.com/lance-baba/all-movie/tree/main/films/passenger73">制作记录 ↗</a></footer>
+</main>
+<script>
+const v=document.querySelector('video'),buttons=document.querySelectorAll('button')
+let pending=null
+buttons.forEach(b=>b.onclick=()=>{
+ if(b.getAttribute('aria-pressed')==='true')return
+ pending=pending||{time:v.ended?0:v.currentTime,resume:!v.paused}
+ buttons.forEach(a=>a.setAttribute('aria-pressed',String(a===b)))
+ document.querySelector('#direct').href=v.src=b.dataset.src
+ v.onloadedmetadata=()=>{
+  if(!pending)return
+  if(pending.time)v.currentTime=pending.time
+  pending=null
+ }
+ v.load()
+ if(pending.resume)v.play().catch(()=>{})
+})
+</script>
+</html>

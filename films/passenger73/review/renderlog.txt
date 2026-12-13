@@ -1,0 +1,48 @@
+PASS plan
+shot 01 72 frames 9.143 s
+shot 02 72 frames 7.044 s
+shot 03 120 frames 13.731 s
+shot 04 120 frames 12.534 s
+shot 05 96 frames 11.612 s
+shot 06 120 frames 14.058 s
+shot 07 120 frames 9.238 s
+PASS chapter 1
+shot 08 96 frames 8.742 s
+shot 09 120 frames 31.978 s
+shot 10 120 frames 19.053 s
+shot 11 120 frames 10.910 s
+shot 12 144 frames 10.822 s
+shot 13 120 frames 12.841 s
+PASS chapter 2
+shot 14 96 frames 22.185 s
+shot 15 120 frames 33.174 s
+shot 16 120 frames 13.113 s
+shot 17 96 frames 8.337 s
+shot 18 96 frames 8.903 s
+shot 19 96 frames 12.289 s
+shot 20 96 frames 16.678 s
+PASS chapter 3
+shot 21 96 frames 9.170 s
+shot 22 120 frames 11.028 s
+shot 23 96 frames 12.625 s
+shot 24 120 frames 8.791 s
+shot 25 96 frames 11.680 s
+shot 26 96 frames 16.085 s
+shot 27 96 frames 9.951 s
+PASS chapter 4
+shot 28 120 frames 12.419 s
+shot 29 96 frames 37.627 s
+shot 30 120 frames 27.877 s
+shot 31 96 frames 11.230 s
+shot 32 96 frames 17.763 s
+shot 33 96 frames 14.626 s
+shot 34 96 frames 9.461 s
+PASS chapter 5
+shot 35 72 frames 17.049 s
+shot 36 96 frames 23.810 s
+shot 37 96 frames 10.645 s
+shot 38 96 frames 10.167 s
+shot 39 120 frames 19.176 s
+shot 40 96 frames 8.009 s
+shot 41 144 frames 8.809 s
+PASS chapter 6

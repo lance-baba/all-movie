@@ -1,0 +1,80 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 640
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Speech,Noto Sans CJK SC,58,&H00FFFFFF,&H000000FF,&H37110D09,&H8C060504,-1,0,0,0,100,100,1,0,1,2.2,1.4,2,20,20,37,1
+Style: Echo,Noto Sans CJK SC,43,&H00D9EAF8,&H000000FF,&H5115171A,&H94100D09,0,0,0,0,100,100,5,0,1,1.7,1,2,20,20,43,1
+Style: Title,Noto Serif CJK SC,87,&H00E5F4FC,&H000000FF,&H8A140905,&H99000000,-1,0,0,0,100,100,9,0,1,1.2,0,5,0,0,0,1
+Style: Credit,Noto Sans CJK SC,31,&H00ECEDE9,&H000000FF,&HA5140905,&H99000000,0,0,0,0,100,100,6,0,1,1,0,5,0,0,0,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 1,0:00:01.55,0:00:03.54,Speech,,0,0,0,,真空里，有人敲门
+Dialogue: 1,0:00:04.15,0:00:07.20,Speech,,0,0,0,,可我们七十二个人，全到齐了
+Dialogue: 1,0:00:08.50,0:00:10.79,Speech,,0,0,0,,那天，土星环里的冰块
+Dialogue: 1,0:00:10.79,0:00:13.19,Speech,,0,0,0,,撞断了采矿站的主轴
+Dialogue: 1,0:00:14.70,0:00:17.78,Speech,,0,0,0,,我负责开走最后一艘撤离艇
+Dialogue: 1,0:00:18.60,0:00:21.13,Speech,,0,0,0,,气闸外面，根本不可能有人
+Dialogue: 1,0:00:23.60,0:00:26.44,Speech,,0,0,0,,三下，停一停，再敲两下
+Dialogue: 1,0:00:27.60,0:00:28.34,Speech,,0,0,0,,这个暗号
+Dialogue: 1,0:00:28.34,0:00:30.72,Speech,,0,0,0,,我已经有二十年没听过了
+Dialogue: 1,0:00:32.50,0:00:35.27,Speech,,0,0,0,,我把舱外镜头，转了过去
+Dialogue: 1,0:00:37.80,0:00:40.00,Speech,,0,0,0,,一只手，还搭在门上
+Dialogue: 1,0:00:42.15,0:00:43.44,Speech,,0,0,0,,小九？
+Dialogue: 1,0:00:45.20,0:00:48.50,Speech,,0,0,0,,那朵歪歪扭扭的花，是我画的
+Dialogue: 1,0:00:49.25,0:00:51.46,Speech,,0,0,0,,八岁那年，我在隔离室
+Dialogue: 1,0:00:51.46,0:00:53.13,Speech,,0,0,0,,住了四十三天
+Dialogue: 1,0:00:54.25,0:00:55.69,Speech,,0,0,0,,每天熄灯以后
+Dialogue: 1,0:00:55.69,0:00:58.70,Speech,,0,0,0,,只有一台修理机，肯来陪我
+Dialogue: 1,0:01:00.90,0:01:02.85,Speech,,0,0,0,,三下，是问，睡了吗？
+Dialogue: 1,0:01:05.40,0:01:06.89,Speech,,0,0,0,,两下。还没呢
+Dialogue: 1,0:01:09.10,0:01:12.23,Speech,,0,0,0,,我刚想回它，船身突然一沉
+Dialogue: 1,0:01:13.45,0:01:17.07,Speech,,0,0,0,,第四把锁，卡住了。船还连在站上
+Dialogue: 1,0:01:18.10,0:01:21.33,Speech,,0,0,0,,下一波碎冰，还有半分钟就到
+Dialogue: 1,0:01:22.15,0:01:24.96,Speech,,0,0,0,,小九爬到了手动开关旁边
+Dialogue: 1,0:01:26.00,0:01:28.79,Speech,,0,0,0,,那个把手，一松开就会弹回去
+Dialogue: 1,0:01:30.10,0:01:32.20,Speech,,0,0,0,,它必须一直压住把手
+Dialogue: 1,0:01:32.20,0:01:34.08,Speech,,0,0,0,,直到我们飞出去
+Dialogue: 1,0:01:35.05,0:01:37.94,Speech,,0,0,0,,我看着那道缝，越变越宽
+Dialogue: 1,0:01:40.25,0:01:43.41,Speech,,0,0,0,,这才听懂，它刚才是在跟我道别
+Dialogue: 1,0:01:45.00,0:01:46.53,Speech,,0,0,0,,它飞不回来
+Dialogue: 1,0:01:48.15,0:01:51.72,Speech,,0,0,0,,上个月，拆掉它背上那对推进器的人
+Dialogue: 1,0:01:51.72,0:01:52.73,Speech,,0,0,0,,就是我
+Dialogue: 1,0:01:53.90,0:01:56.40,Speech,,0,0,0,,冰群已经封住了回去的路
+Dialogue: 1,0:01:57.50,0:01:59.60,Speech,,0,0,0,,可我还有一件东西
+Dialogue: 1,0:02:00.60,0:02:03.57,Speech,,0,0,0,,一块专门打捞废铁的电磁铁
+Dialogue: 1,0:02:04.70,0:02:07.70,Speech,,0,0,0,,小九背上的吊环，是钢的
+Dialogue: 1,0:02:09.15,0:02:11.49,Speech,,0,0,0,,我把整艘船翻了过来
+Dialogue: 1,0:02:13.40,0:02:16.02,Speech,,0,0,0,,它快飘出回收范围了
+Dialogue: 1,0:02:17.90,0:02:19.94,Speech,,0,0,0,,我关掉了所有的灯
+Dialogue: 1,0:02:21.45,0:02:23.87,Speech,,0,0,0,,把电力都送到了船底
+Dialogue: 1,0:02:26.35,0:02:27.69,Speech,,0,0,0,,再近一点
+Dialogue: 1,0:02:35.10,0:02:37.65,Speech,,0,0,0,,我趴在货舱的地板上
+Dialogue: 1,0:02:39.40,0:02:40.69,Speech,,0,0,0,,睡了吗？
+Dialogue: 1,0:02:46.90,0:02:48.19,Speech,,0,0,0,,还没呢
+Dialogue: 1,0:02:50.15,0:02:52.83,Speech,,0,0,0,,那天，我改了一次乘客名单
+Dialogue: 1,0:02:54.25,0:02:56.58,Speech,,0,0,0,,第七十三位，小九
+Dialogue: 1,0:00:00.18,0:00:00.59,Echo,,0,0,0,,叩
+Dialogue: 1,0:00:00.59,0:00:01.01,Echo,,0,0,0,,叩  叩
+Dialogue: 1,0:00:01.01,0:00:01.40,Echo,,0,0,0,,叩  叩  叩
+Dialogue: 1,0:00:21.91,0:00:22.24,Echo,,0,0,0,,叩
+Dialogue: 1,0:00:22.24,0:00:22.60,Echo,,0,0,0,,叩  叩
+Dialogue: 1,0:00:22.60,0:00:22.99,Echo,,0,0,0,,叩  叩  叩
+Dialogue: 1,0:01:00.08,0:01:00.41,Echo,,0,0,0,,叩
+Dialogue: 1,0:01:00.41,0:01:00.74,Echo,,0,0,0,,叩  叩
+Dialogue: 1,0:01:00.74,0:01:00.88,Echo,,0,0,0,,叩  叩  叩
+Dialogue: 1,0:02:37.75,0:02:38.14,Echo,,0,0,0,,叩
+Dialogue: 1,0:02:38.14,0:02:38.55,Echo,,0,0,0,,叩  叩
+Dialogue: 1,0:02:38.55,0:02:38.94,Echo,,0,0,0,,叩  叩  叩
+Dialogue: 1,0:01:04.38,0:01:04.75,Echo,,0,0,0,,叩
+Dialogue: 1,0:01:04.75,0:01:05.27,Echo,,0,0,0,,叩  叩
+Dialogue: 1,0:02:45.62,0:02:46.14,Echo,,0,0,0,,叩
+Dialogue: 1,0:02:46.14,0:02:46.66,Echo,,0,0,0,,叩  叩
+Dialogue: 1,0:02:54.55,0:02:59.90,Title,,0,0,0,,{\pos(640,255)\fad(860,760)}第七十三位乘客
+Dialogue: 1,0:02:55.16,0:02:59.90,Credit,,0,0,0,,{\pos(640,331)\fad(830,760)}ALL MOVIE    /    原创科幻短片

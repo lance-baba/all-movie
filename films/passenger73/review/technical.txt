@@ -1,0 +1,44 @@
+passenger73.mp4  64247113 bytes   4320 frames  1280 × 640  AVC 24 fps   stereo AAC 48 kHz   video 180.000000 s   audio 180.000000 s   faststart  decode OK
+lite.mp4  23938690 bytes   4320 frames  896 × 448  AVC 24 fps   stereo AAC 48 kHz   video 180.000000 s   audio 180.000000 s   faststart  decode OK
+p1.mp4  4321268 bytes   720 frames  896 × 448  AVC 24 fps   stereo AAC 48 kHz   video 30.000000 s   audio 30.000000 s   faststart  decode OK
+p2.mp4  3741390 bytes   720 frames  896 × 448  AVC 24 fps   stereo AAC 48 kHz   video 30.000000 s   audio 30.000000 s   faststart  decode OK
+p3.mp4  4101123 bytes   720 frames  896 × 448  AVC 24 fps   stereo AAC 48 kHz   video 30.000000 s   audio 30.000000 s   faststart  decode OK
+p4.mp4  4161204 bytes   720 frames  896 × 448  AVC 24 fps   stereo AAC 48 kHz   video 30.000000 s   audio 30.000000 s   faststart  decode OK
+p5.mp4  4329523 bytes   720 frames  896 × 448  AVC 24 fps   stereo AAC 48 kHz   video 30.000000 s   audio 30.000000 s   faststart  decode OK
+p6.mp4  3283033 bytes   720 frames  896 × 448  AVC 24 fps   stereo AAC 48 kHz   video 30.000000 s   audio 30.000000 s   faststart  decode OK
+All 6 chapters match lite at every frame after 128 × 64 downsampling.
+HD Y<3 frames [4317, 4318, 4319]. Adjacent identical Y planes [].
+HD all 40 planned cuts, adjacent mean absolute Y differences [67.128, 58.366, 56.684, 57.646, 57.58, 72.265, 59.11, 93.812, 84.978, 67.947, 54.056, 74.823, 92.711, 104.845, 113.631, 91.178, 56.468, 85.28, 56.898, 84.056, 76.093, 79.578, 81.715, 65.39, 51.528, 58.286, 73.86, 74.624, 56.312, 73.379, 63.88, 64.952, 127.192, 71.467, 102.435, 38.593, 17.269, 37.419, 54.586, 58.796]
+lite Y<3 frames [4318, 4319]. Adjacent identical Y planes [].
+lite all 40 planned cuts, adjacent mean absolute Y differences [67.097, 58.331, 56.694, 57.571, 57.537, 72.375, 59.139, 93.737, 85.042, 67.871, 54.04, 74.903, 92.607, 104.875, 113.521, 91.132, 56.319, 85.258, 56.762, 83.904, 76.161, 79.488, 81.637, 65.378, 51.596, 58.288, 73.921, 74.67, 56.405, 73.416, 63.847, 64.851, 127.223, 71.561, 102.575, 38.595, 17.285, 37.326, 54.527, 58.792]
+passenger73.mp4
+Integrated loudness:
+    I:         -17.3 LUFS
+    Threshold: -27.7 LUFS
+
+  Loudness range:
+    LRA:         4.3 LU
+    Threshold: -37.7 LUFS
+    LRA low:   -20.2 LUFS
+    LRA high:  -15.9 LUFS
+
+  True peak:
+    Peak:       -2.4 dBFS
+[out#0/null @ 0x561e1cac73c0] video:0KiB audio:33752KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:03:00.01 bitrate=N/A speed= 182x
+lite.mp4
+Integrated loudness:
+    I:         -17.3 LUFS
+    Threshold: -27.7 LUFS
+
+  Loudness range:
+    LRA:         4.3 LU
+    Threshold: -37.7 LUFS
+    LRA low:   -20.2 LUFS
+    LRA high:  -15.9 LUFS
+
+  True peak:
+    Peak:       -2.4 dBFS
+[out#0/null @ 0x55b49da7e900] video:0KiB audio:33752KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:03:00.01 bitrate=N/A speed= 207x
+PASS technical

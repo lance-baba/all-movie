@@ -1,0 +1,22 @@
+{
+  "digest": "288ca4ed0076778107808dbdd5e24d7d52a9385ff57223962f4459c00a1b9b45",
+  "lock": "cd4c7c5a46f776d3d9b217ec30b3087190b811fc7cd1d32516ebe9fcde575ad7",
+  "technical_pass": true,
+  "technical": {
+    "decode": "review/technical.txt",
+    "cuts": "review/shots.tsv",
+    "audio": "review/timing.txt",
+    "frames": "review/chapter1.webp",
+    "playback": "review/playback.txt"
+  },
+  "normal_speed_review": {
+    "passed": false,
+    "record": "review/playback.txt"
+  },
+  "art_direction": {
+    "passed": false,
+    "record": "REVIEW.md"
+  },
+  "reuse_approved": false,
+  "reuse": {}
+}

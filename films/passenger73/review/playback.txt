@@ -1,0 +1,8 @@
+Local HTTP / Chromium / touch / 390 × 813 mobile emulation. No real device or human approval.
+Narrow layout, seek to 89 s, HD while paused, lite while playing, 90 s boundary passed.
+1x lite / 30.02 s / wall 30.16 s / dropped 0 of 725 cumulative / unmuted
+1x lite / 60.02 s / wall 60.16 s / dropped 0 of 1445 cumulative / unmuted
+1x lite / 90.01 s / wall 90.16 s / dropped 0 of 2164 cumulative / unmuted
+1x lite / 120.02 s / wall 120.16 s / dropped 0 of 2884 cumulative / unmuted
+1x lite / 150.02 s / wall 150.17 s / dropped 0 of 3605 cumulative / unmuted
+1x lite / 180.00 s / wall 180.18 s / dropped 0 of 4320 cumulative / unmuted
