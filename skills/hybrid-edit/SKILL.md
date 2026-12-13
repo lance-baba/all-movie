@@ -5,6 +5,8 @@ description: All Movie 新短片的默认制作流程。按叙事逐镜选择静
 
 # 混合剪辑 1.0
 
+新片的纯代码写实路线以 [V09](../../lib/v09/README.md) 为正式基线。开工前从仓库根目录运行 `python lib/v09/verify.py`，先审关键帧再渲染动态。
+
 默认用于新短片，片长通常为 3–4 分钟。先判断每个镜头要让观众看懂什么，再选择制作方式。可以全片只用一种方式。旧片按原版本复现，用户明确指定的风格、片长和交付形式优先。
 
 复制[新片工作表](WORKSHEET.md)到新片工程。先写开头、转折和结尾，再做镜头表。优先复用已验证的资产，按需查阅[静态叙事](https://github.com/lance-baba/all-movie/blob/9fc36cee291109c53a2bbc8dce49de90f758d432/skills/static-narrative/SKILL.md)和[程序化三维](../cinematic/SKILL.md)的制作步骤。工程与素材留在各自版本。

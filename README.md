@@ -10,11 +10,13 @@
 
 ## 纯代码动态三维
 
+新片的纯代码写实路线以 [V09](lib/v09/README.md) 为正式基线。开工前从仓库根目录运行 `python lib/v09/verify.py`，先审关键帧再渲染动态。
+
 [澜川 · 晴日 V09 动态试拍](https://lance-baba.github.io/all-movie/daylight09/) · [动态实现与复查](films/daylight09/README.md)
 
 [澜川 · 晴日 三张近景静帧](https://lance-baba.github.io/all-movie/daylight/) · [离线渲染实验与分项复查](lab/daylight/README.md)
 
-[制作与验收 1.1](skills/cinematic/SKILL.md) · [Lightfield 08 共享候选模块](lib/lightfield08/README.md) · [《澜川》同机位复拍实验](films/lanchuan-08/README.md) · [新旧对照](https://lance-baba.github.io/all-movie/lanchuan-08/)
+[制作与验收 1.2](skills/cinematic/SKILL.md) · [Lightfield 08 共享候选模块](lib/lightfield08/README.md) · [《澜川》同机位复拍实验](films/lanchuan-08/README.md) · [新旧对照](https://lance-baba.github.io/all-movie/lanchuan-08/)
 
 ## [《等一分钟》完整镜头工程](films/one-minute/README.md)
 

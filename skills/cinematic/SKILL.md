@@ -1,11 +1,11 @@
 ---
 name: cinematic
-description: All Movie 纯代码动态三维制作、锁版、同机位复拍、审片与技术入库。城市、自然、建筑与室内环境先检查 Lightfield 08 的能力和限制。
+description: All Movie 纯代码动态三维制作、锁版、同机位复拍、审片与技术入库。城市、自然、建筑与室内环境按 V09 基线选择场地和技术。
 ---
 
-# 程序化三维制作与验收 · 1.1
+# 程序化三维制作与验收 · 1.2
 
-与[混合剪辑](../hybrid-edit/SKILL.md)搭配使用。用户指定的题材、媒介、时长优先。旧片严格依照其锁定版本复现。本次更新纳入 V08 的选择和验收流程。共享实现可供实验，正式资产仍以复验结论为准。
+与[混合剪辑](../hybrid-edit/SKILL.md)搭配使用。用户指定的题材、媒介、时长优先。旧片严格依照其锁定版本复现。新制作默认使用 [V09 正式基线](../../lib/v09/README.md)。先运行 `python lib/v09/verify.py`。优先复用 [静态生成](../../lab/daylight) 与 [运动管线](../../films/daylight09)。新题材须说明复用、替换和缺失，在开发分支或单片目录验证。先做静帧，确认后拍动态。V08 为室内和特定照明的补充参考。
 
 ## 开工前选择技术
 
@@ -13,7 +13,8 @@ description: All Movie 纯代码动态三维制作、锁版、同机位复拍、
 |---|---|---|
 |自然山石、海岸、湿石殿|[Lightfield 08 原始工程](https://github.com/lance-baba/all-movie/tree/8ea895edf49f36720f4792c62f1f6598ebcdf90a/lab/lightfield) 0、1 号|岩层尺度、轮廓、浪岸线、远近层次、逆光|
 |浴场、设备间、封闭室内|同工程 2、3 号|入口、遮挡、室内小尺度探针、局部灯、反弹色、接触阴影|
-|城市、日照、大尺度水面|[通用模块](../../lib/lightfield08/README.md)与[澜川复拍实验](../../films/lanchuan-08/README.md)|体积边界、发光几何、玻璃、树冠、交通贴地、远处闪烁|
+|晴日街区、滨水、幕墙|[V09](../../lib/v09/README.md)|参考三镜对比，复核运动软化、颜色、时间噪声与接触细节|
+|大尺度城市照明研究|[通用模块](../../lib/lightfield08/README.md)与[澜川复拍实验](../../films/lanchuan-08/README.md)|体积边界、发光几何、玻璃、树冠、交通贴地、远处闪烁|
 |车辆跟拍、雨路，或 AM-05.1 静态光缓存|[历史三维技能](https://github.com/lance-baba/all-movie/blob/9fc36cee291109c53a2bbc8dce49de90f758d432/skills/cinematic/SKILL.md)|先运行历史版本的 film.py 示例自测，选择相同物理条件，禁止混用缓存和曝光|
 |父女人物|[等一分钟](../one-minute/SKILL.md)|身份、服装、手腕接触、视线先行、运动重心|
 
