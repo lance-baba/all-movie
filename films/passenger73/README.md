@@ -52,3 +52,9 @@ python mobile.py
 ```
 
 复查 6 组首中末帧、切点前后动作、声画和字幕。SHA256SUMS 约束本次交付文件。不同处理器、字体、编码器或语音推理版本可能产生不同字节。对原交付文件运行 python validate.py 复验。另版在独立目录保存新清单与审核记录，勿沿用原签核。检查各阶段用 python ../../skills/cinematic/gate.py . 后接 plan、preview、release 或 library。
+
+## iPhone 兼容性修订
+
+线上使用 [兼容版清单](review/compatible.sha256)。原 SHA256SUMS 及审片日志对应初版。重建初版后运行 bash compatibility.sh，发布 D 下 compatible 目录。将八个文件 H.264 SPS 的 Level 6.2 改为 3.1，时钟从 24576/1 调整到 48/1，对应 24 fps。网页为媒体地址加版本号以绕开旧缓存。无重编码，保留原有直链。
+
+复核方式为 ffprobe 检查级别和帧数，trace_headers 检查每条码流的 SPS，用 FFmpeg streamhash 对比解码后音视频。移动端 Chromium 无法替代 iOS 真机测试。
