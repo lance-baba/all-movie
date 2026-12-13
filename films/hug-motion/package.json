@@ -1,0 +1,7 @@
+{
+ "name":"quick-fix-hug-motion",
+ "private":true,
+ "version":"0.1.0",
+ "scripts":{"stills":"bash make.sh stills","build":"bash make.sh build","test":"bash make.sh check"},
+ "dependencies":{"@napi-rs/canvas":"0.1.100"}
+}

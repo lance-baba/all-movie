@@ -1,0 +1,19 @@
+{
+  "engine": "cinema-08-09",
+  "core": "126090caf69f94beccb07cadd84b497aac55ccaf123f5b102e32b21364cdb05e",
+  "files": {
+    "WORKSHEET.md": "cfbfe238931da2790a113f255ce0098e3cd2cfc1b502236197b7a0e43f1f717c",
+    "decor.h": "724d986ac065cedcf9f0135f27d3fe798c4051f7528f372195f08bda2a84a71d",
+    "insert.h": "508e4742b8522fdf5852cdc00ce77a21c71420006e5cb8fffe0b8f15f4f62aff",
+    "interior.h": "2392eede52bae6e17a13ac07aec89ce93814b2a7dade3ff86e1787757e3ec7cf",
+    "letters.py": "f27a124eafc8c1faef800a7c017da7328b760b9eceee0e809272f8f1274ec7db",
+    "lock.py": "0b2eb18d8f1bc7c7b7b0e2ecf8e9a018ffcbabb55fc5255a53e37fd1752c1730",
+    "main.cpp": "35d031001d8ae4487e8f9b6cb63884e39423b75a7dd77bfcbc2796945bf6afd7",
+    "pack.py": "d5b3f87ffe8bf8dc1f1ae409d934b75a548d00f55ec9f7367a98efc34fae5640",
+    "profile.json": "32337713e31b9147b76e1598ab13f219a5b560b82a5e1d5451f10fb0bfbaccad",
+    "roller.h": "1f1b3a07e86b03e2b3a05ad95843ba79ddc4133df7f27b9b9ffb679c40ca601d",
+    "run.sh": "21f5c29b3fb9612dbd188b27df5b51f1ff55720555feb7477b60c403ac6b9710",
+    "shoot.py": "413a8c60f69b5cf9a2cde87b168dda23d9ff2989c5ed3c574300e9fde4baa947",
+    "talent.h": "b10555462615a7b03981c7c5fe6713e7cb570d9d03940b9230bd3180e434ef6e"
+  }
+}

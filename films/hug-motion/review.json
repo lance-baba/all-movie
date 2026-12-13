@@ -1,0 +1,21 @@
+{
+  "hug.mp4": {
+    "frames": 624,
+    "width": 720,
+    "seconds": 26.0,
+    "audio": 26.0,
+    "peak": -3.1,
+    "LUFS": -17.9,
+    "sha256": "e7fdbedd74c0919f4efcf3bf79cf7829193f06dd3baabf76670a456be6dfeb25"
+  },
+  "mobile.mp4": {
+    "frames": 624,
+    "width": 360,
+    "seconds": 26.0,
+    "audio": 26.005,
+    "peak": -3.0,
+    "LUFS": -17.9,
+    "sha256": "f1bcd9928b8b88e950e93aeb03b0af8433c07b65ac7324584c80b5a26c6a9ceb"
+  },
+  "exact_adjacent_duplicates_180px": 0
+}

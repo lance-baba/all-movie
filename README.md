@@ -2,6 +2,12 @@
 
 共享电影制作库 · Studio 0.2.0
 
+## 先别费劲 · 程序化生活短剧 0.1
+
+[《就抱一下》婚房与粘毛滚筒试景](lab/bridal/) · [小场景制作技能](skills/motion-comedy/SKILL.md) · [拍摄单](skills/motion-comedy/TEMPLATE.md)
+
+本分支先看 V08/V09 的布景与道具接触，人物与猫保留风格化。图像供审片，尚未进入三维动态拍摄。
+
 ## 新片默认流程 · 混合剪辑 1.0
 
 [制作技能](skills/hybrid-edit/SKILL.md) · [新片工作表](skills/hybrid-edit/WORKSHEET.md) · [《二十天后见》成片](https://lance-baba.github.io/all-movie/hybrid/)
