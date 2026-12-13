@@ -1,0 +1,28 @@
+Detected edits [72, 144, 216, 288, 360, 432, 504, 576, 648] minimum motion 1.0737847
+01  average luma 119.9  rms 0.124
+02  average luma 148.3  rms 0.125
+03  average luma 135.7  rms 0.111
+04  average luma 104.3  rms 0.111
+05  average luma 136.5  rms 0.139
+06  average luma 107.5  rms 0.122
+07  average luma 122.1  rms 0.148
+08  average luma 144.2  rms 0.122
+09  average luma 147.1  rms 0.109
+10  average luma  61.9  rms 0.109
+Stereo peak 0.6119871 fast start 36 file size 18271917
+[Parsed_ebur128_0 @ 0x7f73f8002500] Summary:
+
+  Integrated loudness:
+    I:         -17.2 LUFS
+    Threshold: -27.2 LUFS
+
+  Loudness range:
+    LRA:         2.7 LU
+    Threshold: -37.1 LUFS
+    LRA low:   -18.4 LUFS
+    LRA high:  -15.7 LUFS
+
+  True peak:
+    Peak:       -4.3 dBFS
+[out#0/null @ 0x5628e03188c0] video:309KiB audio:5168KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=  720 fps=680 q=-0.0 Lsize=N/A time=00:00:30.00 bitrate=N/A speed=28.3x

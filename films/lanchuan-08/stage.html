@@ -1,0 +1,75 @@
+<style>
+#sub{position:absolute;left:5.6%;bottom:11%;font:500 min(5.4vw,60px)/1.2 'Songti SC',serif;letter-spacing:.2em;color:#fffcf4;text-shadow:0 1px 5px #082039;pointer-events:none}
+#sub:not(:empty):after{content:"LANCHUAN";display:block;font:500 .28em/2.1 system-ui;letter-spacing:.34em}
+#sub.end{left:0;right:0;text-align:center;font-size:min(4.1vw,45px)}
+#sub.end:after{content:"L A N C H U A N";letter-spacing:.28em}
+button{font:inherit;line-height:1.5;padding:6px 11px;background:none;color:var(--ivory);border:1px solid #786651;cursor:pointer}
+button:disabled{opacity:.5}#play{background:var(--sand);color:#111211;min-width:78px}
+.tools{flex-wrap:nowrap;justify-content:flex-start;margin:17px 0 12px;font-size:14px}
+#pos{flex:1;min-width:42px;accent-color:var(--sand)}
+output{font-variant-numeric:tabular-nums;color:var(--sand);font-size:12px}
+@media(max-width:520px){.tools{gap:7px}button{font-size:13px}#play{min-width:54px}}
+</style>
+<div class="screen"><canvas width="768" height="384"></canvas><div id="sub"></div></div>
+<div class="tools"><button id="play" disabled>载入中</button><input id="pos" type="range" min="0" max="30" step=".01" value="0" aria-label="播放位置"><output>0.00 s</output><button id="size">高清</button></div>
+<div id="effects"><label><input type="checkbox" checked>间接光</label>　<label><input type="checkbox" checked>空气散射</label>　<label><input type="checkbox" checked>材质细节</label></div>
+<div class="info"><p id="message">正在搭建场景和合成立体声…</p><a href="https://lance-baba.github.io/all-movie/lanchuan-08/">观看固定帧率版 ↗</a></div>
+<footer>WebGL 2　/　单文件实时版　·　性能较低时会跳帧，可暂停拖动查看。<a href="live.html" download="Lanchuan08.html">保存 HTML</a></footer>
+</main>
+<script>
+/* ENGINE */
+const captions=[[.39,2.88,"澜川"],[27.31,30,"澜川　江畔的一天"]]
+function launch(){
+ const $=s=>document.querySelector(s), el=$('canvas'), player=renderer(el)
+ const button=$('#play'),slider=$('#pos'),timecode=$('output'),msg=$('#message'),subline=$('#sub')
+ let width=innerWidth<700?704:896,playing=false,t=0,epoch,clip,sound,ctx,handle
+ const draw=()=>{
+  const j=min(719,floor(t*24)),clock=(j+.5)/24
+  player.draw(clock,width,Array.from(document.querySelectorAll('#effects input'),e=>+e.checked))
+  const cap=captions.find(([a,b])=>t>=a&&t<b)
+  subline.className=t>=27?'end':''
+  subline.textContent=cap?cap[2]:''
+  if(cap)subline.style.opacity=min(1,(t-cap[0])/(t>=27?.46:.36),(cap[1]-t)/(t>=27?.38:.26))
+  slider.value=t;timecode.value=t.toFixed(2)+' s'
+ }
+ function stop(){
+  if(clip){clip.stop();clip=null}
+  playing=false;cancelAnimationFrame(handle)
+  if(!button.disabled)button.textContent=t>=30?'重播':'播放'
+ }
+ function tick(){
+  if(!playing)return
+  t=min(30,(ctx?ctx.currentTime:performance.now()/1000)-epoch)
+  if(t>=30)stop()
+  draw()
+  if(playing)handle=requestAnimationFrame(tick)
+ }
+ button.onclick=async()=>{
+  if(playing){stop();return}
+  if(t>=30)t=0
+  if(sound){
+   ctx=ctx||new AudioContext()
+   await ctx.resume()
+   let audio=ctx.createBuffer(2,sound[0].length,44100)
+   sound.forEach((ch,i)=>audio.copyToChannel(ch,i))
+   clip=ctx.createBufferSource();clip.buffer=audio;clip.connect(ctx.destination);clip.start(0,t)
+  }
+  epoch=(ctx?ctx.currentTime:performance.now()/1000)-t;playing=true;button.textContent='暂停';tick()
+ }
+ $('#effects').onchange=()=>{stop();draw()}
+ slider.oninput=()=>{stop();t=Number(slider.value);draw()}
+ $('#size').onclick=()=>{
+  width=width===1152?672:1152;$('#size').textContent=width===1152?'流畅':'高清';draw()
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()})
+ draw()
+ function ready(samples){sound=samples;msg.textContent=sound?'拖动进度条可查看每个镜头。':'音频初始化失败，可静音播放。';button.disabled=false;button.textContent='播放'}
+ try{
+  let url=URL.createObjectURL(new Blob([soundtrack.toString()+';postMessage(soundtrack())'],{type:'text/javascript'}))
+  const worker=new Worker(url)
+  worker.onmessage=e=>{ready(e.data);worker.terminate();URL.revokeObjectURL(url)}
+  worker.onerror=()=>ready(null)
+ }catch{ready(null)}
+}
+try{launch()}catch(e){document.querySelector('#message').textContent='无法启动 WebGL 2。请使用固定帧率版本。';console.error(e)}
+</script></body></html>

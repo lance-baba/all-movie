@@ -1,0 +1,29 @@
+{
+  "engine": "lightfield08-urban-rc1",
+  "source": "c054421c71296aaa80586de2f2495c4876c2661a",
+  "files": {
+    "profile.json": "b961c200c0b941c029f47c8cbed1e556e448682ec499e4f055604f72b567b5b5",
+    "WORKSHEET.md": "78556ee480002fb4482fe00c6d8c91142b00ec9b7b479bf33bfd4470acb372eb",
+    "../../lib/lightfield08/transport.js": "fa6e2c8921363b10855b241ddb93069e8b9aaf5dd65843565f2905cabe3bc0cf",
+    "../../lib/lightfield08/atmosphere.js": "7c8fb0c6d80abbe3c8a248c9ad51bf1442339c1c6732c3441ce818d0e8a717ba",
+    "audit.py": "86240693c5d81d7539171c058f4f9239e9b5580b336e0c4abd8191fb19c9f0f5",
+    "build.py": "2edce2af9e0b2bc179f66dd07d879df7b9cdae354c70daf39f3bbc851e93e75f",
+    "check.py": "2ba92180babbf10d3cbaa5b00a06436fb280637dcccf337c5767be80655f1610",
+    "city.js": "0612f42a15e671bf32bb5b4441277eb7b06d2d54225409d1b9c6de318a9a4ed9",
+    "compare.py": "b5c2a452192bcc9002271da97ac11c176ec74e40c0ffc48fa2888ab7c356a6a6",
+    "draw.py": "550278972c7837425d136871a908a53283c6e9651bc94eae25baeb3ab6844072",
+    "export.mjs": "6dd1b5e865703bfead604c2f9e5a120d6793a8d1a8612a417cca111415e74f49",
+    "finish.py": "31b2292be8345939554b688e6fbfba98c7ab3eb44f72b72450f850f1f5eec43e",
+    "frames.py": "5664fb651b7b3eb9f950593683fa6bee09bf15afe64b2c45e1524b21f46d8346",
+    "index.html": "a229eece07938001f3ecdabb9f84172273409be2ce012088e356ba5ea00d6b2c",
+    "mix.mjs": "187a536af948eb014d443dcd68915ad1d38e284bd0ca3957d242d303b4ecd96c",
+    "noise.js": "5a2e00d64d6008940437a1f7d26fb6fde92708ee1021ee43a9eec9df70d010ba",
+    "plan.py": "75e38bdb404bfb629ee4299bc2dab73433ceab81e6ab2bd8dc8d9c79d9b90b75",
+    "shots.js": "8e223c1b77fc6b705b4551b0a101b50f4330ceae53f5e3899b9a58359105cde7",
+    "sky.js": "9eda3897ca77fa51c9b2065d3702c05d32a47c4435b5a37c1a725d524a86f01c",
+    "sound.js": "622e03a32ee3715ead70e5c9e4ea0947613473931938135bee3bc5522e550db2",
+    "stage.html": "1c4602ec2d1ea5728ebb8de28b16d2a4f5acc2a75705804a9b60f8fdf3a73831",
+    "switches.py": "3fe711bf74f42421d96ea3002a762ecc6001e0603562972bb9579e8ccd401c45",
+    "web.js": "fa9dddc73d78f2e640801ab8deaa79894a581613e37145f23c6062bbf00089c4"
+  }
+}

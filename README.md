@@ -8,6 +8,10 @@
 
 物件细节和情绪特写优先用静态画面，行动与空间变化优先用三维镜头，路线与时间差可用动态示意图。根据故事逐镜判断，保留纯静态和纯动态两种选择。流程版本与 Studio 渲染器版本分别管理。
 
+## 纯代码动态三维
+
+[制作与验收 1.1](skills/cinematic/SKILL.md) · [Lightfield 08 共享候选模块](lib/lightfield08/README.md) · [《澜川》同机位复拍实验](films/lanchuan-08/README.md) · [新旧对照](https://lance-baba.github.io/all-movie/lanchuan-08/)
+
 ## [《等一分钟》完整镜头工程](films/one-minute/README.md)
 
 [制作技能与验收标准](skills/one-minute/SKILL.md) · [角色和发型](films/one-minute/groom/README.md) · [素材来源](films/one-minute/NOTICE.md)

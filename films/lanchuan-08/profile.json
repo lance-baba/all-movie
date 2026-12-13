@@ -1,0 +1,6 @@
+{
+  "engine":"lightfield08-urban-rc1","fps":24,"frames":720,"size":[1280,640],
+  "cuts":[[0,71],[72,143],[144,215],[216,287],[288,359],[360,431],[432,503],[504,575],[576,647],[648,719]],
+  "features":{"bounce":"011","scatter":"101","material":"110"},
+  "samples":{"bounce":{"180":"park","396":"hall"},"scatter":{"36":"river","612":"viaduct"},"material":{"180":"park","468":"viaduct"}}
+}

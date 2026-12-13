@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>澜川 · ALL MOVIE</title>
+<meta name="theme-color" content="#09151e"><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ivory:#f9f5e9;--sand:#94dbec;--line:#233942}
+body{background:#09151e;color:var(--ivory);font:15px/1.65 system-ui,sans-serif;margin:0}
+main{width:min(1120px,93%);margin:auto;padding:0 0 30px}
+header,footer,nav,.info,.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{margin:22px 0 26px;font:11px/1.8 system-ui;letter-spacing:.2em;color:var(--sand)}
+label[for=pos]{display:none}
+header b{display:flex;align-items:center;gap:.92em;font-weight:600;letter-spacing:.25em}
+b:before{content:"";display:inline-block;height:13px;width:13px;background:#129ec2;box-shadow:inset 3px 2px 4px #91fff5;border-radius:60% 0;transform:rotate(-24deg)}
+h1{font:500 clamp(34px,5.6vw,61px)/1.16 'Songti SC','Noto Serif CJK SC',serif;letter-spacing:.16em;margin:0}
+h1 i{font:400 .24em/1 Georgia,serif;letter-spacing:.28em;color:var(--sand);vertical-align:middle}
+small,p,footer{font-size:13px;color:#a0b8c2}
+.screen{margin-top:24px;width:100%;background:#090a0c;position:relative;aspect-ratio:2;overflow:hidden;isolation:isolate}
+video,canvas{display:block;width:100%;height:100%;aspect-ratio:2}
+.info{padding:16px 0}.info p{margin:0}
+nav{gap:23px}
+a{color:var(--sand);text-decoration:none}a:hover{text-decoration:underline}a,button{font-size:14px}
+footer{border-top:1px solid var(--line);padding:18px 0}footer a{color:#a0b8c2;font-size:13px}
+@media(max-width:700px){main{width:91%}.screen{width:100vw;margin-left:-4.5vw;margin-top:17px}header{margin:16px 0 18px;font-size:10px}nav{gap:16px}.info{gap:10px}h1 i{font-size:12px}small{font-size:12px}}
+@media(orientation:landscape) and (max-height:540px){main{width:min(100%,177dvh)}header,.top{display:none}.screen{margin:0;width:100%}.info{padding:4px}}
+section{border-top:1px solid var(--line);margin-top:12px}
+h2{font:500 24px serif;margin:24px 0 8px}section p{margin:0 0 12px}
+#split{position:relative;aspect-ratio:2;--x:50%;overflow:hidden}
+#split img,#wipe{width:100%;height:100%;position:absolute;inset:0}
+#before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+#split b{position:absolute;top:8px;left:8px;font:12px system-ui;background:#041217bd;padding:4px 9px}
+#split b+b{left:auto;right:8px}#split i{position:absolute;left:var(--x);width:2px;height:100%;background:white}
+#split i:after{content:"↔";position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;padding:4px 8px;background:white;color:black}
+#wipe{opacity:0;cursor:ew-resize;margin:0}#split:focus-within{outline:2px solid var(--sand)}
+#tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+#tabs button{color:#b8d1db;background:#182935;border:0;padding:8px 11px;cursor:pointer;font-size:13px}
+#tabs button[aria-pressed=true]{background:var(--sand);color:#071924}
+@media(max-width:540px){#tabs{display:grid;grid-template-columns:repeat(5,1fr)}#tabs button{padding:9px 2px}}
+</style></head>
+<body><main>
+<header><b>ALL MOVIE</b><span>LIGHTFIELD　/　08</span></header>
+<div class="info top"><h1>澜川 <i>LANCHUAN</i></h1><small>复拍实验　·　30 秒</small></div>
+<div class="screen"><video controls playsinline preload="metadata" poster="poster.webp" src="lanchuan.mp4" aria-label="播放短片《澜川》"></video></div>
+<div class="info"><p>同一座虚构城市，同一组镜头。看看江岸、楼面与树影的变化。</p>
+<nav><a href="lanchuan.mp4">直接播放 MP4 ↗</a><a href="live.html">实时三维版 ↗</a></nav></div>
+<section><h2>同机位对照</h2>
+<p>拖动分界线。左侧为原片，右侧为复拍。画面来自两版成片的相同帧。</p>
+<div id="tabs"></div>
+<div id="split"><img id="after" alt="复拍"><img id="before" alt="原片"><b>原片</b><b>复拍</b><i></i>
+<input aria-label="分界线" id="wipe" type="range" min="0" max="100" value="50"></div>
+<div class="info"><a href="compare.mp4">播放 30 秒上下对照 ↗</a><a href="../lanchuan/">原片 ↗</a></div></section>
+<script>
+const get=id=>document.getElementById(id),tabs=get('tabs')
+for(const [i,name] of '晨光 两岸 湖面 公园 摩天轮 音乐厅 过桥 天际线 夕照 夜景'.split(' ').entries()){
+ const b=document.createElement('button')
+ b.textContent=name;b.onclick=()=>{
+  get('before').src='old'+i+'.webp';get('after').src='new'+i+'.webp'
+  for(const el of tabs.children)el.setAttribute('aria-pressed',String(el===b))
+ };tabs.append(b)
+}
+tabs.children[2].click()
+get('wipe').oninput=e=>get('split').style.setProperty('--x',e.target.value+'%')
+</script>
+<footer><span>24 FPS　/　立体声　/　纯代码制作</span><a href="https://github.com/lance-baba/all-movie/tree/main/films/lanchuan-08">制作记录与源码 ↗</a></footer>
+</main></body></html>
