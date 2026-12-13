@@ -1,0 +1,20 @@
+{
+  "engine": "cinema-08-09",
+  "core": "126090caf69f94beccb07cadd84b497aac55ccaf123f5b102e32b21364cdb05e",
+  "files": {
+    "WORKSHEET.md": "ec86d2a3f0f0e84d0de109343d3cf131191f3aeae52f48ec1a2e5c69258c43ef",
+    "profile.json": "34b982a5a790a455ddf1936b031a83a8c26ecd3fc547514db1d25d3bbfd0b17f",
+    "go": "6074e20e895c9739b7e7e85b6c83f9ed38da43062a9e8016fa43ba56e9c9b699",
+    "botany.h": "df412d1de94063d98c9377d95e73e6d28ccca26b648e4826bdd8092ae99b9166",
+    "court.h": "d1e95a6d3d2a3b508f4e202ab3ef9ccdedad22622a4789d38d10743006c3620f",
+    "field.h": "2fe1113561c71f43cfab24202236cfe39d7aa4ad1025ff359bbd7643b78c7fd7",
+    "grove.h": "565806d8f0f729786d2d3a7c86199a9603175a6d05f07484ec9daaf726ac2f71",
+    "letters.py": "4e58082716ea23242e14ff4700efa2db3bcf1db2f9552dfe10cb4869e5792e0d",
+    "light.h": "f1be6a689416d3c5babf75cb6dfa8790ad881f6bbddb93bc647b6e11bec7545a",
+    "main.cpp": "74dce2baaa259d272cea766289892004d77df80c1050aa9be2292d8705953002",
+    "pack.py": "ee49adb49a558d1cce5dbcfd608bcb8faf8ed4633a2e3cd15590afd5d7b9f232",
+    "patina.h": "63ecca0b1f867b2b7641202aa7c81967662404587d6a24206e27ca73cf848263",
+    "shoot.py": "621478fc6def47cfd74539cf8e14431b28eb0b77d0842f98f7d5554734c18bab",
+    "stone.h": "8c8cdc1415c821832ec2ac41de9d4f728ae105f447baf09da8b9ff55a3edc459"
+  }
+}

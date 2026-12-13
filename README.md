@@ -10,6 +10,8 @@
 
 ## 纯代码动态三维
 
+[雨停以后 · 北廊 · 三机位静帧与对照](https://lance-baba.github.io/all-movie/basalt/) · [渲染实验与原作研究](lab/basalt/)（独立研究，待审）
+
 [三处光景 · 等体积运镜及模型对照](https://lance-baba.github.io/all-movie/fidelity/) · [技术记录与复查](lab/fidelity/)
 
 [三处光景 · 第二轮新旧对照与运镜截帧](https://lance-baba.github.io/all-movie/patina/) · [纯代码布景与复核](lab/patina/)

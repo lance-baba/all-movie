@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+: "${D:?Set D to an empty absolute directory outside the repository}"
+mkdir -p "$D"
+test "$D" = "$(realpath "$D")" && test -z "$(ls -A "$D")" || exit 2
+export OMP_NUM_THREADS=${OMP_NUM_THREADS:-4}
+python ../../skills/cinematic/gate.py . setup
+python shoot.py
+python pack.py
+python ../../skills/cinematic/gate.py . stills

@@ -1,0 +1,44 @@
+{
+  "nave": {
+    "frames": {
+      "hero": "16c4512d7c41eac66adee540242b8fd483c0e2061eff5119784e77fbe233c93f",
+      "side": "dbedc95e2d6485cfa8820cd40dba5b45e80fb28848e0d891b4cc249c40a1b3a1",
+      "on": "a8228ebbcd6df43c6e6f2fecd775cba076db99df8130610953419803d522ad0e",
+      "reflection": "068632745d254a9da9ec0084615a5a89ad5319abd024f937f484168a3ac3766e",
+      "surface": "356340162be751d7ab1e23c7367c5b8e2481a5cfa26480c17cde2b6f2bf7e7ed",
+      "occlusion": "911efa230f394e469b45b91c0872a641e6e17754de1698eb40481e630455b04c",
+      "bounce": "a82cb84ab857da210335459f658e1f6c96d4888e23d8a103c09f8d2f88708044",
+      "mist": "1291a56c378eecc0910a5a6cde46c81d421c822190fd893e6de001e0e382cb71",
+      "direction": "91c2f093f5c8f4bed62e0bb240d092f99bf42b092bdfe93bfebf4d5fd64619da",
+      "legacy": "5bf394dd8fe30a9b2ea85ad518ca85b2a3172a68df006ce1b3e845b6f5c00080"
+    },
+    "reflection": [
+      5.590185165405273,
+      0.15008029513888888
+    ],
+    "surface": [
+      10.461563110351562,
+      0.5811957465277777
+    ],
+    "occlusion": [
+      2.9812240600585938,
+      0.43157335069444447
+    ],
+    "bounce": [
+      5.93577241897583,
+      0.6035460069444445
+    ],
+    "mist": [
+      30.885040283203125,
+      0.98455078125
+    ],
+    "direction": [
+      2.623365879058838,
+      0.35553602430555553
+    ],
+    "legacy": [
+      38.38649368286133,
+      0.99671875
+    ]
+  }
+}
