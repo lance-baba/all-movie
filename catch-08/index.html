@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>接住 · ALL MOVIE</title>
+<meta name="theme-color" content="#111211"><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ivory:#f2e7d4;--sand:#ccb290;--line:#363530}
+body{background:#111211;color:var(--ivory);font:15px/1.65 system-ui,sans-serif;margin:0}
+main{width:min(1120px,93%);margin:auto;padding:0 0 30px}
+header,footer,nav,.info,.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{margin:22px 0 26px;font:11px/1.8 system-ui;letter-spacing:.2em;color:var(--sand)}
+label[for=pos]{display:none}
+header b{display:flex;align-items:center;gap:.92em;font-weight:600;letter-spacing:.25em}
+b:before{content:"";display:inline-block;height:13px;width:13px;background:#ab3626;box-shadow:inset 3px 2px 4px #ec7759;border-radius:50%}
+h1{font:500 clamp(34px,5.6vw,61px)/1.16 'Songti SC','Noto Serif CJK SC',serif;letter-spacing:.16em;margin:0}
+h1 i{font:400 .24em/1 Georgia,serif;letter-spacing:.28em;color:var(--sand);vertical-align:middle}
+small,p,footer{font-size:13px;color:#b3b0a5}
+.screen{margin-top:24px;width:100%;background:#090a0c;position:relative;aspect-ratio:2;overflow:hidden;isolation:isolate}
+video,canvas{display:block;width:100%;height:100%;aspect-ratio:2}
+.info{padding:16px 0}.info p{margin:0}
+nav{gap:23px}
+a{color:var(--sand);text-decoration:none}a:hover{text-decoration:underline}a,button{font-size:14px}
+footer{border-top:1px solid var(--line);padding:18px 0}footer a{color:#b3b0a5;font-size:13px}
+@media(max-width:700px){main{width:91%}.screen{width:100vw;margin-left:-4.5vw;margin-top:17px}header{margin:16px 0 18px;font-size:10px}nav{gap:16px}.info{gap:10px}h1 i{font-size:12px}small{font-size:12px}}
+@media(orientation:landscape) and (max-height:540px){main{width:min(100%,177dvh)}header,.top{display:none}.screen{margin:0;width:100%}.info{padding:4px}}
+</style></head>
+<body><main>
+<header><b>ALL MOVIE</b><span>LIGHTFIELD　/　08</span></header>
+<div class="info top"><h1>接住 <i>CATCH</i></h1><small>悬疑短片　·　30 秒</small></div>
+<div class="screen"><video controls playsinline preload="metadata" poster="poster.webp" src="catch.mp4" aria-label="播放短片《接住》"></video></div>
+<div class="info"><p>打开声音，听一听泳馆里的回声。</p>
+<nav><a href="catch.mp4">独立播放 ↗</a><a href="live.html">实时渲染版 ↗</a></nav></div>
+<footer><span>24 FPS　/　立体声　/　纯代码制作</span><a href="https://github.com/lance-baba/all-movie/tree/film/catch-08/films/catch">制作记录与源码 ↗</a></footer>
+</main></body></html>
