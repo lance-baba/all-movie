@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111516"><link rel="icon" href="data:,">
+<title>光与潮汐 · ALL MOVIE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111516;color:#e9e8de;font:15px/1.75 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:0 20px}
+header,footer,nav,.line{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap}
+header{margin:20px 0 24px;font-size:11px;letter-spacing:.14em}b{color:#e9bf82;letter-spacing:.19em}
+a{color:#efc98d;text-decoration:none}p,span,small{color:#a2afaf}
+video,img{background:#090f10;aspect-ratio:2;display:block;width:100%;height:auto}
+h1,h2{font-family:"Songti SC",serif;letter-spacing:.12em;font-weight:500;margin:0}
+h1{font-size:clamp(28px,4vw,48px)}h2{font-size:24px}
+nav{margin:15px 0 8px}p{margin:5px 0 18px;font-size:14px}
+.primary{padding:9px 16px;color:#141916;background:#eac58a;border-radius:3px;font-size:14px}
+section,footer{border-top:1px solid #353b38;margin:24px 0;padding-top:20px}
+section .line{margin:0 0 13px}
+.options{display:flex;align-items:center;gap:16px;margin:10px 0 0;flex-wrap:wrap}
+button{background:none;color:#a3aeae;font:inherit;font-size:14px;border:0;border-bottom:2px solid transparent;padding:6px 0;cursor:pointer}button[aria-pressed=true]{color:#ebc68d;border-color:#ebc68d}
+footer{font-size:13px;margin-bottom:40px}footer a:last-child{color:#acb8b7}
+@media(max-width:620px){video,img{margin-left:-20px;width:100vw}.options{justify-content:space-between;gap:4px}button{font-size:13px}.primary{padding:8px 11px}header{font-size:10px}}
+</style>
+<main>
+<header><b>ALL MOVIE　/　06</b><span>纯代码场景研究</span></header>
+<video playsinline controls loop muted preload="none" poster="00.webp" src="study.mp4" aria-label="光与潮汐，十二秒无声试镜"></video>
+<nav><h1>光与潮汐</h1><a class="primary" href="live.html">进入实时场景 ↗</a></nav>
+<p>12 秒无声试镜 · 24 帧 / 秒<br>前六秒穿过石殿，后六秒转向海岸。两处场景共用同一套光照与反射程序。实时版可以移动镜头、转动太阳、改变布景种子。</p>
+<div class="line"><a href="live.html" download="Lightfield.html">下载独立 HTML · 37 KB ↓</a><a href="study.mp4">直接看样片 ↗</a></div>
+<div id="frames"></div>
+<footer><a href="https://github.com/lance-baba/all-movie/tree/lab/code-light/lab/lightfield">查看源码和测试数据 ↗</a><a href="live.html">自由机位 ↗</a></footer>
+</main>
+<script>
+for(const [i,title] of ['沉水回廊','风暴之眼'].entries()){
+ const section=document.createElement('section')
+ section.innerHTML='<div class="line"><h2>'+title+'</h2><a href="live.html?s='+i+'">进入此景 ↗</a></div><a class="still" href="'+i+'0.webp"><img loading="lazy" src="'+i+'0.webp" alt="'+title+'主镜头"></a><div class="options"></div><p>点击上图看原帧。光束和材质对照均取自主镜头第 2 秒。</p>'
+ const group=section.querySelector('.options')
+ for(const [key,name] of [['0','主镜头'],['1','侧面'],['2','反打'],['-off','关光束'],['-bare','减材质']]){
+  const b=document.createElement('button')
+  b.textContent=name
+  b.setAttribute('aria-pressed',key==='0')
+  b.onclick=()=>{
+   for(const other of group.children)other.setAttribute('aria-pressed',other===b)
+   const img=section.querySelector('img')
+   img.src=section.querySelector('.still').href=i+key+'.webp';img.alt=title+name
+  }
+  group.appendChild(b)
+ }
+ document.querySelector('#frames').appendChild(section)
+}
+</script></html>
