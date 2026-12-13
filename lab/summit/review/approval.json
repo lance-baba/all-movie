@@ -1,0 +1,11 @@
+{
+  "proof":"444a2441dcf04ceefe998c2aa0b80506df1e6bb1efe7dc87acdc0f65d3c49813",
+  "sets":{
+    "summit":{
+      "reviewer":"制片人（本项目用户）",
+      "feedback":"青岭站的静帧没问题",
+      "scope":"2026-12-13 对本批静帧的整体确认，仅适用于青岭站静帧与 A、B 试拍，不含动态签核及入库。",
+      "passed":true, "scale":true, "surface":true, "lighting":true, "composition":true, "realism":true
+    }
+  }
+}

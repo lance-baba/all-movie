@@ -1,0 +1,22 @@
+{
+  "a": {
+    "decoded": 384,
+    "limited_luma_mean_range": [
+      66.656,
+      96.696
+    ],
+    "min_consecutive_luma_MAE": 3.3307,
+    "black_frames": 0,
+    "exact_repeats": 0
+  },
+  "b": {
+    "decoded": 432,
+    "limited_luma_mean_range": [
+      47.787,
+      118.59
+    ],
+    "min_consecutive_luma_MAE": 0.382,
+    "black_frames": 0,
+    "exact_repeats": 0
+  }
+}

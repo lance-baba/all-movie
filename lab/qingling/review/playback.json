@@ -1,0 +1,33 @@
+{
+  "chromium": "156.0.8078.79",
+  "switch_seek_hash_layout_px": [
+    390,
+    320,
+    1440
+  ],
+  "b": {
+    "width": 1280,
+    "height": 640,
+    "frames": 432,
+    "dropped": 0,
+    "duration": 18,
+    "speed": 1,
+    "muted": false,
+    "error": null,
+    "sha256": "f78de2b60736bfcb8036881c65e6f4877d7af15e0434a41164cd8ded372d754e",
+    "elapsed": 18.251
+  },
+  "a": {
+    "width": 1280,
+    "height": 640,
+    "frames": 384,
+    "dropped": 0,
+    "duration": 16,
+    "speed": 1,
+    "muted": false,
+    "error": null,
+    "sha256": "76ef5397ff254deee6b6b4af18082f05066127d2148711df025d00ea96e4aa38",
+    "elapsed": 16.164
+  },
+  "scope": "Automated local playback and touch emulation. No physical iPhone or human review."
+}

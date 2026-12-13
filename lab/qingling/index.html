@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1615">
+<title>青岭站 · 两版动态试拍 | All Movie</title>
+<style>
+:root{color-scheme:dark;--mint:#b5d1be;--gold:#efd095;--muted:#a6b6ae;--line:#30413b}
+*{box-sizing:border-box}
+body{margin:0;background:#0e1615;color:#f4f1e6;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+main{margin:auto;width:min(1032px,100%);padding:0 28px max(32px,env(safe-area-inset-bottom))}
+header,footer,.line,.label{display:flex;align-items:center;justify-content:space-between}
+header{padding:23px 0 19px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mint);letter-spacing:.16em}
+strong{display:flex;align-items:center;gap:11px;white-space:nowrap;letter-spacing:.21em}
+svg{display:block;flex-shrink:0}
+.mono,small{font:12px ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:.07em;color:var(--muted)}
+h1{font:600 39px/1.25 "Songti SC","STSong",serif;letter-spacing:.12em;margin:0}
+.line{padding:24px 0 20px;align-items:baseline}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+button{color:inherit;font:inherit;background:none;border:none;cursor:pointer;touch-action:manipulation}
+nav button{display:flex;align-items:center;gap:14px;text-align:left;padding:13px 17px;border:1px solid #3e514b;border-radius:6px;background:#15201e}
+b{font:500 23px/1.25 Georgia,serif;color:var(--muted)}
+nav span{font-weight:600;font-size:16px;letter-spacing:.06em}
+nav small{margin-left:auto}
+[aria-pressed=true]{border-color:#c4a973;background:#2b2c22;color:var(--gold)}
+[aria-pressed=true] :is(small,b){color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+figure{position:relative;margin:0;background:#040606;isolation:isolate;overflow:hidden;border-radius:5px}
+video{width:100%;display:block;aspect-ratio:2/1;object-fit:contain}
+#start{position:absolute;left:50%;top:50%;padding:0;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#10201cbf;border:1px solid #fcf6dbcc;box-shadow:0 0 0 5px #05120b20}
+#start svg{color:#fff7e0;margin:auto}
+.label{margin-top:18px;gap:12px;font-size:15px}
+#sound{color:var(--gold)}
+p{line-height:1.75;color:#becbc4;font-size:15px;margin:9px 0 24px}
+a{color:var(--mint);text-decoration:underline;text-decoration-color:#647b70;text-underline-offset:4px}
+a:hover{color:#fff}
+footer{font-size:13px;padding-top:19px;border-top:1px solid var(--line)}
+#err{color:#ffd2b8}
+@media(max-width:650px){
+main{padding-left:17px;padding-right:17px}
+header{font-size:11px;padding:19px 0 16px}
+.line{padding:22px 0 17px}
+h1{font-size:32px}
+.mono{font-size:11px}
+nav{gap:8px;margin-bottom:15px}
+nav button{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;padding:11px 12px}
+nav b{grid-row:span 2}
+nav span{font-size:15px;letter-spacing:0}
+nav small{font-size:11px;margin:0}
+figure{margin:0 -17px;border-radius:0}
+#start{width:51px;height:51px}
+.label, p{font-size:14px}
+}
+@media(max-width:355px){nav button{gap:4px 6px;padding:10px 7px}nav span{font-size:13px} header,.mono{font-size:10px}.label, p,footer{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<strong><svg aria-hidden="true" width="34" height="23" viewBox="0 0 34 23" fill="none" stroke="#efd095" stroke-width="1.5"><path d="m1 15 10-10 5 5 7-8 10 13M1 16h32M4 20h26"/><circle cx="15" cy="3" r="2" fill="#efd095" stroke="none"/></svg> ALL MOVIE</strong>
+<span>V10 候选 · 动态试拍</span>
+</header>
+<div class="line"><h1>青岭站</h1><span class="mono">1280 × 640　/　24 FPS</span></div>
+<nav aria-label="切换试片">
+<button data-id="a" aria-pressed="true"><b>A</b><span>檐下长镜头</span><small>16 秒 · 无声</small></button>
+<button data-id="b" aria-pressed="false"><b>B</b><span>最后一班车</span><small>18 秒 · 有声</small></button>
+</nav>
+<figure>
+<video id="film" aria-label="檐下长镜头" src="a.mp4" poster="a.jpg" playsinline webkit-playsinline controls preload="metadata"></video>
+<button id="start" aria-label="播放" hidden><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" d="M7 4.8Q7 3 9 4L24 13Q25.6 14 24 15L9 24Q7 25 7 23Z"/></svg></button>
+</figure>
+<div class="label"><span id="sound" aria-live="polite">单镜头　·　无声</span><a id="direct" href="a.mp4">直接播放 MP4 ↗</a></div>
+<p id="err" hidden>内嵌播放器未能载入，请试试上方的 MP4 链接。</p>
+<p id="note">雨刚停。从站钟下走向月台，看看近处掠过的木柱、水里的天光和远处的山林。</p>
+<noscript><p><a href="b.mp4">播放 B 版《最后一班车》</a></p></noscript>
+<footer><a href="../summit/">回看青岭站静帧</a><a href="https://github.com/lance-baba/all-movie/tree/main/lab/qingling">纯代码工程与自审 ↗</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), film=el("film"), start=el("start");
+const tabs=Array.from(document.querySelectorAll("nav button"));
+const original=el("note").textContent;
+let current;
+function choose(key){
+ const id=key==="b"?"b":"a", b=id==="b";
+ if(current===id)return;
+ film.pause();
+ tabs.forEach(t=>t.setAttribute("aria-pressed",String(t.dataset.id===id)));
+ el("note").textContent=b?"山里响起了汽笛。下一班车，还有多远？":original;
+ el("sound").textContent=b?"六个镜头　·　建议开声音":"单镜头　·　无声";
+ el("direct").href=id+".mp4";
+ el("err").hidden=true;
+ film.setAttribute("aria-label",tabs[+b].querySelector("span").textContent);
+ film.controls=false;
+ start.hidden=false;
+ if(current||b){
+   film.poster=id+".jpg";
+   film.src=id+".mp4";
+   film.load();
+ }
+ current=id;
+}
+function failure(){el("err").hidden=false;film.controls=true;start.hidden=true}
+start.addEventListener("click",()=>{
+ const result=film.play();
+ if(result)result.catch(e=>{if(e.name!=="AbortError")failure()});
+});
+film.addEventListener("error",failure);
+film.addEventListener("play",()=>{film.controls=true;start.hidden=true;el("err").hidden=true});
+film.addEventListener("ended",()=>{film.controls=false;start.hidden=false});
+tabs.forEach(t=>t.addEventListener("click",()=>{
+  choose(t.dataset.id);
+  history.replaceState(null,"","#"+current);
+}));
+window.addEventListener("hashchange",()=>choose(location.hash.slice(1)));
+choose(location.hash.slice(1));
+if(film.error)failure();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "technical": {
+    "decode": "review/decode.json",
+    "frames": "review/frames.json",
+    "cuts": "review/cuts.json",
+    "audio": "review/audio.json",
+    "playback": "review/playback.json",
+    "build": "review/build.json",
+    "paths": "review/paths.json",
+    "controls": "review/controls.json"
+  },
+  "technical_pass": true,
+  "digest": "8edbd500080bde94b0535d2f0a8af455827e872f64f60b2c9fb434433ccf81de",
+  "lock": "64a54b405e00ed85e12bd714b52de916b79f837ca0d7f443c94084187669b024",
+  "normal_speed_review": {
+    "passed": false,
+    "status": "Independent viewing pending. Browser playback recorded separately."
+  },
+  "art_direction": {
+    "passed": false,
+    "status": "The still study alone was approved."
+  },
+  "reuse_approved": false
+}

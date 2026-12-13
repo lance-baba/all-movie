@@ -1,0 +1,7 @@
+{
+  "engine":"cinema-08-09", "study":"../summit","sets":{"summit":6},
+  "fps":24, "frames":816, "width":1280,
+  "cuts":[[0,383],[384,455],[456,527],[528,599],[600,695],[696,767],[768,815]],
+  "features":{}, "samples":{},
+  "scope":"Two separate viewing copies, one set. Local motion experiments only, no cross-set feature claims."
+}

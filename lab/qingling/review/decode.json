@@ -1,0 +1,79 @@
+{
+  "a": {
+    "bytes": 10513110,
+    "sha256": "76ef5397ff254deee6b6b4af18082f05066127d2148711df025d00ea96e4aa38",
+    "moov_before_mdat": true,
+    "timestamps_24Hz": true,
+    "stream": {
+      "width": 1280,
+      "height": 640,
+      "avg_frame_rate": "24/1",
+      "nb_frames": "384",
+      "duration": "16.000000",
+      "codec_name": "h264",
+      "profile": "High",
+      "level": 31,
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "bit_rate": "5253775"
+    },
+    "keyframes": [
+      0,
+      24,
+      48,
+      72,
+      96,
+      120,
+      144,
+      168,
+      192,
+      216,
+      240,
+      264,
+      288,
+      312,
+      336,
+      360
+    ]
+  },
+  "b": {
+    "bytes": 11921158,
+    "sha256": "f78de2b60736bfcb8036881c65e6f4877d7af15e0434a41164cd8ded372d754e",
+    "moov_before_mdat": true,
+    "timestamps_24Hz": true,
+    "stream": {
+      "width": 1280,
+      "height": 640,
+      "avg_frame_rate": "24/1",
+      "nb_frames": "432",
+      "duration": "18.000000",
+      "codec_name": "h264",
+      "profile": "High",
+      "level": 31,
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "bit_rate": "5129222"
+    },
+    "keyframes": [
+      0,
+      23,
+      46,
+      69,
+      72,
+      96,
+      120,
+      144,
+      168,
+      192,
+      216,
+      240,
+      264,
+      288,
+      312,
+      336,
+      360,
+      384,
+      408
+    ]
+  }
+}

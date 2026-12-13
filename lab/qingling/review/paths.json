@@ -1,0 +1,61 @@
+{
+  "0": {
+    "frames": 384,
+    "static_mesh_center_crossings": 0,
+    "path_m": 6.093393,
+    "max_step_m": 0.019434,
+    "min_sampled_ray_m": 0.140675,
+    "closest_column_xz_m": 0.138995
+  },
+  "1": {
+    "frames": 72,
+    "static_mesh_center_crossings": 0,
+    "path_m": 0.137977,
+    "max_step_m": 0.002598,
+    "min_sampled_ray_m": 0.228233
+  },
+  "2": {
+    "frames": 72,
+    "static_mesh_center_crossings": 0,
+    "path_m": 3.67353,
+    "max_step_m": 0.058483,
+    "min_sampled_ray_m": 0.506924
+  },
+  "3": {
+    "frames": 72,
+    "static_mesh_center_crossings": 0,
+    "path_m": 0.372362,
+    "max_step_m": 0.006695,
+    "min_sampled_ray_m": 0.355371,
+    "max_cup_rim_offset_px": {
+      "1280": 2.942531,
+      "390": 0.897
+    }
+  },
+  "4": {
+    "frames": 96,
+    "static_mesh_center_crossings": 0,
+    "path_m": 2.076931,
+    "max_step_m": 0.026923,
+    "min_sampled_ray_m": 0.801208,
+    "closest_column_xz_m": 0.790168
+  },
+  "5": {
+    "frames": 72,
+    "static_mesh_center_crossings": 0,
+    "path_m": 1.344261,
+    "max_step_m": 0.023776,
+    "min_sampled_ray_m": 1.302384
+  },
+  "6": {
+    "frames": 48,
+    "static_mesh_center_crossings": 0,
+    "path_m": 0.122788,
+    "max_step_m": 0.00361,
+    "min_sampled_ray_m": 0.887087,
+    "one_second_tip_step_px": {
+      "1280": 22.269606,
+      "390": 6.785
+    }
+  }
+}

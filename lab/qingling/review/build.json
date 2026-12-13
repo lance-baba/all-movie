@@ -1,0 +1,14 @@
+{
+  "executable_and_headers": {
+    "tracer.h": "3aeb3abab0bd1fb19ec32e6b31e5672414dd35d6216a4297ef069e0eba8b262b",
+    "grid.h": "16eb67594afd8d852a044bab6c383c8e7bdf790f60810bdeaef61aaa83426bf5",
+    "mountain.h": "8bb6b9c927a2f6d7b6d82b19ee7f177e2220711d0863a329a29110bbfcf4ce1e",
+    "letters": "b215f3f518871bd163fe1b9e777e35638085d6fb93296a1dea380e0ea407d6c5",
+    "take": "e5b133a36b5a90e1a33848055e82c5619cc2339399d6a5d768a1983270202a18"
+  },
+  "shot3_optics": {
+    "mountain.h": "35e91e365a4efb11e6a4e8ed8e99afddbd5b7176e108f840d749f06fc756217d",
+    "take": "a195a8fcc5cbc52e3c85037c23bff232404f6870e55e91d75d8894405e6345b0"
+  },
+  "delivery_code": "d648d153225b59420be23375b65c31db87bb104faafe57df9c22c50cafec072e"
+}
