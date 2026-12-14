@@ -6,6 +6,8 @@
 
 **[▶ 播放《就抱一下》](https://lance-baba.github.io/all-movie/hug/)**　26 秒竖屏动态试片 · [手机直链](https://lance-baba.github.io/all-movie/hug/mobile.mp4) · [720p 直链](https://lance-baba.github.io/all-movie/hug/hug.mp4) · [分镜和复现](films/hug-cinema/)
 
+[下一集《爸，笑一个》剧本与导演分镜](films/family-portrait/) · 22 秒，待试拍
+
 [《就抱一下》角色复拍](lab/embrace/) · [同机位对比](lab/embrace/compare.jpg) · [小场景制作技能](skills/motion-comedy/SKILL.md) · [拍摄单](skills/motion-comedy/TEMPLATE.md)
 
 沿用 V08/V09 婚房灯光和滚筒，新郎与猫改用自然比例。先看[抬头这一眼](lab/embrace/bond.jpg)和[握持](lab/embrace/grip.jpg)。视频按审片意见换成原创日系动漫面部，保留[0.1 试景](lab/bridal/)供对照。
