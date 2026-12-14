@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111211">
+<title>三处现场 · ALL MOVIE 影像研究</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111211;color:#f2eee5;font:15px/1.65 system-ui,sans-serif}
+main{max-width:1210px;margin:auto;padding:clamp(18px,4vw,52px)}
+header,footer,nav,.bar{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+header,small,footer{color:#a49f95;font:12px/1.7 ui-monospace,monospace;letter-spacing:.06em}
+header b,.num{color:#ffb677;letter-spacing:.18em}h1,h2{font-family:STSong,"Songti SC",serif;letter-spacing:.05em;margin:0}
+h1{font-size:clamp(36px,5vw,62px);padding-top:25px}h2{font-size:24px}p{margin:7px 0 17px;color:#c3bfb7}
+nav{justify-content:flex-start;margin:20px 0}button,a{cursor:pointer;color:inherit;background:none;font:inherit;text-decoration:none}
+button,nav a{border:1px solid #444541;padding:8px 13px;border-radius:4px}
+button[aria-pressed=true]{background:#fbc18b;color:#181819;border-color:#fbc18b}
+a:hover{color:#ffb677}
+section{border-top:1px solid #393a37;padding:22px 0 32px}
+.bar a,footer a{color:#f8bc84}
+img{display:block;width:100%;height:auto;aspect-ratio:2;background:#232421}
+.hero{display:block;margin:14px 0 10px;cursor:zoom-in}
+details{margin-top:14px}summary{cursor:pointer;color:#c0c0bc}details p{font-size:14px}
+.compare{max-width:800px;margin:auto} .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tabs button{font-size:14px;padding:6px 10px}footer{border-top:1px solid #393a37;padding-top:16px}
+@media(max-width:600px){nav a{font-size:14px;padding:6px 10px}.hero{margin-inline:-18px}h2{font-size:21px}small{font-size:11px}}
+</style>
+<main>
+<header><b>ALL MOVIE</b> <span>V10 · 研究样片 / 01</span></header>
+<h1>三处现场</h1>
+<p>同一套渲染器，三种光线。点主图查看高清原尺寸。</p>
+<nav><a href="#rescue">01 废墟</a><a href="#rain">02 雨夜</a><a href="#mill">03 厂房</a></nav>
+<div id="gallery"></div>
+<noscript><a href="rescue.jpg">废墟搜救</a> · <a href="rain.jpg">雨夜街道</a> · <a href="mill.jpg">废弃厂房</a></noscript>
+<footer>静帧审片 · 尚未定版 <a href="https://github.com/lance-baba/all-movie/tree/main/lab/triad">技术记录 ↗</a></footer>
+</main>
+<script>
+const sets=[
+ ['rescue','废墟搜救','灯架、碎层与头盔','看头盔底沿是否压住楼板，近景碎石有没有明显的三角切面。'],
+ ['rain','雨夜街道','湿路、橱窗与尾灯','看红色尾灯和店招在积水中的位置，再看车身转折和远处店面的重复。'],
+ ['mill','废弃厂房','锈蚀、窗格与积水','沿窗光看地面的明暗交界，再检查右侧管道、支座和锈层。']
+]
+for(const [i,[id,title,kicker,caption]] of sets.entries()){
+ const el=document.createElement('section');el.id=id
+ el.innerHTML=`<div class="bar"><h2><small class="num">0${i+1}</small>　${title}</h2><a href="${id}.jpg">高清 JPEG ↗</a></div>
+ <a class="hero" href="${id}.jpg"><img width="1000" height="500" alt="${kicker}" src="${id}.webp" srcset="${id}.webp 1000w, ${id}.jpg 1600w" sizes="(max-width:600px) 100vw, 1080px"></a>
+ <small>1600 × 800　 /　 7 × 7 采样　 /　${kicker}</small>
+ <details><summary>侧机位与单项对照</summary><div class="compare"><p>${caption} 以下为 512 × 256 测试图。选择「全开」可恢复，侧机位只用来检查空间关系。</p><div class="tabs"></div><img alt="全开" width="512" height="256"></div></details>`
+ document.querySelector('#gallery').append(el)
+ const view=el.querySelector('.compare img'),tabs=el.querySelector('.tabs')
+ for(const [k,label] of Object.entries({on:'全开',side:'侧机位',surface:'关表面细节',reflection:'关反射',occlusion:'关遮挡',bounce:'关间接光',air:'关空气散射',lamps:'关局部补光',rain:'关雨丝'})){
+  if(k==='rain'&&id!=='rain')continue
+  const btn=document.createElement('button');tabs.append(btn);btn.textContent=label
+  btn.setAttribute('aria-pressed',String(k==='on'))
+  btn.onclick=()=>{view.src=id+'-'+k+'.webp';view.alt=label;for(const b of tabs.children)b.setAttribute('aria-pressed',String(b===btn))}
+ }
+ el.querySelector('details').ontoggle=e=>{if(e.target.open&&!view.hasAttribute('src'))tabs.firstChild.click()}
+}
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()
+</script>
+</html>
