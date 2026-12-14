@@ -1,0 +1,23 @@
+{
+  "engine": "cinema-08-09",
+  "core": "126090caf69f94beccb07cadd84b497aac55ccaf123f5b102e32b21364cdb05e",
+  "files": {
+    "../qingling/camera.cpp": "0ca76dcb97041f6991bfc6ad7cce18f38fd659c90e50c1d95e21a68727b6daac",
+    "../qingling/resolve.cpp": "225885f8112adf583c82f45fdff201bedb0b427a46b816c9109b7129e0a316b6",
+    "../understory/field.h": "12c23bf7dc8898756fd8fa450659d913f3bf17c1da2aedb45deac70ccb77d593",
+    "../understory/light.h": "5c54d2ff1d1dba2adbfcf7d3b4e4aff1ec7ccfe756c8f6e0579a9f50cc3713c1",
+    "WORKSHEET.md": "4f9997f207bdfcebc68b0428829bc3cbdc9d51fa7b211b6e8459cc70829fbee8",
+    "camera.h": "f278b7d74f746e4998ea412b616f91ee4c259d9b9a2666f60d271d2f0edadb7d",
+    "coast.h": "ce35d6aa85ec3108aec0f42af047b968dd64e7dac91181cb01b8bfae97efd9f3",
+    "letters.py": "29768f98530db672eea9d3287efb5709c13dd4c3ad93a79f9b01a03e853b7e76",
+    "main.cpp": "9b309cd0b2f41c7cc8673d6b21bb2ebd3164b42359bacce9710516aaac742aa9",
+    "marine.h": "4c02e02db8f782cadb5330af488d118e52b1300052b99edc2eccdf5293255e43",
+    "ocean.h": "bf1f30c503db4b02edd3f77223f1cf6c8773487da2eed81909d113012a75dd78",
+    "optics.h": "5ec006cefb5e07544ff0c85be67866079692d61af7d2f08985787a59d3962aed",
+    "profile.json": "dd405eaa401a9d750139af648f64d9746ff01c76ee66872ad4604aea681d8f16",
+    "shoot.py": "dc0f76a975db17fafe5904db90a914e8375323ed45f3027548426419dbefe28d",
+    "shutter.h": "423124ce3f869a8c43b9aa1bc96b82764093111e4f0fda7f52ff35f9805b9823",
+    "tower.h": "e4b3d16160511752a00569c448fc877f3082b077611e5a85cad50a33c9dc5d89",
+    "weather.h": "188095e1c1dffad1db5b8c62add6ce94fcf0ac57d9170f0b5579272b3ff2e08b"
+  }
+}

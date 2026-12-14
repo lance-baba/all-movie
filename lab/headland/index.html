@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b141c">
+<title>七号灯塔 · 五种天气状态与分镜 | All Movie</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b141c;color:#eff2ef;font:16px/1.65 system-ui,sans-serif}main{width:min(1080px,92%);margin:auto;padding:26px 0 54px}header,aside{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}header,small{font:12px/1.6 monospace;letter-spacing:.11em;color:#a2b6c4}b{color:#ffd398}h1{font:700 clamp(32px,5vw,52px)/1.1 serif;letter-spacing:.14em;margin:26px 0 10px}h2{font-size:20px;margin:38px 0 4px;letter-spacing:.04em}p{color:#b2c4ca;margin:6px 0 18px;font-size:15px}img{width:100%;display:block;aspect-ratio:2/1;border-radius:3px}a{text-decoration:none;color:#fbd196}nav{display:flex;gap:6px;margin:10px 0 14px}button{flex:1;color:#cddae1;background:#162634;border:1px solid #304657;border-radius:5px;padding:11px 0;cursor:pointer;font-size:15px}button[aria-pressed=true]{background:#f6d4a3;color:#2d2117;border-color:#f6d4a3}aside{font-size:14px;color:#b7c9cd}section{display:grid;grid-template-columns:1fr 1fr;gap:24px 14px}section a{color:#dce3e6;font-size:14px}section img{margin-bottom:6px}small{margin-right:10px}footer{border-top:1px solid #273747;font-size:14px;color:#8fa8b2;margin-top:32px;padding:18px 0} @media(max-width:640px){section{grid-template-columns:1fr}nav{gap:4px}button{font-size:14px}main{padding-top:18px}header{font-size:10px}}
+</style>
+<main>
+<header><b>ALL MOVIE &nbsp; / &nbsp; 07</b><span>海岬试镜　·　静帧审片</span></header>
+<h1>七号灯塔</h1>
+<p>大门早已封死。今晚，灯亮了三次。</p>
+<a id="full" href="storm.jpg"><img id="pic" alt="暴雨中的七号灯塔" src="storm.jpg" fetchpriority="high"></a>
+<nav aria-label="在同一机位比较天气">
+<button aria-pressed="true">暴雨</button><button>雨弱</button><button>雨停</button><button>破云</button><button>放晴</button>
+</nav>
+<aside><span aria-live="polite" id="detail">斜雨打在堤上，海雾遮住了远处。</span><a id="open" href="storm.jpg">原图 ↗</a></aside>
+<h2>按镜头看</h2>
+<p>上方固定机位和曝光，点选天气对照。下方为 30 秒短片的试拍静帧，点击可查看大图。</p>
+<section>
+<a href="lamp.jpg"><img loading="lazy" src="lamp.jpg" alt="灯室"><small>01</small>灯亮了</a>
+<a href="bridge.jpg"><img loading="lazy" src="bridge.jpg" alt="堤岸"><small>02</small>堤上无人</a>
+<a href="door.jpg"><img loading="lazy" src="door.jpg" alt="封闭的门"><small>03A</small>封门</a>
+<a href="number.jpg"><img loading="lazy" src="number.jpg" alt="塔号"><small>03B</small>记住这个号码</a>
+<a href="echo.jpg"><img loading="lazy" src="echo.jpg" alt="雾中回光"><small>04</small>海上有了回应</a>
+<a href="chain.jpg"><img loading="lazy" src="chain.jpg" alt="铁索"><small>05A</small>越过铁索</a>
+<a href="water.jpg"><img loading="lazy" src="water.jpg" alt="风浪"><small>05B</small>雨已渐小，浪还没停</a>
+<a href="break.jpg"><img loading="lazy" src="break.jpg" alt="远处现出塔影"><small>06</small>雾散</a>
+<a href="twin.jpg"><img loading="lazy" src="twin.jpg" alt="倾斜的塔"><small>07</small>另一个七号</a>
+<a href="wide.jpg"><img loading="lazy" src="wide.jpg" alt="双塔同亮"><small>08</small>同时亮起</a>
+</section>
+<footer>纯代码三维试验 · 固定海岸几何与太阳方向 · 同一台摄影机的五次曝光<br><a href="https://github.com/lance-baba/all-movie/tree/main/lab/headland">源码与静帧记录 ↗</a></footer>
+</main>
+<script>
+const keys=['storm','ease','mist','break','hero'],notes=['斜雨打在堤上，海雾遮住了远处。','雨势减弱，浪还在往岸上推。','雨停了，海面上还压着一层雾。','阳光扫过浪尖，远处露出一个轮廓。','两盏灯同时亮起。湿堤仍然反光。'];
+const $=id=>document.getElementById(id),buttons=document.querySelectorAll('button');
+buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach((other,j)=>other.setAttribute('aria-pressed',String(i===j)));
+ $('pic').src=$('full').href=$('open').href=keys[i]+'.jpg';
+ $('pic').alt=$('detail').textContent=notes[i];
+});
+</script>
+</html>

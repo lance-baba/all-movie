@@ -1,0 +1,50 @@
+{
+  "headland": {
+    "frames": {
+      "hero": "5a61800e2b565879d3d9d142bdcac530ab069f37cf7505ed095695b171c9bc4d",
+      "side": "a876c7817fee3514c2a7579e5edea5a6df1c466699da5565504c050d9d016ba2",
+      "on": "f04b377eabc9a7e5774c2940ed2f4ff374858a28a42d58254c4866f2d08ff88a",
+      "rainOn": "57efe0e5e644d38b3682eceb98f312dd9fdb2b84418242af4a1800351b0d6ed4",
+      "reflection": "4edc779684bafb02ce13bc29433284d2b673c9142f3f1e9db6b2c45d94a35284",
+      "surface": "f4a750a5173248dafa6fbbe57a63d384d05f150948b42e0b377f1e40010d0735",
+      "occlusion": "cf6e599d17c561b3f25f575e2dce3871952531afd01c337f01914b723920718e",
+      "bounce": "5a3c1230356c2f266647b8c6d5e25cc13f0bbb80d2316e69c059fa25f9262cc0",
+      "weather": "6cba2b7e328325a8b21b742931af8ac6d91521e95ef0b6cff744a5acf750ca9f",
+      "signal": "d5751a2e5dad85f536571811006d1dc6ff79db31a600e515d2e9c452b4b21958",
+      "ocean": "759cf74887f59cf6f3ac3aad03c2902e18bd1b4dc483e0cc6cdff2854eb40181",
+      "rain": "0b1dc8139b7a6cef9663cc3359067ff36d02f5262f12998a41045c4ec53dd8b4"
+    },
+    "reflection": [
+      4.953462600708008,
+      0.25653125
+    ],
+    "surface": [
+      3.0465500354766846,
+      0.18746875
+    ],
+    "occlusion": [
+      0.835155189037323,
+      0.083734375
+    ],
+    "bounce": [
+      0.929478108882904,
+      0.091615625
+    ],
+    "weather": [
+      52.182674407958984,
+      0.9979375
+    ],
+    "signal": [
+      2.6747989654541016,
+      0.216625
+    ],
+    "ocean": [
+      4.516393661499023,
+      0.110603125
+    ],
+    "rain": [
+      0.5775458216667175,
+      0.05124375
+    ]
+  }
+}
