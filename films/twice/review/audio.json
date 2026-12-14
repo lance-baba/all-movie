@@ -1,0 +1,62 @@
+{
+  "lite.mp4": "Integrated loudness:\n    I:         -15.9 LUFS\n    Threshold: -27.2 LUFS\n\n  Loudness range:\n    LRA:        11.8 LU\n    Threshold: -37.1 LUFS\n    LRA low:   -25.7 LUFS\n    LRA high:  -13.9 LUFS\n\n  True peak:\n    Peak:       -2.7 dBFS\n[blackdetect @ 0x7f6924002780] black_start:44.625 black_end:44.958333 black_duration:0.333333",
+  "twice.mp4": "Integrated loudness:\n    I:         -15.9 LUFS\n    Threshold: -27.2 LUFS\n\n  Loudness range:\n    LRA:        11.8 LU\n    Threshold: -37.1 LUFS\n    LRA low:   -25.7 LUFS\n    LRA high:  -13.8 LUFS\n\n  True peak:\n    Peak:       -2.4 dBFS\n[blackdetect @ 0x7f9230002780] black_start:44.625 black_end:44.958333 black_duration:0.333333",
+  "knocks": [
+    {
+      "frame": 6,
+      "seconds": 0.25,
+      "before": -23.33,
+      "hit": -10.8,
+      "swing": 0.7609
+    },
+    {
+      "frame": 27,
+      "seconds": 1.125,
+      "before": -22.08,
+      "hit": -9.96,
+      "swing": 0.7332
+    },
+    {
+      "frame": 51,
+      "seconds": 2.125,
+      "before": -23.27,
+      "hit": -11.63,
+      "swing": 0.6903
+    },
+    {
+      "frame": 438,
+      "seconds": 18.25,
+      "before": -36.25,
+      "hit": -14.39,
+      "swing": 0.776
+    },
+    {
+      "frame": 459,
+      "seconds": 19.125,
+      "before": -35.64,
+      "hit": -13.22,
+      "swing": 0.7776
+    },
+    {
+      "frame": 483,
+      "seconds": 20.125,
+      "before": -34.73,
+      "hit": -14.88,
+      "swing": 0.7759
+    },
+    {
+      "frame": 891,
+      "seconds": 37.125,
+      "before": -42.93,
+      "hit": -8.88,
+      "swing": 0.776
+    },
+    {
+      "frame": 936,
+      "seconds": 39.0,
+      "before": -36.82,
+      "hit": -9.08,
+      "swing": 0.776
+    }
+  ]
+}

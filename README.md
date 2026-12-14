@@ -4,6 +4,8 @@
 
 ## V9.5.1 动作组件库
 
+[《再敲两下》45 秒完整实验预览](https://lance-baba.github.io/all-movie/twice-film/) · [工程与技术审片](films/twice/) · [静帧对照](https://lance-baba.github.io/all-movie/twice/)
+
 [手机试动作与换道具](https://lance-baba.github.io/all-movie/actions-951/) · [调用与收片](lib/actions/) · [版本快照](https://github.com/lance-baba/all-movie/tree/cinematic-v09.5.1/lib/actions) · [逐项测试](lib/actions/report.json)
 
 新片从选镜开始查动作，收片逐镜回收。首批八组均为技术候选。原道具外再换两种道具，跨至少两套布景复拍并原速审片，明确签核后才能列入正式目录。

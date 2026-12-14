@@ -1,0 +1,41 @@
+{
+  "id": "twice-beam-v1",
+  "film": "twice",
+  "timeline": "3bb2d2eb223064454b7ad2e5ed7cdde1ab87d278d053db7c1ad43b66a9c39d3f",
+  "shots": [
+    {
+      "index": 5,
+      "note": "F378 · 冷光开始介入"
+    },
+    {
+      "index": 6,
+      "note": "F498 · 扫向碎石"
+    },
+    {
+      "index": 7,
+      "note": "F582 · 扫过杯子"
+    },
+    {
+      "index": 8,
+      "note": "F660 · 缩小光束"
+    },
+    {
+      "index": 9,
+      "note": "F762 · 定住目标"
+    },
+    {
+      "index": 10,
+      "note": "F858 · 停留观察"
+    },
+    {
+      "index": 11,
+      "note": "F960 · 工灯接管"
+    }
+  ],
+  "files": {
+    "take.json": "2e58931a8803d589cfd772fa75b4938f77e85724ba4801abf6d87eb64a9d8be5",
+    "example.mp4": "4f1bd07d9cd9c1c9110287bc83f55cf8c9c4420c009c5a578656ec1b5792a7ca",
+    "demo.mjs": "77146fd4cc8bfb15e95c6a0578fa8400336d793a25cdaecac4c0bb06493e8608",
+    "rig.mjs": "9919569a9233205b2223a644f3374b07e348327d75aac6e144df3d4bf5d2c299"
+  }
+}

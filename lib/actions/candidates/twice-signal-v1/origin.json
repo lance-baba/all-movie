@@ -1,0 +1,31 @@
+{
+  "id": "twice-signal-v1",
+  "film": "twice",
+  "timeline": "3bb2d2eb223064454b7ad2e5ed7cdde1ab87d278d053db7c1ad43b66a9c39d3f",
+  "shots": [
+    {
+      "index": 0,
+      "note": "F0 · 杯与砂粒三次响应"
+    },
+    {
+      "index": 4,
+      "note": "F294 · 停转前有取景微震"
+    },
+    {
+      "index": 5,
+      "note": "F378 · 熄灯后楼板三次落灰"
+    },
+    {
+      "index": 10,
+      "note": "F858 · 杯口两次响应，敲击间隔 1.875 秒"
+    }
+  ],
+  "files": {
+    "take.json": "3c1f342ea501df2398bf72ba53ec70339b6c511ebcd11596ae9770555bdb659c",
+    "example.mp4": "e8486053f07f9d0568db217b03442a7b96823410200df276874e550708242218",
+    "debris.inc": "9579f15e7db7353dd7bcb69999c0d6cf795bf2dc494469e388b1315756a7540e",
+    "demo.mjs": "ba87f9672521a83707068c8269784a3661e051ed2dbf21564fc52b6e2d2c9b5a",
+    "motion.mjs": "a1bd67c6b716d071ba4c99a57e9a11926a11eecd5094eb9e897e1fd76537a3f0",
+    "rig.mjs": "208034ae072a216aa23886b58d6811b1cde3603ebe287bc09916678feb305cd4"
+  }
+}

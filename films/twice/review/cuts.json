@@ -1,0 +1,86 @@
+[
+  {
+    "first": 0,
+    "last": 77,
+    "change_in": null,
+    "largest_inside": 1.959,
+    "where": 29
+  },
+  {
+    "first": 78,
+    "last": 155,
+    "change_in": 46.606,
+    "largest_inside": 1.986,
+    "where": 134
+  },
+  {
+    "first": 156,
+    "last": 221,
+    "change_in": 58.16,
+    "largest_inside": 0.516,
+    "where": 194
+  },
+  {
+    "first": 222,
+    "last": 293,
+    "change_in": 73.21,
+    "largest_inside": 0.376,
+    "where": 255
+  },
+  {
+    "first": 294,
+    "last": 377,
+    "change_in": 57.627,
+    "largest_inside": 6.914,
+    "where": 354
+  },
+  {
+    "first": 378,
+    "last": 497,
+    "change_in": 13.428,
+    "largest_inside": 0.506,
+    "where": 446
+  },
+  {
+    "first": 498,
+    "last": 581,
+    "change_in": 11.381,
+    "largest_inside": 0.859,
+    "where": 521
+  },
+  {
+    "first": 582,
+    "last": 659,
+    "change_in": 18.611,
+    "largest_inside": 0.976,
+    "where": 629
+  },
+  {
+    "first": 660,
+    "last": 761,
+    "change_in": 34.684,
+    "largest_inside": 1.249,
+    "where": 697
+  },
+  {
+    "first": 762,
+    "last": 857,
+    "change_in": 31.232,
+    "largest_inside": 1.106,
+    "where": 811
+  },
+  {
+    "first": 858,
+    "last": 959,
+    "change_in": 44.964,
+    "largest_inside": 1.374,
+    "where": 936
+  },
+  {
+    "first": 960,
+    "last": 1079,
+    "change_in": 47.108,
+    "largest_inside": 8.054,
+    "where": 965
+  }
+]

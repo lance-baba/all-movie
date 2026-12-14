@@ -1,0 +1,67 @@
+{
+  "edl": "ac4a0669322b585f27637eb9b291498095c668df2c8cada88382eb671b0c088b",
+  "video": "9e44821f491415ddccf18ae82865f6343f5458a1dd297ca3a0c7c4c81211eda0",
+  "fps": 24,
+  "frames": 457,
+  "shots": [
+    {
+      "file": "guide0.mp4",
+      "in": 0,
+      "out": 72,
+      "cue": "三声",
+      "first": 0,
+      "sound": true
+    },
+    {
+      "file": "guide1.mp4",
+      "in": 14,
+      "out": 78,
+      "cue": "收队",
+      "first": 72,
+      "sound": true
+    },
+    {
+      "file": "guide4.mp4",
+      "in": 45,
+      "out": 84,
+      "cue": "停机",
+      "first": 136,
+      "sound": true
+    },
+    {
+      "file": "guide5.mp4",
+      "in": 37,
+      "out": 102,
+      "cue": "三声又来",
+      "first": 175,
+      "sound": true
+    },
+    {
+      "file": "guide8.mp4",
+      "in": 27,
+      "out": 97,
+      "cue": "回答条件",
+      "first": 240,
+      "sound": true
+    },
+    {
+      "file": "guide10.mp4",
+      "in": 15,
+      "out": 101,
+      "cue": "改成两声",
+      "first": 310,
+      "sound": true
+    },
+    {
+      "file": "guide11.mp4",
+      "in": 0,
+      "out": 61,
+      "cue": "亮灯",
+      "first": 396,
+      "sound": true
+    }
+  ],
+  "speed": null,
+  "observations": "19.042 秒七段剪辑抽检。05.67 秒切机器，07.29 秒切缝内。约 08.5 秒右上警灯光晕透过上沿，终版加灯到镜头的遮挡判定，减少石灰雨。原口令混音回识为“桥梁下”，重录最后三句。此处只做 FFmpeg -re 原速解码和工具抽帧，未作独立人工视听。",
+  "realtime_decode_rate": 1
+}

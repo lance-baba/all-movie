@@ -1,0 +1,35 @@
+{
+  "title": "冲击传导与颗粒回应",
+  "contacts": "杯沿贴支撑面，位移 Y 为零。五倍近景单位。设备镜头仅传入机身震动引起的取景偏移。石灰按重力落至地面后消隐。",
+  "curve": "阻尼正弦叠加 shake 底噪，杯身九档位姿插值，敲击后颗粒延时发射。",
+  "params": {
+    "events": [
+      0.25,
+      1.125,
+      2.125,
+      18.25,
+      19.125,
+      20.125,
+      37.125,
+      39
+    ],
+    "decay": 7,
+    "frequency": 43,
+    "axis": [
+      0.00166,
+      0,
+      0.00038
+    ],
+    "amount": 1,
+    "gain": 1.15
+  },
+  "sources": [
+    "debris.inc",
+    "demo.mjs",
+    "motion.mjs",
+    "rig.mjs"
+  ],
+  "preview": "example.mp4",
+  "run": "node demo.mjs 输出 1080 帧 JSON Lines。可传部分参数 JSON 覆盖 take.json。完整镜头绑定见 films/twice/resolve.cpp，按该片 README 复拍。",
+  "note": "渲染段落见样片，时序提取为独立函数。限本片技术候选，独立观众原速评价及换道具复验待做。"
+}

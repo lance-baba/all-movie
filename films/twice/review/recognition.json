@@ -1,0 +1,52 @@
+[
+ {
+  "start": 4.03,
+  "script": "六号车，搜索结束，准备撤离。",
+  "recognized": "6号车搜索结束，准备撤离。"
+ },
+ {
+  "start": 9.69,
+  "script": "等等！",
+  "recognized": "等等。"
+ },
+ {
+  "start": 10.76,
+  "script": "把机器关了！",
+  "recognized": "把机器关了。"
+ },
+ {
+  "start": 12.86,
+  "script": "收到。",
+  "recognized": "收到了。"
+ },
+ {
+  "start": 21.34,
+  "script": "听见了吧？",
+  "recognized": "听见了吧。"
+ },
+ {
+  "start": 23.32,
+  "script": "在楼板下面。",
+  "recognized": "在楼板下面。"
+ },
+ {
+  "start": 25.64,
+  "script": "里面的人，能听见吗？",
+  "recognized": "里面的人能听见吗？"
+ },
+ {
+  "start": 28.68,
+  "script": "听得见的话，请再敲两下！",
+  "recognized": "听得见的话，请再敲两下。"
+ },
+ {
+  "start": 40.03,
+  "script": "下面有人！",
+  "recognized": "下面有人。"
+ },
+ {
+  "start": 41.46,
+  "script": "快把担架抬过来！",
+  "recognized": "快把担架抬过来。"
+ }
+]

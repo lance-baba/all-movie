@@ -1,0 +1,34 @@
+{
+  "digest": "42c857d3215af4cc7b35460dc467877d36c6b66c941740dbb870fb1586364166",
+  "lock": "d18a17ad0edeb65a28129dfd56b85bb6f70f9d6c014343cb772738cad04d8398",
+  "technical": {
+    "decode": "review/decode.json",
+    "cuts": "review/cuts.json",
+    "audio": "review/audio.json",
+    "frames": "review/frames.json",
+    "playback": "review/playback.json",
+    "geometry": "review/geometry.json",
+    "rough": "review/rough.json",
+    "controls": "review/controls.json",
+    "recognition": "review/recognition.json",
+    "edge": "review/edge.json"
+  },
+  "technical_pass": true,
+  "normal_speed_review": {
+    "passed": false
+  },
+  "art_direction": {
+    "passed": false
+  },
+  "post": {
+    "post/adr.py": "ae9a32dfff96c3aece9f8a39343dbc46aed515a9740ac6ce9e4a503c319f5039",
+    "post/controls.py": "96ea8389ee142380b91f352d4a772baa7bb64b1900b46f09a9339a4d0b1a6595",
+    "post/deliver.sh": "54803d34d7f7728e46f8c41f3d0f96e733835176bda70e8c8ef67b726f743f1c",
+    "post/edge.py": "0d8cc9b1faf6645e95cd466a4ef79126f682473584e79e332acbc07baa0fee2f",
+    "post/hear.py": "edb0eebd367faa7946d1b9bb323efcc75bc2003f23a113e4c920e795addc1364",
+    "post/qc.py": "15da1fec02a44061b4a434f89e60039c1bf3eb7b69a021a8868b38ce85f3f97b",
+    "post/site/index.html": "8056e32f8c4627ccbd9df22948e6c61a8ee23dbc413c3ba4c0fef98115c1fc6d",
+    "post/takes.py": "694a59ab4db85441f8977150527bd99aead0ac96579d6ae23db8e11a61c201e8",
+    "post/webcheck.py": "1b0458dc5731e0dcba53e99d68869660f38f255acfcac6f080dd9f4798e30cd4"
+  }
+}

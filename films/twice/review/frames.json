@@ -1,0 +1,158 @@
+{
+  "samples": {
+    "0": {
+      "luma": 52.6,
+      "rgb_sha": "9989e0ce666d98fa8ed88efd07403c202ed750b586ee3fc611b647bd2198d7e0"
+    },
+    "38": {
+      "luma": 53.93,
+      "rgb_sha": "60ab57cd8d8e9cd90c27898cbd5b518f24d4e7268cd16b029970a2fb7eb74c89"
+    },
+    "77": {
+      "luma": 54.49,
+      "rgb_sha": "a6080a199dc1f9b5e1ea554f71cf2b805345b9dee13c47e00793f968f46343b7"
+    },
+    "78": {
+      "luma": 71.43,
+      "rgb_sha": "48c826802f6e8dc69974e2e68ddbf819e4a8db1776a7639a4abf15d515fb79f1"
+    },
+    "116": {
+      "luma": 73.5,
+      "rgb_sha": "865050845dfc77f0ef52850ba2f0febe5c2a564c79110b786db1c36076a9003d"
+    },
+    "155": {
+      "luma": 73.63,
+      "rgb_sha": "33ddb795f8cd51109b40e8e4111c3b6d9af8f4c27c6fe0314a3b946010a38fed"
+    },
+    "156": {
+      "luma": 29.9,
+      "rgb_sha": "276f4a0b2a6ce1cc1a0ef244e5993eb07f043e204e7e1937c88e8ecd95bd936d"
+    },
+    "188": {
+      "luma": 29.37,
+      "rgb_sha": "e1660b8fc40f0c0b070dc141fd39f5c42126c048f4d1d5548cd457b8496a49b6"
+    },
+    "221": {
+      "luma": 28.65,
+      "rgb_sha": "e644070f1311d8aab51492863ec9ac02cb9b9e0807c466ff135e267ba212f14e"
+    },
+    "222": {
+      "luma": 97.38,
+      "rgb_sha": "b40d8d21be0112f30d8431daf0f4c8974cee7dcdaddc3b9639297874a7eac984"
+    },
+    "257": {
+      "luma": 99.05,
+      "rgb_sha": "e942ff012016b60b8749b9b93e3c2847c577ab2e203e0b847dddafe450f8b745"
+    },
+    "293": {
+      "luma": 100.24,
+      "rgb_sha": "7b72756581f18dfcc8ef0d006c65aefc0019a28ceb64d587edac74fab5283766"
+    },
+    "294": {
+      "luma": 51.81,
+      "rgb_sha": "bd0c8082b1d8b1b161cbc3e09012192036db9bd2959797bef8b6d97399e797f8"
+    },
+    "335": {
+      "luma": 51.43,
+      "rgb_sha": "d771ea4d51ac904fb3b8328b154e7fd38848fdb19721d31e3209ce3fd34bdb32"
+    },
+    "377": {
+      "luma": 19.61,
+      "rgb_sha": "fb699ab87ed5dcfbb5c455013853c69cf51fe251d6589f69c264917a919984a0"
+    },
+    "378": {
+      "luma": 18.39,
+      "rgb_sha": "b2d38a578eed8737ecf48c5c54c54d9e5c83712b430eb2443330a0ad776d3e3b"
+    },
+    "437": {
+      "luma": 19.45,
+      "rgb_sha": "6a4272b180124fc3c962828b351565d8d1bbf55397315279ce42d3b5fc53105e"
+    },
+    "497": {
+      "luma": 20.48,
+      "rgb_sha": "7eb43581139b7efc996e405f91c412aceeeb57ce2577515ce53d0c4b81371b2d"
+    },
+    "498": {
+      "luma": 16.84,
+      "rgb_sha": "c3c6086f9276ce7bf02a3c2acd744639f42e25ba09253c88254d8e436f876774"
+    },
+    "539": {
+      "luma": 22.77,
+      "rgb_sha": "44fb0bb888589a98cba536671e9bac99ba8b362e16d11643173ddec471914b79"
+    },
+    "581": {
+      "luma": 20.64,
+      "rgb_sha": "93b99081500f676f22a288a3a89a91d97af332455b97da9a4002b95f61ac86ef"
+    },
+    "582": {
+      "luma": 25.1,
+      "rgb_sha": "deb28cf7215106316467fd196025b881cd601a7a16c7bab182915d15517caf00"
+    },
+    "620": {
+      "luma": 27.33,
+      "rgb_sha": "82f13a63c18950feb75534f26daa2ed900e4881927310999bd55d90ad936d57b"
+    },
+    "659": {
+      "luma": 37.45,
+      "rgb_sha": "8059ea3f8396fd471b233d6368e513e55ed38962954da7d7df820b9969a04e14"
+    },
+    "660": {
+      "luma": 29.24,
+      "rgb_sha": "5f1cf94472c46ee2b4fbb7a4f676005d58192a7c5c43695ae99d2a53637725d5"
+    },
+    "710": {
+      "luma": 27.72,
+      "rgb_sha": "ef443614d41a38f16f7cbc689d30ab196e0080fb29dc5986e8eaac9e78f6b1a3"
+    },
+    "761": {
+      "luma": 27.78,
+      "rgb_sha": "dd2477a2d68c913c9440d63632cba83b2f626c66bb57ea5640710bb86a636603"
+    },
+    "762": {
+      "luma": 34.85,
+      "rgb_sha": "90fdf91c2664c5b252c9f94574a425adc049aaf864df69981cd30a21c9c1be05"
+    },
+    "809": {
+      "luma": 35.73,
+      "rgb_sha": "991a3919eab617f4de87fefa0b3b0a3f5c3d363f9f8b58697704d6559c119976"
+    },
+    "857": {
+      "luma": 36.36,
+      "rgb_sha": "8a65e8e99925840a344a19f2badf1850642046f700317c8488498774418aa95e"
+    },
+    "858": {
+      "luma": 61.13,
+      "rgb_sha": "cdfff0e18a199a43f444896455096d8dc2d4f5a73e4277440575873c75b26d1e"
+    },
+    "908": {
+      "luma": 63.44,
+      "rgb_sha": "8abe0fdc81114d5750d4cf5e2f766912afbfaaffdc441e32aa3a35292f3c5324"
+    },
+    "959": {
+      "luma": 64.05,
+      "rgb_sha": "39465e24f585dfa7ef606fc5a20a6454375a661dcb3fea5a4197c864c9754689"
+    },
+    "960": {
+      "luma": 26.99,
+      "rgb_sha": "f15f62f1273e5aa379ba3c00b2c42667a91d3ead18d68cbbedee6ce749455ccd"
+    },
+    "1019": {
+      "luma": 46.41,
+      "rgb_sha": "5c4e81f977e7e4cb237a168b306772f00218846beb2526e0f1a5c8a9866fb0f1"
+    },
+    "1079": {
+      "luma": 0.0,
+      "rgb_sha": "1ce01a290bb5d79f279d24914c9537cc41c2bb0eef7036371d1ef54cef02d8fa"
+    }
+  },
+  "identical_small_luma": [
+    1072,
+    1073,
+    1074,
+    1075,
+    1076,
+    1077,
+    1078,
+    1079
+  ]
+}

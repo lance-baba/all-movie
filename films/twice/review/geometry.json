@@ -1,0 +1,21 @@
+{
+  "lock": "d18a17ad0edeb65a28129dfd56b85bb6f70f9d6c014343cb772738cad04d8398",
+  "proof": "742c616ea27f02f99f995acc5aae9f09afbfaac7a22072fed9448736842e3e3b",
+  "sets": {
+    "cup": {
+      "mesh.bin": "3b0f86bf0ca29ac312b94fdf28a926d29c986d21221211d7e127f8968ae83b05",
+      "volume.bin": "0829fc151a94b14725b31be0dd7a793a11d61acf3e277d8fff6f38c4a667f06e",
+      "volume.cfg": "7b112fb5aced19f1050db4dbaca6d16b80296c6f3f810439343e9e332a0e50c7"
+    },
+    "street": {
+      "mesh.bin": "be1dd62f9db0581b72aec6f648e68d3ff575588e6b5da8cf7c0e0d286a0ad442",
+      "volume.bin": "61d44a8f79377662443660d1f069cceb46037198b471a697a2040a14fd909949",
+      "volume.cfg": "f0036d5d4cda0ac823cb40728d4ab3000ec6a64109d6be78a81c07fee300a69d"
+    },
+    "gap": {
+      "mesh.bin": "1619b24995e4db8aedf577706874e8974c8fac77e28d147b5e201b28a063ba61",
+      "volume.bin": "815422a71ddbeee6c333688dbbcb9aaf7faad0625e77e64bd0380d31cc215cac",
+      "volume.cfg": "13227290db521b720da0a6b589fa3aebe7683f276d68ea64ab320ebef743c325"
+    }
+  }
+}

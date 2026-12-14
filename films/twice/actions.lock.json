@@ -1,0 +1,8 @@
+{
+  "log": "002f6b47d600122e189dc45d5de1cacf37c113110618e636f5b7a62c4946efa4",
+  "candidates": {
+    "twice-signal-v1": "726deb981323c69c74bc2ca0c9ec0d5a5d5728fb5b5e0c1e80818452561ae9d2",
+    "twice-circuit-v1": "f462033e0b725a2f4657c65b22bad27fa88379242bcb31322b1b5a07884c5ff4",
+    "twice-beam-v1": "d63d0b24431b84fbf300a95707c9b31e339d97bfbfa1a25df7c2c63b71ec31d1"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "twice-circuit-v1",
+  "film": "twice",
+  "timeline": "3bb2d2eb223064454b7ad2e5ed7cdde1ab87d278d053db7c1ad43b66a9c39d3f",
+  "shots": [
+    {
+      "index": 1,
+      "note": "F78 · 街口车顶双闪"
+    },
+    {
+      "index": 2,
+      "note": "F156 · 水面红光变化"
+    },
+    {
+      "index": 3,
+      "note": "F222 · 夜间工灯通电"
+    },
+    {
+      "index": 4,
+      "note": "F294 · 失电，投射一起收暗"
+    },
+    {
+      "index": 5,
+      "note": "F378 · 遮住灯体时约束眩光"
+    },
+    {
+      "index": 6,
+      "note": "F498 · 应急色落在近景"
+    },
+    {
+      "index": 8,
+      "note": "F660 · 保持暗场"
+    },
+    {
+      "index": 11,
+      "note": "F960 · 复电，灯亮后脚步接近"
+    }
+  ],
+  "files": {
+    "take.json": "649af5af20f0d56f3ae6881168d528f5cfe29f5ace6e13e0bae2c3ce4b6e9f15",
+    "example.mp4": "4bf6f127f99cd7c50d58fc8597321754fa702f6c625314e41bbf0a969befb896",
+    "demo.mjs": "aedccbfd3bbfcacdf92dd612739cc0ae622f9e9ac05206b710bcd02bc208330e",
+    "rig.mjs": "6d235ec60d49baf22b068f2a5e469c4fd87664f2b387b2385f7216f930da0826"
+  }
+}

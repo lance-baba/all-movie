@@ -1,0 +1,55 @@
+{
+  "sources": {
+    "guide0.mp4": "9d758f14af0310151c1b9e1613537d6a0cbe293baadf16bca5589744b57ca5ac",
+    "guide1.mp4": "fecefb2b1045d129b06138fc7a3b0e7c48680410b931d5b2c47109960ebd7b55",
+    "guide4.mp4": "31d76108d923f1ba74dd10e916e52f00ce3365f1f7b907d1621010312a90bde0",
+    "guide5.mp4": "cc4bb60ad0899ffb0767bb927a085f918051e138e414aa6d92d195bb35ffdc2c",
+    "guide8.mp4": "ae0d9f29a4fa7f426b3378d7efe8395af3bd602d755637cf4cdbc3ddefb6de39",
+    "guide10.mp4": "a7c4dd4d86dd2cd72adeb65543815ba8448a256a531a60d6cdeaae73640f318a",
+    "guide11.mp4": "3e6c28a80698875952dc5d51fa887180ba003a0b2254d3bccbf660e1a615bece"
+  },
+  "shots": [
+    {
+      "file": "guide0.mp4",
+      "in": 0,
+      "out": 72,
+      "cue": "三声"
+    },
+    {
+      "file": "guide1.mp4",
+      "in": 14,
+      "out": 78,
+      "cue": "收队"
+    },
+    {
+      "file": "guide4.mp4",
+      "in": 45,
+      "out": 84,
+      "cue": "停机"
+    },
+    {
+      "file": "guide5.mp4",
+      "in": 37,
+      "out": 102,
+      "cue": "三声又来"
+    },
+    {
+      "file": "guide8.mp4",
+      "in": 27,
+      "out": 97,
+      "cue": "回答条件"
+    },
+    {
+      "file": "guide10.mp4",
+      "in": 15,
+      "out": 101,
+      "cue": "改成两声"
+    },
+    {
+      "file": "guide11.mp4",
+      "in": 0,
+      "out": 61,
+      "cue": "亮灯"
+    }
+  ]
+}

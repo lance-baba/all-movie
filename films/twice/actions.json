@@ -1,0 +1,174 @@
+{
+  "version": "9.5.1",
+  "timeline": "profile.json",
+  "sha256": "3bb2d2eb223064454b7ad2e5ed7cdde1ab87d278d053db7c1ad43b66a9c39d3f",
+  "shots": [
+    {
+      "shot": 0,
+      "actions": [
+        {
+          "id": "twice-signal-v1",
+          "status": "passed",
+          "note": "F0 · 杯与砂粒三次响应"
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "shot": 1,
+      "actions": [
+        {
+          "id": "twice-circuit-v1",
+          "status": "passed",
+          "note": "F78 · 街口车顶双闪"
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "shot": 2,
+      "actions": [
+        {
+          "id": "twice-circuit-v1",
+          "status": "passed",
+          "note": "F156 · 水面红光变化"
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "shot": 3,
+      "actions": [
+        {
+          "id": "twice-circuit-v1",
+          "status": "passed",
+          "note": "F222 · 夜间工灯通电"
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "shot": 4,
+      "actions": [
+        {
+          "id": "twice-signal-v1",
+          "status": "passed",
+          "note": "F294 · 停转前有取景微震"
+        },
+        {
+          "id": "twice-circuit-v1",
+          "status": "passed",
+          "note": "F294 · 失电，投射一起收暗"
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "shot": 5,
+      "actions": [
+        {
+          "id": "twice-signal-v1",
+          "status": "passed",
+          "note": "F378 · 熄灯后楼板三次落灰"
+        },
+        {
+          "id": "twice-circuit-v1",
+          "status": "passed",
+          "note": "F378 · 遮住灯体时约束眩光"
+        },
+        {
+          "id": "twice-beam-v1",
+          "status": "passed",
+          "note": "F378 · 冷光开始介入"
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "shot": 6,
+      "actions": [
+        {
+          "id": "twice-circuit-v1",
+          "status": "passed",
+          "note": "F498 · 应急色落在近景"
+        },
+        {
+          "id": "twice-beam-v1",
+          "status": "passed",
+          "note": "F498 · 扫向碎石"
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "shot": 7,
+      "actions": [
+        {
+          "id": "twice-beam-v1",
+          "status": "passed",
+          "note": "F582 · 扫过杯子"
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "shot": 8,
+      "actions": [
+        {
+          "id": "twice-circuit-v1",
+          "status": "passed",
+          "note": "F660 · 保持暗场"
+        },
+        {
+          "id": "twice-beam-v1",
+          "status": "passed",
+          "note": "F660 · 缩小光束"
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "shot": 9,
+      "actions": [
+        {
+          "id": "twice-beam-v1",
+          "status": "passed",
+          "note": "F762 · 定住目标"
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "shot": 10,
+      "actions": [
+        {
+          "id": "twice-signal-v1",
+          "status": "passed",
+          "note": "F858 · 杯口两次响应，敲击间隔 1.875 秒"
+        },
+        {
+          "id": "twice-beam-v1",
+          "status": "passed",
+          "note": "F858 · 停留观察"
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "shot": 11,
+      "actions": [
+        {
+          "id": "twice-circuit-v1",
+          "status": "passed",
+          "note": "F960 · 复电，灯亮后脚步接近"
+        },
+        {
+          "id": "twice-beam-v1",
+          "status": "passed",
+          "note": "F960 · 工灯接管"
+        }
+      ],
+      "reason": ""
+    }
+  ]
+}

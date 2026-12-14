@@ -1,0 +1,6 @@
+{
+"workflow":"V9.5","engine":"cinema-08-09","study":"../../lab/twice","media":"motion",
+"sets":{"cup":1,"street":2,"gap":3},"width":1600,"fps":24,"frames":1080,
+"cuts":[[0,77],[78,155],[156,221],[222,293],[294,377],[378,497],[498,581],[582,659],[660,761],[762,857],[858,959],[960,1079]],
+"features":{},"samples":{},"scope":"Per-film trial. No change to the renderer baseline and no component admission."
+}

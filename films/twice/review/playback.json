@@ -1,0 +1,42 @@
+{
+  "client": "Chromium 156.0.8078.79",
+  "device": "390x800 CSS pixels, local HTTP 206 simulation, no phone hardware",
+  "errors": [],
+  "elapsed": 45.246236391998536,
+  "hd": {
+    "seconds": 45,
+    "width": 1600,
+    "duration": 45,
+    "rate": 1,
+    "ended": true,
+    "quality": 1080,
+    "dropped": 1,
+    "cues": 20,
+    "direct": true,
+    "overflow": false
+  },
+  "lite": {
+    "seconds": 28.01299,
+    "width": 960,
+    "duration": 45,
+    "rate": 1,
+    "ended": false,
+    "quality": 17,
+    "dropped": 0,
+    "cues": 20,
+    "direct": true,
+    "overflow": false
+  },
+  "back": {
+    "seconds": 37.411511,
+    "width": 1600,
+    "duration": 45,
+    "rate": 1,
+    "ended": false,
+    "quality": 44,
+    "dropped": 0,
+    "cues": 20,
+    "direct": true,
+    "overflow": false
+  }
+}
