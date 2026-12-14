@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1013">
+<title>再敲两下 · ALL MOVIE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1013;color:#efeadd;font:15px/1.65 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:clamp(16px,4vw,40px) 18px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{font:12px ui-monospace,monospace;letter-spacing:.12em;color:#b7c2c7}
+b{color:#f8bd81;letter-spacing:.23em}b:before{display:inline-block;content:"";width:3px;height:12px;background:#f8bd81;box-shadow:6px 0 #f8bd81;vertical-align:middle;margin-right:16px}
+h1{font-family:Songti SC,STSong,serif;font-size:clamp(34px,5vw,50px);letter-spacing:.13em;font-weight:600;margin:22px 0 0}
+p{margin:4px 0 19px;color:#c3cbd0}video{display:block;width:100%;background:black;aspect-ratio:2/1;object-fit:contain}
+video::cue{color:white;background:rgba(0,0,0,.53)}
+nav{margin:17px 0}button,a{color:inherit;font:inherit;text-decoration:none}button{border:1px solid #41505c;background:#141e25;padding:8px 16px;cursor:pointer;border-radius:5px}
+button[aria-pressed=true]{background:#f8c897;border-color:#f8c897;color:#251a12}a{border-bottom:1px solid #53636b}footer{border-top:1px solid #273139;margin-top:29px;padding-top:16px;color:#98a6ad;font-size:13px}
+#status{font-size:14px;color:#a5b5bc}#error{color:#f5c393}@media(max-width:640px){video{width:100vw;margin:0 -18px}}
+</style>
+<main>
+<header><b>ALL MOVIE</b><span>V9.5.1　/　00′45″</span></header>
+<h1>再敲两下</h1>
+<p>搜救队接到撤离命令时，一只搪瓷杯响了。</p>
+<video id="film" controls playsinline preload="metadata" poster="poster.jpg" src="twice.mp4" aria-label="再敲两下，中文短片">
+<track default kind="subtitles" label="中文" srclang="zh" src="zh.vtt">
+</video>
+<nav><div><button data-file="twice.mp4" aria-pressed="true">高清</button> <button data-file="lite.mp4" aria-pressed="false">省流</button></div>
+<a id="direct" href="twice.mp4">直接播放 MP4 ↗</a></nav>
+<p id="error" hidden>视频加载失败，请切换画质或直接打开 MP4。</p>
+<p id="status">建议戴耳机观看 · 中文对白与可选字幕<br>高清 1600 × 800 · 省流 960 × 480</p>
+<footer><span>虚构故事 · 纯代码三维 · 实验预览（全片）</span>
+<span><a href="../twice/">静帧对照</a>　<a href="https://github.com/lance-baba/all-movie/tree/main/films/twice">制作记录</a></span></footer>
+</main>
+<script>
+const v=document.querySelector('video'), link=document.querySelector('#direct'), err=document.querySelector('#error'), buttons=[...document.querySelectorAll('button')];
+let time=0,run=false;
+v.onerror=()=>err.hidden=false;
+function select(b){
+ if(b.getAttribute('aria-pressed')==='true')return;
+ if(v.readyState){time=v.ended?0:v.currentTime;run=!v.paused}
+ buttons.forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+ err.hidden=true;
+ v.onloadedmetadata=()=>{if(time)v.currentTime=time};
+ link.href=v.src=b.dataset.file;v.load();
+ if(run)v.play().catch(()=>{});
+}
+buttons.forEach(b=>b.onclick=()=>select(b));
+if(navigator.connection?.saveData)select(buttons[1]);
+</script>
+</html>
