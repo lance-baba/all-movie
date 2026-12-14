@@ -1,0 +1,67 @@
+[
+  {
+    "role": "reference",
+    "path": "lab/summit/review/summit-hero.webp",
+    "sha256": "1d6f95fbd5b6e12ca9c8387a6870308a80e204c16354fa0deba2c142eea6b2f1"
+  },
+  {
+    "role": "reference",
+    "path": "lab/understory/review/nave-hero.webp",
+    "sha256": "b249635b90e254e281357458ad84bf4ad42c952fb556361deab45f5894b92bb0"
+  },
+  {
+    "role": "reference",
+    "path": "lab/daylight/review/000-r.webp",
+    "sha256": "899e49a8fe6c87f6464b5dd43f6ad9a6626eb8989f31d73738464d8b36aa484d"
+  },
+  {
+    "role": "reference",
+    "path": "lab/daylight/review/001-r.webp",
+    "sha256": "3b58b4ecf945a9f9f0453d0b0561517f032ec7fc4e4a3a24ea9e39e35e892934"
+  },
+  {
+    "role": "reference",
+    "path": "lab/daylight/review/002-r.webp",
+    "sha256": "251d447e35c0c8bca676d8b68b6e8c15ddde8c3e9c5433dc3b7a5fb0169d8a1e"
+  },
+  {
+    "role": "rejected",
+    "path": "films/twice/review/panel-659.jpg",
+    "sha256": "c1dab7657989823b934ff16a180010c419bd51cf4bc8c6cc81694f048b8edf0c"
+  },
+  {
+    "role": "rejected",
+    "path": "films/twice/profile.json",
+    "sha256": "3bb2d2eb223064454b7ad2e5ed7cdde1ab87d278d053db7c1ad43b66a9c39d3f"
+  },
+  {
+    "role": "rejected",
+    "path": "films/twice/review/rough.json",
+    "sha256": "87b456759ffbea6f362960f7b0ffa9f4a37a17073b20bfc4c4a785886ef5c80e"
+  },
+  {
+    "role": "rejected",
+    "path": "films/twice/camera.cpp",
+    "sha256": "b9ab7f15fc8b880a22d2384c1fd712bd43e387a96302ae53cc092a641833714e"
+  },
+  {
+    "role": "trial",
+    "path": "lab/triad/review/proof.json",
+    "sha256": "84b65562227384bf0759b21f70fdef7ef4ada6baa4668b893d98e483b521966f"
+  },
+  {
+    "role": "trial",
+    "path": "lab/triad/review/rescue-hero.webp",
+    "sha256": "0426019fd8e62dc3a42660a7ddaa0439d4ac9518d43bbee3ad777b51059230fe"
+  },
+  {
+    "role": "trial",
+    "path": "lab/triad/review/rain-hero.webp",
+    "sha256": "b4c6af3f007c8540fe8996f124fe16ae1681b71f1f343f89e13daf6dd663479e"
+  },
+  {
+    "role": "trial",
+    "path": "lab/triad/review/mill-hero.webp",
+    "sha256": "54fa5f6e1a7c7a8ceead7820798aba1d819f4b86187ee50c0426f3d58c796d41"
+  }
+]

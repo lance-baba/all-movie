@@ -285,6 +285,12 @@ def main():
     elif args.cmd in ('check','release','library'):
         check(args.film)
         if args.cmd!='check':
+            cfg=read(args.film/"profile.json")
+            # Retain the historical study and its withdrawn art decision.
+            historical=(args.film.resolve()==HERE.parents[1]/"films/twice" and
+                        sha(args.film/"profile.json")=="3bb2d2eb223064454b7ad2e5ed7cdde1ab87d278d053db7c1ad43b66a9c39d3f")
+            if cfg.get("engine")=="cinema-08-09" and not historical:
+                subprocess.run([sys.executable,HERE.parent/"v10rc/studio.py","audit-release",args.film],check=True)
             subprocess.run([sys.executable,MOVIE,'check',args.film,args.cmd],check=True)
     elif args.cmd=='prepare':
         prepare(args.id)

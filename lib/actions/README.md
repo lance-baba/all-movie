@@ -1,5 +1,7 @@
 # All Movie · V9.5.1 动作组件库
 
+新 cinema-08-09 影片在 release、library 前还会执行 [逐镜复核](../v10rc/README.md)，核对静帧签核、试拍、风险帧、原速粗剪和批量素材。check 只复核动作回收。旧版静帧校验台可用于练习。新场景按[三场景工程](../../lab/triad/)准备完整证据。
+
 [手机试动作](https://lance-baba.github.io/all-movie/actions-951/) · [动作源码](motion.mjs) · [数值验证与逐条预览](report.json) · [回收表](WORKSHEET.md) · [V9.5 原流程](../v95/) · [发布快照](https://github.com/lance-baba/all-movie/tree/cinematic-v09.5.1/lib/actions)
 
 2026-12-14 发布工具、接口与验收流程。首批 8 组均为候选，0 组取得跨布景原速签核。每次选镜先从仓库根执行 `python lib/actions/archive.py list`。只把 APPROVED 作为正式组件。CANDIDATE 可用于试拍，仍须在片中验证。单片交付和动作正式入库分别判断。原片、V09 渲染器、V08 光场和 V9.5 锁不改。

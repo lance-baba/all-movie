@@ -1,5 +1,9 @@
 # All Movie 新短片
 
+## 新纯代码片必须逐镜验收
+
+先读 [cinematic](skills/cinematic/SKILL.md) 与 [逐镜操作说明](lib/v10rc/README.md)。新 cinema-08-09 工程按 [三场景工程](lab/triad/) 建立新批次。先用 studio.py stills 和 regression.py 核对，保留既有正反例。静帧未获明确艺术签核不拍动态。逐镜 pilot 和粗剪通过后才能由 batch 拍整批。正式收片和入库走下文 archive.py 入口，禁止只跑旧版检查就宣布通过。更换渲染、几何、机位或镜头计划后重做相应证据，不能替用户签字。历史版本保持可复现。
+
 ## V9.5.1 动作组件与收片
 
 所有新短片执行[动作回收流程](lib/actions/README.md)。先运行 `python lib/actions/archive.py list`。纯代码布景用 `python lib/actions/archive.py new lab/布景 片名`，静帧和动态计划继续走 V9.5。动态工程确定剪辑表后运行 `python lib/actions/archive.py begin films/片名`，混合片在命令末尾加片内剪辑表文件名。逐镜登记全部动作，保留接触、曲线、参数、可运行源码、可播放样片和原速意见。没有动作也要说明。收片执行 `python lib/actions/archive.py wrap films/片名`，提交片内记录、原始动作与生成的候选包。混合片执行 `check` 复核收片。纯代码动态工程正式放行和技术入库分别用 `python lib/actions/archive.py release films/片名` 和 `python lib/actions/archive.py library films/片名`，两者包含原门禁。历史片不追改。

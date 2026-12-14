@@ -1,0 +1,58 @@
+{
+  "engine": "cinema-08-09",
+  "workflow": "V9.5",
+  "study": "../../lab/triad",
+  "media": "motion",
+  "sets": {
+    "rescue": 1,
+    "rain": 2,
+    "mill": 3
+  },
+  "width": 1600,
+  "strata": 7,
+  "fps": 24,
+  "frames": 432,
+  "cuts": [
+    [
+      0,
+      143
+    ],
+    [
+      144,
+      287
+    ],
+    [
+      288,
+      431
+    ]
+  ],
+  "shots": [
+    {
+      "id": 0,
+      "set": "rescue",
+      "start": 0,
+      "stop": 0.26,
+      "risk": "钢筋与头盔接地、前景破口",
+      "peak": 64
+    },
+    {
+      "id": 1,
+      "set": "rain",
+      "start": 0,
+      "stop": 0.26,
+      "risk": "车漆、雨丝、招牌在积水中的反射",
+      "peak": 208
+    },
+    {
+      "id": 2,
+      "set": "mill",
+      "start": 0,
+      "stop": 0.26,
+      "risk": "阀门连接、窗框和光束遮挡",
+      "peak": 352
+    }
+  ],
+  "proof": "84b65562227384bf0759b21f70fdef7ef4ada6baa4668b893d98e483b521966f",
+  "features": {},
+  "samples": {}
+}

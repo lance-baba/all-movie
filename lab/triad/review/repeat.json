@@ -1,0 +1,88 @@
+{
+  "proof": "84b65562227384bf0759b21f70fdef7ef4ada6baa4668b893d98e483b521966f",
+  "width": 1600,
+  "height": 800,
+  "spp": 49,
+  "sets": {
+    "rescue": {
+      "mesh.bin": [
+        "3fd55dec96433b0c48ae5a25139d139a2a7e75f7ff8291ac68e0cd7f7d31c0c6",
+        "3fd55dec96433b0c48ae5a25139d139a2a7e75f7ff8291ac68e0cd7f7d31c0c6"
+      ],
+      "volume.bin": [
+        "588000744b7c689ec65ab4fd86b1bfd14ecf4f2bbc7f6ed720bcbdee1fe65d76",
+        "588000744b7c689ec65ab4fd86b1bfd14ecf4f2bbc7f6ed720bcbdee1fe65d76"
+      ],
+      "volume.cfg": [
+        "1d82d534efdcbcb1ebd04bd856e2a65c382638e04d5304ace202255da1e710ae",
+        "1d82d534efdcbcb1ebd04bd856e2a65c382638e04d5304ace202255da1e710ae"
+      ],
+      "hero.ppm": [
+        "f31242c3fbfc63bcea5291c554a83caf2c34d4a1c86bc4acf20dc17fff682a8b",
+        "f31242c3fbfc63bcea5291c554a83caf2c34d4a1c86bc4acf20dc17fff682a8b"
+      ]
+    },
+    "rain": {
+      "mesh.bin": [
+        "6e62d6c7280aaaa581a2d4f24d04112ac3af5109d29a7152b1ab002e9c6be021",
+        "6e62d6c7280aaaa581a2d4f24d04112ac3af5109d29a7152b1ab002e9c6be021"
+      ],
+      "volume.bin": [
+        "9f1c4be76e3abfb22e03479525418f809cfe62502d5a504ba35357722f0cb5fd",
+        "9f1c4be76e3abfb22e03479525418f809cfe62502d5a504ba35357722f0cb5fd"
+      ],
+      "volume.cfg": [
+        "c423d1549945f624ba6a38457c838a264f0d0b8a00f2b88883adb0a4b6ad4674",
+        "c423d1549945f624ba6a38457c838a264f0d0b8a00f2b88883adb0a4b6ad4674"
+      ],
+      "hero.ppm": [
+        "03507ac821e7b39d3d57dd964a817520e15b06a3cdfeaad5f9392c196d7b0164",
+        "03507ac821e7b39d3d57dd964a817520e15b06a3cdfeaad5f9392c196d7b0164"
+      ]
+    },
+    "mill": {
+      "mesh.bin": [
+        "e9736f50797fb531063cb9d09f284cdbf4171a0dfdc2cccf3c873dc2c6300cbe",
+        "e9736f50797fb531063cb9d09f284cdbf4171a0dfdc2cccf3c873dc2c6300cbe"
+      ],
+      "volume.bin": [
+        "eecb63fed99edba3740077d210e2293c871a3136a3495928495ce7f051832e64",
+        "eecb63fed99edba3740077d210e2293c871a3136a3495928495ce7f051832e64"
+      ],
+      "volume.cfg": [
+        "6c4bbcb17edc30ca6800f3caa012eb2af82e649e7db91b49ab7dfa932a2cdd35",
+        "6c4bbcb17edc30ca6800f3caa012eb2af82e649e7db91b49ab7dfa932a2cdd35"
+      ],
+      "hero.ppm": [
+        "690c3b50f90e18b5588b2de2ad9edefd4911b32feed63fce356da2d85c1e4cc6",
+        "690c3b50f90e18b5588b2de2ad9edefd4911b32feed63fce356da2d85c1e4cc6"
+      ]
+    }
+  },
+  "controls": {
+    "rescue": {
+      "on": "fa32bf19b6bf1a8fb525bc4c3e43294db36986ec487d4a0f8bb665bb848956a9",
+      "side": "8d593143c61e9c0a8dc65176e4f460d4af396322267f433c5d650c0b131293ca",
+      "side_at_end": "8d593143c61e9c0a8dc65176e4f460d4af396322267f433c5d650c0b131293ca",
+      "start": "fa32bf19b6bf1a8fb525bc4c3e43294db36986ec487d4a0f8bb665bb848956a9",
+      "half": "f068eedc6c4cece48110565031789d8df985760f9d921bec7ffde02113a21e90",
+      "end": "8d593143c61e9c0a8dc65176e4f460d4af396322267f433c5d650c0b131293ca"
+    },
+    "rain": {
+      "on": "eec3692321589d53778b9b81ba04ba363a10da39760f8bbfc3e2977d9deb48fe",
+      "side": "f7825ba35a59c7f0948617105426e67b8c6c947972fb72423338ad1887d895b7",
+      "side_at_end": "b41e6cbe739cf08b6fceb8eeb1403f95635d33cafcbb96e1827f346431dc8902",
+      "start": "eec3692321589d53778b9b81ba04ba363a10da39760f8bbfc3e2977d9deb48fe",
+      "half": "ee0a1ec904bfc7d6cb265c5313357bf84677a29fef9ece7e87076e6ab6f9d649",
+      "end": "b41e6cbe739cf08b6fceb8eeb1403f95635d33cafcbb96e1827f346431dc8902"
+    },
+    "mill": {
+      "on": "8df7dbbc67b8f7d338f10f155d8e97874896284b69c1c7e442d832d7ac634cfe",
+      "side": "016da2ce764082156cb1c7ee44b6f5342f89c7d131b27d38b1fb9b8423065c93",
+      "side_at_end": "016da2ce764082156cb1c7ee44b6f5342f89c7d131b27d38b1fb9b8423065c93",
+      "start": "8df7dbbc67b8f7d338f10f155d8e97874896284b69c1c7e442d832d7ac634cfe",
+      "half": "40c2965f26ec1dba8a3fd93a1083754d2008941dc08e9cb09b0fab056eb98563",
+      "end": "016da2ce764082156cb1c7ee44b6f5342f89c7d131b27d38b1fb9b8423065c93"
+    }
+  }
+}

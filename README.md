@@ -1,5 +1,11 @@
 # all movie
 
+## 三场景写实研发与逐镜验收
+
+[手机查看静帧](https://lance-baba.github.io/all-movie/triad/) · [原图和复拍记录](lab/triad/) · [程序化资产、布景、摄影和验收代码](lib/v10rc/) · [制作技能](skills/cinematic/SKILL.md)
+
+新纯代码电影通过统一入口逐镜检查。研发版只完成静态复拍，独立审片和原速验证仍待完成，V10 尚未定版。
+
 共享电影制作库 · Studio 0.2.0
 
 ## V9.5.1 动作组件库
