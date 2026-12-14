@@ -1,0 +1,132 @@
+{
+  "fps": 24,
+  "frames": 1440,
+  "shots": [
+    {
+      "id": 0,
+      "set": "quay",
+      "first": 0,
+      "last": 71,
+      "peak": 28,
+      "risk": "警示灯与停航牌同时可读",
+      "sound": "雨声中响起第一记汽笛"
+    },
+    {
+      "id": 1,
+      "set": "coast",
+      "first": 72,
+      "last": 191,
+      "peak": 171,
+      "risk": "长焦路面与护栏视差",
+      "sound": "汽笛拖尾，发动机从右入场"
+    },
+    {
+      "id": 2,
+      "set": "truck",
+      "first": 192,
+      "last": 263,
+      "peak": 232,
+      "risk": "飞水与两轴转速",
+      "sound": "轮胎破水"
+    },
+    {
+      "id": 3,
+      "set": "truck",
+      "first": 264,
+      "last": 383,
+      "peak": 304,
+      "risk": "引擎盖及风挡反射",
+      "sound": "换挡，汽笛盖过柴油机"
+    },
+    {
+      "id": 4,
+      "set": "ferry",
+      "first": 384,
+      "last": 479,
+      "peak": 431,
+      "risk": "汽渡名称可辨，车道留空",
+      "sound": "船舱混响"
+    },
+    {
+      "id": 5,
+      "set": "quay",
+      "first": 480,
+      "last": 599,
+      "peak": 554,
+      "risk": "远景工人信号手势",
+      "sound": "警铃和对讲机干扰声"
+    },
+    {
+      "id": 6,
+      "set": "truck",
+      "first": 600,
+      "last": 695,
+      "peak": 652,
+      "risk": "钢板、接地和俯仰",
+      "sound": "前后轮两次过缝"
+    },
+    {
+      "id": 7,
+      "set": "ferry",
+      "first": 696,
+      "last": 791,
+      "peak": 751,
+      "risk": "刹停与回弹",
+      "sound": "制动泄压，熄火"
+    },
+    {
+      "id": 8,
+      "set": "ferry",
+      "first": 792,
+      "last": 887,
+      "peak": 845,
+      "risk": "艉门与水线",
+      "sound": "绞盘和缆索落水"
+    },
+    {
+      "id": 9,
+      "set": "quay",
+      "first": 888,
+      "last": 1007,
+      "peak": 967,
+      "risk": "挥灯与追赶",
+      "sound": "岸上笛声逐渐变小"
+    },
+    {
+      "id": 10,
+      "set": "ferry",
+      "first": 1008,
+      "last": 1103,
+      "peak": 1065,
+      "risk": "离岸缝隙与尾流",
+      "sound": "近处只剩船机"
+    },
+    {
+      "id": 11,
+      "set": "ferry",
+      "first": 1104,
+      "last": 1199,
+      "peak": 1165,
+      "risk": "船名再次出现",
+      "sound": "汽笛突然中断"
+    },
+    {
+      "id": 12,
+      "set": "memorial",
+      "first": 1200,
+      "last": 1319,
+      "peak": 1276,
+      "risk": "花束与铜牌焦点交接",
+      "sound": "拉空低频，花瓣滴水"
+    },
+    {
+      "id": 13,
+      "set": "memorial",
+      "first": 1320,
+      "last": 1439,
+      "peak": 1377,
+      "risk": "沉没日期清晰",
+      "sound": "雨声中补完汽笛尾音"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "origin": "lib/actions/candidates/ignition-coupe-v1/drive.h",
+  "sha256": "c58f25bdfc259e12b9fbae49bef873ef52c35bd9ab6e4a5a9d1731f9f4aa7e8b",
+  "study": "d0e6e59827fba8dc09cdab8ec563f748557790e7eb5432e3e89036cdceafe38b",
+  "fps": 24,
+  "range": [
+    600,
+    780
+  ],
+  "axle_distance_m": 3.41,
+  "track_m": 1.71,
+  "tire_radius_m": 0.413,
+  "rolling_error_mm": 0.03949025220538471,
+  "flat_plane_error_mm": 0.0001299999999870849,
+  "seconds": [
+    26.099999997747904,
+    27.380000768451577
+  ],
+  "nearest_frames": [
+    626,
+    657
+  ],
+  "status": "Numerical preflight only. No wheel mesh clearance, ramp slope, or visual motion approval."
+}

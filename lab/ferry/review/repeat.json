@@ -1,0 +1,98 @@
+{
+  "proof": "ab2c975d9ac53975fbb96549a80310286368bdef516f8aa7c3c98d63f91e847c",
+  "width": 1600,
+  "height": 800,
+  "spp": 49,
+  "sets": {
+    "coast": {
+      "mesh.bin": [
+        "dd220e5d77ac2d4889aaeac1e5ae8e03d445f1d2350e1e84326e55544ab173c7",
+        "dd220e5d77ac2d4889aaeac1e5ae8e03d445f1d2350e1e84326e55544ab173c7"
+      ],
+      "volume.bin": [
+        "37a7dc1a3b4ef139cd16ccac236cbbb896c1f761a7bd6116d0309430ae019f5b",
+        "37a7dc1a3b4ef139cd16ccac236cbbb896c1f761a7bd6116d0309430ae019f5b"
+      ],
+      "volume.cfg": [
+        "9321a4adaada91a3622a2c65259e0b2341917754da0eba7747263f497e10a6dc",
+        "9321a4adaada91a3622a2c65259e0b2341917754da0eba7747263f497e10a6dc"
+      ],
+      "hero.ppm": [
+        "eefa900161fb253a39354b99749a3e38c4c752c45f6397663878a35a39f4b6cf",
+        "eefa900161fb253a39354b99749a3e38c4c752c45f6397663878a35a39f4b6cf"
+      ]
+    },
+    "truck": {
+      "mesh.bin": [
+        "9974c491fb66a2de57de26257ede9c54a7528320f13cafa7c12d22e3204af709",
+        "9974c491fb66a2de57de26257ede9c54a7528320f13cafa7c12d22e3204af709"
+      ],
+      "volume.bin": [
+        "336b51e79df425d46fd3a43125b1c9704e41226281f177257032a1119708474f",
+        "336b51e79df425d46fd3a43125b1c9704e41226281f177257032a1119708474f"
+      ],
+      "volume.cfg": [
+        "9321a4adaada91a3622a2c65259e0b2341917754da0eba7747263f497e10a6dc",
+        "9321a4adaada91a3622a2c65259e0b2341917754da0eba7747263f497e10a6dc"
+      ],
+      "hero.ppm": [
+        "ea6911c2b2f75fdc54bcec746763d436f44b9b0de6dd8831eb014b62d1174adc",
+        "ea6911c2b2f75fdc54bcec746763d436f44b9b0de6dd8831eb014b62d1174adc"
+      ]
+    },
+    "quay": {
+      "mesh.bin": [
+        "e27498f7bacf9c057a1637d88b5d02e142b87414bd11ca651da03aa66b8601f0",
+        "e27498f7bacf9c057a1637d88b5d02e142b87414bd11ca651da03aa66b8601f0"
+      ],
+      "volume.bin": [
+        "4831a2b278ca17921105935c423d37c1ff96911b6031274ccb6b225636bf9445",
+        "4831a2b278ca17921105935c423d37c1ff96911b6031274ccb6b225636bf9445"
+      ],
+      "volume.cfg": [
+        "9321a4adaada91a3622a2c65259e0b2341917754da0eba7747263f497e10a6dc",
+        "9321a4adaada91a3622a2c65259e0b2341917754da0eba7747263f497e10a6dc"
+      ],
+      "hero.ppm": [
+        "9e1fbb2aa592c07c814141ab4edf8f9b708daed1e2ae52422c4102718dc0d619",
+        "9e1fbb2aa592c07c814141ab4edf8f9b708daed1e2ae52422c4102718dc0d619"
+      ]
+    },
+    "ferry": {
+      "mesh.bin": [
+        "b23ac34127e3856ae3af50eb709243f9887112ac51298bc1cad8f554dc40fbbf",
+        "b23ac34127e3856ae3af50eb709243f9887112ac51298bc1cad8f554dc40fbbf"
+      ],
+      "volume.bin": [
+        "2ddcdb860af9770f83639f03e37ec23b2ef4370ad43664e2e72763384737de18",
+        "2ddcdb860af9770f83639f03e37ec23b2ef4370ad43664e2e72763384737de18"
+      ],
+      "volume.cfg": [
+        "3dc54d528bcb40df51d5f6abf5036d130d224175ba533676830d209a5403c633",
+        "3dc54d528bcb40df51d5f6abf5036d130d224175ba533676830d209a5403c633"
+      ],
+      "hero.ppm": [
+        "3b5aa11b21f018e7b6c82f896310cb717befcc4429ae632c3ce98568ce1b5c83",
+        "3b5aa11b21f018e7b6c82f896310cb717befcc4429ae632c3ce98568ce1b5c83"
+      ]
+    },
+    "memorial": {
+      "mesh.bin": [
+        "496565d3863fc96e20bf5bc9ea565053e4103f9a677c64bae30d4b10c3f510ab",
+        "496565d3863fc96e20bf5bc9ea565053e4103f9a677c64bae30d4b10c3f510ab"
+      ],
+      "volume.bin": [
+        "eb5dff5b611ca15eddfa2e25767e21bb98383109d0e0922c276131586c02e791",
+        "eb5dff5b611ca15eddfa2e25767e21bb98383109d0e0922c276131586c02e791"
+      ],
+      "volume.cfg": [
+        "9321a4adaada91a3622a2c65259e0b2341917754da0eba7747263f497e10a6dc",
+        "9321a4adaada91a3622a2c65259e0b2341917754da0eba7747263f497e10a6dc"
+      ],
+      "hero.ppm": [
+        "21b1f284104588fe9ca73b3a776444707fc438836b4de6b8f85c4fe3e6f76df8",
+        "21b1f284104588fe9ca73b3a776444707fc438836b4de6b8f85c4fe3e6f76df8"
+      ]
+    }
+  }
+}

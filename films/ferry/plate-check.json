@@ -1,0 +1,29 @@
+{
+  "vessel": "790ab1e765dd9f035ea946830e4c91f0ccdadba54922d5a8101c0284c6b8f40b",
+  "reverted": "084ab5aec1a35197d40a17fe34d52365eb2ed42981d891ad8b7bccf5afc11efd",
+  "lens": "7fb3499397f231075e8b73b633b9164122221a2d1d329e6482c83a2248c86224",
+  "checks": {
+    "5": {
+      "fixed": {
+        "exit": 0,
+        "triangles": 284082,
+        "checked_rivets": 168,
+        "maximum_seat_error_mm": 0.00044
+      },
+      "regression": {
+        "exit": 20
+      }
+    },
+    "6": {
+      "fixed": {
+        "exit": 0,
+        "triangles": 364922,
+        "checked_rivets": 168,
+        "maximum_seat_error_mm": 0.00272
+      },
+      "regression": {
+        "exit": 20
+      }
+    }
+  }
+}

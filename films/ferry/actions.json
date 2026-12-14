@@ -1,0 +1,77 @@
+{
+  "version": "9.5.1",
+  "timeline": "timeline.json",
+  "sha256": "77bbe5542c1a05c68e856784550029173dd629990b7ca7c54c654d2fc458f5a3",
+  "shots": [
+    {
+      "shot": 0,
+      "actions": [],
+      "reason": ""
+    },
+    {
+      "shot": 1,
+      "actions": [],
+      "reason": ""
+    },
+    {
+      "shot": 2,
+      "actions": [],
+      "reason": ""
+    },
+    {
+      "shot": 3,
+      "actions": [],
+      "reason": ""
+    },
+    {
+      "shot": 4,
+      "actions": [],
+      "reason": ""
+    },
+    {
+      "shot": 5,
+      "actions": [],
+      "reason": ""
+    },
+    {
+      "shot": 6,
+      "actions": [],
+      "reason": ""
+    },
+    {
+      "shot": 7,
+      "actions": [],
+      "reason": ""
+    },
+    {
+      "shot": 8,
+      "actions": [],
+      "reason": ""
+    },
+    {
+      "shot": 9,
+      "actions": [],
+      "reason": ""
+    },
+    {
+      "shot": 10,
+      "actions": [],
+      "reason": ""
+    },
+    {
+      "shot": 11,
+      "actions": [],
+      "reason": ""
+    },
+    {
+      "shot": 12,
+      "actions": [],
+      "reason": ""
+    },
+    {
+      "shot": 13,
+      "actions": [],
+      "reason": ""
+    }
+  ]
+}
