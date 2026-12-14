@@ -1,0 +1,50 @@
+{
+  "frames": 72,
+  "pilotWindowFrames": 72,
+  "withoutReuse": 144,
+  "withFullReuse": 72,
+  "savedPercent": 50.0,
+  "shots": [
+    {
+      "id": 0,
+      "set": "truck",
+      "frames": 24,
+      "pilot": 24,
+      "draft": "master",
+      "release": "master",
+      "risk": "格栅与车牌"
+    },
+    {
+      "id": 1,
+      "set": "quay",
+      "frames": 24,
+      "pilot": 24,
+      "draft": "sprint",
+      "release": "master",
+      "risk": "岸站人物与栏杆"
+    },
+    {
+      "id": 2,
+      "set": "memorial",
+      "frames": 24,
+      "pilot": 24,
+      "draft": "master",
+      "release": "master",
+      "risk": "碑文与花瓣"
+    }
+  ],
+  "checks": {
+    "0": {
+      "sprintOK": false,
+      "qualityOK": false
+    },
+    "1": {
+      "sprintOK": true,
+      "qualityOK": true
+    },
+    "2": {
+      "sprintOK": false,
+      "qualityOK": false
+    }
+  }
+}

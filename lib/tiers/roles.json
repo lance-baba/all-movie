@@ -1,0 +1,21 @@
+{
+  "profile": "f487471451b2bd215ee02f73e8142651a293487b14ca0c771b9452b35cb12f16",
+  "shots": {
+    "0": {
+      "role": "key",
+      "hazards": [
+        "closeup"
+      ]
+    },
+    "1": {
+      "role": "ordinary",
+      "hazards": []
+    },
+    "2": {
+      "role": "key",
+      "hazards": [
+        "text"
+      ]
+    }
+  }
+}
