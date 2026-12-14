@@ -1,0 +1,22 @@
+{
+ "engine": "cinema-08-09",
+ "media": "stills",
+ "study": "../sunbreak",
+ "sets": {
+  "headland": 7
+ },
+ "width": 1600,
+ "controlWidth": 800,
+ "directions": 96,
+ "switches": {
+  "reflection": 1,
+  "surface": 2,
+  "occlusion": 4,
+  "bounce": 8
+ },
+ "extra": {
+  "shafts": 4096,
+  "unshadowed": 65536,
+  "noSignal": 64
+ }
+}

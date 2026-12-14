@@ -1,0 +1,33 @@
+{
+  "engine": "cinema-08-09",
+  "core": "126090caf69f94beccb07cadd84b497aac55ccaf123f5b102e32b21364cdb05e",
+  "files": {
+    "../qingling/camera.cpp": "0ca76dcb97041f6991bfc6ad7cce18f38fd659c90e50c1d95e21a68727b6daac",
+    "../qingling/resolve.cpp": "225885f8112adf583c82f45fdff201bedb0b427a46b816c9109b7129e0a316b6",
+    "../sunbreak/front.h": "e37df5dd085413b23cd9d668806e5b96e70ba174eebd2d4e259deed8718879cb",
+    "../sunbreak/lock.json": "12adeca065245f0bf092800cd53eff95cdb8e643432649b470f490213cf45f2e",
+    "../sunbreak/review/proof.json": "7a615066731f84beaec815389a396f3e1da9c16d246487fbc1a5d25a7cea46b9",
+    "../sunbreak/review/render.json": "bf918186918cf49f07b7d39da36812a080f3aa52ad26142df37fce87b28dba19",
+    "../understory/field.h": "12c23bf7dc8898756fd8fa450659d913f3bf17c1da2aedb45deac70ccb77d593",
+    "../understory/light.h": "5c54d2ff1d1dba2adbfcf7d3b4e4aff1ec7ccfe756c8f6e0579a9f50cc3713c1",
+    "WORKSHEET.md": "3a147792e045094b0e52da81f185abcd0cee2921dac90be7744277547627c4fe",
+    "camera.h": "f278b7d74f746e4998ea412b616f91ee4c259d9b9a2666f60d271d2f0edadb7d",
+    "coast.h": "ce35d6aa85ec3108aec0f42af047b968dd64e7dac91181cb01b8bfae97efd9f3",
+    "front.h": "200a06ae9c4800b6229f758032ebfdf14021abb157bb35a76572f4a666c29304",
+    "geometry.h": "bf23a63f63067a73945f56b05ac7e17d810b8cc3ec1ae969e72fa6320cca013c",
+    "jobs.json": "98f8032a3cfc15c84d425847217f40d6fc649533a3d21798d6bde87c1afdd6fd",
+    "letters.py": "29768f98530db672eea9d3287efb5709c13dd4c3ad93a79f9b01a03e853b7e76",
+    "main.cpp": "593b36659873e8a8ffddcd099af139ab19caa33f4861b3c4c57b510e1ab34588",
+    "marine.h": "d5bc6c782ebdfb8133401b24b4475cb87a92d31b4b2f9b3c3067a4454387c09f",
+    "ocean.h": "87bb7ed31510087c2bf281834c5eca49e56aeac8c3c6a87a3e3746c6cd632d5c",
+    "optics.h": "604c00aa7c6d1159dfb2017b197af784d8fe5edd0c58aaff2898e23e20b5514c",
+    "profile.json": "4f87c1bc09ae472a94017781f04ef4ffe92860103c7f8e22d09614d0bd51a440",
+    "shared.py": "56792d0c75d50c2924a23e52322ce32e67e2d1573630174bf93c2e1693bd35eb",
+    "shoot.py": "46c23f1e2ca3bb3b52ffee49d1c739eda5d40f947f535601e7454bf85a25f1f0",
+    "shutter.h": "7374ffafab7fd33a5be9dd22b57df6b24d4c5405e7caabed21245f1adfcdb487",
+    "squall.h": "aa5bb9c622aa6243b001d3ebde7bfcbd3991ea9bf86a616b8153fe5ee8070127",
+    "sunpath.h": "d97bfe4aa82fafcd450c54244dc25c9b4ceb993d83d5dc9b8964c801d7368fb6",
+    "tower.h": "e4b3d16160511752a00569c448fc877f3082b077611e5a85cad50a33c9dc5d89",
+    "weather.h": "eb237bbf884db6006567b632e27f382320bba764b4316931caf2d3c400ad29d1"
+  }
+}

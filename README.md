@@ -10,6 +10,8 @@
 
 ## 纯代码动态三维
 
+[七号灯塔 · 主光带为什么看起来会拐弯](https://lance-baba.github.io/all-movie/fogbell/sunline/) · [光路对照与复查](lab/sunline/)（V10 候选，静帧试验）
+
 [七号灯塔 × 北廊 · 云隙光和柱间透光对照](https://lance-baba.github.io/all-movie/fogbell/rays/) · [共用散射程序与复核](lab/sunbreak/) · [动态准备](lab/fogbell/)（V10 候选，第三轮静帧待审）
 
 [七号灯塔 · 暴雨、云影与破云光的前后对照](https://lance-baba.github.io/all-movie/fogbell/weather/) · [原版静帧](https://lance-baba.github.io/all-movie/fogbell/stills/) · [海岬布景与天气试验](lab/headland/)（第二轮静帧复审）

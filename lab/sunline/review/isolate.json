@@ -1,0 +1,91 @@
+{
+  "lock": "3bacec29ff9154c57f197985da2eed23a242ed9b000e43d12885ac79cef3b6e0",
+  "sunXY": [
+    1343.203857,
+    318.847809
+  ],
+  "radii": [
+    200,
+    240,
+    280,
+    320,
+    360,
+    400,
+    440,
+    480,
+    520,
+    560,
+    600
+  ],
+  "note": "21.45s. Pointing from sun toward lower left, degrees below left horizontal. Direct single scattering only, no geometry or film curve. Columns compare solar transmission / airPath. Spread describes appearance, not deflection.",
+  "cases": {
+    "old / old": {
+      "peak_angles": [
+        28.4,
+        30.1,
+        31.0,
+        31.0,
+        30.7,
+        31.2,
+        31.0,
+        31.2,
+        30.4,
+        29.8,
+        29.3
+      ],
+      "spread": 2.8,
+      "max_lightAt_change_along_sun": 8.998e-06
+    },
+    "old / new": {
+      "peak_angles": [
+        30.1,
+        31.0,
+        31.1,
+        30.8,
+        31.1,
+        31.6,
+        31.9,
+        31.8,
+        31.3,
+        30.7,
+        30.2
+      ],
+      "spread": 1.8,
+      "max_lightAt_change_along_sun": 7.927e-06
+    },
+    "new / old": {
+      "peak_angles": [
+        37.5,
+        29.5,
+        26.8,
+        25.6,
+        27.2,
+        25.5,
+        25.1,
+        24.2,
+        25.0,
+        26.0,
+        25.1
+      ],
+      "spread": 13.3,
+      "max_lightAt_change_along_sun": 1.027e-05
+    },
+    "new / new": {
+      "peak_angles": [
+        26.9,
+        25.7,
+        26.0,
+        25.8,
+        26.3,
+        25.7,
+        25.5,
+        25.4,
+        25.5,
+        25.9,
+        25.5
+      ],
+      "spread": 1.5,
+      "max_lightAt_change_along_sun": 1.027e-05
+    }
+  }
+}

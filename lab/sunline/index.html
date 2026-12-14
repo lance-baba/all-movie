@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b141b">
+<title>七号灯塔 · 光从哪里来 | All Movie</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b141b;color:#f0eee8;font:16px/1.7 system-ui,"PingFang SC",sans-serif;--gold:#f3cf8f;--soft:#acbfc9;--line:#2c404d}
+main{max-width:1180px;margin:auto;padding:0 clamp(14px,3vw,36px) 50px}header,footer,.tools,section div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:19px 0;border-bottom:1px solid var(--line);color:var(--soft)}header b,time,header span{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.08em}header b,a,time{color:var(--gold)}a{text-decoration:none}
+h1,h2{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-weight:600}h1{font-size:clamp(25px,4vw,42px);line-height:1.25;margin:24px 0 8px}
+p{color:var(--soft);font-size:15px;margin:0 0 15px}button{font:inherit;font-size:15px;background:transparent;color:inherit;min-height:44px;cursor:pointer;touch-action:manipulation;border:1px solid var(--line);border-radius:5px;padding:0 14px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);max-width:530px;gap:5px;margin:19px 0 12px}
+nav button{background:#12232e;padding:2px}button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#19232a;font-weight:600}
+#frame{aspect-ratio:2;overflow:hidden;position:relative;display:block;background:#101f28}#plane{position:absolute;inset:0;transform-origin:0 0}
+.closeup{transform:scale(2.13333333) translate(-43.875%,-33.25%)}img{display:block;width:100%;height:auto;aspect-ratio:2}svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}svg[hidden]{display:none}
+.tools{margin:14px 0 12px;gap:7px;justify-content:flex-start}.tools a{margin-left:auto;font-size:14px}#detail{min-height:46px;color:#cbd6dd}
+section{margin-top:26px;border-top:1px solid var(--line)}h2{font-size:23px;margin:20px 0 14px}section div{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}section a{color:#d7e0e5;font-size:14px}time{margin-right:10px}section img{margin-bottom:9px}footer{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;font-size:14px}
+@media(max-width:700px){header{padding:14px 0}header span,header b{font-size:11px}nav button,.tools button{font-size:14px}.tools button{padding:0 10px}p{font-size:14px}#frame{margin:0 -14px}section div{grid-template-columns:1fr;gap:21px}main{padding:0 14px 34px}#detail{min-height:66px}h1{margin-top:21px}}
+</style>
+<main>
+<header><b>ALL MOVIE　/　07</b><span>V10 候选 · 静帧复查</span></header>
+<h1>七号灯塔 · 光从哪里来</h1>
+<p>21.45 秒　看右侧云底到海面之间，最亮的那束光经过远处灯点时有没有转弯。</p>
+<nav aria-label="同机位切换"><button aria-pressed="true">修正后</button><button aria-pressed="false">上一版</button><button aria-pressed="false">关光束</button><button aria-pressed="false">关塔灯</button></nav>
+<a id="frame" href="light.jpg" aria-label="打开当前原图"><div id="plane"><img id="still" src="light.jpg" alt="七号灯塔与穿云阳光"><svg viewBox="0 0 1600 800" aria-hidden="true" hidden></svg></div></a>
+<div class="tools"><button id="zoom" aria-pressed="false">看局部</button><button id="guide" aria-pressed="false">透视参考线</button><a id="full" href="light.jpg">原图 ↗</a></div>
+<p id="detail" aria-live="polite">云隙下的主光束从灯点上方掠过。点「看局部」，再切换两版对照。</p>
+<section>
+<h2>换个时刻和角度</h2>
+<div>
+<a href="early.jpg"><img loading="lazy" src="early.jpg" alt="太阳仍在云后"><time>20.95 s</time>太阳仍在云后</a>
+<a href="sun.jpg"><img loading="lazy" src="sun.jpg" alt="阳光照亮海面"><time>22.14 s</time>日轮露出，海面见光</a>
+<a href="pier.jpg"><img loading="lazy" src="pier.jpg" alt="湿堤低机位"><time>21.45 s</time>从湿堤上看向远塔</a>
+</div>
+</section>
+<section>
+<h2>怎样读这条线</h2>
+<p>阳光几乎平行。透视会让它在画面里呈扇形，沿每束光往回延长，都应大致指向太阳。雾的浓淡可以改变局部亮度。</p>
+<p>圆环标出太阳方向，虚线从圆环沿主光带的中间方向延伸。小点取自同机位开关散射的亮度差，每隔 40 像素测一次。旧版和新版分别测量，只比较各自的弯曲程度。亮带的宽度、云边和灯点都会影响读数。</p>
+<p>参考线仅供看片，可随时关闭。关塔灯一张为 800 像素宽的技术对照，其他三张宽 1600 像素。</p>
+</section>
+<footer><a href="../rays/">上轮两景对照 ↗</a><a href="https://github.com/lance-baba/all-movie/tree/main/lab/sunline">源码与复核 ↗</a></footer>
+</main>
+<script>
+const metrics=/*MEASURE*/null
+const find=s=>document.querySelector(s), btns=[...document.querySelectorAll('nav button')]
+const plane=find('#plane'),svg=find('svg'),detail=find('#detail'),still=find('#still')
+const urls=['light.jpg','../rays/light.jpg','off.jpg','signal-off.jpg']
+const notes=[detail.textContent,'看灯点附近，主光带靠近云底的一段和下段斜率不同。','保留消光，只关闭阳光的定向散射。雾中的暖色亮点来自远塔。','关闭灯塔信号。光束的位置沿用修正后的云层和海雾。']
+let mode=0,ticket=0,zoomed=false,guides=false
+function show(){
+ const reading=metrics[mode===1?'previous':'current']
+ const [x,y]=metrics.sun,rad=Math.PI/180
+ const pt=(r,a)=>[x-r*Math.cos(a*rad),y+r*Math.sin(a*rad)]
+ const [xx,yy]=pt(738,reading.median)
+ const line='<path d="M'+x+' '+y+' L'+xx+' '+yy+'" fill="none" stroke-dasharray="11 7"'
+ svg.innerHTML=line+' stroke="#132532" stroke-width="3"/>'+line+' stroke="#fff6da" stroke-width="1.5"/><circle cx="'+x+'" cy="'+y+'" r="11" fill="none" stroke="#142932" stroke-width="2"/>'+reading.points.map(([r,a])=>{const [u,v]=pt(r,a);return '<circle cx="'+u+'" cy="'+v+'" r="'+(zoomed?3.5:5)+'" fill="#8bffff" stroke="#09232c" stroke-width="1.6"/>'}).join('')
+ svg.toggleAttribute('hidden',!guides)
+ plane.classList.toggle('closeup',zoomed)
+ find('#guide').setAttribute('aria-pressed',guides)
+ find('#zoom').setAttribute('aria-pressed',zoomed)
+ find('#zoom').textContent=zoomed?'看全景':'看局部'
+ detail.textContent=guides?(mode>1?'参考标记沿用修正后的主图。':'')+'圆环为太阳方向，青点为主光带亮度差峰值。11 个点离虚线最远约 '+reading.max_offset_px+' 像素，按原图计算。':notes[mode]
+}
+btns.forEach((b,i)=>b.onclick=async()=>{
+ const id=++ticket,im=new Image()
+ im.src=urls[i]
+ try{await im.decode()}catch{if(id===ticket)detail.textContent='图片加载未完成，请重试。';return}
+ if(id!==ticket)return
+ mode=i
+ still.setAttribute('src',urls[i])
+ still.alt='七号灯塔 · '+b.textContent
+ for(const sel of ['#frame','#full'])find(sel).setAttribute('href',urls[i])
+ btns.forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
+ show()
+})
+find('#guide').onclick=()=>{guides=!guides;show()}
+find('#zoom').onclick=()=>{zoomed=!zoomed;show()}
+show()
+</script>
+</html>

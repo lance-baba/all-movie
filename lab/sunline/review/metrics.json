@@ -1,0 +1,49 @@
+{
+  "headland": {
+    "frames": {
+      "hero": "7858775fe3cb75992c3d30b1e79580e7a37704f6e84534175a49b4103a900cf1",
+      "off": "4b9433c7c3cfac52fcbb203dba049645412ef10f58b1509f5daf45bcb5c9b1d8",
+      "on": "029d20af2ef6a9aa3e6098b4a4913751385b303183c4295b65bcace8cde542f6",
+      "shafts": "5f9b4c0d2bb6d62bafd47a1cbd4f766913ce05c655de9440f49e2b78c45a20a5",
+      "side": "677c07bd14ff93514bc82f195319620d5443b077e3ddde02b9d4f74557fd4589",
+      "unshadowed": "f0f95e17ec7a6173d14bc729e46b5509a2962fb4cecac6e70947cc94f92f9a50",
+      "surface": "18169634d6e590e44ca9e68af1b580206fbb69a8848d603a62a48f1a15265c12",
+      "reflection": "787c10ee91113c465bf8ce57da9d767661f2a02de916053fe7bbb5045fa7477c",
+      "bounce": "ae6121f45669a45a5152df7953dadfadb896cd975a39d789f057d78d6a36d018",
+      "occlusion": "31888ce9b6ef42f5775c58400bd73d81c5b4c718dadcc4f3bca461ef8204b3ac",
+      "noSignal": "f9170375ec5deb463fb7034ce28a69ebd45b56dfcad9fbb3710881f2ee64895b"
+    },
+    "reflection": [
+      2.2550032138824463,
+      0.163125
+    ],
+    "surface": [
+      1.9071770906448364,
+      0.147134375
+    ],
+    "occlusion": [
+      0.6490843892097473,
+      0.064934375
+    ],
+    "bounce": [
+      0.9569228887557983,
+      0.0905875
+    ],
+    "shafts": [
+      7.448858261108398,
+      0.300478125
+    ],
+    "unshadowed": [
+      59.81512451171875,
+      0.874053125
+    ],
+    "noSignal": [
+      0.21393437683582306,
+      0.022434375
+    ],
+    "mobile": [
+      7.47076940536499,
+      0.30902038132807363
+    ]
+  }
+}
