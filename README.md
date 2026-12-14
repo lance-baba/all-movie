@@ -1,5 +1,9 @@
 # all movie
 
+## 静帧送审
+
+[内部自动检测与返修](lib/v10rc/street/) · [正式送审入口](lib/v10rc/studio.py)。内审有否决时只作内部研究，旧雨街留作检测反例。
+
 ## 三场景写实研发与逐镜验收
 
 [手机查看静帧](https://lance-baba.github.io/all-movie/triad/) · [原图和复拍记录](lab/triad/) · [程序化资产、布景、摄影和验收代码](lib/v10rc/) · [制作技能](skills/cinematic/SKILL.md)

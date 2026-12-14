@@ -1,5 +1,6 @@
 """Triad study and shot gates. Does not write approvals. Run from a trusted checkout."""
 import argparse
+import screen
 import hashlib
 import json
 import math
@@ -74,6 +75,7 @@ def shotlist(data,cfg):
 
 def plan(study,path,cache):
     cfg,rec,proof=check_source(study)
+    inspection=screen.ready(study,cfg,rec,proof,CRITERIA)
     sp.run([sys.executable,CHECK,study,'art'],check=True)
     approval=study/'review/approval.json'
     for name in cfg['sets']:explicit(read(approval)['sets'][name],CRITERIA)
@@ -85,7 +87,7 @@ def plan(study,path,cache):
     for name,i in cfg['sets'].items():
         for k in BAKE:
             need(sha(cache/str(i)/k)==rec['sets'][name][k],'cache drift '+name+'/'+k)
-    key=digest([sha(Path(__file__)),sha(approval),sha(path),proof])
+    key=digest([sha(Path(__file__)),sha(approval),sha(path),proof,inspection])
     return data,rows,key,cfg
 
 def window(a,b,peak):
@@ -191,11 +193,12 @@ def audit_release(film):
     data=read(path)
     study=(film/data['study']).resolve()
     cfg,rec,proof=check_source(study)
+    inspection=screen.ready(study,cfg,rec,proof,CRITERIA)
     sp.run([sys.executable,CHECK,study,'art'],check=True)
     approval=study/'review/approval.json'
     for name in cfg['sets']:explicit(read(approval)['sets'][name],CRITERIA)
     need(data['proof']==proof,'study changed')
-    key=digest([sha(Path(__file__)),sha(approval),sha(path),proof])
+    key=digest([sha(Path(__file__)),sha(approval),sha(path),proof,inspection])
     rows=shotlist(data,cfg)
     clearance(film/'trials',rows,data,key,cfg)
     receipt=read(film/'takes/batch.json')
@@ -207,7 +210,7 @@ def audit_release(film):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('command',choices=['stills','pilot','check','batch','audit-release'])
+    ap.add_argument('command',choices=['stills','screen','submit','pilot','check','batch','audit-release'])
     ap.add_argument('study',type=Path)
     for opt in ('plan','cache','trials','output'):ap.add_argument('--'+opt,type=Path)
     ap.add_argument('--shot',type=int)
@@ -217,6 +220,16 @@ def main():
         return
     if args.command=='stills':
         print('PASS technical only',check_source(args.study)[2])
+        return
+    if args.command in ('screen','submit'):
+        cfg,rec,proof=check_source(args.study)
+        if args.command=='screen':
+            screen.assess(args.study,cfg,rec,proof)
+            print('No automatic veto. Internal visual review still required.')
+        else:
+            need(args.output,'need --output')
+            screen.package(args.study,args.output,cfg,rec,proof,CRITERIA)
+            print('Local stills for review only. No upload or motion approval.')
         return
     need(args.cache and args.plan and args.trials,'need --cache --plan --trials')
     cache=args.cache.resolve()

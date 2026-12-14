@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 .env
 .DS_Store
+
+# Unpublished local QA studies and caches
+/lab/.street-local-*/

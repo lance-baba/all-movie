@@ -1,0 +1,127 @@
+{
+  "attempts": [
+    {
+      "applied": [],
+      "inputs": {
+        "mesh.bin": "6e62d6c7280aaaa581a2d4f24d04112ac3af5109d29a7152b1ab002e9c6be021",
+        "on.ppm": "eec3692321589d53778b9b81ba04ba363a10da39760f8bbfc3e2977d9deb48fe",
+        "reflection.ppm": "709cd5998f54de31dd1ff2f41ec1ad8a33ea78fc1055ddd931669ce368184b1a",
+        "side.ppm": "f7825ba35a59c7f0948617105426e67b8c6c947972fb72423338ad1887d895b7",
+        "volume.bin": "9f1c4be76e3abfb22e03479525418f809cfe62502d5a504ba35357722f0cb5fd",
+        "volume.cfg": "c423d1549945f624ba6a38457c838a264f0d0b8a00f2b88883adb0a4b6ad4674"
+      },
+      "issues": {
+        "coachwork": "wheel, contact or roof",
+        "drainage": "road response outside calibrated range",
+        "storefront": "identical fascia heights within 25 mm"
+      },
+      "observations": {
+        "blue_patch": 0.0,
+        "crown_mm": 0.0,
+        "ground_mm": 5.0,
+        "poke_mm": 157.62,
+        "reflection_area": 0.97298,
+        "same_height": 18,
+        "signs": 18
+      }
+    },
+    {
+      "applied": [
+        "coachwork",
+        "drainage",
+        "storefront"
+      ],
+      "inputs": {
+        "mesh.bin": "857cb9bec644d2a342848f191f149286279fd9088f33d548f1624cbc7ffa0a72",
+        "on.ppm": "b649671ecbd445928f5e958751886c0636dd7797957592b13e0b8887edc75515",
+        "reflection.ppm": "b356e7ff327713253e13c9c2080bfbeba0827daa7fc12f25ba042ee4e114fddc",
+        "side.ppm": "39bbf36b48be9c887674d143004e67d1064af5c4a958e45fd26daff507172ca1",
+        "volume.bin": "27a4d5b1bce5a8fda02697ada0eda74700fead02425e355c4f36c1f790eaf695",
+        "volume.cfg": "c423d1549945f624ba6a38457c838a264f0d0b8a00f2b88883adb0a4b6ad4674"
+      },
+      "issues": {
+        "coat": "blue reflection dominates silver rear quarter"
+      },
+      "observations": {
+        "blue_patch": 0.697279,
+        "crown_mm": 53.12,
+        "ground_mm": 0.0,
+        "poke_mm": -14.33,
+        "reflection_area": 0.587058,
+        "same_height": 4,
+        "signs": 18
+      }
+    },
+    {
+      "applied": [
+        "coachwork",
+        "coat",
+        "drainage",
+        "storefront"
+      ],
+      "inputs": {
+        "mesh.bin": "857cb9bec644d2a342848f191f149286279fd9088f33d548f1624cbc7ffa0a72",
+        "on.ppm": "653958c029dbf6ed485b9249c0839a5bf411842241645185b7d1407ee4a51d76",
+        "reflection.ppm": "489263eff37de5ebed504ae569074b4f5eb5eafaecaf2a3c330f00253ed56bda",
+        "side.ppm": "33e0359acbab7c2789b6f8080620fab6daf8a7ff363b404ae2bef3eca432041b",
+        "volume.bin": "27a4d5b1bce5a8fda02697ada0eda74700fead02425e355c4f36c1f790eaf695",
+        "volume.cfg": "c423d1549945f624ba6a38457c838a264f0d0b8a00f2b88883adb0a4b6ad4674"
+      },
+      "issues": {},
+      "observations": {
+        "blue_patch": 0.0,
+        "crown_mm": 53.12,
+        "ground_mm": 0.0,
+        "poke_mm": -14.33,
+        "reflection_area": 0.587058,
+        "same_height": 4,
+        "signs": 18
+      }
+    }
+  ],
+  "full": {
+    "inputs": {
+      "mesh.bin": "857cb9bec644d2a342848f191f149286279fd9088f33d548f1624cbc7ffa0a72",
+      "on.ppm": "653958c029dbf6ed485b9249c0839a5bf411842241645185b7d1407ee4a51d76",
+      "reflection.ppm": "489263eff37de5ebed504ae569074b4f5eb5eafaecaf2a3c330f00253ed56bda",
+      "side.ppm": "33e0359acbab7c2789b6f8080620fab6daf8a7ff363b404ae2bef3eca432041b",
+      "volume.bin": "27a4d5b1bce5a8fda02697ada0eda74700fead02425e355c4f36c1f790eaf695",
+      "volume.cfg": "c423d1549945f624ba6a38457c838a264f0d0b8a00f2b88883adb0a4b6ad4674"
+    },
+    "issues": {},
+    "observations": {
+      "blue_patch": 0.0,
+      "crown_mm": 53.12,
+      "ground_mm": 0.0,
+      "poke_mm": -14.33,
+      "reflection_area": 0.587058,
+      "same_height": 4,
+      "signs": 18
+    }
+  },
+  "proof": "f112edac211271670f58a97cf2e32e34e5be75d71340441c8c482b25f233bb6f",
+  "editorial": {
+    "proof": "f112edac211271670f58a97cf2e32e34e5be75d71340441c8c482b25f233bb6f",
+    "sets": {
+      "rain": {
+        "decision": "hold",
+        "reviewer": "Codex 制作方内审",
+        "blockers": [
+          "车尾和车窗衔接偏硬",
+          "店内货架和灯管重复",
+          "路面标线过于干净"
+        ],
+        "notes": {
+          "hero": "后轮上方金属曲面略自然，尾厢、车柱和保险杠仍有长直折线。",
+          "side": "正后方车窗像一块整齐黑板，侧边灯管近似平行线。",
+          "phone": "缩小后路面反光仍有辨识度，红灯笼和大块店招呈规则阵列。",
+          "scale": "轮胎接地和最大轮距偏差已修正。",
+          "surface": "漆面蓝斑受控，玻璃缺少层次，标线洁净。",
+          "lighting": "对向车灯局部发白，店内发光板缺乏真实空间过渡。",
+          "composition": "两侧结构重复，街道布局过于规整。",
+          "realism": "手机和原图都仍有模型感，停止送审。"
+        }
+      }
+    }
+  }
+}

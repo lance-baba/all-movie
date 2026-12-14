@@ -1,5 +1,9 @@
 # All Movie 新短片
 
+## 未通过内审的候选不外发
+
+执行[先内审再送审](lib/v10rc/street/README.md)。stills 仅验证技术证据。先跑 screen，再由制作方对原图、侧机位和手机图做实际视觉检查。程序或制作方任一否决就内部返修复测。游戏感或模型感明显时不得给用户发图、发预览链接或上传候选图。只用 studio.py submit 导出的包供用户审阅。用户明确要求过程稿时例外。
+
 ## 新纯代码片必须逐镜验收
 
 先读 [cinematic](skills/cinematic/SKILL.md) 与 [逐镜操作说明](lib/v10rc/README.md)。新 cinema-08-09 工程按 [三场景工程](lab/triad/) 建立新批次。先用 studio.py stills 和 regression.py 核对，保留既有正反例。静帧未获明确艺术签核不拍动态。逐镜 pilot 和粗剪通过后才能由 batch 拍整批。正式收片和入库走下文 archive.py 入口，禁止只跑旧版检查就宣布通过。更换渲染、几何、机位或镜头计划后重做相应证据，不能替用户签字。历史版本保持可复现。
