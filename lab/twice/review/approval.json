@@ -1,36 +1,36 @@
 {
   "proof": "742c616ea27f02f99f995acc5aae9f09afbfaac7a22072fed9448736842e3e3b",
-  "scope": "委托人看过本批静帧后明确同意按建议制作全片，要求保持静帧质量。以下为对开拍授权的归纳，五项沿用静帧自审的综合结论，委托人未逐项评分。机位取舍为制作方备注。此授权不含动态放行。",
+  "scope": "更正制作方记录。委托人同意继续制作并要求保持静帧画质，未对三个布景分别作五项签核。先前将制作方自审记为委托人逐项批准的判断已撤回。此处 null 表示未经独立确认，不能推断为否定某一张静帧。",
   "sets": {
     "cup": {
-      "reviewer": "委托人，2026-12-14",
-      "feedback": "保留静帧质感并进入全片制作。制作备注为按原比例保留杯口与裂缝。",
-      "scale": true,
-      "surface": true,
-      "lighting": true,
-      "composition": true,
-      "realism": true,
-      "passed": true
+      "reviewer": "",
+      "feedback": "",
+      "scale": null,
+      "surface": null,
+      "lighting": null,
+      "composition": null,
+      "realism": null,
+      "passed": false
     },
     "street": {
-      "reviewer": "委托人，2026-12-14",
-      "feedback": "按已确认的建议，保留街口短镜交代地点，避免长时间展示车辆和窗格。",
-      "scale": true,
-      "surface": true,
-      "lighting": true,
-      "composition": true,
-      "realism": true,
-      "passed": true
+      "reviewer": "",
+      "feedback": "",
+      "scale": null,
+      "surface": null,
+      "lighting": null,
+      "composition": null,
+      "realism": null,
+      "passed": false
     },
     "gap": {
-      "reviewer": "委托人，2026-12-14",
-      "feedback": "按已确认的建议，保留缝口低视点和亮灯对照，注意保持静帧的画质。",
-      "scale": true,
-      "surface": true,
-      "lighting": true,
-      "composition": true,
-      "realism": true,
-      "passed": true
+      "reviewer": "",
+      "feedback": "",
+      "scale": null,
+      "surface": null,
+      "lighting": null,
+      "composition": null,
+      "realism": null,
+      "passed": false
     }
   }
 }
