@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071320">
+<link rel="icon" href="data:,">
+<title>轮渡 · 首次渲染对照 | ALL MOVIE</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--a:#f3c883;--b:#95cccb;--muted:#abbecd;--line:#b3d9ff26}
+body{margin:0;background:linear-gradient(163deg,#19313f 0%,#0c1c29 36%,#07111a 70%);color:#f5f6f6;
+font:15px/1.65 system-ui,"PingFang SC",sans-serif;min-height:100vh}
+main{max-width:1160px;padding:26px 36px 52px;margin:auto}
+header,nav,footer,.meta,.switch,.time,.scale{display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:15px}
+.brand,.meta,.tag,.time,small{font:12px/1.6 ui-monospace,monospace;color:var(--muted);font-variant-numeric:tabular-nums}
+.brand{font-weight:700;letter-spacing:.21em;color:var(--a)}
+.tag{letter-spacing:.06em}
+h1{font-size:clamp(26px,3.5vw,44px);margin:20px 0 5px;font-weight:600;letter-spacing:.04em}
+p{margin:0;color:var(--muted)}
+.switch{justify-content:flex-start;gap:6px;margin:20px 0 10px}
+button,a{font:inherit;color:inherit;cursor:pointer}
+button{border:1px solid var(--line);color:#cedce6;border-radius:6px;background:#0d1e2d;padding:10px 19px;min-height:44px}
+:is(button,a):focus-visible{outline:2px solid #fff;outline-offset:3px}
+button[aria-pressed=true]{background:#f2d4a6;color:#151d23;border-color:transparent;font-weight:650}
+video{width:100%;display:block;aspect-ratio:2;cursor:pointer;background:black}
+figure{margin:0;position:relative;box-shadow:0 8px 36px #0003}
+.seek{position:relative}
+input{width:100%;accent-color:var(--a);height:20px;cursor:pointer;margin:5px 0 0}
+nav{margin:6px 0 10px;gap:16px}
+#play{background:#dcebea;color:#0b1a26;font-weight:650}
+a{text-underline-offset:5px;color:#c9dce6}
+.time{margin-right:auto;color:#dbe7ed}
+#note{min-height:2.5em;color:#c5d6df}
+h2{font-size:19px;font-weight:600;margin:0 0 18px}
+section{border-top:1px solid var(--line);margin-top:20px;padding:22px 0 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:38px}
+.scale{margin:12px 0 5px;gap:8px}
+.scale b{white-space:nowrap;font-size:17px;letter-spacing:.015em;font-variant-numeric:tabular-nums}
+.bar{background:#233846;border-radius:3px;overflow:hidden;height:6px}
+i{display:block;height:100%;border-radius:3px;background:#849fb2;min-width:2px}
+i.new{background:var(--b)}i.hot{background:var(--a)}
+.big{font-variant-numeric:tabular-nums;color:var(--b);font-size:32px;line-height:1.25;letter-spacing:.02em}
+.desc{margin-top:16px;font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:26px;padding-top:17px;font-size:14px}
+@media(max-width:720px){
+ main{padding:20px 16px 40px}.cols{display:block}figure{margin:0 -16px}
+ button{font-size:14px;padding:9px 14px}.switch button{flex:1;padding:9px 0}
+ body{font-size:14px}.tag,.brand,.time{font-size:11px}nav{gap:12px}.scale b{font-size:16px}
+ header{padding-bottom:11px}.switch{margin-top:15px}#note{min-height:3.3em}
+}
+
+.zoom{display:flex;gap:6px;align-items:center;margin:15px 0}
+.zoom button{font-size:13px;padding:4px 12px}
+figure{overflow:hidden;line-height:0}
+.switch button{flex:1}
+#note{min-height:2em;font-size:14px}
+footer{flex-wrap:wrap;gap:9px}
+@media(max-width:500px){
+  .zoom button{flex:1;padding:4px 0}
+  section{margin-top:11px;padding-top:16px}
+  .zoom{margin:7px 0}
+  h2{margin-bottom:9px}
+  #note{font-size:13px;min-height:3.5em}
+  nav{gap:9px}
+}
+</style>
+<main>
+<header><span class="brand">ALL MOVIE</span><span class="tag">海燕 07　／　首次渲染</span></header>
+<h1>最后一班轮渡</h1>
+<p>同一个 3 秒镜头。暂停后切换版本，可对照同一帧。</p>
+<div class="switch" role="group" aria-label="版本">
+<button aria-pressed="true">原版 · 49 次采样</button><button aria-pressed="false">新试拍 · 渲染快约 @RATIO@ 倍</button>
+</div>
+<figure><video src="../ferry-pilot/haiyan.mp4" playsinline preload="auto" controls aria-label="海燕号放下跳板"></video></figure>
+<div class="seek"><input aria-label="逐帧定位" type="range" min="0" max="71" value="0"></div>
+<nav><button id="play">▶ 播放</button><span class="time" id="time">01 / 72</span><a id="mp" href="../ferry-pilot/haiyan.mp4">打开 MP4 ↗</a></nav>
+<div class="zoom" role="group" aria-label="局部放大">
+<button aria-pressed="true">全景</button>
+<button aria-pressed="false">船名 3×</button>
+<button aria-pressed="false">跳板 3×</button>
+<button aria-pressed="false">海面 3×</button>
+</div>
+<p id="note" aria-live="polite">原试拍 · 1600 × 800，每秒 24 帧。可拖动进度条逐帧看。</p>
+<div class="cols">
+<section><h2>从头计算 72 帧</h2>
+<div class="scale"><span>原试拍</span><b>约 36 分 35 秒</b></div><div class="bar"><i style="width:100%"></i></div>
+<div class="scale"><span>新试拍</span><b>@TIME@</b></div><div class="bar"><i class="new" style="width:@P1@%"></i></div>
+<div class="scale"><span>内部速度测试 · 未过画质检查</span><b>@FAST@ 秒</b></div><div class="bar"><i class="hot" style="width:@P2@%"></i></div>
+<p class="desc">同一台 4 核 CPU。原版按输出时间估算。新试拍含重建场景和光照，不读之前的画面。三项均未计编译和视频编码。</p>
+</section>
+<section><h2>新试拍与原版的差异</h2><div class="big">@MAE@ / 255</div>
+<p class="desc">每个颜色通道平均相差 @MAE@ 级。72 帧都有差异，海面反光变化最大。船体和跳板按运动位置找回上一帧的颜色，灯光和浪花每帧重新算。</p>
+<p class="desc">两版均为正常播放速度。50 倍的时间预算约为 44 秒。内部速度测试丢失细线和浪纹，只保留数据。原版仍为正式画质参照。</p>
+</section>
+</div>
+<footer><a href="https://github.com/lance-baba/all-movie/tree/main/lab/haiyan-cold">查看程序和实测数据 ↗</a><a href="../ferry-speed/">改雨量重渲实验 ↗</a></footer>
+</main>
+<script>
+const sources=['../ferry-pilot/haiyan.mp4','cold.mp4'];
+const notes=[document.querySelector('#note').textContent,
+ '新试拍 · 加密计算船名、栏杆和灯光，留意水波的细小高光。'];
+const v=document.querySelector('video'),btn=document.querySelector('#play'),s=document.querySelector('input'),mp=document.querySelector('#mp'),note=document.querySelector('#note'),clock=document.querySelector('#time'),tabs=[...document.querySelectorAll('.switch button')];
+v.controls=false;
+const zoom=[...document.querySelectorAll('.zoom button')];
+zoom.forEach((b,j)=>b.onclick=()=>{
+  zoom.forEach((x,k)=>x.setAttribute('aria-pressed',String(j===k)));
+  const [x,y]=[[0,0],[34,37],[25,100],[70,100]][j];
+  v.style.transformOrigin=x+'% '+y+'%';
+  v.style.transform=j?'scale(3)':'none';
+});
+let which=0,pending=false,at=0,playAfter=false,seq=0;
+const show=i=>{s.value=i;clock.textContent=String(i+1).padStart(2,'0')+' / 72'};
+const update=()=>{if(!pending)show(Math.min(71,Math.floor(v.currentTime*24+.0001)))};
+v.ontimeupdate=update;v.onseeked=update;
+v.onplay=()=>{btn.textContent='Ⅱ 暂停';function tick(){update();if(!v.paused)requestAnimationFrame(tick)}tick()};
+v.onpause=()=>btn.textContent='▶ 播放';
+v.onended=()=>{btn.textContent='↻ 重播';show(71)};
+v.onerror=()=>{pending=false;note.textContent='视频加载失败，请点「打开 MP4」。'};
+function start(){v.play().catch(()=>{btn.textContent='▶ 播放'})}
+btn.onclick=()=>{if(pending){playAfter=!playAfter;return}if(!v.paused){v.pause();return}if(v.ended||v.currentTime>=71/24)v.currentTime=0;start()};
+v.onclick=()=>btn.click();
+s.oninput=()=>{v.pause();playAfter=false;at=(Number(s.value)+.1)/24;show(Number(s.value));if(!pending)v.currentTime=at};
+tabs.forEach((tab,i)=>tab.onclick=()=>{
+ if(which===i)return;
+ if(!pending){playAfter=!v.paused;at=v.ended?71.1/24:v.currentTime}
+ v.pause();pending=true;which=i;let token=++seq;
+ tabs.forEach((x,k)=>x.setAttribute('aria-pressed',String(k===i)));
+ note.textContent=notes[i];mp.href=sources[i];
+ v.onloadedmetadata=()=>{if(token!==seq)return;v.currentTime=Math.min(at,71.9/24);pending=false;if(playAfter)start()};
+ v.removeAttribute("poster");v.src=sources[i];v.load()
+});
+</script>
+</html>
