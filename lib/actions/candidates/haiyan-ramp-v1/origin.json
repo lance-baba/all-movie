@@ -1,0 +1,16 @@
+{
+  "id": "haiyan-ramp-v1",
+  "film": "haiyan-motion",
+  "timeline": "71f5bfe7fd698341f972aa6cb3fd40ef86390b526d77915e88abf6da2738b0f3",
+  "shots": [
+    {
+      "index": 0,
+      "note": "本镜 1× 内审通过。艉板落下、两支杆伸长、落位余振和变灯为一组。秒数 2.32 / 2.50。海浪、微摇、雨和移机留在镜头工程，未验证为独立动作。"
+    }
+  ],
+  "files": {
+    "take.json": "6f93fd01926ef5fda4f6de82724f1ea3afdc5a6105e0f24660d23997adf5ddbc",
+    "preview.mp4": "e99b2af644982a49905ba9ddf3a11499ce805062724ed75741e519daf35f706d",
+    "motion.cpp": "e06187467781b90da033b6827de6bea84e7a5ea2327ddc2e0f30bd105f81f03b"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "version": "9.5.1",
+  "timeline": "profile.json",
+  "sha256": "71f5bfe7fd698341f972aa6cb3fd40ef86390b526d77915e88abf6da2738b0f3",
+  "shots": [
+    {
+      "shot": 0,
+      "actions": [
+        {
+          "id": "haiyan-ramp-v1",
+          "status": "passed",
+          "note": "本镜 1× 内审通过。艉板落下、两支杆伸长、落位余振和变灯为一组。秒数 2.32 / 2.50。海浪、微摇、雨和移机留在镜头工程，未验证为独立动作。"
+        }
+      ],
+      "reason": ""
+    }
+  ]
+}

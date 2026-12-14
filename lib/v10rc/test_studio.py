@@ -99,4 +99,36 @@ class Tests(unittest.TestCase):
         self.assertEqual(list(st.window(25,30,27)),list(range(25,31)))
         self.assertIn(294,st.window(181,294,294))
 
+    def test_moving_rig_requires_same_rest_pose_and_binary(self):
+        study=self.root/'study'
+        plan=self.root/'profile.json'
+        cfg=dict(self.data,study='study',motionRenderer='procedural-v1')
+        exe=self.root/'motion'
+        exe.write_bytes(b'binary')
+        lock=self.root/'lock.json'
+        lock.write_text(json.dumps(dict(renderer=st.sha(exe))))
+        for d in ('rest','3'):
+            (self.root/d).mkdir()
+            for name in ('mesh.bin','volume.cfg'):
+                (self.root/d/name).write_bytes(name.encode())
+        def bind():
+            return st.bind_motion(study,plan,cfg,self.cfg,'base',self.root)
+        with patch.object(st.sp,'run') as cmd:
+            key,rig=bind()
+            cmd.assert_called_once()
+            self.assertEqual(rig['moving'],st.sha(exe))
+            self.assertEqual(key,st.bind_motion(study,plan,cfg,self.cfg,'base')[0])
+            self.assertNotEqual(key,'base')
+            (self.root/'rest/mesh.bin').write_bytes(b'drift')
+            with self.assertRaisesRegex(ValueError,'rest pose'):bind()
+            exe.write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError,'binary'):bind()
+    def test_weather_control_outside_rain_scene(self):
+        self.assertNotIn(128,st.evidence(self.row,0,71)[1])
+        self.assertIn(128,st.evidence(dict(self.row,weather=True),0,71)[1])
+    def test_changed_program_during_shoot(self):
+        (self.root/'motion').write_bytes(b'new build')
+        with self.assertRaisesRegex(ValueError,'renderer changed'):
+            st.render(self.root,dict(self.cfg,moving='old'),self.row,0,71,17,self.d/'17.ppm')
+
 if __name__=='__main__':unittest.main()

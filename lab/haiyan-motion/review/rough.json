@@ -1,0 +1,23 @@
+{
+  "edl": "7476a22d2d06221e964a8072c6624354e4b564c1eeee723b7647a363295b79da",
+  "video": "612aca098965d96bdb6d64761c4571fa3472ba6937d2312ceae572ac05f0db16",
+  "fps": 24,
+  "frames": 72,
+  "shots": [
+    {
+      "file": "0/pilot.mp4",
+      "in": 0,
+      "out": 72,
+      "cue": "汽笛消退，空车道露出来，跳板落位，绿灯亮起。",
+      "first": 0,
+      "sound": false
+    }
+  ],
+  "speed": 1,
+  "observations": "1× 全长 72 帧单镜静音粗剪。前段读船名，中段车道展开，末段灯变，约半秒绿色留时。另复看加声版。无跨镜结论。",
+  "key": "1944f9c66407d53ebcf5b7af700cf5f29caf21c704846c00ab8a228730054177",
+  "records": [
+    "3f7f720c7da619bce1ac3989c93372d1e82498499dfb8ff307ce05cebe7dea7f"
+  ],
+  "reviewer": "Codex 制作方内审"
+}

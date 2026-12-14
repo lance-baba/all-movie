@@ -1,0 +1,13 @@
+{
+  "sources": {
+    "0/pilot.mp4": "5a472a484c8c7cf26a8f6f8d47ecbfc25d0ff752fde8444238612480f9aed72c"
+  },
+  "shots": [
+    {
+      "file": "0/pilot.mp4",
+      "in": 0,
+      "out": 72,
+      "cue": "汽笛消退，空车道露出来，跳板落位，绿灯亮起。"
+    }
+  ]
+}

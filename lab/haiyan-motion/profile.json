@@ -1,0 +1,9 @@
+{
+ "engine":"cinema-08-09","study":"../haiyan","media":"motion",
+ "proof":"7151eb95a062e3bef0f0febe7ba1c822b269735c937efa62ef96b10520ce1bb7",
+ "fps":24,"frames":72,"width":1600,"strata":7,"sets":{"haiyan":5},
+ "cuts":[[0,71]],"shots":[{"id":0,"set":"haiyan","start":0,"stop":1,"peak":55,"risk":"艉门下放停止时的支杆端点、灯光和浪峰遮挡","weather":true}],
+ "motionRenderer":"procedural-v1",
+ "features":{"reflection":"1","surface":"2","occlusion":"4","bounce":"8","air":"16","lamps":"32","rain":"128"},
+ "samples":{}
+}

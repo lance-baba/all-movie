@@ -73,6 +73,22 @@ def shotlist(data,cfg):
     need(data['frames']==pos,'wrong total')
     return rows
 
+def bind_motion(study,path,data,cfg,key,cache=None):
+    if 'motionRenderer' not in data:
+        return key,cfg
+    need(data['motionRenderer']=='procedural-v1' and len(cfg['sets'])==1,'unknown motion renderer')
+    root=path.resolve().parent
+    need(path.name=='profile.json' and (root/data['study']).resolve()==study.resolve(),'wrong motion study')
+    sp.run([sys.executable,CHECK,root,'plan'],check=True)
+    lock=root/'lock.json'
+    renderer=read(lock)['renderer']
+    if cache is not None:
+        need(sha(cache/'motion')==renderer,'motion binary drift')
+        sid=str(next(iter(cfg['sets'].values())))
+        for f in ('mesh.bin','volume.cfg'):
+            need(sha(cache/'rest'/f)==sha(cache/sid/f),'rest pose drift '+f)
+    return digest([key,sha(lock)]),dict(cfg,moving=renderer)
+
 def plan(study,path,cache):
     cfg,rec,proof=check_source(study)
     inspection=screen.ready(study,cfg,rec,proof,CRITERIA)
@@ -88,6 +104,7 @@ def plan(study,path,cache):
         for k in BAKE:
             need(sha(cache/str(i)/k)==rec['sets'][name][k],'cache drift '+name+'/'+k)
     key=digest([sha(Path(__file__)),sha(approval),sha(path),proof,inspection])
+    key,cfg=bind_motion(study,path,data,cfg,key,cache)
     return data,rows,key,cfg
 
 def window(a,b,peak):
@@ -103,33 +120,40 @@ def render(cache,cfg,row,a,b,f,dest,mask=0):
     # At the endpoint select the exact saved pose. Keep time for weather.
     u=row['start'] if f==a else row['stop'] if f==b else row['start']+(row['stop']-row['start'])*(f-a)/(b-a)
     w,s=(cfg['controlWidth'],cfg['controlStrata']) if mask else (cfg['width'],cfg['strata'])
-    sp.run([cache/'lens',str(sid),str(w),str(s),dest,str(max(0,mask)),'1' if u==1 else '0',str(u)],
+    program=cache/('motion' if 'moving' in cfg else 'lens')
+    if 'moving' in cfg:need(sha(program)==cfg['moving'],'renderer changed during shoot')
+    sp.run([program,str(sid),str(w),str(s),dest,str(max(0,mask)),'1' if u==1 else '0',str(u)],
            check=True,cwd=cache/str(sid),stderr=sp.DEVNULL)
 
-def film(cache,cfg,row,a,b,frames,path):
+def film(cache,cfg,row,a,b,frames,path,raw=None):
     with tempfile.TemporaryDirectory() as tmp:
         im=Path(tmp)/'frame.ppm'
         with sp.Popen(['ffmpeg','-v','error','-n','-f','image2pipe','-framerate','24',
                 '-vcodec','ppm','-i','-','-c:v','libx264','-crf','15','-pix_fmt','yuv420p',
                 '-movflags','+faststart',path],stdin=sp.PIPE) as proc:
             for f in frames:
+                if raw is not None:im=raw/(str(f)+'.ppm')
                 render(cache,cfg,row,a,b,f,im)
+                if raw is not None:print('rendered',f,flush=True)
                 proc.stdin.write(im.read_bytes())
             proc.stdin.close()
             need(proc.wait()==0,'encode failed')
 
 def evidence(row,a,b):
     files=[str(f)+'.ppm' for f in samples(a,b,row['peak'])]
-    flags=[-1,1,2,4,8,16,32]+([128] if row['set']=='rain' else [])
+    flags=[-1,1,2,4,8,16,32]+([128] if row['set']=='rain' or row.get('weather') else [])
     return files+['control'+str(m)+'.ppm' for m in flags]+['pilot.mp4'],flags
 
 def pilot(cache,cfg,row,a,b,folder,key):
     folder.mkdir(parents=True,exist_ok=False)
     risk=row['peak']
     files,masks=evidence(row,a,b)
-    for f in samples(a,b,risk):render(cache,cfg,row,a,b,f,folder/(str(f)+'.ppm'))
+    frames=window(a,b,risk)
+    raw=folder if 'moving' in cfg else None
+    for f in samples(a,b,risk):
+        if raw is None or f not in frames:render(cache,cfg,row,a,b,f,folder/(str(f)+'.ppm'))
     for m in masks:render(cache,cfg,row,a,b,risk,folder/('control'+str(m)+'.ppm'),m)
-    film(cache,cfg,row,a,b,window(a,b,risk),folder/'pilot.mp4')
+    film(cache,cfg,row,a,b,frames,folder/'pilot.mp4',raw)
     doc={'key':key,'shot':row['id'],'files':{f:sha(folder/f) for f in files}}
     (folder/'record.json').write_text(json.dumps(doc,indent=2)+'\n')
 
@@ -200,6 +224,7 @@ def audit_release(film):
     need(data['proof']==proof,'study changed')
     key=digest([sha(Path(__file__)),sha(approval),sha(path),proof,inspection])
     rows=shotlist(data,cfg)
+    key,cfg=bind_motion(study,path,data,cfg,key)
     clearance(film/'trials',rows,data,key,cfg)
     receipt=read(film/'takes/batch.json')
     need(receipt['key']==key and receipt['plan']==sha(path),'stale batch')
