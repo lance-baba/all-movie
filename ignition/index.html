@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><meta name="theme-color" content="#0a1013"><title>雨停之前 · ALL MOVIE</title>
+<style>
+*{box-sizing:border-box}body{background:#0a1013;color:#f4efe5;margin:0;font:15px/1.55 system-ui,-apple-system,"PingFang SC",sans-serif}
+main{width:min(1140px,100%);padding:0 clamp(18px,4vw,50px) 32px;margin:auto}
+header,footer,.story,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:22px 0 15px;border-bottom:1px solid #283237;color:#abbcc1;font-size:12px}
+b,time,small{font:600 13px ui-monospace,monospace;letter-spacing:.12em;color:#f7c988}
+h1{font-family:"Songti SC",serif;letter-spacing:.06em;font-size:clamp(31px,4.6vw,52px);margin:26px 0 3px;font-weight:600}
+p{color:#b2bec1;margin:2px 0 20px;font-size:14px}
+video{display:block;width:100%;aspect-ratio:2;background:#050809;object-fit:contain}
+figure{margin:0}a{color:#f5cf9a;text-decoration:none}nav{margin:17px 0 21px;font-size:14px;flex-wrap:wrap}
+button{color:#f2ebdf;border:1px solid #394648;background:#131e22;padding:11px 14px;border-radius:6px;text-align:left;font:inherit;cursor:pointer;flex:1;white-space:nowrap}
+button:hover,button:focus-visible{border-color:#eac693}time{font-size:12px;letter-spacing:.01em;display:block}
+footer{border-top:1px solid #283237;padding:16px 0 0;color:#a6b4ba;font-size:13px;flex-wrap:wrap}
+.story{margin:14px 0 0;color:#adb8b9;font-size:13px}small{font-size:12px}#msg{color:#e8bd7c}
+@media(max-width:540px){main{padding-inline:18px}figure{margin-inline:-18px}button{padding:10px 8px}nav{gap:6px}}
+</style></head><body>
+<main>
+<header><b>ALL MOVIE</b><span>纯代码三维 · 动态试映</span></header>
+<h1>雨停之前</h1>
+<p>车灯亮起，穿过港口的雨夜。十五秒后，换一束光。</p>
+<figure><video controls playsinline preload="metadata" poster="still.jpg" src="mobile.mp4" aria-label="雨停之前，三十秒车辆动态试映"></video></figure>
+<div class="story"><span>30 秒　·　24 fps　·　立体声</span><a href="rain.mp4">高码率 MP4 ↗</a></div>
+<div id="msg" role="status"></div>
+<nav aria-label="跳转到镜头">
+<button data-t="0"><time>00:00</time>雨夜点火</button>
+<button data-t="7.5"><time>00:07.5</time>前轮涉水</button>
+<button data-t="15"><time>00:15</time>日光切换</button>
+<button data-t="24"><time>00:24</time>小院停靠</button>
+</nav>
+<footer><a href="mobile.mp4">流畅 MP4 ↗</a><a href="../carriage/">对照静帧 ↗</a><a href="https://github.com/lance-baba/all-movie/tree/main/lab/ignition">制作记录 ↗</a></footer>
+</main>
+<script>
+const player=document.querySelector('video'),statusLine=document.querySelector('#msg')
+for(const button of document.querySelectorAll('button'))button.onclick=async()=>{
+ try{player.currentTime=Number(button.dataset.t);await player.play();statusLine.textContent=''}
+ catch{statusLine.textContent='请点击画面内的播放键，或直接打开 MP4。'}
+}
+player.addEventListener('error',()=>statusLine.textContent='视频加载失败，请直接打开 MP4。')
+</script></body></html>
