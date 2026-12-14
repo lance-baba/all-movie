@@ -7,6 +7,18 @@ def require(ok,msg):
     if not ok: raise ValueError(msg)
 
 def check(root,mode):
+    base_checks(root,mode)
+    cfg=json.loads((root/'profile.json').read_text())
+    lock=json.loads((root/'lock.json').read_text())
+    attached=None
+    if cfg.get('study') and cfg.get('media')!='stills':
+        attached=json.loads((root/cfg['study']/'profile.json').read_text()).get('workflow')
+    if 'V9.5' in (cfg.get('workflow'),lock.get('workflow'),attached):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'lib/v95'))
+        from accept import check95
+        check95(root,mode,cfg,lock)
+
+def base_checks(root,mode):
     def read(name):
         return json.loads((root/name).read_text())
     def evidence(name):

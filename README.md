@@ -10,6 +10,10 @@
 
 ## 纯代码动态三维
 
+**[V9.5 制作流程](lib/v95/README.md)** · [固定版本](https://github.com/lance-baba/all-movie/tree/cinematic-v09.5/lib/v95) · [复验记录](lib/v95/TESTS.md) · [制作技能](skills/cinematic/SKILL.md)
+
+新片从 `python lib/v95/movie.py verify` 开始。V09 是正式渲染基线。V9.5 固定开工模板、组件调用、粗剪与验收。V10 仍在研究。Studio 及混合剪辑独立编号。
+
 [七号灯塔 · 主光带为什么看起来会拐弯](https://lance-baba.github.io/all-movie/fogbell/sunline/) · [光路对照与复查](lab/sunline/)（V10 候选，静帧试验）
 
 [七号灯塔 × 北廊 · 云隙光和柱间透光对照](https://lance-baba.github.io/all-movie/fogbell/rays/) · [共用散射程序与复核](lab/sunbreak/) · [动态准备](lab/fogbell/)（V10 候选，第三轮静帧待审）

@@ -1,0 +1,18 @@
+{
+  "baseline": [
+    {"name":"V09","project":"lib/v09","scope":"日光、反射、材质、遮挡与原版时域处理。以澜川三景为准。"},
+    {"name":"V08","project":"lib/cinema","scope":"共享间接光求解及四景回归。每次更换布景或主光重新烘焙。"}
+  ],
+  "references": [
+    {"name":"澜川","project":"films/daylight09","stage":"preview","scope":"室外画质与运动母版。"},
+    {"name":"北廊","project":"lab/understory","stage":"stills","scope":"石材、植被和自然破损的位置依据。"},
+    {"name":"青岭站","project":"lab/summit","stage":"art","scope":"已确认的站台静帧，仅限原批次。"},
+    {"name":"檐下与最后一班车","project":"lab/qingling","stage":"preview","scope":"机位与剪辑片段，A、B 共一处场景。"},
+    {"name":"七号灯塔","project":"lab/sunline","stage":"stills","scope":"阳光透视方向及局部灯开关对照。"}
+  ],
+  "experimental": [
+    {"name":"海上天气","project":"lab/headland","scope":"风浪、暴雨、闪电和云影，单场景试验。"},
+    {"name":"云隙光","project":"lab/sunline","scope":"修正版仅灯塔静帧，参数不通用。"},
+    {"name":"柱间散射","project":"lab/lightwell","scope":"北廊静帧，不能代替第二处动态审片。"}
+  ]
+}
