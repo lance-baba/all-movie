@@ -1,8 +1,9 @@
 // Only geometry and clocks. No image sampling, materials or film outputs.
 #include "set.inc"
+#include "geometry.h"
 #include "camera.cpp"
 int main(){
- setUp();commit();
+ setUp();loadBakedFaces();commit();
  int id,a,b;
  while(scanf("%d%d%d",&id,&a,&b)==3){
   for(int t=a;t<=b;t++){

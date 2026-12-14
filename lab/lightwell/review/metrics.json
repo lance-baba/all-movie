@@ -1,0 +1,45 @@
+{
+  "nave": {
+    "frames": {
+      "hero": "18499e64abcef273287393b97daaf20a42f979d4ce45d4aefd1f775bdda45473",
+      "on": "e8a1cd0aa498e112d98d775213ece4088cb10c3aed0b055997d7e46a0162baca",
+      "side": "9d2ef5ca2c25ec1d2697d11cd712592fc00e4bb7366fe32d2941bb298d8a195c",
+      "reflection": "e9c50ac5748f0705fbcf14d96f42577b29d75dd1c28e682773847ecaa22cdfb3",
+      "surface": "6ae5980e7f09f7377ef6135c00a4c76f4622a517743e7a08208a823ca668443d",
+      "occlusion": "5f8f75bb09ea7b28422ea2235a0f45951abf2462f8f00182292293ddbf2d88d4",
+      "bounce": "c201f2cd5ae375e918b6b78f3d090b9d685766e995e39e0de2ee538ee4dd4c95",
+      "shafts": "062c65fd12c7fbd36205ccca842b46f6f29c043f59cead88c0a5a83435b1fc2d",
+      "unshadowed": "7eb06db3b1149d6f836a767d43336bf86e345e1ead5faefd3c5bf34371adc331",
+      "previous": "28dc8ca11b338d608cc892c8d0c06a9d3ab536d9d75430e3fcb3014653abe740",
+      "off": "f237c29c42159df3b424c99bc914ee1dca9d7147a4f2f7726eea4e7a14c8a029"
+    },
+    "reflection": [
+      2.7576801776885986,
+      0.07894375
+    ],
+    "surface": [
+      8.975560188293457,
+      0.581190625
+    ],
+    "occlusion": [
+      2.221707344055176,
+      0.32625625
+    ],
+    "bounce": [
+      5.515923023223877,
+      0.698228125
+    ],
+    "shafts": [
+      23.18768310546875,
+      0.91008125
+    ],
+    "unshadowed": [
+      24.244346618652344,
+      0.85389375
+    ],
+    "mobile": [
+      23.464189529418945,
+      0.9111374095989481
+    ]
+  }
+}

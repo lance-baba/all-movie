@@ -1,5 +1,5 @@
 {
- "engine":"cinema-08-09", "study":"../headland", "sets":{"headland":7},
+ "engine":"cinema-08-09", "study":"../sunbreak", "sets":{"headland":7},
  "fps":24, "frames":720, "width":1280,
  "cuts":[[0,71],[72,143],[144,170],[171,215],[216,311],[312,407],[408,551],[552,647],[648,719]],
  "cameras":[1,2,7,3,4,5,0,6,8],

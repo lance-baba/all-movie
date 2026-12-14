@@ -1,0 +1,10 @@
+{
+  "lock": "9214d56e6fc4ca736da4a769e6f7f262140bfb4d16f51311da44ac53cf569d9d",
+  "opaque_export": "bd68c03cf0b808f9c93aab99e46dffb45d6bf8ed6a5e22df9803a25fa83d8bec",
+  "excluded": [
+    "glass",
+    "leaves",
+    "water"
+  ],
+  "film_frames": 0
+}

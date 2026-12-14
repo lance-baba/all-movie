@@ -10,6 +10,8 @@
 
 ## 纯代码动态三维
 
+[七号灯塔 × 北廊 · 云隙光和柱间透光对照](https://lance-baba.github.io/all-movie/fogbell/rays/) · [共用散射程序与复核](lab/sunbreak/) · [动态准备](lab/fogbell/)（V10 候选，第三轮静帧待审）
+
 [七号灯塔 · 暴雨、云影与破云光的前后对照](https://lance-baba.github.io/all-movie/fogbell/weather/) · [原版静帧](https://lance-baba.github.io/all-movie/fogbell/stills/) · [海岬布景与天气试验](lab/headland/)（第二轮静帧复审）
 
 [青岭站 · 檐下长镜头与《最后一班车》两版对比](https://lance-baba.github.io/all-movie/qingling/) · [纯代码工程与动态自审](lab/qingling/)（V10 候选试拍，动态待审）

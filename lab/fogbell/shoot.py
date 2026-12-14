@@ -11,10 +11,13 @@ def sha(p):
 def call(*args,**kw):sp.run(list(map(str,args)),check=True,**kw)
 def gate():call(sys.executable,'../../skills/cinematic/gate.py','.','plan')
 def verify():
+ global mesh
+ from shared import mesh_inputs
+ mesh=mesh_inputs(d)
  rec=json.loads((study/'review/render.json').read_text())
  for k in ['letters','grid.h','tracer.h','diffuse.inc','dolly.inc']:
   if sha(d/k)!=rec['tracer' if k=='tracer.h' else k]:raise ValueError('shader cache '+k)
- for k in ['mesh.bin','volume.bin','volume.cfg','direction.bin']:
+ for k in ['volume.bin','volume.cfg','direction.bin']:
   if sha(d/'7'/k)!=rec['sets']['headland'][k]:raise ValueError('set changed '+k)
 def build():
  from shared import prepare
@@ -29,7 +32,7 @@ def encode(i,a,b,w,name,bits=0):
  assert lo<=a<=b<=hi and w%8==0
  cmd=[str(d/'take'),*map(str,[cfg['cameras'][i],lo,hi,a,b,w,bits])]
  path=d/(name+'.mp4')
- with sp.Popen(cmd,stdout=sp.PIPE,cwd=d/'7') as raw:
+ with sp.Popen(cmd,stdout=sp.PIPE,cwd=d/'7',**mesh) as raw:
   try:
    call('ffmpeg','-nostdin','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{w//2}','-r',24,'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-threads',2,'-preset','fast','-crf',14,'-g',24,'-color_trc','bt709','-colorspace','bt709','-color_primaries','bt709','-movflags','+faststart',path,stdin=raw.stdout)
   finally:raw.stdout.close()
@@ -56,9 +59,10 @@ def switch(i,at,w=640):
  import numpy as np
  lo,hi=cfg['cuts'][i]
  group={0:'on',1:'reflection',2:'surface',4:'occlusion',8:'bounce',16:'weather',64:'signal',128:'ocean',256:'rain',2048:'history'}
+ if 454<=at<=549:group.update({4096:"shafts",65536:"unshadowed"})
  metrics={}
  for flag,key in group.items():
-  data=sp.check_output([str(d/'take'),*map(str,[cfg['cameras'][i],lo,hi,at,at,w,flag])],cwd=d/'7')
+  data=sp.check_output([str(d/'take'),*map(str,[cfg['cameras'][i],lo,hi,at,at,w,flag])],cwd=d/'7',**mesh)
   im=Image.frombytes('RGB',(w,w//2),data)
   p=Path('review')/f'{at:03d}-{key}.webp'
   im.save(p,lossless=True)

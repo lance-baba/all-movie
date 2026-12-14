@@ -6,12 +6,12 @@ d=Path(os.environ['D']).resolve()
 cfg=json.loads(Path('profile.json').read_text())
 import sys
 sys.path.insert(0,str(Path.cwd()))
-from shared import prepare
+from shared import prepare,mesh_inputs
 prepare(d)
 sp.run(['g++','-std=c++17','-O3','-march=native','-ffast-math','-fopenmp','-Wno-narrowing','-I'+str(d),'-I.','-I../../lib/cinema','-I../daylight','review/probe.cpp','-l:libembree4.so.4','-o',d/'probe'],check=True)
 paths=zip(cfg['cameras'],cfg['cuts'],strict=True)
 job=''.join(f'{i} {a} {b}\n' for i,(a,b) in paths)
-arr=np.loadtxt(io.BytesIO(sp.check_output([d/'probe'],input=job.encode(),cwd=d/'7')))
+arr=np.loadtxt(io.BytesIO(sp.check_output([d/'probe'],input=job.encode(),cwd=d/'7',**mesh_inputs(d))))
 frame,ids,t,dist,rain,fog,solar,a,b,flash=arr.T
 assert np.array_equal(frame,np.arange(720))
 assert np.allclose(t,(frame+.5)/24,rtol=0,atol=2e-6)

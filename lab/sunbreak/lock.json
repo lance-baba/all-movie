@@ -1,0 +1,29 @@
+{
+  "engine": "cinema-08-09",
+  "core": "126090caf69f94beccb07cadd84b497aac55ccaf123f5b102e32b21364cdb05e",
+  "files": {
+    "../headland/lock.json": "31342ff0583575a3f79dfebb27dc22e0f4a1af17cd977303a77191c4d4f52b06",
+    "../headland/review/render.json": "0a9aaeac0e37c68ef6b03e57ef8bc06e0c1ade0ada93f447654fd62505dd9ddb",
+    "../qingling/camera.cpp": "0ca76dcb97041f6991bfc6ad7cce18f38fd659c90e50c1d95e21a68727b6daac",
+    "../qingling/resolve.cpp": "225885f8112adf583c82f45fdff201bedb0b427a46b816c9109b7129e0a316b6",
+    "../understory/field.h": "12c23bf7dc8898756fd8fa450659d913f3bf17c1da2aedb45deac70ccb77d593",
+    "../understory/light.h": "5c54d2ff1d1dba2adbfcf7d3b4e4aff1ec7ccfe756c8f6e0579a9f50cc3713c1",
+    "WORKSHEET.md": "37e3cba6e4f1b3b0d8c4a644f59da9cb64a66b181d8dae5300efdad922f40184",
+    "camera.h": "f278b7d74f746e4998ea412b616f91ee4c259d9b9a2666f60d271d2f0edadb7d",
+    "coast.h": "ce35d6aa85ec3108aec0f42af047b968dd64e7dac91181cb01b8bfae97efd9f3",
+    "front.h": "e37df5dd085413b23cd9d668806e5b96e70ba174eebd2d4e259deed8718879cb",
+    "jobs.json": "737e50a7211ddc740cc6d22b37cfad87c38b439ef91d9ecdd57775dd2816a23c",
+    "letters.py": "29768f98530db672eea9d3287efb5709c13dd4c3ad93a79f9b01a03e853b7e76",
+    "main.cpp": "9b309cd0b2f41c7cc8673d6b21bb2ebd3164b42359bacce9710516aaac742aa9",
+    "marine.h": "d5bc6c782ebdfb8133401b24b4475cb87a92d31b4b2f9b3c3067a4454387c09f",
+    "ocean.h": "87bb7ed31510087c2bf281834c5eca49e56aeac8c3c6a87a3e3746c6cd632d5c",
+    "optics.h": "604c00aa7c6d1159dfb2017b197af784d8fe5edd0c58aaff2898e23e20b5514c",
+    "profile.json": "f4bba8a4166d50109d4eb6659385898dd133167297f5fd594e200843f8ed8a12",
+    "shoot.py": "644700163c2c22649a349c06711da5222deb3aea47d9932f4f0cec46b815d997",
+    "shutter.h": "7374ffafab7fd33a5be9dd22b57df6b24d4c5405e7caabed21245f1adfcdb487",
+    "squall.h": "aa5bb9c622aa6243b001d3ebde7bfcbd3991ea9bf86a616b8153fe5ee8070127",
+    "sunpath.h": "d97bfe4aa82fafcd450c54244dc25c9b4ceb993d83d5dc9b8964c801d7368fb6",
+    "tower.h": "e4b3d16160511752a00569c448fc877f3082b077611e5a85cad50a33c9dc5d89",
+    "weather.h": "eb237bbf884db6006567b632e27f382320bba764b4316931caf2d3c400ad29d1"
+  }
+}
