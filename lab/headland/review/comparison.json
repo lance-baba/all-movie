@@ -1,0 +1,45 @@
+{
+  "reference": "589f3c5",
+  "shared_inputs": [
+    "camera.h",
+    "tracer",
+    "grid.h",
+    "diffuse.inc",
+    "dolly.inc",
+    "coast.h",
+    "tower.h",
+    "main.cpp",
+    "letters.py",
+    "volume.bin",
+    "volume.cfg",
+    "letters"
+  ],
+  "independent_rebake": "c79f25261c29ca887b4b6d0b088dd1be84d4b31dd371eda344cf7993a7c0ea18",
+  "matches": {
+    "storm": {
+      "width": 1600,
+      "time": 4.16,
+      "sky_rgb_all_255_fraction": 0.0
+    },
+    "ease": {
+      "width": 1600,
+      "time": 16.2,
+      "sky_rgb_all_255_fraction": 0.0
+    },
+    "mist": {
+      "width": 1600,
+      "time": 19.9,
+      "sky_rgb_all_255_fraction": 0.0
+    },
+    "break": {
+      "width": 1600,
+      "time": 22.14,
+      "sky_rgb_all_255_fraction": 0.0004261
+    },
+    "hero": {
+      "width": 1920,
+      "time": 28.15,
+      "sky_rgb_all_255_fraction": 0.0003905
+    }
+  }
+}

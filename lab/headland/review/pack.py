@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 d=Path(os.environ['D']).resolve()
 seven=d/'7'
-site=d/'stills'
+site=d/'weather'
 site.mkdir(exist_ok=True)
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def write(name,x):Path('review/'+name+'.json').write_text(json.dumps(x,indent=2)+'\n')
@@ -16,7 +16,7 @@ def pack():
  render['tracer']=render.pop('tracer.h')
  render['sets']={'headland':rec}
  row={'frames':{}}
- keys='hero side on rainOn'.split()+list(cfg['switches'])+list(cfg['extra'])
+ keys=['hero','side','on']+sorted(set(cfg['references'].values()))+list(cfg['switches'])+list(cfg['extra'])
  pix={}
  for k in keys:
   p=seven/(k+'.ppm')
@@ -28,21 +28,24 @@ def pack():
   with Image.open(frame) as im:assert np.array_equal(pix[k],np.asarray(im))
   row['frames'][k]=sha(frame)
  for k in [*cfg['switches'],*cfg['extra']]:
-  delta=np.abs(pix[k]-pix['rainOn' if k=='rain' else 'on'])
+  ref=cfg['references'].get(k,'on')
+  delta=np.abs(pix[k]-pix[ref])
   row[k]=[float(delta.mean()),float((delta.max(axis=2)>3).mean())]
-  print(k,*(round(x,4) for x in row[k]))
- write('render',render)
+  assert delta.max()>0, k
+  print(k,ref,*(round(x,5) for x in row[k]))
  write('metrics',{'headland':row})
  shutil.copy(d/'jobs.txt','review/jobs.txt')
  files=['index.html']
  shutil.copy('index.html',site/'index.html')
- for k in 'hero storm ease mist break lamp bridge number echo chain water twin wide door'.split():
+ for k in 'flash firstlight strike hero storm ease mist break lamp bridge number echo chain water twin wide door'.split():
+  rec[k]=sha(seven/(k+'.ppm'))
   with Image.open(seven/(k+'.ppm')) as im:
    im.save(site/(k+'.jpg'),quality=94,subsampling=0,optimize=True)
    files.append(k+'.jpg')
    if k in ['hero','storm']:
     im.thumbnail((390,195),Image.Resampling.LANCZOS)
     im.save(f'review/{k}-phone.webp',lossless=True)
+ write('render',render)
  Path('SHA256SUMS').write_text(''.join(f'{sha(site/k)}  {k}\n' for k in files))
- write('proof',{k:sha(k) for k in ['lock.json','review/render.json','review/metrics.json','SHA256SUMS','review/jobs.txt']})
+ write('proof',{k:sha(k) for k in ['lock.json','review/render.json','review/metrics.json','SHA256SUMS','review/jobs.txt','review/sun.json','review/first.sha256','review/rebake.json']})
 if __name__=='__main__':pack()

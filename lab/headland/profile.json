@@ -1,6 +1,36 @@
 {
- "engine":"cinema-08-09","media":"stills","sets":{"headland":7},
- "width":1920,"controlWidth":800,"directions":96,
- "switches":{"reflection":1,"surface":2,"occlusion":4,"bounce":8},
- "extra":{"weather":16,"signal":64,"ocean":128,"rain":256}
+  "engine": "cinema-08-09",
+  "media": "stills",
+  "sets": {
+    "headland": 7
+  },
+  "width": 1920,
+  "controlWidth": 800,
+  "directions": 96,
+  "switches": {
+    "reflection": 1,
+    "surface": 2,
+    "occlusion": 4,
+    "bounce": 8
+  },
+  "extra": {
+    "weather": 16,
+    "signal": 64,
+    "ocean": 128,
+    "rain": 256,
+    "skyClouds": 512,
+    "shadow": 1024,
+    "shafts": 4096,
+    "spray": 8192,
+    "discharge": 16384,
+    "ripples": 32768
+  },
+  "references": {
+    "rain": "rainOn",
+    "spray": "rainOn",
+    "shadow": "partOn",
+    "shafts": "partOn",
+    "discharge": "flashOn",
+    "ripples": "pierOn"
+  }
 }

@@ -11,6 +11,7 @@ void trace(Record& out,int id,int t,int lo,int hi,int W){
  int H=W/2;
  out.pose=atFrame(t,lo,hi,id);
  Rig c=out.pose.cam;
+ front::prepare(W,c.origin,c.f,c.r,c.b,c.h);
  float jx=out.dx=radical(1+t%64,2)-.5f,jy=out.dy=radical(1+t%64,3)-.5f;
  out.ray.resize(W*H);
  #pragma omp parallel for schedule(dynamic,4)

@@ -1,3 +1,19 @@
+// Radial slopes at impacts in the standing water, evaluated in metres.
+V impact(V p){
+ float spac=.129f;
+ int a=floor(p.x/spac),b=floor(p.z/spac);
+ V slope;
+ for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
+  int i=a+dx,j=b+dz;
+  float age=fmodf(tmFilm*2.62f+hash2(i-7,j+9),1.f);
+  V center((i+hash2(i,j))*spac,p.y,(j+hash2(i+84,j+53))*spac);
+  V u=p-center;float r=u.len();
+  float wave=r-.126f*age;
+  if(abs(wave)<.043f)
+   slope=slope+u.unit()*(.091f*cosf(wave*338.f)*expf(-sq(wave*55))*(1-age));
+ }
+ return slope;
+}
 struct Wet{V albedo,normal;float wet;};
 Wet salt(V p,V n,M mat,float dist){
  int k=mat.k;V c=mat.c;
@@ -43,6 +59,7 @@ Wet salt(V p,V n,M mat,float dist){
    if(n.y>.9&&abs(p.x)<1.8&&p.z>3.5&&p.y<3.62)pool=remap(.349,.472,fb(p.x*1.19,p.z*.84,5)+.032*fine);
    c=c*(.75f-.49f*pool);
    wet=.216f+.784f*pool;amount=.314f*(1-.979f*pool);
+   if(pool>.03f&&rain>.01f&&!(flags&32768))n=n+impact(p)*(pool*rain);
   }
  }else if(k==STEEL||k==TARNISH||k==COPPER||k==DOOR||k==SLATE){
   float rusting=remap(.561,.782,f*.63f+fine*.172f+dots*.089f+.228f*noise(p*6.05)+.1f*(k==TARNISH));

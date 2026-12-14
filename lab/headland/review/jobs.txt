@@ -1,6 +1,9 @@
 1920 4 0 0.5 28.15 0 hero.ppm
 800 3 6 0.05 23.62 0 side.ppm
 1600 3 0 0.5 4.16 0 storm.ppm
+1600 3 0 0.5 4.55 0 flash.ppm
+1600 3 0 0.5 21.45 0 firstlight.ppm
+1280 3 2 0.51 4.55 0 strike.ppm
 1600 3 0 0.5 16.2 0 ease.ppm
 1600 3 0 0.5 19.9 0 mist.ppm
 1600 3 0 0.5 22.14 0 break.ppm
@@ -22,4 +25,13 @@
 800 3 0 0.5 28.15 64 signal.ppm
 800 3 0 0.5 28.15 128 ocean.ppm
 800 3 0 0.5 4.16 256 rain.ppm
+800 3 0 0.5 28.15 512 skyClouds.ppm
+800 3 0 0.5 21.45 1024 shadow.ppm
+800 3 0 0.5 21.45 4096 shafts.ppm
+800 3 0 0.5 4.16 8192 spray.ppm
+800 3 0 0.5 4.55 16384 discharge.ppm
+800 3 2 0.55 4.75 32768 ripples.ppm
 800 3 0 0.5 4.16 0 rainOn.ppm
+800 3 0 0.5 21.45 0 partOn.ppm
+800 3 0 0.5 4.55 0 flashOn.ppm
+800 3 2 0.55 4.75 0 pierOn.ppm

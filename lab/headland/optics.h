@@ -42,10 +42,10 @@ V radiance(V o,V d,int depth,float &length){
  V light;
  if(incidence>0&&!blocked(p+s*.0018,s,254)){
   float gloss=.029*powf(sat(v.dot((s-d).unit())),15)+l.wet*1.947*powf(sat(v.dot((s-d).unit())),172);
-  light=directSun*(solarShare*incidence)*(l.albedo+V(gloss));
+  light=directSun*(solarShare*(.043f+.957f*front::lightAt(p))*incidence)*(l.albedo+V(gloss));
  }
  V c=l.albedo*ambientLight*cover*(.95f+.32f*solarShare)+light;
- c=c+V(.764,.94,1.16)*l.albedo*(flash*cover*(.99+sat(v.y)));
+ c=c+V(.764,.94,1.16)*l.albedo*(flash*cover*(.37+.68*sat(v.dot(V(.497,.351,-.78).unit()))));
  if(k==LIME||k==CAST||k==STEEL||k==STRIPE){
   V a=(p.z< -42?head2:head)-p;
   c=c+lightTint*blink[p.z< -42]*(2.1f*sat(a.unit().dot(v))/(.37f+a.dot(a)))*(l.albedo+V(.124));
@@ -75,8 +75,9 @@ V beams(V o,V d,float limit){
   float t=clamp((d.dot(a-o)-dot*axis.dot(a-o))/div,0.f,min(limit,200.f));
   V point=o+d*t-a;
   float proj=point.dot(axis),z=(point-axis*proj).len();
-  float radius=.497+.039*max(0.f,proj);
-  float scatter=.478f*expf(-sq(z/radius)*.59f)*remap(.7,3.7,proj)*remap(95,5,proj);
+  float radius=.497+.031*max(0.f,proj);
+  float scatter=(.313f-.292f*clearing)*expf(-sq(z/radius)*.59f)*remap(.7,3.7,proj)*remap(95,5,proj);
+  if(scatter>.0002f)scatter*=.512f+.777f*fbm((o+d*t+X*(tmFilm*2.4))*V(.25,.881,.312),4);
   result=result+lightTint*((glow+scatter)*blink[i]*strength);
  }
  return result;

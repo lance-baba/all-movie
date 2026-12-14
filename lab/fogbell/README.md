@@ -1,6 +1,6 @@
 # 七号灯塔 · 30 秒动态试验准备
 
-[已发布的静帧](https://lance-baba.github.io/all-movie/fogbell/stills/) · [海岬场景](../headland/) · [分镜表](WORKSHEET.md) · [准备记录](REVIEW.md)
+[第二轮天气静帧对照](https://lance-baba.github.io/all-movie/fogbell/weather/) · [海岬场景](../headland/) · [分镜表](WORKSHEET.md) · [准备记录](REVIEW.md)
 
 本目录为开拍准备，尚无短片。场景静帧的技术检查通过，独立视觉意见待收。没有生成动态审片结论。青岭站的意见只适用于原布景。
 
@@ -23,7 +23,7 @@ python sound.py
 python review/audio.py
 ```
 
-review/page.py 复核同一 D 下已打包的静帧网页。review/playback.py 的 --mock 仅用于测试色条文件，输出在临时区，不会生成正片的播放报告。
+`FIRST=/path/to/first/stills python review/page.py` 复核同一 D 下已打包的天气网页，FIRST 指向首版网页文件目录。review/playback.py 的 --mock 仅用于测试色条文件，输出在临时区，不会生成正片的播放报告。
 
 ## 开拍后
 

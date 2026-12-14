@@ -1,21 +1,23 @@
+#include "squall.h"
 void streaks(vector<V>& frame,vector<float>& depth,int W,Rig c,float time){
+ seaSpray(frame,depth,W,c,time);discharge(frame,depth,W,c,time);
  if(rain<.001)return;
  int H=W/2;
  unsigned old=seed;seed=145762;R();R();
  // Wind advects a repeatable cubic volume. Truncate each streak at opaque depth.
- for(int i=0;i<30000;i++){
+ for(int i=0;i<87630;i++){
   V base(R(0,24),R(0,24),R(0,24));
   float size=R(.39,1.1),rand=R();
   if(rand>rain)continue;
-  V speed(-4.66f,-11.327f*size,1.234f);
+  V speed(-5.134f,-11.327f*size,1.234f);
   base=base+speed*time-c.origin;
   auto wrap=[](float x){return x-24*round(x/24);};
   V p(wrap(base.x),wrap(base.y),wrap(base.z));
   float z=p.dot(c.f);if(z<.48f)continue;
   auto project=[&](V v){float f=H/(c.h*v.dot(c.f));return V(W*.5+f*v.dot(c.r),H*.5-f*v.dot(c.b),0);};
-  V a=project(p),u=project(p+speed*.012f)-a;
+  V a=project(p),u=project(p+speed*.0147f)-a;
   int n=ceilf(u.len());if(!n||n>H*.22f)continue;
-  float power=min(.078f,.071f*(W/900.f)*size/(.38f+.17f*z));
+  float power=min(.036f,.025f*(W/900.f)*size/(.38f+.17f*z));
   for(int b=0;b<=n;b++){
    float t=b/(float)n;V e=a+u*t;int x=floorf(e.x),y=floorf(e.y);
    if(x<0||x>=W-1||y<0||y>=H-1)continue;
@@ -61,7 +63,7 @@ void snap(int W,int strata,Rig c,const char*name){
 void run(int argc,char**argv){
  char name[170];int w,s,id;float u,t;
  while(scanf("%d%d%d%f%f%d%169s",&w,&s,&id,&u,&t,&flags,name)==7){
-  weather(t);double tic=omp_get_wtime();snap(w,s,shot(id,u),name);
+  weather(t);double tic=omp_get_wtime();Rig c=shot(id,u);front::prepare(w,c.origin,c.f,c.r,c.b,c.h);snap(w,s,c,name);
   fprintf(stderr,"%s %.2fs\n",name,omp_get_wtime()-tic);
  }
 }
