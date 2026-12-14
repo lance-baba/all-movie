@@ -1,0 +1,9 @@
+{"name":"三声","route":"Cinematic 1.7 RC","fps":24,"frames":372,"width":1280,
+"cuts":[[0,59],[60,119],[120,191],[192,239],[240,311],[312,371]],
+"shots":[
+{"id":0,"set":"harbor","camera":1,"clock":0,"peak":31,"risk":"雨幕和黑车玻璃","box":[240,140,980,480]},
+{"id":1,"set":"court","camera":6,"clock":634,"peak":22,"risk":"红车制动和轮毂","box":[190,200,1030,535]},
+{"id":2,"set":"harbor","camera":0,"clock":60,"peak":43,"risk":"两次车灯信号","box":[320,90,970,510]},
+{"id":3,"set":"harbor","camera":3,"clock":132,"peak":32,"risk":"灯熄灭后的雨水反射","box":[210,140,1060,550]},
+{"id":4,"set":"haiyan","peak":60,"risk":"空跳板与变灯","box":[280,410,777,684]},
+{"id":5,"set":"title","peak":24,"risk":"文字可读性"}]}

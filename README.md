@@ -1,5 +1,9 @@
 # all movie
 
+## Cinematic 1.7 候选试拍 · 三声
+
+[播放 15.5 秒短片](https://lance-baba.github.io/all-movie/three-horns/) · [逐镜结果与耗时](films/three-horns/) · [自动升档和复验](lib/c17/) · [制作技能](skills/cinematic/SKILL.md)
+
 ## 制作标准 · 造型验收与资产保护
 
 [操作流程、实测数据与边界](lib/v10rc/quality/) · [受保护资产与反例](lib/v10rc/quality/assets.json) · [核验记录](lib/v10rc/quality/checked.json) · [制作技能](skills/cinematic/SKILL.md)

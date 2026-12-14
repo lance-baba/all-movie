@@ -1,0 +1,43 @@
+{
+  "version": "9.5.1",
+  "timeline": "profile.json",
+  "sha256": "1cb01a2b864a45ced71d64a234ebfc198f3ca334b7ad19285dda6ba84e75162d",
+  "shots": [
+    {
+      "shot": 0,
+      "actions": [],
+      "reason": "沿用雨幕和原车姿态，摄影机推进，无新增动作。"
+    },
+    {
+      "shot": 1,
+      "actions": [],
+      "reason": "沿用 ignition 车辆制动试验，无新增动作。"
+    },
+    {
+      "shot": 2,
+      "actions": [
+        {
+          "id": "double-flash-v1",
+          "status": "passed",
+          "note": "镜内两次点亮分离，亮灭时刻核对通过。只存候选。"
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "shot": 3,
+      "actions": [],
+      "reason": "横移观察倒影变化，无新增角色或物件动作。"
+    },
+    {
+      "shot": 4,
+      "actions": [],
+      "reason": "原样复拍海燕号落板与信号灯试验，未产生新的动作。"
+    },
+    {
+      "shot": 5,
+      "actions": [],
+      "reason": "片尾仅文字淡入淡出。"
+    }
+  ]
+}

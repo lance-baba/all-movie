@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09141a">
+<title>三声 · Three Blasts | ALL MOVIE</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#f0c88d;--muted:#a0b5bc;--line:#8aa8b634}
+body{margin:0;background:radial-gradient(100% 55% at 75% 0,#173445,transparent),#09141a;color:#ecf0ef;font:16px/1.7 system-ui,"PingFang SC",sans-serif;min-height:100vh}
+main{width:min(1120px,92%);margin:auto;padding:26px 0 60px}
+header,footer,.row,.links{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{color:var(--muted);font:12px/1.5 ui-monospace,monospace;letter-spacing:.1em}
+header{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.brand{letter-spacing:.24em;color:var(--gold)}
+.mark{display:inline-block;vertical-align:-2px;height:14px;width:4px;background:currentColor;box-shadow:7px 0 currentColor,14px 0 currentColor;margin-right:26px}
+h1{font:500 clamp(40px,6vw,70px)/1.3 "Songti SC",serif;letter-spacing:.16em;margin:18px 0 4px}
+h1 span{font:12px system-ui;letter-spacing:.25em;color:var(--gold);white-space:nowrap}
+p{margin:0;color:var(--muted)}
+video{width:100%;aspect-ratio:2;display:block;margin:22px 0 12px;background:#03090b;box-shadow:0 18px 36px #0003}
+a{color:var(--gold);text-underline-offset:5px}
+.links{font-size:14px;color:#bdd4da}
+details{margin:24px 0;border-block:1px solid var(--line);padding:15px 0;font-size:15px}
+summary{cursor:pointer;color:#dce7eb}
+details p{margin:10px 0}
+footer{letter-spacing:0}
+@media(max-width:640px){main{width:90%;padding-top:20px}video{width:100vw;margin-left:-5vw}p{font-size:14px}.links{font-size:13px}header{font-size:11px}h1 span{font-size:10px}}
+</style>
+<main>
+<header><span class="brand"><i class="mark"></i>ALL MOVIE</span><span>CINEMATIC 1.7 RC</span></header>
+<h1>三声 <span>THREE BLASTS</span></h1>
+<p>爸走了七年，我又来接他了。</p>
+<video controls playsinline preload="metadata" poster="poster.jpg" src="three.mp4" aria-label="三声，带字幕和环境声的短片"></video>
+<div class="links"><span>请打开声音　·　15.5 秒</span><a href="three.mp4">直接播放 MP4 ↗</a></div>
+<details><summary>拍摄记录 · 纯代码三维试映</summary>
+<p>五个动态镜头，一张片尾字卡。雨声、车灯继电器和汽笛均由程序合成。没有使用生成底图、补帧或实拍素材。</p>
+<p>车辆用 1280 × 640 原生渲染，轮渡由 1600 × 800 缩至相同画幅。逐镜试算，未通过则改用相邻帧重建或增加采样。49 次采样保留作参照。</p>
+<p>虚构故事。车辆与轮渡沿用制作库已有场景。此次为候选流程验证。</p>
+</details>
+<footer><span>24 FPS　/　立体声</span><a href="https://github.com/lance-baba/all-movie/tree/main/films/three-horns">源码与逐镜数据 ↗</a></footer>
+</main>
+</html>

@@ -1,0 +1,16 @@
+{
+  "id": "double-flash-v1",
+  "film": "three-horns",
+  "timeline": "1cb01a2b864a45ced71d64a234ebfc198f3ca334b7ad19285dda6ba84e75162d",
+  "shots": [
+    {
+      "index": 2,
+      "note": "镜内两次点亮分离，亮灭时刻核对通过。只存候选。"
+    }
+  ],
+  "files": {
+    "take.json": "dc5bd6c1aaae07fc44bf815d397b9ec52213aaea70979555410f00583a71393d",
+    "pulse.mp4": "d586a0794313db87305f344b037fd718a292285d3541ad5d39b9607addeb6e33",
+    "pulse.py": "a19d4a80976e3844af760cc36ffe006804504954ca963ceb51d1ea6e8def4e92"
+  }
+}

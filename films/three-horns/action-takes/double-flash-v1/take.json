@@ -1,0 +1,9 @@
+{
+ "title":"两次闪灯叫人回家",
+ "contacts":"只驱动灯泡发光强度，灯罩与车身绑定。照明与物体反光在渲染器计算。",
+ "curve":"两次平滑起落，局部时间从 2.5 秒开始，按秒求值，换镜不能复制历史亮度。",
+ "run":"python pulse.py 输出镜内 72 帧。将 power(t) 乘入灯光，原片在 build.py 用等价 C++ 曲线。",
+ "note":"雨夜车灯试拍通过。其他道具和布景尚待验证。",
+ "params":{"starts":[3.01,4.1],"rise":0.078,"hold_to":0.36,"end":0.48,"fps":24,"clock":60},
+ "sources":["pulse.py"],"preview":"pulse.mp4"
+}
