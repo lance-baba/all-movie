@@ -1,0 +1,90 @@
+{
+  "tracer": "3aeb3abab0bd1fb19ec32e6b31e5672414dd35d6216a4297ef069e0eba8b262b",
+  "letters": "b58ad34eb41bee7c44d4253abad4aa329ae2639bdcc5e712c51222f680c725bf",
+  "lens": "48d142a060639c9f3e9766907ff1c7dfdb9ae4bb6fa83694d06b640d086a99ae",
+  "sets": {
+    "harbor": {
+      "mesh.bin": "b6246c143f7afb74c20924d51bc20b02627de1656191c88c1db4d49e7c318fd3",
+      "volume.cfg": "1765155f21fe7fdb8ed1b36109cf56dee60f3dc5ed3523cdbeb43306e3e9a749",
+      "volume.bin": "8b17b821f8e206b743dbb9e4dd9ac49f25bada8eb092c128bddd4627668a43b7",
+      "diagnostic": {
+        "faces": 453096,
+        "wheel_floor_mm": [
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "views": [
+          {
+            "vehicle": 123293,
+            "curved": 100191,
+            "windows": 2264,
+            "use": 6,
+            "services": 0,
+            "optical": 98638
+          },
+          {
+            "vehicle": 54650,
+            "curved": 41180,
+            "windows": 18881,
+            "use": 1449,
+            "services": 1170,
+            "optical": 45343
+          }
+        ]
+      },
+      "hero": "b5ec3df173905a05f9290599d090168cf4a9a5138d5aed69b68a8abba550b418",
+      "side": "8d6b23c8797e0463742e7278056b01890b53327fd6d76223d8bda7a43e252bff",
+      "on": "c9d1c9b26de0d8df93dc208acf5494372d80f0189bb92c1530517f2c2b9c0d92",
+      "reflection": "75c88ccaf6c84f1335ba6d3f8ef2f2ce75b8f1e8a3351140a902737a92c6c4f2",
+      "surface": "c0a52e9eab4e34153bc174116d3e5fbf0b0b5c484dd516e948a15dee80a3ca03",
+      "occlusion": "ba187ea9b96a4597a54275dce720113aba3ec4623c015e198f4755200cd1a2b7",
+      "bounce": "e05786c8a2b514e52df8a3a98bf675314b3f7ea8e54d8e4df3fa62104908846f",
+      "air": "ecceeed5e725e642535fea876258fa18656671f8907431ce70d721bdc88e2bfc",
+      "lamps": "dd33b9e6f60d2f564e96fc8b3de8b82bbc8f64226fca49494089d54bd5964ad4",
+      "rain": "2d0a8a47757750782375f61036cf45a408893858f4b33a9de561b3986b67f556"
+    },
+    "court": {
+      "mesh.bin": "c9a2ea6f29513b5640d5324894926b6298e60362aa9a41f2d4dcae803f4da8b0",
+      "volume.cfg": "f638418497e5239e1853de0cae610337192329638e1a5d28815f04448b111197",
+      "volume.bin": "d195aa60c19733a19b72b926544d25d31fc250eb940aca0a829554fb1e4c0344",
+      "diagnostic": {
+        "faces": 818398,
+        "wheel_floor_mm": [
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "views": [
+          {
+            "vehicle": 45216,
+            "curved": 33776,
+            "windows": 13281,
+            "use": 8133,
+            "services": 1700,
+            "optical": 36088
+          },
+          {
+            "vehicle": 65153,
+            "curved": 51963,
+            "windows": 4309,
+            "use": 15380,
+            "services": 146,
+            "optical": 52444
+          }
+        ]
+      },
+      "hero": "df6bf03db7501b57a38fe56a880efeb8c781711ecf7acdc8ea4d683cf3a6c842",
+      "side": "4f0bd711d6a5fe4e231e542ca8007b621bea1219df006d3c13184e60030525b6",
+      "on": "b77f3e8e6159a8693ca0f961c5761f3cabeb0593b09861f23e9c0ce5ae7a99b6",
+      "reflection": "2ca664d01978cae8e5c98c3b71e7835a6d7a0fd167d2262790e7a438d2befde6",
+      "surface": "2859fb9e0e308242bcf674cf12940f7f3a4f7903b0a1b0d239a4b3e58530947e",
+      "occlusion": "ccb97f2461b3494c2f47b54998e6b08504bf0bdd1b4579d2ceb1737ee02695d4",
+      "bounce": "a87b2214eaa37f066be857ca564af4e2c1108db5fab922f2753b14f2b79a7edf",
+      "air": "57e704b9aa3cc4c13995208a2cc53047414c430c5b831a8526fda63a1d8c4337",
+      "lamps": "ddac1f426fa601ef3bc7700c60531fb2d1167f8685b95f21921a68050a2faf9e"
+    }
+  }
+}

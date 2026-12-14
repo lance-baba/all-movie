@@ -1,0 +1,132 @@
+{
+  "height": 800,
+  "inspection_sources": {
+    "coverage.cpp": "004a91582e9d25127b6455e569504917db917ad8eca1c001215f515aa320774f",
+    "detail.py": "11c8d70beac076ae0375e875319103d44883196e3795d6afa1636754f4238d02"
+  },
+  "optical_checks": {
+    "court": {
+      "mask": "f40633808452a875d3521968051b33d415b9b08bc183d4fff6d0392263847b8f",
+      "reflection": {
+        "chrome": {
+          "mae": 48.4937,
+          "responding": 7597,
+          "visible": 8019
+        },
+        "enamel": {
+          "mae": 12.2927,
+          "responding": 17050,
+          "visible": 21105
+        },
+        "lens": {
+          "mae": 17.9417,
+          "responding": 1433,
+          "visible": 1434
+        }
+      },
+      "surface": {
+        "chrome": {
+          "mae": 8.9518,
+          "responding": 5361,
+          "visible": 8019
+        },
+        "enamel": {
+          "mae": 2.6804,
+          "responding": 5953,
+          "visible": 21105
+        },
+        "lens": {
+          "mae": 4.5102,
+          "responding": 783,
+          "visible": 1434
+        }
+      }
+    },
+    "harbor": {
+      "mask": "34221c7a8ab0d1b4b57bcbae01c6f3df1e859691fac73b1332eb17abc0d9d532",
+      "reflection": {
+        "chrome": {
+          "mae": 14.6052,
+          "responding": 18302,
+          "visible": 21554
+        },
+        "enamel": {
+          "mae": 12.7009,
+          "responding": 33237,
+          "visible": 59693
+        },
+        "lens": {
+          "mae": 2.2659,
+          "responding": 1831,
+          "visible": 7049
+        }
+      },
+      "surface": {
+        "chrome": {
+          "mae": 5.5182,
+          "responding": 8965,
+          "visible": 21554
+        },
+        "enamel": {
+          "mae": 3.69,
+          "responding": 18956,
+          "visible": 59693
+        },
+        "lens": {
+          "mae": 1.0475,
+          "responding": 428,
+          "visible": 7049
+        }
+      }
+    }
+  },
+  "proof": "64e51326a28cedf1d3129f6a4c1e31bb6aaf55a420e1e465072be9b19cb25686",
+  "sets": {
+    "court": {
+      "hero.ppm": [
+        "df6bf03db7501b57a38fe56a880efeb8c781711ecf7acdc8ea4d683cf3a6c842",
+        "df6bf03db7501b57a38fe56a880efeb8c781711ecf7acdc8ea4d683cf3a6c842"
+      ],
+      "mesh.bin": [
+        "c9a2ea6f29513b5640d5324894926b6298e60362aa9a41f2d4dcae803f4da8b0",
+        "c9a2ea6f29513b5640d5324894926b6298e60362aa9a41f2d4dcae803f4da8b0"
+      ],
+      "volume.bin": [
+        "d195aa60c19733a19b72b926544d25d31fc250eb940aca0a829554fb1e4c0344",
+        "d195aa60c19733a19b72b926544d25d31fc250eb940aca0a829554fb1e4c0344"
+      ],
+      "volume.cfg": [
+        "f638418497e5239e1853de0cae610337192329638e1a5d28815f04448b111197",
+        "f638418497e5239e1853de0cae610337192329638e1a5d28815f04448b111197"
+      ]
+    },
+    "harbor": {
+      "hero.ppm": [
+        "b5ec3df173905a05f9290599d090168cf4a9a5138d5aed69b68a8abba550b418",
+        "b5ec3df173905a05f9290599d090168cf4a9a5138d5aed69b68a8abba550b418"
+      ],
+      "mesh.bin": [
+        "b6246c143f7afb74c20924d51bc20b02627de1656191c88c1db4d49e7c318fd3",
+        "b6246c143f7afb74c20924d51bc20b02627de1656191c88c1db4d49e7c318fd3"
+      ],
+      "volume.bin": [
+        "8b17b821f8e206b743dbb9e4dd9ac49f25bada8eb092c128bddd4627668a43b7",
+        "8b17b821f8e206b743dbb9e4dd9ac49f25bada8eb092c128bddd4627668a43b7"
+      ],
+      "volume.cfg": [
+        "1765155f21fe7fdb8ed1b36109cf56dee60f3dc5ed3523cdbeb43306e3e9a749",
+        "1765155f21fe7fdb8ed1b36109cf56dee60f3dc5ed3523cdbeb43306e3e9a749"
+      ]
+    }
+  },
+  "spp": 49,
+  "vehicle": {
+    "appearance_changes": 79444,
+    "body_width_m": 1.8333,
+    "length_m": 4.5685,
+    "shared_faces": 367900,
+    "width_with_mirrors_m": 2.164,
+    "xyz_sha256": "464b0b2b2b1eebe5a855da492c89e5fdbccc68ef2f550fb653f4526329fc953c"
+  },
+  "width": 1600
+}

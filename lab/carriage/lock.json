@@ -1,0 +1,32 @@
+{
+  "engine": "cinema-08-09",
+  "core": "126090caf69f94beccb07cadd84b497aac55ccaf123f5b102e32b21364cdb05e",
+  "files": {
+    "../../lib/v10rc/assets.h": "46f84c2077f2766b7c96874f8729f2350d65892fad10cdec6068889f9bfd2347",
+    "../../lib/v10rc/camera.h": "d27713a528ac900edfce0dd8db3dd1cf4624eb2bdda28a33657282eeb3c9f1d7",
+    "../../lib/v10rc/coach/camera.h": "82e9566a6f139867947318c0f1c17e29ae158351e2dd9d0441b1946855221a9e",
+    "../../lib/v10rc/coach/facade.h": "8e3b076220ee0d050b9cf55db3bfe42680b85881a43d0cbb1438eef1d965f5b8",
+    "../../lib/v10rc/coach/grand.h": "dad6ba4680c80ffb69d1abde75fab1eb037f2caa4df49658f141dc3c671b3618",
+    "../../lib/v10rc/coach/measure.h": "2d8d5c193edcecea013e6415d03084a42098ea3bd4a1195fcfe19434dedfe314",
+    "../../lib/v10rc/coach/optics.h": "c88832b4e784b0dd77a8596cfcf1b6f33912aa0096f94ecb20b57f3aaef2b5bb",
+    "../../lib/v10rc/coach/probe.h": "5485ecbda9540acc0c48dc996dac12ebe1f3f8777d66fbd151e95a3e6b7d7ff8",
+    "../../lib/v10rc/coach/yards.h": "b467fe5ef1afd83f68b546885d3586e2a10353df9083db891c473d0a10b0c389",
+    "../../lib/v10rc/materials.h": "3b742b83aa634e8a479d1ea8b14af3ec0273858671615df03b43cbad8747fa72",
+    "../../lib/v10rc/mill.h": "e5e0ebb8f56a7de1829db647793451cdbb0690e84f354c946f67a5c83331a55f",
+    "../../lib/v10rc/optics.h": "9fb433d0fa6f1ef291fd5677774fbbf319de60d9dd12149d000d700ade90c87c",
+    "../../lib/v10rc/rain.h": "33922e870282ed5b2ed449dc17445c1dab86208c895687b0254e1974046de597",
+    "../../lib/v10rc/rescue.h": "c26964b46ec335cca3409b54b8852c5dc83e744fc99ee232549db68a82064096",
+    "../../lib/v10rc/rig.h": "66dcc59203fcb9b5a571e7a2be80b6b26108f895db1d67a65cb7613d5dca33ad",
+    "../../lib/v10rc/weather.h": "c3a3fb76cfa62807f7b3622c229a574b4024b889dfe8a107ad3533b00749ee56",
+    "../../lib/v95/release.json": "25b0cb1c6f17ee996a85f298d9697e2dd54356adcfdae1bced02f269abe3a4c1",
+    "../understory/field.h": "12c23bf7dc8898756fd8fa450659d913f3bf17c1da2aedb45deac70ccb77d593",
+    "../understory/light.h": "5c54d2ff1d1dba2adbfcf7d3b4e4aff1ec7ccfe756c8f6e0579a9f50cc3713c1",
+    "WORKSHEET.md": "95c9446174213cbdbb1ea772b057b3ddc42343d7115b20b5a665d6dc1d1cd50c",
+    "letters.py": "fb6b170200cd7a6c91b4264168b750d005911eb9002dbb0892656834beabe0fb",
+    "main.cpp": "062d1eb65dc1bf9fa9beeac41f6cff97abf6f90e49f796f79fb27ce882a7a80f",
+    "pack.py": "87139204b9ab49a9c856b015bb74037c14072e7a49d618605c1ca505f9d98ca8",
+    "profile.json": "00c56b04368be20d47eaea9c076ef0baebf2d40a0cd298fcc7f25f01b9a3275f",
+    "scene.h": "7926c7bc1c6ec1aa723b8ce41a94b35b43fde6a671abcdf716d3910d23f6d89a",
+    "shoot.py": "99fe01d709981190ed0d05421570269c5c49f25b823fbb2e7e4ace246c52bc74"
+  }
+}

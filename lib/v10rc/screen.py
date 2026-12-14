@@ -75,6 +75,16 @@ def assess(study,cfg,rec,proof):
             try:reports[name]=street(study,raw,proof)
             except ValueError as e:reasons.append(str(e))
         require(not reasons,name+' / '+' / '.join(reasons))
+    coach_header='../../lib/v10rc/coach/grand.h'
+    locked=(study/'lock.json').is_file() and coach_header in read(study/'lock.json')['files']
+    # Scope this two-set protocol to the study and its replays. Importing a
+    # coupe into a different layout must not force these cameras or shot IDs.
+    if study.resolve()==ROOT/'lab/carriage' or (locked and set(cfg['sets'])=={'harbor','court'}):
+        from coach.audit import verify
+        path=study/'review/reuse.json'
+        require(path.is_file(),'missing independent carriage replay')
+        verify(read(path),cfg,rec['sets'],proof)
+        reports['reuse']=[sha(path),sha(HERE/'coach/audit.py')]
     return reports
 
 def ready(study,cfg,rec,proof,criteria):
