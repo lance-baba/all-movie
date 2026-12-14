@@ -1,0 +1,373 @@
+{
+  "amount": 1,
+  "brightness": 1,
+  "drops": 135000,
+  "renderSum": 7.597502,
+  "throughEncode": 12.879654591997678,
+  "throughMux": 13.238034880996565,
+  "pilot": "5a472a484c8c7cf26a8f6f8d47ecbfc25d0ff752fde8444238612480f9aed72c",
+  "output": "e99b2af644982a49905ba9ddf3a11499ce805062724ed75741e519daf35f706d",
+  "matchesOriginalMP4": true,
+  "frames": [
+    {
+      "frame": 0,
+      "seconds": 0.120807,
+      "rgb": "fb9a77f5be16eec9ff71fb6810a4eb08f2029a51b6e386474d848e1e9f2656b4"
+    },
+    {
+      "frame": 1,
+      "seconds": 0.14616,
+      "rgb": "c09af5eb9d071fc83d9e9674a81a896ecf3117a75f1317f7569aee1f9575afc9"
+    },
+    {
+      "frame": 2,
+      "seconds": 0.102434,
+      "rgb": "7a7c543ec587641ddf037e41f5448c59c85fa85faf0a65bb5e427cafe477aa2a"
+    },
+    {
+      "frame": 3,
+      "seconds": 0.168746,
+      "rgb": "1dd650e3de7919ceb1246b64c6769ba2554b0074ce0460ae0bd001d5a6e6cbbe"
+    },
+    {
+      "frame": 4,
+      "seconds": 0.181073,
+      "rgb": "6b192f812023cdde01759514db7148693984f1e59dc27f9f428bad2d6b9e6899"
+    },
+    {
+      "frame": 5,
+      "seconds": 0.096256,
+      "rgb": "4bdb1d51fd57f196ea8bd3109d7ba010e96e5c96a7a8473d0a66067f5c4111ac"
+    },
+    {
+      "frame": 6,
+      "seconds": 0.102313,
+      "rgb": "3633af6965436fe74153288068836b464359a04f482d49dcf1771e02d80d8103"
+    },
+    {
+      "frame": 7,
+      "seconds": 0.106732,
+      "rgb": "e7e1cae5c3f87f5626e7e6cfdf4c0f6104722e524f3f4d95e0a944ceb0201764"
+    },
+    {
+      "frame": 8,
+      "seconds": 0.095458,
+      "rgb": "abf6c70d5fd8d1f004749b2f70a8c7b0047e760ec434ba842f726934822b51af"
+    },
+    {
+      "frame": 9,
+      "seconds": 0.106141,
+      "rgb": "dee245cd7cf48e0f2ce769127126b7021300908a851a525b738b1a6459a31680"
+    },
+    {
+      "frame": 10,
+      "seconds": 0.096104,
+      "rgb": "e25ec1872c3f7c5b937d9286350df26265be9be739e7368871c36a07d8052d33"
+    },
+    {
+      "frame": 11,
+      "seconds": 0.10103,
+      "rgb": "fe130c11a79149f049497383d6f67a3850dc797aeffb9ddf34291b5b1fba6a72"
+    },
+    {
+      "frame": 12,
+      "seconds": 0.104384,
+      "rgb": "c95d746e3b4dd5a2267a9c4c3df833e4681570ee3110e33f65239720310663d6"
+    },
+    {
+      "frame": 13,
+      "seconds": 0.10295,
+      "rgb": "531570aad1501298584d9cfe25d2be2093c241899ed2e0fcc9d983b458e7b164"
+    },
+    {
+      "frame": 14,
+      "seconds": 0.095348,
+      "rgb": "be73c02bc631be2e0c4210175bf359227383d05005842ebcf11744fec83de4e3"
+    },
+    {
+      "frame": 15,
+      "seconds": 0.105616,
+      "rgb": "82c1a5401b99140e7523cd4663c5ce0fd2ac22b6bf9c27b251bbafaef518b8c5"
+    },
+    {
+      "frame": 16,
+      "seconds": 0.118063,
+      "rgb": "6a11589355987c12e190ca7cbb712c722c81a83560d903ed84e8768366353c3b"
+    },
+    {
+      "frame": 17,
+      "seconds": 0.106628,
+      "rgb": "d28471226fcb6e7de74c9376b908ede23abebd18952c090c9d526e2beb626585"
+    },
+    {
+      "frame": 18,
+      "seconds": 0.105388,
+      "rgb": "1a0443639af5a1995406e20d673315ee20b7346cdcacc8aa95f5eee9005443c2"
+    },
+    {
+      "frame": 19,
+      "seconds": 0.109444,
+      "rgb": "f632c5a0658ccd5e70028030f38b855200bfa16d7039fde86ae46d7cb5b7b485"
+    },
+    {
+      "frame": 20,
+      "seconds": 0.102015,
+      "rgb": "5346ed7a843f68a361a1ac392b29142f229af293d5c3dcbe39f637507bbd6ede"
+    },
+    {
+      "frame": 21,
+      "seconds": 0.105022,
+      "rgb": "2016e80e597add158d7a0f2149b6af38e261bcf188f3c7a4889d1f1d76755685"
+    },
+    {
+      "frame": 22,
+      "seconds": 0.090858,
+      "rgb": "2cdee309f0f2a42a90313bdbbacc80a0bdfe3b07cc7f36a6b8db7358aa56e909"
+    },
+    {
+      "frame": 23,
+      "seconds": 0.093478,
+      "rgb": "87263a2813c09929735d973ea60354c53528b094c0ccfc42825607bbd25c4480"
+    },
+    {
+      "frame": 24,
+      "seconds": 0.094375,
+      "rgb": "1b7993baa1fa8326ed930896f5b14c7508acb5085cf67111f76056bef27e298c"
+    },
+    {
+      "frame": 25,
+      "seconds": 0.110437,
+      "rgb": "1cc03ad932ff431416e0125678e5ba67af9bc1971d16c1e0492f2a8b4a98c66b"
+    },
+    {
+      "frame": 26,
+      "seconds": 0.095118,
+      "rgb": "f04dbd44e00bf88833558ab800c5f5e7696ba23208bcffdd00eda3ed0fe8025f"
+    },
+    {
+      "frame": 27,
+      "seconds": 0.110408,
+      "rgb": "14b11cf5654ed5e4765df478a1c63470c7c773125df5bb19e70e55c4a6a05573"
+    },
+    {
+      "frame": 28,
+      "seconds": 0.096252,
+      "rgb": "788c323e4865a602b9c80648d49626678bdc23bdd148076738a7db774dda8bea"
+    },
+    {
+      "frame": 29,
+      "seconds": 0.102061,
+      "rgb": "a9ed6f2175dce9bb07e5b8cf7319950079cf8308f6534649b7b441d1432f69bf"
+    },
+    {
+      "frame": 30,
+      "seconds": 0.093434,
+      "rgb": "64b33cea3b61d021a66f5cde825c3dae11d694ecbc24a7e82d555ece74ad2cbe"
+    },
+    {
+      "frame": 31,
+      "seconds": 0.118518,
+      "rgb": "c0e04c1d5c53ade8881d614c4cff61b8ddd4663712fa96854d139300d70b27b0"
+    },
+    {
+      "frame": 32,
+      "seconds": 0.126481,
+      "rgb": "6620be1e12505b4b200d0ed514f6520ac818b59240fd2a380a934e4769434fb1"
+    },
+    {
+      "frame": 33,
+      "seconds": 0.107326,
+      "rgb": "525a27c8ba107e9491dc0743d49c211229aa6446071818377f67c2d5bfd80b72"
+    },
+    {
+      "frame": 34,
+      "seconds": 0.12825,
+      "rgb": "04ef8a29d318920e93c2d3db1af723f0f32299701fc5ced49c2b2313cba36bc6"
+    },
+    {
+      "frame": 35,
+      "seconds": 0.109438,
+      "rgb": "8e81e92602186f384d4ab83c63bebca7caeb184d689e8f9dab764104cce7d413"
+    },
+    {
+      "frame": 36,
+      "seconds": 0.100965,
+      "rgb": "b8688b674b1a07608ef041dde42b3af0143772f41855b660d28e2ec5bc890f6c"
+    },
+    {
+      "frame": 37,
+      "seconds": 0.098022,
+      "rgb": "d9fd2150c0846ca58b7f6cc8ed046022107a61adec393dfbeaf3da47c6b084fe"
+    },
+    {
+      "frame": 38,
+      "seconds": 0.098513,
+      "rgb": "d940ccda7301f900c677e4001ad43349b38229b8c7ab39893181a63853728cdb"
+    },
+    {
+      "frame": 39,
+      "seconds": 0.18569,
+      "rgb": "72d0412ae517b53e9caae6d2ff74156db3876ce5ba9e15b7f7fbf6df92f6e9cd"
+    },
+    {
+      "frame": 40,
+      "seconds": 0.094628,
+      "rgb": "b8fb2af1fbb6aa2b3552121345e2197879f9e137e994ca91dda51531e4723a4a"
+    },
+    {
+      "frame": 41,
+      "seconds": 0.098244,
+      "rgb": "3a326dcb976f44ac1071974e119c3c95db3515b4af1ed411bc84112563a88ae7"
+    },
+    {
+      "frame": 42,
+      "seconds": 0.115275,
+      "rgb": "f2cee2be519f68de1147633606470917db8831a3aadc711b7d01f1e549eef41a"
+    },
+    {
+      "frame": 43,
+      "seconds": 0.106675,
+      "rgb": "5f9f2c7216aec8a380474cabba2da75fd8cb20ce06417502113164334a3566b3"
+    },
+    {
+      "frame": 44,
+      "seconds": 0.096688,
+      "rgb": "57dff6c06e94c310be61199556790f3ee7a7a34b31955051bd5bf0df003a0c02"
+    },
+    {
+      "frame": 45,
+      "seconds": 0.093185,
+      "rgb": "62fd9f34770a689064e5dc0037b8266965180a7436343e8017101440fcb56922"
+    },
+    {
+      "frame": 46,
+      "seconds": 0.155462,
+      "rgb": "3aec128e0b5227c2c38603192c0a114c3f983f5da919da175e51db13a1ee23c4"
+    },
+    {
+      "frame": 47,
+      "seconds": 0.120449,
+      "rgb": "0ed67eb2e19faf470465fe8822b74ca36c1a19dda1bb8f64d758c80d6b90cd88"
+    },
+    {
+      "frame": 48,
+      "seconds": 0.125577,
+      "rgb": "ac4cdea83f84bba5167e1369fba0907f90fceefd0eb8ac89b990a1002244b1c3"
+    },
+    {
+      "frame": 49,
+      "seconds": 0.095221,
+      "rgb": "beba89b6fba29e8ea4bff1afe785750e0e782a0365ce617eade7476fa1a8408b"
+    },
+    {
+      "frame": 50,
+      "seconds": 0.122473,
+      "rgb": "90a083bb4dc50e51951ca5824fed06a0b69038eae4c0be0d9257ad95ab247565"
+    },
+    {
+      "frame": 51,
+      "seconds": 0.098805,
+      "rgb": "68bb53e00470876091b28c7b7125c3a738d7b7399cabd58db24cbc85c0770a4b"
+    },
+    {
+      "frame": 52,
+      "seconds": 0.097428,
+      "rgb": "21c0fc596bcb89b93ade7d0bf517a28b57aa847de3bcf73b735ab332c2eb2782"
+    },
+    {
+      "frame": 53,
+      "seconds": 0.093813,
+      "rgb": "21e68a8f3a786164149b51df2666300e8b9210fee0b654ba174762955d7d09df"
+    },
+    {
+      "frame": 54,
+      "seconds": 0.102137,
+      "rgb": "8c1df15f9a1d67bb1ea861999c98aaa0b0f7fee6d2be06c137bed8e7b03c033c"
+    },
+    {
+      "frame": 55,
+      "seconds": 0.080075,
+      "rgb": "8075653e0adc64db474173e5227c317f56f04e87f58783f0e01b83ce29a6ad0b"
+    },
+    {
+      "frame": 56,
+      "seconds": 0.097207,
+      "rgb": "c24d35f952ba1d99901e605b6e239a162fdf621aa43552a17f32b833aba59afe"
+    },
+    {
+      "frame": 57,
+      "seconds": 0.091448,
+      "rgb": "228691a6f38472cf32f6958b8e22ebc9135ffefa2bfec15e33d49157e1e34591"
+    },
+    {
+      "frame": 58,
+      "seconds": 0.096501,
+      "rgb": "b7a868d01f5c7101052941ede4662d4e64fa1fe470527888f58b3dfbac15317e"
+    },
+    {
+      "frame": 59,
+      "seconds": 0.096147,
+      "rgb": "161e7b4fb5995953fefce041d93126c3b7df752deb28c9ee1d6b3b7be584d7c7"
+    },
+    {
+      "frame": 60,
+      "seconds": 0.087857,
+      "rgb": "2e11ecf69f5f21777da5f357999c667b97bc4d9d7e12ead576ebceb14f7642bf"
+    },
+    {
+      "frame": 61,
+      "seconds": 0.082615,
+      "rgb": "1adffcd0c85f7702426acac856f8829e552c29378a53a8a1e845fcaf25e17c94"
+    },
+    {
+      "frame": 62,
+      "seconds": 0.104218,
+      "rgb": "e879e0cacf7b2f0a79eee5278d97e85433b1fc18e6b7f1cdbfe4e33dbf5179bb"
+    },
+    {
+      "frame": 63,
+      "seconds": 0.086224,
+      "rgb": "423161761589b9c41a5aeb129d53d518e3994f5ff634af2e431aec3196b28e67"
+    },
+    {
+      "frame": 64,
+      "seconds": 0.089655,
+      "rgb": "dda887c912fb72fcf407f59b8214d74907653b17b9a0648fccbc9cdfa1d78eb3"
+    },
+    {
+      "frame": 65,
+      "seconds": 0.097232,
+      "rgb": "3aa8c3dd8db4c7e97a32a9d07084a703b87c8c5d00ba4370b5e3243a62b0fcaf"
+    },
+    {
+      "frame": 66,
+      "seconds": 0.088621,
+      "rgb": "8a183c326bb3b7b2069f0ada40f9ee2bd3b1a28d49812884f91c2294c87db0d2"
+    },
+    {
+      "frame": 67,
+      "seconds": 0.086879,
+      "rgb": "bfb7443b5f1e3bfbf82faa279aed2b704e5727f3550c199fdb2fc47318d26a23"
+    },
+    {
+      "frame": 68,
+      "seconds": 0.095254,
+      "rgb": "e96c94a14c4ae46d66d091bece4f6f1958958df0ce3f5fd372575d929daeb2d9"
+    },
+    {
+      "frame": 69,
+      "seconds": 0.091256,
+      "rgb": "8ef88eb11fd1c630c846f42d0fc4885d3d4e50791e78f0aca7ab515e9e7302fd"
+    },
+    {
+      "frame": 70,
+      "seconds": 0.081167,
+      "rgb": "5a458db2e0d8684c2a2d0cdbe0a7d20224f3cd1ae5920ca1c7c67dbc8df836af"
+    },
+    {
+      "frame": 71,
+      "seconds": 0.09135,
+      "rgb": "141beacdcfa2838d9b2333af0320b30c2eed379114f5c9fbad933251e809f582"
+    }
+  ]
+}
