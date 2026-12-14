@@ -16,6 +16,8 @@
 
 ## 纯代码动态三维
 
+[《再敲两下》三张静帧 · 手机审片](https://lance-baba.github.io/all-movie/twice/) · [三维工程与自审记录](lab/twice/)（V9.5.1 流程，试拍待审）
+
 **[V9.5 制作流程](lib/v95/README.md)** · [固定版本](https://github.com/lance-baba/all-movie/tree/cinematic-v09.5/lib/v95) · [复验记录](lib/v95/TESTS.md) · [制作技能](skills/cinematic/SKILL.md)
 
 新片从 `python lib/v95/movie.py verify` 开始。V09 是正式渲染基线。V9.5 固定开工模板、组件调用、粗剪与验收。V10 仍在研究。Studio 及混合剪辑独立编号。

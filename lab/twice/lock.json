@@ -1,0 +1,22 @@
+{
+  "engine": "cinema-08-09",
+  "core": "126090caf69f94beccb07cadd84b497aac55ccaf123f5b102e32b21364cdb05e",
+  "files": {
+    "../../lib/v95/release.json": "25b0cb1c6f17ee996a85f298d9697e2dd54356adcfdae1bced02f269abe3a4c1",
+    "../understory/field.h": "12c23bf7dc8898756fd8fa450659d913f3bf17c1da2aedb45deac70ccb77d593",
+    "../understory/light.h": "5c54d2ff1d1dba2adbfcf7d3b4e4aff1ec7ccfe756c8f6e0579a9f50cc3713c1",
+    "WORKSHEET.md": "7c2a96407ff74277f2f0d1b2d1b7364cb96aa0ebebdb72b2de1b7739e0038432",
+    "camera.h": "d39aca322146f6ef0d7cf88e05f91b3d55605c554f9b1cbe301ec759ed1c7700",
+    "details.h": "3fd53b4fcda8c01d84bdb7484367e3d9971988027aa9b14b3b434d532dafba32",
+    "index.html": "dcb9a8a4082be15cb575b94508b64df7bd24c2d010c6bea23dc384fd18e9a979",
+    "letters.py": "814e367eec887514500a41f37c2ba134859090519e50df1ec3f4aef08b3c4e5a",
+    "main.cpp": "fb671e3a69f17186407fbcb95db92c689717ab854a75659d6d4e27df827755a4",
+    "materials.h": "319eb12d3f856a115d989b1d6f8d0e264429b92354bb78a01a08322e2b7fa28f",
+    "optics.h": "8897bc7e24b8bdbf7c3c5e016f588771bd0b743ba0439c592b2210c19ebda11c",
+    "pack.py": "bc080325f46ea6aeebb58d41d044d1e09e9ad9119de6c43184ae9086eb774616",
+    "profile.json": "9a7611f7d9423c7b4ae2941f2c500cc80b2cc462ac06ffc4b4b60b64b38fd1ea",
+    "scene.h": "359d4e5f9c7d4fa31a7555a20d64f1e2f5b2c952ba5941879fff15ff414f007e",
+    "shoot.py": "435c9c221dcc94c31b7b5628bb59c710cd64ba4bb522c846dcabaddfa78d3056",
+    "street.h": "503635f09a43f5469d05a4720d52d752cd30a6a6d5a3a7c2034f6e128ed3387d"
+  }
+}

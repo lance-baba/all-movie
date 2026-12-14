@@ -1,0 +1,5 @@
+{
+ "engine":"cinema-08-09","media":"stills","sets":{"cup":1,"street":2,"gap":3},
+ "width":1600,"strata":7,"controlWidth":560,"controlStrata":3,
+ "switches":{"reflection":1,"surface":2,"occlusion":4,"bounce":8}
+}
