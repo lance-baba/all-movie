@@ -1,0 +1,28 @@
+{
+  "reviewer": "Codex 制作方技术内审",
+  "source": "原速解码、试拍时序抽帧、首中末、风险帧、单项控制对照。不是人类原速签核。",
+  "record": "9087b44fbefabf980dde919bc1a9861001dbb59d45f37f6287dda8ac741c60f9",
+  "speed": 1,
+  "feedback": "人影处在风挡后，轮胎接地|门板有纵向光带，漆色没有跳变|雨棚灯反射沿车体走|铺面交代起步位置|背景油罐排列仍显整齐|先怠速再起步，速度较慢|灯组与车体同向，右侧近轮开始转动",
+  "notes": {
+    "scale": "人影处在风挡后，轮胎接地",
+    "surface": "门板有纵向光带，漆色没有跳变",
+    "lighting": "雨棚灯反射沿车体走",
+    "composition": "铺面交代起步位置",
+    "realism": "背景油罐排列仍显整齐",
+    "movement": "先怠速再起步，速度较慢",
+    "continuity": "灯组与车体同向，右侧近轮开始转动"
+  },
+  "passed": true,
+  "clock": {
+    "clip": "1/pilot.mp4",
+    "real_time_decode": 2.511394985998777
+  },
+  "scale": true,
+  "surface": true,
+  "lighting": true,
+  "composition": true,
+  "realism": true,
+  "movement": true,
+  "continuity": true
+}

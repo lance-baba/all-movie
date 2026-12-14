@@ -1,0 +1,81 @@
+{
+  "edl": "ed10a834b181c5b648026e93a63a36e49ac67b9a766c2897e08f942691264cb7",
+  "video": "50688c674c0862a886b0b907ba09d6a4debdd69b1f28e43320cd2e584b971278",
+  "fps": 24,
+  "frames": 504,
+  "shots": [
+    {
+      "file": "0/pilot.mp4",
+      "in": 0,
+      "out": 72,
+      "cue": "灯丝亮起时的过曝与残影",
+      "first": 0,
+      "sound": false
+    },
+    {
+      "file": "1/pilot.mp4",
+      "in": 0,
+      "out": 72,
+      "cue": "从怠速到起步的负重转移",
+      "first": 72,
+      "sound": false
+    },
+    {
+      "file": "2/pilot.mp4",
+      "in": 0,
+      "out": 72,
+      "cue": "前轮转向和涉水的时机",
+      "first": 144,
+      "sound": false
+    },
+    {
+      "file": "3/pilot.mp4",
+      "in": 0,
+      "out": 72,
+      "cue": "高光滑过翼子板",
+      "first": 216,
+      "sound": false
+    },
+    {
+      "file": "4/pilot.mp4",
+      "in": 0,
+      "out": 72,
+      "cue": "车灯对位与玻璃反射",
+      "first": 288,
+      "sound": false
+    },
+    {
+      "file": "5/pilot.mp4",
+      "in": 0,
+      "out": 72,
+      "cue": "滚动与接地",
+      "first": 360,
+      "sound": false
+    },
+    {
+      "file": "6/pilot.mp4",
+      "in": 0,
+      "out": 72,
+      "cue": "全车刹停与暗部",
+      "first": 432,
+      "sound": false
+    }
+  ],
+  "speed": 1,
+  "observations": "七段按启动、离开、压水、靠近、匹配切换、减速、停稳顺序成立。短粗剪削去了入水前和最终停车后的部分时间，不代替全长校验。1× 为机器原速解码，另做时序及开关画面视觉复核。",
+  "reviewer": "Codex 制作方试验内审",
+  "clock": {
+    "clip": "edit/rough.mp4",
+    "real_time_decode": 20.595770456002356
+  },
+  "key": "183b75289b20ab9a5ec1d0edc013d02e6be47e9b5add78d0a3908d18874123e8",
+  "records": [
+    "1fc013f0019059e9b6e7f5662ee1626c088584e8cf1e3dadd84ac7a544e09764",
+    "9087b44fbefabf980dde919bc1a9861001dbb59d45f37f6287dda8ac741c60f9",
+    "553d327060e3299c178e0fe739c5ec2c767f1aa67992dfa31d270a3c48e4a475",
+    "e0dc18e01c5a8379dd446604b0368414aa0980d35766c77946a0bbf2046a1ed3",
+    "08b32e95b17a58e76cd80f04727f4e658cbf258eaa5d29bff0845b7e0a69fca9",
+    "68bc83809e92e0da33453f3ced1b8902eb3997e55d3e09700476dc06ff04325a",
+    "f4a06416a2c12d21f0556ee138620b618b491cd4003858f14839b35c24cd5598"
+  ]
+}

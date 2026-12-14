@@ -1,5 +1,9 @@
 # all movie
 
+## 雨停之前 · 30 秒纯代码车辆动态试映
+
+[播放与章节](https://lance-baba.github.io/all-movie/ignition/) · [工程与复拍说明](lab/ignition/) · [技术内审与限制](lab/ignition/REVIEW.md) · [动作候选](lib/actions/candidates/ignition-coupe-v1/)
+
 ## 双门轿跑的两处静态研究
 
 [夜班与午后](lab/carriage/) · [车辆曲面、建筑、光学与使用痕迹](lib/v10rc/coach/) · [复拍及材质分区验证](lab/carriage/review/reuse.json)

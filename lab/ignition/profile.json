@@ -1,0 +1,17 @@
+{
+ "engine":"cinema-08-09","media":"motion","study":"../carriage",
+ "proof":"64e51326a28cedf1d3129f6a4c1e31bb6aaf55a420e1e465072be9b19cb25686",
+ "fps":24,"frames":720,"sets":{"harbor":2,"court":3},
+ "width":1600,"strata":7,"experiment":{"raster":896,"spp":1,"temporalRadius":7,"delivery":1280,"status":"technical preview","referenceOnly":["width","strata"]},
+ "cuts":[[0,83],[84,179],[180,275],[276,359],[360,467],[468,575],[576,719]],
+ "shots":[
+ {"id":0,"set":"harbor","start":0,"stop":1,"peak":25,"risk":"灯丝亮起时的过曝与残影"},
+ {"id":1,"set":"harbor","start":0,"stop":1,"peak":148,"risk":"从怠速到起步的负重转移"},
+ {"id":2,"set":"harbor","start":0,"stop":1,"peak":231,"risk":"前轮转向和涉水的时机"},
+ {"id":3,"set":"harbor","start":0,"stop":1,"peak":311,"risk":"高光滑过翼子板"},
+ {"id":4,"set":"court","start":0,"stop":1,"peak":413,"risk":"车灯对位与玻璃反射"},
+ {"id":5,"set":"court","start":0,"stop":1,"peak":517,"risk":"滚动与接地"},
+ {"id":6,"set":"court","start":0,"stop":1,"peak":645,"risk":"全车刹停与暗部"}],
+ "features":{"reflection":"1","surface":"2","occlusion":"4","bounce":"8"},
+ "samples":{"reflection":{"231":"harbor","517":"court"},"surface":{"231":"harbor","517":"court"},"occlusion":{"231":"harbor","517":"court"},"bounce":{"231":"harbor","517":"court"}}
+}

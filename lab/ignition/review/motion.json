@@ -1,0 +1,18 @@
+{
+  "harbor": {
+    "rolling_error_mm": 0.024162961867496557,
+    "contact_plane_error_mm": 0.0,
+    "travel_m": 10.668332,
+    "max_speed_mps": 1.480055,
+    "turn_deg": 9.229662530203406,
+    "pitch_deg": 0.31759050584101534
+  },
+  "court": {
+    "rolling_error_mm": 0.021015034603843324,
+    "contact_plane_error_mm": 0.0,
+    "travel_m": 2.4012000000000002,
+    "max_speed_mps": 0.261009,
+    "turn_deg": 9.385564346258503,
+    "pitch_deg": 0.3309404224675635
+  }
+}

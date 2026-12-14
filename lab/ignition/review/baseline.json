@@ -1,0 +1,17 @@
+{
+  "scope": "静态取景参照，未授予动态批准",
+  "anchors": {
+    "harbor": {
+      "frame": 0,
+      "source": "../carriage/review/harbor-hero.webp",
+      "sha256": "9a4cfc47bbaf122aa9e24072947e12df2319e21214b5d16b57c8cd922e45bba7"
+    },
+    "court": {
+      "frame": 719,
+      "source": "../carriage/review/court-hero.webp",
+      "sha256": "fe7089e49b1a8ec1baf0fdc3fd7af8d9ac76f43e178e20a59cc0fa4306650beb"
+    }
+  },
+  "proof": "64e51326a28cedf1d3129f6a4c1e31bb6aaf55a420e1e465072be9b19cb25686",
+  "feedback": "3cb2170203c55d0ea675fe34e45df95948157d5f4b0321aa680b9e8f55d6953b"
+}

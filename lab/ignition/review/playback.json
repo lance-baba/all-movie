@@ -1,0 +1,18 @@
+{
+  "browser": "Chromium 390x844 local HTTP",
+  "duration": 30,
+  "speed": 1,
+  "width": 896,
+  "height": 448,
+  "decoded": 720,
+  "dropped": 0,
+  "muted": false,
+  "error": null,
+  "time": 30.36991669499912,
+  "seeks": [
+    7.520792,
+    15.011783,
+    24.012345,
+    0.016464
+  ]
+}

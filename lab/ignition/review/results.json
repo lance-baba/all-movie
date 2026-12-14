@@ -1,0 +1,22 @@
+{
+  "technical_pass": true,
+  "digest": "029522910a0984025c5e76a38f46f64c73be8aab420306f24a56eec4cac9bb00",
+  "lock": "321a9dc5b76ac100229745d4caef8b70764f010435bdf5cdcf78f9ff7bb0e3fb",
+  "technical": {
+    "decode": "review/decode.json",
+    "cuts": "review/cuts.json",
+    "audio": "review/audio.txt",
+    "frames": "review/frames.json",
+    "playback": "review/playback.json"
+  },
+  "normal_speed_review": {
+    "passed": false,
+    "record": "REVIEW.md"
+  },
+  "art_direction": {
+    "passed": false,
+    "record": "REVIEW.md"
+  },
+  "reuse_approved": false,
+  "scope": "Experimental motion preview only. No release or reusable library signoff."
+}

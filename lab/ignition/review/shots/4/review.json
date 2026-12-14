@@ -1,0 +1,28 @@
+{
+  "reviewer": "Codex 制作方技术内审",
+  "source": "原速解码、试拍时序抽帧、首中末、风险帧、单项控制对照。不是人类原速签核。",
+  "record": "08b32e95b17a58e76cd80f04727f4e658cbf258eaa5d29bff0845b7e0a69fca9",
+  "speed": 1,
+  "feedback": "日景延续灯距|玻璃有压纹，漆面有天光|日景熄灯后保留反射|从灯组转向左翼子板|漆面近景有清晰的环境层次|横移时机盖倒影变化|切入第一帧不再抬头，车头在画面中保持连续",
+  "notes": {
+    "scale": "日景延续灯距",
+    "surface": "玻璃有压纹，漆面有天光",
+    "lighting": "日景熄灯后保留反射",
+    "composition": "从灯组转向左翼子板",
+    "realism": "漆面近景有清晰的环境层次",
+    "movement": "横移时机盖倒影变化",
+    "continuity": "切入第一帧不再抬头，车头在画面中保持连续"
+  },
+  "passed": true,
+  "clock": {
+    "clip": "4/pilot.mp4",
+    "real_time_decode": 2.4809048869974504
+  },
+  "scale": true,
+  "surface": true,
+  "lighting": true,
+  "composition": true,
+  "realism": true,
+  "movement": true,
+  "continuity": true
+}

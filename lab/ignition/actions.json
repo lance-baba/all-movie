@@ -1,0 +1,84 @@
+{
+  "version": "9.5.1",
+  "timeline": "profile.json",
+  "sha256": "7dd4b650788405c7ba6228a6c27874b54e85f9dd7c961bed89b1311a4eee1954",
+  "shots": [
+    {
+      "shot": 0,
+      "actions": [
+        {
+          "id": "ignition-coupe-v1",
+          "status": "passed",
+          "note": "点灯和点火短振"
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "shot": 1,
+      "actions": [
+        {
+          "id": "ignition-coupe-v1",
+          "status": "passed",
+          "note": "负载转移及慢起步"
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "shot": 2,
+      "actions": [
+        {
+          "id": "ignition-coupe-v1",
+          "status": "passed",
+          "note": "独立轮速和轮胎涉水"
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "shot": 3,
+      "actions": [
+        {
+          "id": "ignition-coupe-v1",
+          "status": "passed",
+          "note": "转向回正并反向小幅转弯"
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "shot": 4,
+      "actions": [
+        {
+          "id": "ignition-coupe-v1",
+          "status": "passed",
+          "note": "日光下转入小院"
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "shot": 5,
+      "actions": [
+        {
+          "id": "ignition-coupe-v1",
+          "status": "passed",
+          "note": "跟拍减速中的轮心与落点"
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "shot": 6,
+      "actions": [
+        {
+          "id": "ignition-coupe-v1",
+          "status": "passed",
+          "note": "停稳前悬挂短暂回弹"
+        }
+      ],
+      "reason": ""
+    }
+  ]
+}

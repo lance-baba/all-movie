@@ -1,0 +1,12 @@
+{
+ "proof":"64e51326a28cedf1d3129f6a4c1e31bb6aaf55a420e1e465072be9b19cb25686",
+ "scope":"两张静帧整体获认可并明确同意据此做动态验证。分项沿用制作方内审定位，用户没有逐项打分。不得用于动态放行或资产入库。",
+ "sets":{
+  "harbor":{"reviewer":"用户（两张静帧整体）","source":"本次对话，夜班与午后双图审片后及动态验证提议后","feedback":"我觉得很不错；可以的，去做吧","passed":true,
+   "scale":true,"surface":true,"lighting":true,"composition":true,"realism":true,
+   "notes":{"scale":"整体接受范围内的车头与侧面尺度，详见 internal.json 的 harbor。","surface":"已展示的蓝漆与灯罩，水珠均匀性保留内审备注。","lighting":"原图维修铺棚灯与车灯。","composition":"限定于送看的车头特写。","realism":"整体静帧可作为试拍依据，不覆盖雨街全景。"}},
+  "court":{"reviewer":"用户（两张静帧整体）","source":"本次对话，夜班与午后双图审片后及动态验证提议后","feedback":"我觉得很不错；可以的，去做吧","passed":true,
+   "scale":true,"surface":true,"lighting":true,"composition":true,"realism":true,
+   "notes":{"scale":"整体接受范围内的全车比例，详见 internal.json 的 court。","surface":"送看版红漆、轮圈与玻璃。","lighting":"原图日照与树影，限定午后照明。","composition":"限定于院内三分之四全车取景。","realism":"允许作为试拍参照，叶片和轮圈仍有局限。"}}
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "reviewer": "Codex 制作方技术内审",
+  "source": "原速解码、试拍时序抽帧、首中末、风险帧、单项控制对照。不是人类原速签核。",
+  "record": "f4a06416a2c12d21f0556ee138620b618b491cd4003858f14839b35c24cd5598",
+  "speed": 1,
+  "feedback": "全车与门窗比例协调|窗面保留树冠反射与驾驶位剪影|前杠亮边与叶影均保留|镜头平移到静帧参照一侧|远处植被部分轮廓仍偏规整|停车后回弹再趋于稳定|相机继续移动，车不再滑移",
+  "notes": {
+    "scale": "全车与门窗比例协调",
+    "surface": "窗面保留树冠反射与驾驶位剪影",
+    "lighting": "前杠亮边与叶影均保留",
+    "composition": "镜头平移到静帧参照一侧",
+    "realism": "远处植被部分轮廓仍偏规整",
+    "movement": "停车后回弹再趋于稳定",
+    "continuity": "相机继续移动，车不再滑移"
+  },
+  "passed": true,
+  "clock": {
+    "clip": "6/pilot.mp4",
+    "real_time_decode": 2.65218111500144
+  },
+  "scale": true,
+  "surface": true,
+  "lighting": true,
+  "composition": true,
+  "realism": true,
+  "movement": true,
+  "continuity": true
+}

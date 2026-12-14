@@ -1,0 +1,28 @@
+{
+  "reviewer": "Codex 制作方技术内审",
+  "source": "原速解码、试拍时序抽帧、首中末、风险帧、单项控制对照。不是人类原速签核。",
+  "record": "553d327060e3299c178e0fe739c5ec2c767f1aa67992dfa31d270a3c48e4a475",
+  "speed": 1,
+  "feedback": "轮胎贴地，轮拱留隙|车轮孔与黑胎层次可辨|湿地红色反射随视角变|侧机位能看见入水与出水|可辨水滴但水片较薄|水滴在轮侧上扬后回落|入水增强，出水随即衰减，接地点没有长亮斑",
+  "notes": {
+    "scale": "轮胎贴地，轮拱留隙",
+    "surface": "车轮孔与黑胎层次可辨",
+    "lighting": "湿地红色反射随视角变",
+    "composition": "侧机位能看见入水与出水",
+    "realism": "可辨水滴但水片较薄",
+    "movement": "水滴在轮侧上扬后回落",
+    "continuity": "入水增强，出水随即衰减，接地点没有长亮斑"
+  },
+  "passed": true,
+  "clock": {
+    "clip": "2/pilot.mp4",
+    "real_time_decode": 2.6470986860003904
+  },
+  "scale": true,
+  "surface": true,
+  "lighting": true,
+  "composition": true,
+  "realism": true,
+  "movement": true,
+  "continuity": true
+}

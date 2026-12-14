@@ -1,0 +1,18 @@
+{
+  "title": "双门车起步、转向与停车",
+  "contacts": "平面 y=0，四个轮心高 0.318 米，按各轮局部坐标旋转。",
+  "curve": "积分后轴速度和有符号曲率，前轮用阿克曼转向，俯仰是加速度加衰减振动。",
+  "params": {
+    "wheelbase": 2.542,
+    "track": 1.5,
+    "radius": 0.318,
+    "fps": 24
+  },
+  "sources": [
+    "drive.h",
+    "demo.cpp"
+  ],
+  "preview": "wheels.mp4",
+  "run": "从仓库根运行 g++ -std=c++17 -Ilab/daylight lab/ignition/action-takes/ignition-coupe-v1/demo.cpp -o /tmp/drive-demo，再执行 /tmp/drive-demo",
+  "note": "两组平地静态轮胎半径滚动。原速解码，另查轮缘落点和转动的时序抽帧。轮圈规整，未验其他车型。雨滴、前灯属单片渲染层，不作为此动作入库。"
+}

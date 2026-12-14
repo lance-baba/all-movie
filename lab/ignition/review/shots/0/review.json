@@ -1,0 +1,28 @@
+{
+  "reviewer": "Codex 制作方技术内审",
+  "source": "原速解码、试拍时序抽帧、首中末、风险帧、单项控制对照。不是人类原速签核。",
+  "record": "1fc013f0019059e9b6e7f5662ee1626c088584e8cf1e3dadd84ac7a544e09764",
+  "speed": 1,
+  "feedback": "车标与灯碗的尺度可信|镀铬冷边与压纹可分|点灯前后暖光范围有限|右灯与格栅构成开场|光感接近参照，远景仍有颗粒|开关后灯丝变亮，车身震动很轻|点灯前后没有持续亮斑",
+  "notes": {
+    "scale": "车标与灯碗的尺度可信",
+    "surface": "镀铬冷边与压纹可分",
+    "lighting": "点灯前后暖光范围有限",
+    "composition": "右灯与格栅构成开场",
+    "realism": "光感接近参照，远景仍有颗粒",
+    "movement": "开关后灯丝变亮，车身震动很轻",
+    "continuity": "点灯前后没有持续亮斑"
+  },
+  "passed": true,
+  "clock": {
+    "clip": "0/pilot.mp4",
+    "real_time_decode": 2.7081042080026236
+  },
+  "scale": true,
+  "surface": true,
+  "lighting": true,
+  "composition": true,
+  "realism": true,
+  "movement": true,
+  "continuity": true
+}

@@ -1,0 +1,28 @@
+{
+  "reviewer": "Codex 制作方技术内审",
+  "source": "原速解码、试拍时序抽帧、首中末、风险帧、单项控制对照。不是人类原速签核。",
+  "record": "e0dc18e01c5a8379dd446604b0368414aa0980d35766c77946a0bbf2046a1ed3",
+  "speed": 1,
+  "feedback": "格栅与双灯比例延续开场|翼子板沿车身连续反光|车头移出棚灯后暗部加深|从侧面向格栅推进|暗位车牌可读性较低，车灯未糊成一片|向前移动时车头朝向改变|末帧格栅与日景起点重合",
+  "notes": {
+    "scale": "格栅与双灯比例延续开场",
+    "surface": "翼子板沿车身连续反光",
+    "lighting": "车头移出棚灯后暗部加深",
+    "composition": "从侧面向格栅推进",
+    "realism": "暗位车牌可读性较低，车灯未糊成一片",
+    "movement": "向前移动时车头朝向改变",
+    "continuity": "末帧格栅与日景起点重合"
+  },
+  "passed": true,
+  "clock": {
+    "clip": "3/pilot.mp4",
+    "real_time_decode": 2.6045701439979894
+  },
+  "scale": true,
+  "surface": true,
+  "lighting": true,
+  "composition": true,
+  "realism": true,
+  "movement": true,
+  "continuity": true
+}

@@ -1,0 +1,55 @@
+{
+  "sources": {
+    "0/pilot.mp4": "a7a57c1bbe1db7df39b234065d0f84e9eb078db09f42305ca759eb4be2d540e1",
+    "1/pilot.mp4": "2031dceef04696f10febd797d206d1c0e85465dbf9a13f6b74b9579d0e163b1d",
+    "2/pilot.mp4": "65f04c648d5ea11fba6f14276436eff23eb78152f50895b081afdff1aee2b547",
+    "3/pilot.mp4": "df3a420e74ac4fe40f4735e0420231cd61eddef398ba006fe1ed8129d1d0d030",
+    "4/pilot.mp4": "b274bb2c58a41db2161118c77b4a05755d000a1e688c9e4b5ca7a17cfa220b16",
+    "5/pilot.mp4": "e15afb97ac0e7c545edb15d3c722ee572e8c006a1542405bd96b714296c0cefb",
+    "6/pilot.mp4": "e0462f5a961d56469006d46107a6492579d213e31cdc5981da3d9f1d7192c99c"
+  },
+  "shots": [
+    {
+      "file": "0/pilot.mp4",
+      "in": 0,
+      "out": 72,
+      "cue": "灯丝亮起时的过曝与残影"
+    },
+    {
+      "file": "1/pilot.mp4",
+      "in": 0,
+      "out": 72,
+      "cue": "从怠速到起步的负重转移"
+    },
+    {
+      "file": "2/pilot.mp4",
+      "in": 0,
+      "out": 72,
+      "cue": "前轮转向和涉水的时机"
+    },
+    {
+      "file": "3/pilot.mp4",
+      "in": 0,
+      "out": 72,
+      "cue": "高光滑过翼子板"
+    },
+    {
+      "file": "4/pilot.mp4",
+      "in": 0,
+      "out": 72,
+      "cue": "车灯对位与玻璃反射"
+    },
+    {
+      "file": "5/pilot.mp4",
+      "in": 0,
+      "out": 72,
+      "cue": "滚动与接地"
+    },
+    {
+      "file": "6/pilot.mp4",
+      "in": 0,
+      "out": 72,
+      "cue": "全车刹停与暗部"
+    }
+  ]
+}
