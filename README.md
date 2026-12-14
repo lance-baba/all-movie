@@ -4,7 +4,7 @@
 
 ## 先别费劲 · 程序化生活短剧 0.3
 
-**《就抱一下》26 秒竖屏动态试片**　[手机版](films/hug-cinema/mobile.mp4) · [720p 版](films/hug-cinema/hug.mp4) · [分镜和复现](films/hug-cinema/)
+**[▶ 播放《就抱一下》](https://lance-baba.github.io/all-movie/hug/)**　26 秒竖屏动态试片 · [手机直链](https://lance-baba.github.io/all-movie/hug/mobile.mp4) · [720p 直链](https://lance-baba.github.io/all-movie/hug/hug.mp4) · [分镜和复现](films/hug-cinema/)
 
 [《就抱一下》角色复拍](lab/embrace/) · [同机位对比](lab/embrace/compare.jpg) · [小场景制作技能](skills/motion-comedy/SKILL.md) · [拍摄单](skills/motion-comedy/TEMPLATE.md)
 

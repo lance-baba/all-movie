@@ -2,16 +2,16 @@
 
 **先别费劲 · 26 秒竖屏动态试片**
 
-[手机 MP4](mobile.mp4)　[720 × 1280 MP4](hug.mp4)　[动作动图](motion.gif)　[全片抽帧](sheet.jpg)
+[▶ 播放全片](https://lance-baba.github.io/all-movie/hug/)　[手机 MP4](https://lance-baba.github.io/all-movie/hug/mobile.mp4)　[720 × 1280 MP4](https://lance-baba.github.io/all-movie/hug/hug.mp4)　[动作动图](motion.gif)　[全片抽帧](sheet.jpg)
 
-[![就抱一下](cover.jpg)](mobile.mp4)
+[![播放《就抱一下》](cover.jpg)](https://lance-baba.github.io/all-movie/hug/)
 
 “换件浅色的呗。”
 “今天……我结婚啊！”
 
 新郎好不容易把黑礼服收拾干净。临出门，脚边传来一声猫叫。
 
-手机点进 MP4 后可以用 GitHub 的 Download raw file 下载。动图只截取两个片段，完整节奏和普通话对白在 MP4 里。
+点封面进入播放页，默认播放手机版，可切换高清。内置浏览器无法播放时，用 Safari 打开上方的手机 MP4。动图只截取两个片段，完整节奏和普通话对白在 MP4 里。
 
 ## 这次拍了什么
 
