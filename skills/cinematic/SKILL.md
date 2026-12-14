@@ -43,6 +43,14 @@ description: All Movie 纯代码动态三维制作、锁版、同机位复拍、
 
 ## 执行检查
 
+### V9.5.1 动作组件与收片
+
+所有新短片执行[动作回收流程](../../lib/actions/README.md)。先运行 `python lib/actions/archive.py list`。纯代码布景用 `python lib/actions/archive.py new lab/布景 片名`，静帧和动态计划继续走 V9.5。动态工程确定剪辑表后运行 `python lib/actions/archive.py begin films/片名`，混合片在命令末尾加片内剪辑表文件名。逐镜登记全部动作，保留接触、曲线、参数、可运行源码、可播放样片和原速意见。没有动作也要说明。收片执行 `python lib/actions/archive.py wrap films/片名`，提交片内记录、原始动作与生成的候选包。混合片执行 `check` 复核收片。纯代码动态工程正式放行和技术入库分别用 `python lib/actions/archive.py release films/片名` 和 `python lib/actions/archive.py library films/片名`，两者包含原门禁。历史片不追改。
+
+动作正式入库另行执行 prepare、review、admit。原道具之外再换两种不同几何的道具，同一版源码跨至少两套独立布景。逐条以 1× 核对接触、穿插与自然度，取得针对该批证据的明确批准。失败留档，证据不足留候选，不自动签核。
+
+### V9.5 原检查与历史工程
+
 从仓库根目录运行 `python skills/cinematic/gate.py films/片名 plan`。将最后一个参数换成以下阶段。检查器只验证文件、状态声明和响应记录，不能自动判断作品好坏。以[实际预览工程](../../films/lanchuan-08/)为格式参考。
 
 - **plan** 检查锁定清单、工作表、镜头连续性和总帧数。

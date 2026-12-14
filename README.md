@@ -2,6 +2,12 @@
 
 共享电影制作库 · Studio 0.2.0
 
+## V9.5.1 动作组件库
+
+[手机试动作与换道具](https://lance-baba.github.io/all-movie/actions-951/) · [调用与收片](lib/actions/) · [版本快照](https://github.com/lance-baba/all-movie/tree/cinematic-v09.5.1/lib/actions) · [逐项测试](lib/actions/report.json)
+
+新片从选镜开始查动作，收片逐镜回收。首批八组均为技术候选。原道具外再换两种道具，跨至少两套布景复拍并原速审片，明确签核后才能列入正式目录。
+
 ## 新片默认流程 · 混合剪辑 1.0
 
 [制作技能](skills/hybrid-edit/SKILL.md) · [新片工作表](skills/hybrid-edit/WORKSHEET.md) · [《二十天后见》成片](https://lance-baba.github.io/all-movie/hybrid/)

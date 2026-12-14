@@ -1,0 +1,184 @@
+{
+  "version": "9.5.1",
+  "status": "candidate",
+  "Hz": 120,
+  "sha256": {
+    "motion.mjs": "a1bd67c6b716d071ba4c99a57e9a11926a11eecd5094eb9e897e1fd76537a3f0",
+    "player.mjs": "f32055e0f1b138da4a7bbf79a438448643f8c97e6b49e6910a863676ff346247",
+    "index.html": "4fa6d08b13e15b8b173cfcf2690377379320f6c29dc57d814ba2b9bc8a316ddf",
+    "../../vendor/three.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "verify.mjs": "f9f5c3310459075b84f29e0059c5b355c4a69e35b2c42bcbff32d5ef86abdf35",
+    "../../lab/qingling/motion.inc": "d8d2b84a5da307cb42bbe7beddf0f471770f53a3e7bd6ecb920751fa3f568f88",
+    "../../lab/qingling/actions.inc": "1a28ca4eaac3d3d086f278f88497a801879c702251b1c06e5fae54a9904b23a0"
+  },
+  "checks": [
+    {
+      "id": "pickup",
+      "prop": "搪瓷杯",
+      "shape": "cup",
+      "frames": 337,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#pickup/0"
+    },
+    {
+      "id": "pickup",
+      "prop": "手机",
+      "shape": "phone",
+      "frames": 337,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#pickup/1"
+    },
+    {
+      "id": "pickup",
+      "prop": "木盒",
+      "shape": "case",
+      "frames": 337,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#pickup/2"
+    },
+    {
+      "id": "door",
+      "prop": "木门",
+      "shape": "wood",
+      "frames": 385,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#door/0"
+    },
+    {
+      "id": "door",
+      "prop": "右铰柜门",
+      "shape": "locker",
+      "frames": 385,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#door/1"
+    },
+    {
+      "id": "door",
+      "prop": "舱门",
+      "shape": "hatch",
+      "frames": 385,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#door/2"
+    },
+    {
+      "id": "shake",
+      "prop": "搪瓷杯",
+      "shape": "cup",
+      "frames": 361,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#shake/0"
+    },
+    {
+      "id": "shake",
+      "prop": "茶罐",
+      "shape": "tin",
+      "frames": 361,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#shake/1"
+    },
+    {
+      "id": "shake",
+      "prop": "手机",
+      "shape": "phone",
+      "frames": 361,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#shake/2"
+    },
+    {
+      "id": "tick",
+      "prop": "站钟",
+      "shape": "clock",
+      "frames": 289,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#tick/0"
+    },
+    {
+      "id": "tick",
+      "prop": "压力表",
+      "shape": "gauge",
+      "frames": 289,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#tick/1"
+    },
+    {
+      "id": "tick",
+      "prop": "仪表盘",
+      "shape": "dial",
+      "frames": 289,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#tick/2"
+    },
+    {
+      "id": "slide",
+      "prop": "手机",
+      "shape": "phone",
+      "frames": 241,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#slide/0"
+    },
+    {
+      "id": "slide",
+      "prop": "木盒",
+      "shape": "case",
+      "frames": 241,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#slide/1"
+    },
+    {
+      "id": "slide",
+      "prop": "电池",
+      "shape": "cell",
+      "frames": 241,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#slide/2"
+    },
+    {
+      "id": "tip",
+      "prop": "茶罐",
+      "shape": "tin",
+      "frames": 253,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#tip/0"
+    },
+    {
+      "id": "tip",
+      "prop": "木盒",
+      "shape": "case",
+      "frames": 253,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#tip/1"
+    },
+    {
+      "id": "tip",
+      "prop": "玻璃瓶",
+      "shape": "bottle",
+      "frames": 253,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#tip/2"
+    },
+    {
+      "id": "sway",
+      "prop": "枝条",
+      "shape": "twig",
+      "frames": 433,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#sway/0"
+    },
+    {
+      "id": "sway",
+      "prop": "帘布",
+      "shape": "cloth",
+      "frames": 433,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#sway/1"
+    },
+    {
+      "id": "sway",
+      "prop": "长旗",
+      "shape": "flag",
+      "frames": 433,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#sway/2"
+    },
+    {
+      "id": "reveal",
+      "prop": "立柱",
+      "shape": "pillar",
+      "frames": 301,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#reveal/0"
+    },
+    {
+      "id": "reveal",
+      "prop": "厢车",
+      "shape": "van",
+      "frames": 301,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#reveal/1"
+    },
+    {
+      "id": "reveal",
+      "prop": "隔墙",
+      "shape": "wall",
+      "frames": 301,
+      "preview": "https://lance-baba.github.io/all-movie/actions-951/#reveal/2"
+    }
+  ]
+}
