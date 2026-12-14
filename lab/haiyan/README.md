@@ -2,7 +2,7 @@
 
 [新船原图](https://lance-baba.github.io/all-movie/ferry/ferry.webp?v=2) · [五张静帧与音轨](https://lance-baba.github.io/all-movie/ferry/?v=2#haiyan) · [审片记录](REVIEW.md) · [镜头计划](WORKSHEET.md)
 
-原第 04 张未获认可。旧工程保留供复拍溯源，原图已在 [首版逐图记录](../ferry/review/internal.json) 登记。原批次仍可复现，整包重新送审会被拦截。这里只申请替换第 04 张，未授予拍摄或资产入库许可。
+原第 04 张未获认可。旧工程保留供复拍溯源，原图已在 [首版逐图记录](../ferry/review/internal.json) 登记。原批次仍可复现，整包重新送审会被拦截。用户已认可新版第 04 张静帧。见[资产保护与复拍结果](../../lib/v10rc/quality/)。未授予动态拍摄或正式入库许可。
 
 - [船壳与跳板](structure.h)用不同高度的水线围出曲面。甲板长约 36 米，最大宽约 12.3 米。以米为单位，甲板高度为零。
 - [上层结构](bridge.h)由敞开车道、侧梯、救生设备和退后的驾驶室组成。[布景](strait.h)提供岸吊、岛脊和海面网格。
@@ -27,6 +27,8 @@ cp lab/haiyan/{*.h,*.py,main.cpp,profile.json,lock.json,WORKSHEET.md,REVIEW.md} 
  D="$d/new" W=1600 S=7 python shoot.py test haiyan
 )
 python lib/v10rc/studio.py stills "$lab"
+python lib/v10rc/quality/capture.py "$lab" "$d/master"
+python lib/v10rc/quality/replay.py --study "$lab"
 python lib/v10rc/studio.py screen "$lab"
 python lib/v10rc/repeat.py "$d/master" "$d/new" "$lab"
 python lib/v10rc/repeat.py "$d/master" "$d/new" lab/haiyan

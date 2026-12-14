@@ -3,6 +3,7 @@ from pathlib import Path
 import re,hashlib,json,html,shutil,tempfile
 import numpy as np
 from PIL import Image
+from quality import guard, form
 from street.checks import problems,response,cast
 
 HERE=Path(__file__).resolve().parent
@@ -85,6 +86,11 @@ def assess(study,cfg,rec,proof):
         require(path.is_file(),'missing independent carriage replay')
         verify(read(path),cfg,rec['sets'],proof)
         reports['reuse']=[sha(path),sha(HERE/'coach/audit.py')]
+    # Production profiles are checked by studio.check_source before this step.
+    if cfg.get('engine')=='cinema-08-09':
+        reports['objects']=guard.machine(study,cfg,rec,proof)
+        if proof not in (guard.CARRIAGE,read(guard.HERE/'assets.json')['haiyan-v2']['proof']):
+            reports['form']=form.review(study,cfg,final=True)
     return reports
 
 def ready(study,cfg,rec,proof,criteria):
@@ -100,6 +106,8 @@ def ready(study,cfg,rec,proof,criteria):
             note=entry['notes'][k]
             require(isinstance(note,str) and note.strip(),'missing review '+name+'/'+k)
         require(len(set(entry['notes'].values()))>=8,'copied review notes')
+    if 'objects' in extra:
+        extra['objects']=guard.editorial(study,cfg,proof,extra['objects'])
     return [sha(p),extra,sha(Path(__file__)),sha(HERE/'street/checks.py'),
             sha(HERE/'references.json'),sha(HERE/'veto.json')]
 

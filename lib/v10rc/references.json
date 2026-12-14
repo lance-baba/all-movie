@@ -63,5 +63,10 @@
     "role": "trial",
     "path": "lab/triad/review/mill-hero.webp",
     "sha256": "54fa5f6e1a7c7a8ceead7820798aba1d819f4b86187ee50c0426f3d58c796d41"
+  },
+  {
+    "role": "rejected",
+    "path": "lab/ferry/review/ferry-hero.webp",
+    "sha256": "a9a639b7026f929a5fe902d64cdc2ceeacdc34c6dec6f647c3ee0464076076b0"
   }
 ]

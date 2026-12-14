@@ -1,6 +1,6 @@
 # 最后一班轮渡 · 静帧研究
 
-> 第 04 张原海燕号已被退回。本页是首版复拍记录，按下列旧步骤运行会在 submit 停止。现行审阅和导出见[海燕号第二版](../haiyan/)。
+> 第 04 张原海燕号已被退回。本页是首版复拍记录，按下列旧步骤运行会在 screen 停止。现行审阅和导出见[海燕号第二版](../haiyan/)。
 
 [五张原图与声音](https://lance-baba.github.io/all-movie/ferry/)　[剪接与风险表](WORKSHEET.md)　[内审](REVIEW.md)　[准备工程](../../films/ferry/)
 

@@ -1,5 +1,9 @@
 # all movie
 
+## 制作标准 · 造型验收与资产保护
+
+[操作流程、实测数据与边界](lib/v10rc/quality/) · [受保护资产与反例](lib/v10rc/quality/assets.json) · [核验记录](lib/v10rc/quality/checked.json) · [制作技能](skills/cinematic/SKILL.md)
+
 ## 最后一班轮渡 · 静帧审阅
 
 [五张原图与临时音轨](https://lance-baba.github.io/all-movie/ferry/) · [第 04 张海燕号重制](lab/haiyan/) · [首版布景](lab/ferry/) · [60 秒计划与声音工程](films/ferry/)

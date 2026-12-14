@@ -1,0 +1,284 @@
+{
+  "haiyan-v1": {
+    "role": "rejected",
+    "study": "lab/ferry",
+    "scene": "ferry",
+    "proof": "ab2c975d9ac53975fbb96549a80310286368bdef516f8aa7c3c98d63f91e847c",
+    "spec": {
+      "faces": [
+        0,
+        79408
+      ],
+      "size_m": [
+        [
+          9,
+          14
+        ],
+        [
+          10,
+          19
+        ],
+        [
+          20,
+          42
+        ]
+      ],
+      "kind": "haiyan"
+    },
+    "observed": {
+      "geometry": "87b3c18dd615f76c09283f6742011ca8f7cda01ea1d6802bb63052b8ac6727a5",
+      "extent_m": [
+        11.454,
+        14.3445,
+        23.934
+      ],
+      "widths_m": [
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71
+      ],
+      "mask": "2496e4d4b6af26853059641ab9c15f11573cacc9492a15b68ba9c86acd4e1096"
+    },
+    "source": "lab/ferry/vessel.h",
+    "scope": "rejected original still"
+  },
+  "haiyan-v2": {
+    "role": "reference",
+    "study": "lab/haiyan",
+    "scene": "haiyan",
+    "proof": "7151eb95a062e3bef0f0febe7ba1c822b269735c937efa62ef96b10520ce1bb7",
+    "spec": {
+      "faces": [
+        0,
+        173592
+      ],
+      "size_m": [
+        [
+          11,
+          14
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          36,
+          42
+        ]
+      ],
+      "kind": "haiyan"
+    },
+    "observed": {
+      "geometry": "0bc897046f34e3c631c159ec8edb1fcbcac43afc203f622499b6070464cb47b8",
+      "extent_m": [
+        13.552,
+        16.251,
+        39.8603
+      ],
+      "widths_m": [
+        6.93,
+        7.849,
+        8.668,
+        9.389,
+        10.015,
+        10.548,
+        10.99,
+        11.343,
+        11.609,
+        11.791,
+        11.89,
+        11.909,
+        11.909,
+        11.909,
+        11.909,
+        11.909,
+        11.909,
+        11.909,
+        11.909,
+        11.909,
+        11.909,
+        11.909,
+        11.909,
+        11.909,
+        11.909,
+        11.909,
+        11.909,
+        11.909,
+        11.909,
+        11.909,
+        11.909,
+        11.909,
+        11.909,
+        11.905,
+        11.846,
+        11.64,
+        11.264,
+        10.8,
+        10.503
+      ],
+      "mask": "8f92657f0d5befa73726ab919b3599120d751d5cc4ef7750af6fb9e782c5439f"
+    },
+    "source": [
+      "lab/haiyan/structure.h",
+      "lab/haiyan/bridge.h",
+      "lab/haiyan/strait.h",
+      "lab/haiyan/maritime.h",
+      "lab/haiyan/spray.h"
+    ],
+    "scope": "user accepted the revised still only"
+  },
+  "signal-v1": {
+    "role": "reference",
+    "study": "lab/ferry",
+    "scene": "quay",
+    "proof": "ab2c975d9ac53975fbb96549a80310286368bdef516f8aa7c3c98d63f91e847c",
+    "spec": {
+      "faces": [
+        228878,
+        243208
+      ],
+      "size_m": [
+        [
+          0.6,
+          1.6
+        ],
+        [
+          2.0,
+          2.6
+        ],
+        [
+          0.1,
+          1.3
+        ]
+      ],
+      "kind": "person"
+    },
+    "observed": {
+      "geometry": "920af77c742ea467bad70ea1d8d8e4a98be20ba339a959a0ae617940dfc05322",
+      "extent_m": [
+        1.0237,
+        2.2501,
+        0.9542
+      ],
+      "mask": "97767997d9f01923c6cfed7b9d00df8be30b6c913a8c0dc2ed2627d0d5abca96"
+    },
+    "source": "lab/ferry/jetty.h",
+    "component": "crew.h",
+    "material": "fabric.h",
+    "frame": "long shot only",
+    "scope": "positive appearance reference, not motion approval",
+    "pose": [
+      0.588,
+      0,
+      -0.692,
+      0.32,
+      1.027,
+      0.935
+    ],
+    "coat_rect": [
+      269,
+      133,
+      289,
+      149
+    ],
+    "isolated": {
+      "hero": "cda733791081a3286c329303d234e13768eff06be280202fe2192c5f35ed75e2",
+      "bounce": "1eac78ce28593d00629e49ce3d57f763cffdabba7e5eb6bb99a1b39d1bf8c538"
+    }
+  },
+  "radio-v1": {
+    "role": "reference",
+    "study": "lab/ferry",
+    "scene": "quay",
+    "proof": "ab2c975d9ac53975fbb96549a80310286368bdef516f8aa7c3c98d63f91e847c",
+    "spec": {
+      "faces": [
+        243208,
+        257478
+      ],
+      "size_m": [
+        [
+          0.4,
+          1.6
+        ],
+        [
+          1.5,
+          1.9
+        ],
+        [
+          0.1,
+          1.3
+        ]
+      ],
+      "kind": "person"
+    },
+    "observed": {
+      "geometry": "331ea5f5abe6749513baacbd82357842c7a49a3fbe07409e755212e431a81c1d",
+      "extent_m": [
+        0.8653,
+        1.6775,
+        0.7854
+      ],
+      "mask": "165af7c1292d719f77add970962cd1e50d09ff2c7ab832ecc7f36ce7b5711317"
+    },
+    "source": "lab/ferry/jetty.h",
+    "component": "crew.h",
+    "material": "fabric.h",
+    "frame": "long shot only",
+    "scope": "positive appearance reference, not motion approval",
+    "pose": [
+      2.694,
+      0,
+      -2.796,
+      0.56,
+      0.963,
+      -0.15
+    ],
+    "coat_rect": [
+      415,
+      138,
+      425,
+      146
+    ],
+    "isolated": {
+      "hero": "cda733791081a3286c329303d234e13768eff06be280202fe2192c5f35ed75e2",
+      "bounce": "1eac78ce28593d00629e49ce3d57f763cffdabba7e5eb6bb99a1b39d1bf8c538"
+    }
+  }
+}

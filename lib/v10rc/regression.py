@@ -15,6 +15,9 @@ def old_failure():
         'uncovered_frames':sum(cuts[i][1]+1-cuts[i][0] for i in new-seen-rough)}
 
 def references():
+    from quality.guard import library
+    assets,receipt=library()
+    print('PASS protected object integrity',len(assets),receipt)
     files=read(HERE/'references.json')
     for row in files:
         need(sha(ROOT/row['path'])==row['sha256'],'changed reference '+row['path'])
