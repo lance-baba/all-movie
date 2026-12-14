@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b141c">
+<title>七号灯塔 · All Movie</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b141c;color:#eff2ef;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:30px 4%}header,nav,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+header{color:#a2b6c4;font:12px/1.5 monospace;letter-spacing:.1em}b,a{color:#ffd398}h1{font:700 clamp(30px,5vw,52px)/1.1 serif;letter-spacing:.14em;margin:26px 0 8px}p{margin:0 0 20px;color:#b7c9cd}video{display:block;aspect-ratio:2;width:100%;background:#03090d}
+nav{margin-top:18px;font-size:14px;color:#c9d7df}a{text-decoration:none;padding-block:7px}#retry{margin:8px 0;font-size:14px}
+footer{border-top:1px solid #2d3c46;padding-top:15px;margin-top:36px;font-size:14px;color:#93aeba}footer a{color:#aec8d2}
+@media(max-width:620px){video{width:100vw;margin-left:-4vw}main{padding-top:20px}header{font-size:11px}p{font-size:15px}nav,footer{gap:8px}}
+</style>
+<main>
+<header><b>ALL MOVIE &nbsp; / &nbsp; 07</b><span>纯代码试片　·　00′30″</span></header>
+<h1>七号灯塔</h1>
+<p>大门早已封死。今晚，灯亮了三次。</p>
+<video id="v" controls playsinline preload="metadata" poster="poster.jpg" src="07.mp4" aria-label="七号灯塔，30 秒立体声短片"><a href="07.mp4">直接看 MP4</a></video>
+<p id="retry" hidden>视频暂时打不开。<a href="07.mp4">尝试直接播放 MP4 ↗</a></p>
+<nav><span>建议横屏，打开声音</span><a href="07.mp4">直接播放 MP4 ↗</a></nav>
+<footer><a href="stills/">对照五种天气</a><a href="https://github.com/lance-baba/all-movie/tree/main/lab/fogbell">制作记录 ↗</a></footer>
+</main>
+<script>
+const player=document.getElementById('v'),retry=document.getElementById('retry');
+function check(){retry.hidden=!player.error}
+player.addEventListener('error',check);player.addEventListener('loadedmetadata',check);check();
+</script>
+</html>

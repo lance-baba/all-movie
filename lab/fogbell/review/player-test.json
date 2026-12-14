@@ -1,0 +1,22 @@
+{
+  "chromium": "156.0.8078.79",
+  "seek_layout_px": [
+    390,
+    320,
+    1440
+  ],
+  "07": {
+    "width": 1280,
+    "height": 640,
+    "frames": 720,
+    "dropped": 0,
+    "duration": 30,
+    "speed": 1,
+    "muted": false,
+    "error": null,
+    "sha256": "89c494c8d1b72bb8134ae39ba64bdb2394e97bbe7b552e28b0114ea2a5861c22",
+    "elapsed": 30.132
+  },
+  "scope": "Local Chromium automatic playback and touch emulation. No iPhone or human review.",
+  "content": "SMPTE test bars with original sound, for player checks only"
+}

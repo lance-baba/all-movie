@@ -1,0 +1,118 @@
+{
+  "frames": 720,
+  "geometry_probes_per_frame": 1041,
+  "clearance_by_cut": [
+    {
+      "cut": 0,
+      "closest_probe_m": 6.3589,
+      "frame": 71
+    },
+    {
+      "cut": 1,
+      "closest_probe_m": 0.66855,
+      "frame": 72
+    },
+    {
+      "cut": 2,
+      "closest_probe_m": 0.74413,
+      "frame": 160
+    },
+    {
+      "cut": 3,
+      "closest_probe_m": 10.30358,
+      "frame": 215
+    },
+    {
+      "cut": 4,
+      "closest_probe_m": 13.00717,
+      "frame": 291
+    },
+    {
+      "cut": 5,
+      "closest_probe_m": 0.1543,
+      "frame": 353
+    },
+    {
+      "cut": 6,
+      "closest_probe_m": 1.61456,
+      "frame": 408
+    },
+    {
+      "cut": 7,
+      "closest_probe_m": 32.896,
+      "frame": 647
+    },
+    {
+      "cut": 8,
+      "closest_probe_m": 17.28428,
+      "frame": 667
+    }
+  ],
+  "light_A": [
+    5,
+    24,
+    42,
+    91,
+    219,
+    429,
+    664
+  ],
+  "light_B": [
+    243,
+    262,
+    281,
+    508,
+    564,
+    583,
+    601,
+    664
+  ],
+  "weather": {
+    "0": {
+      "rain": 1.0,
+      "fog": 0.06657,
+      "solar": 0.056
+    },
+    "311": {
+      "rain": 0.924651,
+      "fog": 0.06657,
+      "solar": 0.056
+    },
+    "407": {
+      "rain": 0.273598,
+      "fog": 0.06657,
+      "solar": 0.138174
+    },
+    "432": {
+      "rain": 0.120801,
+      "fog": 0.064422,
+      "solar": 0.261003
+    },
+    "480": {
+      "rain": 0.0,
+      "fog": 0.040561,
+      "solar": 0.565931
+    },
+    "508": {
+      "rain": 0.0,
+      "fog": 0.022567,
+      "solar": 0.739409
+    },
+    "551": {
+      "rain": 0.0,
+      "fog": 0.003909,
+      "solar": 0.921147
+    },
+    "575": {
+      "rain": 0.0,
+      "fog": 0.00287,
+      "solar": 0.946
+    },
+    "719": {
+      "rain": 0.0,
+      "fog": 0.00287,
+      "solar": 0.946
+    }
+  },
+  "lock": "e82df613161e75c0ab772a9a3b68498316cc20ef27b594e7e3f769fbde0ad39e"
+}

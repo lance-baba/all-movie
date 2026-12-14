@@ -1,0 +1,15 @@
+{
+  "source": "82166a9731ae96c12986023d67d652e2ec5d6cc354ca68f100fd8ef5edefd24a",
+  "wave": "98c0ec90706c318601f2e8741ca03a686ac9fbe30d9f469e208989033fee1ccf",
+  "seconds": 30.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "LUFS": -18.62,
+  "dBTP": -2.04,
+  "right_minus_left_dB_during_reply": [
+    3.62,
+    2.83,
+    4.2
+  ],
+  "scope": "Synthesized mix only, no video."
+}

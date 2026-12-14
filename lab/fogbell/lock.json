@@ -1,0 +1,26 @@
+{
+  "engine": "cinema-08-09",
+  "proof": "3571364efa32c54c9296f0a2f8d4cf91a52d6a19ecf4e64c63b71ff3789ff060",
+  "core": "126090caf69f94beccb07cadd84b497aac55ccaf123f5b102e32b21364cdb05e",
+  "files": {
+    "../headland/main.cpp": "9b309cd0b2f41c7cc8673d6b21bb2ebd3164b42359bacce9710516aaac742aa9",
+    "WORKSHEET.md": "82fec7a413a87275eab39f4152c926d95799d89a7e3b7d7a860e845da54b21cd",
+    "camera.cpp": "8c70c5d72e40822c6dded24105d74a37651c3aae3261c13bb181a7f70994151e",
+    "camera.h": "f278b7d74f746e4998ea412b616f91ee4c259d9b9a2666f60d271d2f0edadb7d",
+    "coast.h": "ce35d6aa85ec3108aec0f42af047b968dd64e7dac91181cb01b8bfae97efd9f3",
+    "index.html": "782c96c22868763d548e612721895b28e1de14a08a12480eba9e1e2d53ffb17a",
+    "letters.py": "29768f98530db672eea9d3287efb5709c13dd4c3ad93a79f9b01a03e853b7e76",
+    "main.cpp": "96c680b188d59b427b72704221c32d1fd919f47ab3a8b2f02c62b575aa8c2042",
+    "marine.h": "4c02e02db8f782cadb5330af488d118e52b1300052b99edc2eccdf5293255e43",
+    "ocean.h": "bf1f30c503db4b02edd3f77223f1cf6c8773487da2eed81909d113012a75dd78",
+    "optics.h": "5ec006cefb5e07544ff0c85be67866079692d61af7d2f08985787a59d3962aed",
+    "profile.json": "4fa1ae715497bcafc2ae6a40f29a93a70868cf680e5d831d2d7b4b6e155fd7ea",
+    "resolve.cpp": "f31f965eaf374ac885bdcf91eaec158c88d0e6db787eae0e83bbb68fd5af693c",
+    "shared.py": "67b1bf0860fd654dca4b755ec4f2bbe4bb4bb050b4008911509cfb51b03a8fa3",
+    "shoot.py": "a64e25b678bd8f5a2f1dcbce1a3905cad1d7fe367f196a99005408a8a50cef42",
+    "shutter.h": "423124ce3f869a8c43b9aa1bc96b82764093111e4f0fda7f52ff35f9805b9823",
+    "sound.py": "82166a9731ae96c12986023d67d652e2ec5d6cc354ca68f100fd8ef5edefd24a",
+    "tower.h": "e4b3d16160511752a00569c448fc877f3082b077611e5a85cad50a33c9dc5d89",
+    "weather.h": "188095e1c1dffad1db5b8c62add6ce94fcf0ac57d9170f0b5579272b3ff2e08b"
+  }
+}
