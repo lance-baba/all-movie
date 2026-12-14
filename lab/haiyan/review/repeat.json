@@ -1,0 +1,26 @@
+{
+  "proof": "7151eb95a062e3bef0f0febe7ba1c822b269735c937efa62ef96b10520ce1bb7",
+  "width": 1600,
+  "height": 800,
+  "spp": 49,
+  "sets": {
+    "haiyan": {
+      "mesh.bin": [
+        "8178181ac64e63e36b7c90ff6d7aee87e2ece08c1d0e3b0102d121e7245808c4",
+        "8178181ac64e63e36b7c90ff6d7aee87e2ece08c1d0e3b0102d121e7245808c4"
+      ],
+      "volume.bin": [
+        "78b1b19d8b1ec2087f35a817f4f50bda541df7d9a67a885f348e0b9ac950ea84",
+        "78b1b19d8b1ec2087f35a817f4f50bda541df7d9a67a885f348e0b9ac950ea84"
+      ],
+      "volume.cfg": [
+        "aa4b44665aae599b063147b5308d5140a076262b701d77605c9153997e13b58c",
+        "aa4b44665aae599b063147b5308d5140a076262b701d77605c9153997e13b58c"
+      ],
+      "hero.ppm": [
+        "c64558553427c439332ae842c43c3936a6ceb7699c3f51e434b21cbc8a84adf4",
+        "c64558553427c439332ae842c43c3936a6ceb7699c3f51e434b21cbc8a84adf4"
+      ]
+    }
+  }
+}

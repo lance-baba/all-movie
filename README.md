@@ -2,7 +2,7 @@
 
 ## 最后一班轮渡 · 静帧审阅
 
-[五张原图与临时音轨](https://lance-baba.github.io/all-movie/ferry/) · [布景与复拍](lab/ferry/) · [返修记录](lab/ferry/REVIEW.md) · [60 秒计划与声音工程](films/ferry/)
+[五张原图与临时音轨](https://lance-baba.github.io/all-movie/ferry/) · [第 04 张海燕号重制](lab/haiyan/) · [首版布景](lab/ferry/) · [60 秒计划与声音工程](films/ferry/)
 
 ## 雨停之前 · 30 秒纯代码车辆动态试映
 

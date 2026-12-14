@@ -1,0 +1,9 @@
+{
+  "triangles": 702626,
+  "lane_rays": 165,
+  "checked_rivets": 168,
+  "maximum_seat_error_mm": 1e-05,
+  "lens": "741a2a63eaf1b29ee32af4d965b087565fed0de8981a262965be660a15e1e930",
+  "displaced": 20,
+  "blocked": 23
+}

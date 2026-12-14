@@ -1,0 +1,17 @@
+{
+  "lock.json": "25b68792287be6334838c44b4df681f6265b6a2aa4093361576a1d3c4c6778fa",
+  "SHA256SUMS": "a0ed54f44a2ab2757d4ca645fad3e540ed8d6abe6e1193345ee9e78cb6eae672",
+  "review/haiyan-air.webp": "98b01ca04bdb8a101d2fb3f5bc039ffcb0eb24e96541aa470024921b8bfe8ab2",
+  "review/haiyan-bounce.webp": "b63eabba955b71e363747ce516558433fb82498a954fc574e790605d6d72ee03",
+  "review/haiyan-hero.webp": "087047aff75560bbec848531e7961fd5ba9fee3389935af96cede089d8d8879a",
+  "review/haiyan-lamps.webp": "896399ef92f87b029aa2c1daf477c30641d0d7e6d7fa93ab031c0d7366aab013",
+  "review/haiyan-occlusion.webp": "d11e56fdae6153ca5a04439aaa54834857c04834fb17d9b2476ae49a279e2ec5",
+  "review/haiyan-on.webp": "3293e699927884e34fc3d2289c5e2ac009939f5c1fcd02576969b38b6d2315fb",
+  "review/haiyan-phone.webp": "76bc57e0fa9f5fccadb8a9c0d0fa6348347bbb7ac3ec468214179257e22226a5",
+  "review/haiyan-rain.webp": "59c2d89bfb42d5ac2bd4aed90a7804585d826a72d0ac3ef432ff244fec9e0f87",
+  "review/haiyan-reflection.webp": "9509ee97f60255695a1059bd83cd11d4b909e3d2f4ae2aaaf4f0cf23b8b259ab",
+  "review/haiyan-side.webp": "055ca69a2b8ad7777b111a6b9ef63644636f6486e92dd4d1a2c7008902da3c67",
+  "review/haiyan-surface.webp": "822b9e9815cc6ed0f03484a930393f8d3592715c17223f4b84df86885758559e",
+  "review/render.json": "92e739e4e161ad313c390c04151f9b040427c91f235ccbf8145943e699991c7f",
+  "review/metrics.json": "66bd158e1963e5324cd4a99de62555b2c481d4eb5b857ab5b2be2787542d09f9"
+}

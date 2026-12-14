@@ -1,0 +1,28 @@
+{
+  "tracer": "3aeb3abab0bd1fb19ec32e6b31e5672414dd35d6216a4297ef069e0eba8b262b",
+  "letters": "728865a1b105e743899df6a604542f155fee2dd6fe13c2c39051da2bbe72d065",
+  "lens": "741a2a63eaf1b29ee32af4d965b087565fed0de8981a262965be660a15e1e930",
+  "sets": {
+    "haiyan": {
+      "mesh.bin": "8178181ac64e63e36b7c90ff6d7aee87e2ece08c1d0e3b0102d121e7245808c4",
+      "volume.cfg": "aa4b44665aae599b063147b5308d5140a076262b701d77605c9153997e13b58c",
+      "volume.bin": "78b1b19d8b1ec2087f35a817f4f50bda541df7d9a67a885f348e0b9ac950ea84",
+      "diagnostic": {
+        "triangles": 702626,
+        "lane_rays": 165,
+        "checked_rivets": 168,
+        "maximum_seat_error_mm": 1e-05
+      },
+      "hero": "c64558553427c439332ae842c43c3936a6ceb7699c3f51e434b21cbc8a84adf4",
+      "side": "f1e6cedc54249f578344e57342833334f55b88ced2a7d71aadc5d70fc7c30250",
+      "on": "bfcd7485722fbe406d79174e0637ffb2ee10c1f7a29ecb68c895cc39a9fb112a",
+      "reflection": "3c08ad5ee2f55b60cff582c6445d305037e57a6ba53944ec0d798ecfaa2477b6",
+      "surface": "36b9e77504dd255c9d3931627b4c6336e7cb3454e8c67867157e6a59fd10d019",
+      "occlusion": "9bc427bb0e92a1b5703822e9946cf7dfce019177cac1b108715abe0120d89385",
+      "bounce": "8b200a15b0e2ae98e23a2f27e94c01bc68b705b29bb3981e9803121123efff27",
+      "air": "1146c0a9866d794ec74ea51d3f67f67f7d64acbcea69ad69feba228213bc7b8b",
+      "lamps": "6d3d83ae894ba590850b9f718e1fa041d7ac9262f32a339d8e311381b7a6e32f",
+      "rain": "5af139f6fad5f5f017df7ba1fc70e8c76861eae05f66eddf83c64cee3aad0bb2"
+    }
+  }
+}

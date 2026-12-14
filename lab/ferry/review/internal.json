@@ -48,8 +48,10 @@
     },
     "ferry": {
       "reviewer": "Codex 制作方内审",
-      "decision": "submit",
-      "blockers": [],
+      "decision": "withhold",
+      "blockers": [
+        "用户未认可海燕号轮渡。停止提交本版船图，独立审阅 lab/haiyan。"
+      ],
       "notes": {
         "scale": "检查水线、轮胎护舷、车道和栏杆的比例。侧板安装点已做额外射线检查。",
         "surface": "舱壁水线有色差，窗框与船漆分开。铆钉和绞盘贴合局部舷墙。",
