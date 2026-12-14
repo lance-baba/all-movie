@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b141b">
+<title>七号灯塔 · 天气复审 | All Movie</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffdb9f;--fog:#aabfc9;--line:#293f4c}
+body{margin:0;background:#0b141b;color:#f1f5f5;font:16px/1.6 system-ui,-apple-system,sans-serif}
+main{width:min(94%,1540px);margin:auto;padding:25px 0 44px}
+header,.row,figcaption,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,small,time{font:12px/1.6 ui-monospace,monospace;letter-spacing:.09em;color:var(--fog)}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+header b{color:var(--gold);letter-spacing:.17em}
+h1{font:700 clamp(32px,4vw,48px)/1.25 serif;letter-spacing:.11em;margin:20px 0 14px}
+h2{font-size:21px;letter-spacing:.05em;margin:0 0 5px}
+p{color:#b7cbd3;font-size:15px;margin:2px 0 16px}
+nav{display:flex;max-width:700px;gap:6px;margin:0 0 16px}
+button{font-size:15px;color:#c4d6df;border:1px solid #385365;background:#142531;border-radius:5px;cursor:pointer;flex:1;min-width:0;padding:10px 0}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#271d0d;font-weight:650}
+button:focus-visible,a:focus-visible{outline:2px solid #96dcef;outline-offset:2px}
+figure{margin:0}
+figure a{display:block}
+a{color:var(--gold);text-decoration:none}
+img{display:block;width:100%;aspect-ratio:2/1;border-radius:3px;background:#182630}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+figcaption{font-size:14px;margin:0 0 7px;letter-spacing:.02em}
+figure:first-child strong{color:var(--gold)}
+figcaption span,figcaption a{font-size:13px;color:var(--fog)}
+.note{margin:16px 0 0;display:flex;align-items:baseline;gap:15px}
+.note time{white-space:nowrap;color:var(--gold)}
+.note p{margin:0}
+section,footer{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+section figure span{display:block;font-size:14px;color:#c4d3d8;margin-top:8px}
+section a small{color:var(--gold);margin-right:12px}
+.series{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+footer{font-size:14px;flex-wrap:wrap;color:var(--fog)}
+footer a{color:#c6dbe3}
+@media(max-width:800px){main{width:92%;padding-top:18px}.pair,.series{grid-template-columns:1fr;gap:13px}header{font-size:11px;padding-bottom:10px}h1{margin:16px 0 11px}button{font-size:14px;padding:9px 0}nav{gap:4px;margin-bottom:13px}.note{gap:10px;margin-top:11px}p{font-size:14px}figcaption{margin-bottom:4px}section{margin-top:19px;padding-top:16px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>ALL MOVIE &nbsp; / &nbsp; 07</b><span>天气复审 &nbsp; 02　·　静帧</span></header>
+<div class="row"><h1>七号灯塔</h1><small>同机位对照</small></div>
+<nav aria-label="选择同一机位的天气状态">
+<button aria-pressed="true">暴雨</button><button aria-pressed="false">雨弱</button><button aria-pressed="false">雨停</button><button aria-pressed="false">破云</button><button aria-pressed="false">放晴</button>
+</nav>
+<div class="pair" id="compare">
+<figure><figcaption><strong>新版</strong><a id="open" href="storm.jpg">放大原图 ↗</a></figcaption>
+<a id="full" href="storm.jpg"><img id="pic" alt="新版 · 暴雨" src="storm.jpg" fetchpriority="high"></a></figure>
+<figure><figcaption><span>原版</span><a id="openOld" href="../stills/storm.jpg">放大原图 ↗</a></figcaption>
+<a id="prev" href="../stills/storm.jpg"><img id="old" alt="原版 · 暴雨" src="../stills/storm.jpg" fetchpriority="high"></a></figure>
+</div>
+<div class="note" aria-live="polite"><time id="seconds">04.16 s</time><p id="hint">这一刻没有闪电。看近处的斜雨、礁石旁的浪沫和远处的雨幕。</p></div>
+<section>
+<h2>光线改变的瞬间</h2>
+<p>下面两张是补拍的静帧。机位和曝光与上方对照保持一致。</p>
+<div class="pair">
+<figure><a href="flash.jpg"><img src="flash.jpg" loading="lazy" alt="闪电照亮右侧云墙"><span><small>04.55 s</small>闪电照亮右侧云墙</span></a></figure>
+<figure><a href="firstlight.jpg"><img src="firstlight.jpg" loading="lazy" alt="阳光透过云隙"><span><small>21.45 s</small>光落在海面，浓雾还没散尽</span></a></figure>
+</div>
+</section>
+<section>
+<h2>换个机位再看</h2>
+<p>同一座海岬，共用天气、海浪和信号灯时钟。点图可放大。</p>
+<div class="series">
+<figure><a href="lamp.jpg"><img loading="lazy" src="lamp.jpg" alt="亮灯的灯室"><span>灯室</span></a></figure>
+<figure><a href="bridge.jpg"><img loading="lazy" src="bridge.jpg" alt="暴雨中的堤面"><span>湿堤与铁索</span></a></figure>
+<figure><a href="strike.jpg"><img loading="lazy" src="strike.jpg" alt="另一机位拍到闪电"><span>从堤上看闪电</span></a></figure>
+<figure><a href="door.jpg"><img loading="lazy" src="door.jpg" alt="封闭的入口"><span>封门</span></a></figure>
+<figure><a href="number.jpg"><img loading="lazy" src="number.jpg" alt="零七号"><span>塔号</span></a></figure>
+<figure><a href="echo.jpg"><img loading="lazy" src="echo.jpg" alt="回光"><span>雾中回光</span></a></figure>
+<figure><a href="chain.jpg"><img loading="lazy" src="chain.jpg" alt="越过铁索"><span>越过铁索</span></a></figure>
+<figure><a href="water.jpg"><img loading="lazy" src="water.jpg" alt="海面波浪"><span>雨弱浪未平</span></a></figure>
+<figure><a href="twin.jpg"><img loading="lazy" src="twin.jpg" alt="海上的另一座灯塔"><span>另一个七号</span></a></figure>
+</div>
+</section>
+<section><h2>两盏灯</h2><p>雾散后的最后一个镜头。</p><a href="wide.jpg"><img loading="lazy" src="wide.jpg" alt="两盏灯同时亮起"></a></section>
+<p>两版沿用同一份布景代码。重算后部分远礁的细节有几像素偏差，适合比较天气与光照。</p>
+<footer><span>纯代码三维试拍 · 同机位、曝光、太阳方向</span><a href="../stills/">原版全套 ↗</a><a href="https://github.com/lance-baba/all-movie/tree/main/lab/headland">源码与复核记录 ↗</a></footer>
+</main>
+<script>
+const names=['storm','ease','mist','break','hero'],timestamps=['04.16','16.20','19.90','22.14','28.15'];
+const el=id=>document.getElementById(id),btns=document.querySelectorAll('button');
+const notes=[el('hint').textContent,'近处雨丝稀了，云底还很低，海上的能见度依旧很差。','近处已停雨。比较右侧云隙和雾中的海平线。','阳光穿云后，注意塔身右侧、海上亮带和湿堤倒影。','留意云的背光面、云缘暖光和远塔的编号。'];
+btns.forEach((b,i)=>b.onclick=()=>{
+ btns.forEach((other,j)=>other.setAttribute('aria-pressed',String(i===j)));
+ const file=names[i]+'.jpg';
+ el('pic').src=file;el('old').src='../stills/'+file;
+ for(const k of ['open','full'])el(k).href=file;
+ for(const k of ['openOld','prev'])el(k).href='../stills/'+file;
+ el('pic').alt='新版 · '+b.textContent;el('old').alt='原版 · '+b.textContent;
+ el('seconds').textContent=timestamps[i]+' s';el('hint').textContent=notes[i];
+});
+</script>
+</body>
+</html>
