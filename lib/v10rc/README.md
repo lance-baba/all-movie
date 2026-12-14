@@ -1,6 +1,6 @@
 # 三场景复拍与逐镜验收 · V10 研发版
 
-[1.7 候选试拍与自动升档](../c17/)另设入口。原 studio 的 7×7、逐镜和艺术验收保持不变。
+[1.7 双轨试拍与自动升档](../c17/DUAL.md)另设入口。原 studio 的 7×7、逐镜和艺术验收保持不变。
 
 [手机审片](https://lance-baba.github.io/all-movie/triad/) · [三张主图与全套对照](../../lab/triad/) · [技能](../../skills/cinematic/SKILL.md) · [回归清单](references.json)
 

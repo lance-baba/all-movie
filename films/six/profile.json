@@ -1,0 +1,13 @@
+{
+ "name":"六岁", "adapter":"qingling", "width":960, "previewWidth":640,
+ "tickRate":2, "cuts":[[0,3],[4,9],[10,13],[14,17],[18,21],[22,29],[30,35]],
+ "shots":[
+ {"camera":6,"risk":"motion","peak":1.22,"box":[0.30,0.08,0.74,0.91]},
+ {"camera":4,"risk":"lettering","peak":0.35,"box":[0.12,0.06,0.70,0.51]},
+ {"camera":3,"risk":"reflection","peak":1.5,"box":[0.30,0.35,0.67,0.94]},
+ {"camera":1,"risk":"reflection","peak":1.37,"box":[0.28,0.12,0.80,0.86]},
+ {"camera":2,"risk":"motion","peak":1.45,"box":[0.30,0.21,0.72,0.90]},
+ {"camera":0,"risk":"occlusion","peak":2.5,"box":[0.24,0.15,0.76,0.86]},
+ {"camera":5,"risk":"ordinary","peak":1.12,"box":[0.15,0.12,0.85,0.81]}
+ ]
+}

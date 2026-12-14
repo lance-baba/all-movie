@@ -1,0 +1,107 @@
+--- old
++++ new
+@@ -4,17 +4,28 @@
+  float t=0,w=1;
+  for(;j;j/=b){w/=b;t+=w*(j%b);}return t;
+ }
+-void trace(Record& out,int t,int count,int W){
++int fps=atoi(getenv("C17_FPS")), samples=atoi(getenv("C17_SPP"));
++void trace(Record& out,int t,int count,int W,bool reference=false){
++ int spp=reference?49:samples,side=int(sqrtf(spp));
+  int H=W/2;
+- action((t+.5f)/24);
++ action((t+.5f)/fps);
+  Rig c=out.cam=photograph(shotID,(t+.5f)/count);
+  eye=c.origin;
+  float jx=out.dx=sequence(1+t%64,2)-.5f,jy=out.dy=sequence(1+t%64,3)-.5f;
++ if(spp>1)out.dx=out.dy=0;
+  out.ray.resize(W*H);if(shotID==1)out.reflection.resize(W*H);
+  #pragma omp parallel for schedule(dynamic,4)
+  for(int j=0;j<H;j++)for(int i=0;i<W;i++){
+   int idx=j*W+i;
+-  seed=3173197103u*(idx+1)^((t+1)*73856093u);R();R();
++  if(reference&&(i%8!=4||j%8!=4))continue;
++  V total{},mirror{};
++  for(int k=0;k<spp;k++){
++  seed=3173197103u*(idx+1)^((t+1)*73856093u)^(k*109376891u);R();R();
++  float jx=out.dx,jy=out.dy;
++  if(spp>1){
++   jx=(k%side+R())/side-.5f;
++   jy=(k/side+R())/side-.5f;
++  }
+   float x=(i+.5f+jx-W*.5f)/H,y=(H*.5f-j-.5f-jy)/H;
+   V filmRay=c.f+(c.r*x+c.b*y)*c.h;
+   V d=filmRay.unit(),start=c.origin;
+@@ -28,7 +39,7 @@
+   V light=clampV(radiance(start,d,0,l),0,16);
+   if(shotID==1){
+    V r=clampV(reflectedLight,0,16);
+-   out.reflection[idx]=r*(c.gain*(1-.256f*(x*x+2*y*y)));
++   mirror=mirror+r*(c.gain*(1-.256f*(x*x+2*y*y)));
+    light=light-r;
+   }
+   if(shotID==3&&primary==101){
+@@ -36,13 +47,17 @@
+    light=light*.25f;
+   }
+   if(!(flags&16))light=light+shafts(filmRay.unit(),l);
+-  out.ray[idx]={light*(c.gain*(1-.256f*(x*x+2*y*y))),primary<0?700.f:l*d.dot(c.f),primary};
++  total=total+light*(c.gain*(1-.256f*(x*x+2*y*y)));
++  if(k==spp/2)out.ray[idx]={{},primary<0?700.f:l*d.dot(c.f),primary};
++  }
++  out.ray[idx].rgb=total/float(spp);
++  if(shotID==1)out.reflection[idx]=mirror/float(spp);
+  }
+ }
+ const int window=7;
+ Record ringFrames[2*window+1];
+ Record& atTime(int i){return ringFrames[i%(2*window+1)];}
+-void develop(int t,int lo,int hi,int W){
++void develop(int t,int lo,int hi,int W,int count){
+  int H=W/2;
+  auto &self=atTime(t);auto c=self.cam;
+  vector<V> linear(W*H);
+@@ -52,7 +67,7 @@
+   auto p=self.ray[idx];
+   V worldPoint=c.origin+(c.f+(c.r*((i+.5f-W*.5f)/H)+c.b*((H*.5f-j-.5f)/H))*c.h)*p.z;
+   V sum=p.rgb;float weight=1;
+-  int limit=(flags&2048)?0:p.kind==101?1:p.kind==GLASS?3:window;
++  int limit=(samples==49||(flags&2048))?0:p.kind==101?1:p.kind==GLASS?3:window;
+   for(int k=max(lo,t-limit);k<=min(hi,t+limit);k++){
+    if(k==t)continue;
+    auto &ref=atTime(k);auto &q=ref.cam;
+@@ -77,6 +92,21 @@
+   }
+   linear[idx]=sum/weight;if(shotID==1)linear[idx]=linear[idx]+self.reflection[idx];
+  }
++ // Compare the same world time, before diffusion and grain.
++ string key=","+to_string(t)+",";
++ if(string(getenv("C17_CHECK")).find(key)!=string::npos){
++  Record ref;trace(ref,t,count,W,true);
++  string file=string(getenv("C17_METERS"))+"/"+to_string(t)+".rgb";
++  FILE* fp=fopen(file.c_str(),"wb");if(!fp)exit(9);
++  for(int j=4;j<H;j+=8)for(int i=4;i<W;i+=8){
++   int m=j*W+i;
++   V a=ref.ray[m].rgb;
++   if(shotID==1)a=a+ref.reflection[m];
++   for(V c:{a,linear[m]})for(float v:{c.x,c.y,c.z})
++     fputc(clamp(int(255*powf(sat(film(v)),.4545f)+.5f),0,255),fp);
++  }
++  if(fclose(fp))exit(9);
++ }
+  scatter(linear,W,H);
+  vector<unsigned char> pixels(W*H*3);
+  #pragma omp parallel for schedule(static)
+@@ -104,10 +134,10 @@
+  int read=first-1;
+  for(int t=lo;t<=hi;t+=stride){
+   if(stride!=1){
+-   trace(atTime(t),t,count,W);develop(t,t,t,W);
++   trace(atTime(t),t,count,W);develop(t,t,t,W,count);
+   }else{
+    while(read<min(last,t+window)){++read;trace(atTime(read),read,count,W);}
+-   develop(t,first,last,W);
++   develop(t,first,last,W,count);
+   }
+   if(t%12==0||t==hi)fprintf(stderr,"shot %d frame %d  %.2fs\n",shotID,t,omp_get_wtime()-start);
+  }

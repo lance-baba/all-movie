@@ -1,0 +1,42 @@
+{
+  "version": "9.5.1",
+  "timeline": "profile.json",
+  "sha256": "e40bc644458e5cd16a8a592b4133df98710559aae951fe07a4c517125fd1f85b",
+  "shots": [
+    {
+      "shot": 0,
+      "actions": [],
+      "reason": "沿用青岭站秒针，按物理秒求值。"
+    },
+    {
+      "shot": 1,
+      "actions": [],
+      "reason": "原站房檐柱横移，只有机位运动。"
+    },
+    {
+      "shot": 2,
+      "actions": [],
+      "reason": "沿用原杯体振动和水面变化。"
+    },
+    {
+      "shot": 3,
+      "actions": [],
+      "reason": "原水波时序，沿用原着色和几何。"
+    },
+    {
+      "shot": 4,
+      "actions": [],
+      "reason": "原轨道低机位，无新增道具动作。"
+    },
+    {
+      "shot": 5,
+      "actions": [],
+      "reason": "原站房长镜头缩短，声音脚步来自画外。"
+    },
+    {
+      "shot": 6,
+      "actions": [],
+      "reason": "原山谷弯轨，无新增物体动作。"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "inputs": {
+    "edit.py": "0b89a246125aedee7527dc9aa02763013a4895c31b7cd2ab3b52e9f8819ff1c2",
+    "voice.py": "a0a1c25481ed698f1107a2baf3dee5723b6d4a07f8155b2eb70c9dd967fe2020",
+    "actions.json": "ece2531e3e11fb35e78a74bbc7129396d0d6e8fddd866517345cd5b019886fcd",
+    "audio.py": "8245d1ec6eb04d44e8245a948c7659f267e780e18e28dadca23c312d6dc25d12",
+    "verify.py": "18498461b568311b2b47c81afb5d58555f41b4c00c193c14ee05dbcb6408e74c",
+    "page.py": "5b6e544a873e1cbad937c896d227d46afccd5f94d3da1048aaa0bf41b6b7174e",
+    "actions.lock.json": "60021d0648379e30fe546409daa42d647a168565e9b7595d4b2b54efc6bfec72",
+    "play.py": "98f2cdc8c232084b0bbb02bac412106fc2cb863f20be6c8e155a1b9eb94344b7",
+    "hear.py": "e4aa9c67e655127b35b25f5f63ef8d7f4fdf986fc74ea92ad9c2fdf3297de6c2",
+    "profile.json": "e40bc644458e5cd16a8a592b4133df98710559aae951fe07a4c517125fd1f85b",
+    "proofs.py": "6f9029250af0f569f6b01824587fc0e4104ce9703759e749628876465086b57a",
+    "review/test48.json": "d15fe434febc11dc50621eeb8ba854375f8c3eba4165c6a52bb2a56ff971e50e",
+    "review/lines.json": "a70bcdd01569b6f4d500bdb51027a47c671accc28b31884d1615e8b8db6cb3a8",
+    "review/test30.json": "5cdfb5c3374c733b8ec27c65593b9d9e1bc764aec70e8add256dab2febc507f5",
+    "review/test24.json": "6593bd153180f315663a974e7ad00015e9c0f9384b7336f50c20ab13b5f99251",
+    "review/heard.json": "29139f9ace3b7ea796959252f125fcc98b0715bb35592a5a38f34dbe6e2eb67a",
+    "review/prev.json": "41804c86fd2a1356b162025377796656d1052a185f0d51928955187abebdcca1",
+    "review/test60.json": "0c56bb8e848d9b6b7ccb39c0c4f58e1b384cdb2b7fd833cecd9e8f39951e5dca",
+    "review/browser.json": "16e97938dd80a9d5fae9fb7f0dcd6f658f3693a4adccdb78a3f869df13142257",
+    "../../lib/c17/dual.py": "02ab22a662ca191e7140504bb4f61d7f341c1d1b2989e75f14ba2d78e865afac",
+    "../../lib/c17/gate.py": "75e01c3aaa6ff2ec712f62e081939964d5f573584ea49cbde3c9c06934bd9b0f",
+    "../../lib/c17/station/build.py": "dec778a412d929c8640cc960a9c8ffc163f55e0dbd23c98f7290af19a7264c2f",
+    "../../lib/c17/station/binding.json": "6946f8a35a518cde67944ec5f5a6fb26d6ac6dac6055234584aded40f120bd8a",
+    "../../lib/c17/station/sampling.patch": "3da6613356c21ffea0f5fa05285833eb00a195e8a71d22b9453b04592ecbface",
+    "../../lab/qingling/lock.json": "64a54b405e00ed85e12bd714b52de916b79f837ca0d7f443c94084187669b024",
+    "../../lab/qingling/sound.py": "6f583d4dd24f47f5fe9e953037fe945ec1dc077dfe345ed47b2fb13aaa9a04f4"
+  },
+  "site": {
+    "six.mp4": "a5bc4903fa989394847d9af7a8a20b0622481955163682f190916fbc13fed614",
+    "clock.html": "787de79bd9400a25cacb8d36493b89d06a30df7064e499d95564a6c9bb82c0a2",
+    "frames.html": "12fc64dc525d476b47ce160809efb7c52e58d0a33a392ddd836465b6c7a346fd",
+    "index.html": "df27156eead5364942398cf684b6fa9afa8ec12825ce29d2fea57e9185a4aefe"
+  },
+  "scope": "制作方抽帧、解码与 Chromium 390 像素原速检查。仅限 12 帧故事预览和 24 帧站钟样段。未做真机或独立观众签核。",
+  "observations": [
+    "0–2 秒，钟面清晰、秒针有位移。24 帧重拍边缘更稳定，保留原版钟面。",
+    "2–5 秒，站牌先入画，遮挡柱划过时能看到铁轨，叶缘有噪点。",
+    "5–7 秒，茶杯底部可见，茶面振动较轻。",
+    "7–9 秒，水中红灯与涟漪可辨，倒影噪点最高，正式拍摄需复核。",
+    "9–11 秒，低机位沿铁轨推进，六岁疑问留出间隔。",
+    "11–15 秒，站台无人，脚步和孩子的声音出现在画外。",
+    "15–18 秒，轨道尽头留空，最后一句字幕在片名之前结束。"
+  ]
+}

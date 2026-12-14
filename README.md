@@ -1,5 +1,11 @@
 # all movie
 
+## Cinematic 1.7 · 双轨制作
+
+先读[制作技能](skills/cinematic/SKILL.md)和[调度与验收](lib/c17/DUAL.md)。新片先用 12 fps 试剪，确认后按 24、30、48 或 60 fps 拍摄，逐镜按质量升档。未接入的引擎保留旧版，不能借用其他片的放行记录。
+
+[《六岁》手机预览](https://lance-baba.github.io/all-movie/six/) · [逐帧备用](https://lance-baba.github.io/all-movie/six/frames.html) · [站钟 24 帧](https://lance-baba.github.io/all-movie/six/clock.html) · [实验与源码](films/six/)
+
 ## Cinematic 1.7 候选试拍 · 三声
 
 [播放 15.5 秒短片](https://lance-baba.github.io/all-movie/three-horns/) · [逐镜结果与耗时](films/three-horns/) · [自动升档和复验](lib/c17/) · [制作技能](skills/cinematic/SKILL.md)

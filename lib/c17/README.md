@@ -1,4 +1,10 @@
-# Cinematic 1.7 RC · 按镜头自动升档
+# Cinematic 1.7 · 双轨制作
+
+[新片从这里开始](DUAL.md) · [《六岁》实测](../../films/six/)
+
+以下为历史候选版的接口和案例，保留原锁。
+
+## Cinematic 1.7 RC · 按镜头自动升档
 
 [制作技能](../../skills/cinematic/SKILL.md) · [试映《三声》](https://lance-baba.github.io/all-movie/three-horns/) · [逐镜记录](../../films/three-horns/) · [1.6 分档](../tiers/)
 
