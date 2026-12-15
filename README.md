@@ -1,5 +1,11 @@
 # all movie
 
+## 新 Agent 从这里开始 · Cinematic V10 RC1
+
+[唯一制作入口](skills/cinematic/SKILL.md) · [干净环境复拍](lib/v10/) · [测量与限制](lib/v10/REPORT.md) · [手机对照试拍](https://lance-baba.github.io/all-movie/v10-lab/) · [逐帧版](https://lance-baba.github.io/all-movie/v10-lab/frames.html)
+
+纯代码工程先按上方入口确认仓库和版本。请从完整的 `cinematic-v10-rc1` 标签启动，或使用带同版锁的主线。不要只安装一个 Markdown 文件。用 `python lib/v10/movie.py demo 新目录` 从头重建并核对三景，再动自己的镜头。校准失败先报告具体缺项，禁止改用简模冒充通过。V10 候选仅开放三景技术试拍。新布景仍须独立验形、审光和取得静帧确认，原版母版、动作与正式入库门槛继续执行。旧片按原锁复拍。
+
 ## Cinematic 1.7 · 双轨制作
 
 先读[制作技能](skills/cinematic/SKILL.md)和[调度与验收](lib/c17/DUAL.md)。新片先用 12 fps 试剪，确认后按 24、30、48 或 60 fps 拍摄，逐镜按质量升档。未接入的引擎保留旧版，不能借用其他片的放行记录。

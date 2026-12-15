@@ -1,0 +1,44 @@
+{
+  "version": "10-rc1",
+  "shots": [
+    {
+      "set": "harbor",
+      "camera": 0,
+      "at": 1.0,
+      "seconds": 1,
+      "peak": 0.4,
+      "box": [
+        0.15,
+        0.24,
+        0.86,
+        0.76
+      ]
+    },
+    {
+      "set": "court",
+      "camera": 5,
+      "at": 21.0,
+      "seconds": 1,
+      "peak": 0.4,
+      "box": [
+        0.2,
+        0.25,
+        0.84,
+        0.82
+      ]
+    },
+    {
+      "set": "station",
+      "camera": 0,
+      "at": 4.0,
+      "seconds": 1,
+      "peak": 0.4,
+      "box": [
+        0.18,
+        0.09,
+        0.7,
+        0.53
+      ]
+    }
+  ]
+}

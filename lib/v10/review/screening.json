@@ -1,0 +1,22 @@
+{
+  "status": "technical trial only",
+  "production": "113767cb12c37b72126b2290a8ed3600a48271e83274e086a179f3838ee4f8c8",
+  "preview": "5bf7348d53c8eabbc9bef65f65c0d370759c1b205417242ec1bdeefa2528a190",
+  "fresh_build": {
+    "doctor": 7.833,
+    "station": 78.651,
+    "vehicles": 23.15,
+    "adapters": 21.203
+  },
+  "html": {
+    "frames.html": "f91d6b408c1ac7de8191e19d3163f10df2ee755d918a4aa75545b19e1865852b",
+    "index.html": "c8a6c4e67155544c87a9e5911ca7d85a1783605b8e70713be51bd0290410c954"
+  },
+  "layout": {
+    "status": "internal only",
+    "view_change": "rig[0] origin from 1.734,1.046,2.345 to 1.91,1.13,2.49",
+    "yards": "3a7d4d970219560477e4aadb235f6469e1a591238d035f760fbe7db9f2520a7e",
+    "harbor": "669ce703c8e3334e00ecffaef10d778558d1a3867782e8224903e3b701e140f2",
+    "court": "899df6f899ed5b6e324de5ce50754ef6135c39257edc50ac1d7d2626ca9ceac0"
+  }
+}

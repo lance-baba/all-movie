@@ -1,0 +1,25 @@
+{
+  "browser": "Chromium 156.0.8078.79",
+  "viewport": [
+    390,
+    844
+  ],
+  "high": [
+    4.5,
+    960,
+    480,
+    108,
+    0,
+    null
+  ],
+  "low": [
+    4.5,
+    640,
+    320,
+    54,
+    0,
+    null
+  ],
+  "canvas_last": 107,
+  "midcut_switch": true
+}
