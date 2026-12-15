@@ -1,0 +1,119 @@
+{
+  "alps": {
+    "vertices": 24038,
+    "packedScene": 15148407,
+    "withoutTrack": 7448409,
+    "rawTrack": 11544000,
+    "gzipTrack": 7699965,
+    "reversibleTrack": 3222485,
+    "repackedScene": 10671018,
+    "sparse": [
+      {
+        "stride": 2,
+        "keys": 31,
+        "bytes": 1962040,
+        "p99px": 0.1483,
+        "maxpx": 0.9255
+      },
+      {
+        "stride": 4,
+        "keys": 16,
+        "bytes": 1205213,
+        "p99px": 0.4896,
+        "maxpx": 3.3153
+      },
+      {
+        "stride": 8,
+        "keys": 9,
+        "bytes": 777100,
+        "p99px": 1.8252,
+        "maxpx": 11.5038
+      },
+      {
+        "stride": 12,
+        "keys": 6,
+        "bytes": 570495,
+        "p99px": 3.7411,
+        "maxpx": 16.8418
+      }
+    ]
+  },
+  "dunes": {
+    "vertices": 24100,
+    "packedScene": 16415146,
+    "withoutTrack": 8712724,
+    "rawTrack": 11573760,
+    "gzipTrack": 7702174,
+    "reversibleTrack": 2930002,
+    "repackedScene": 11643515,
+    "sparse": [
+      {
+        "stride": 2,
+        "keys": 31,
+        "bytes": 1824390,
+        "p99px": 0.1298,
+        "maxpx": 1.0825
+      },
+      {
+        "stride": 4,
+        "keys": 16,
+        "bytes": 1142432,
+        "p99px": 0.4411,
+        "maxpx": 3.9516
+      },
+      {
+        "stride": 8,
+        "keys": 9,
+        "bytes": 752511,
+        "p99px": 1.6634,
+        "maxpx": 11.8055
+      },
+      {
+        "stride": 12,
+        "keys": 6,
+        "bytes": 556325,
+        "p99px": 3.1485,
+        "maxpx": 15.1934
+      }
+    ]
+  },
+  "reef": {
+    "vertices": 24007,
+    "packedScene": 19860909,
+    "withoutTrack": 12017242,
+    "rawTrack": 11529120,
+    "gzipTrack": 7843010,
+    "reversibleTrack": 3215546,
+    "repackedScene": 15230929,
+    "sparse": [
+      {
+        "stride": 2,
+        "keys": 31,
+        "bytes": 1985766,
+        "p99px": 0.0865,
+        "maxpx": 3.7055
+      },
+      {
+        "stride": 4,
+        "keys": 16,
+        "bytes": 1234632,
+        "p99px": 0.3011,
+        "maxpx": 5.5595
+      },
+      {
+        "stride": 8,
+        "keys": 9,
+        "bytes": 808576,
+        "p99px": 1.1442,
+        "maxpx": 8.6393
+      },
+      {
+        "stride": 12,
+        "keys": 6,
+        "bytes": 594607,
+        "p99px": 2.3139,
+        "maxpx": 12.7598
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "sceneCount": 3,
+  "sourceFrames": 180,
+  "orders": [
+    "ascending",
+    "descending",
+    "shuffled"
+  ],
+  "checked": 540,
+  "subframes": 531
+}

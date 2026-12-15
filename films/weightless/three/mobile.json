@@ -1,0 +1,41 @@
+{
+  "chromium": "156.0.8078.79",
+  "video": [
+    360,
+    640,
+    15
+  ],
+  "seeks": [
+    14.9,
+    1.23,
+    5,
+    10,
+    0
+  ],
+  "rates": [
+    "reverse",
+    "half",
+    "forward"
+  ],
+  "noGPU": "当前浏览器未提供完整的 WebGPU 或解压接口。已切到实测静帧，原片仍可回看。",
+  "revisitFrame30": "71b7754cb7215d79fd239b83ab9c4b7efe8928f7182945cda01289c46d085ba5",
+  "live": [
+    "scene jumps",
+    "yaw",
+    "hide actor",
+    "neutral",
+    "restore",
+    "rapid scrub",
+    "play/pause",
+    "reverse",
+    "video"
+  ],
+  "dat": [
+    "reef.dat",
+    "alps.dat",
+    "dunes.dat",
+    "reef.dat",
+    "track.dat"
+  ],
+  "errors": []
+}

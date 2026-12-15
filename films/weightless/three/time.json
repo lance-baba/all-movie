@@ -1,0 +1,185 @@
+{
+  "chromium": "156.0.8078.79",
+  "default": "no adapter",
+  "results": [
+    {
+      "adapterMs": 12.7,
+      "readyMs": 312.8,
+      "identity": {
+        "vendor": "google",
+        "architecture": "swiftshader",
+        "fallback": true
+      },
+      "scene": "alps",
+      "networkMs": 261,
+      "inflateMs": 284.4,
+      "prepareMs": 909.9,
+      "firstFrameMs": 2945.2,
+      "loadToFirstMs": 3855.2,
+      "packedBytes": 15148407,
+      "rawBytes": 21039632,
+      "poseBytes": 11544000,
+      "bufferBytes": 54150912,
+      "attachmentBytes": 31104000,
+      "triangles": 2231930,
+      "gate": [
+        540,
+        960
+      ],
+      "samples": 4,
+      "openMs": 4214.900000002235,
+      "frames": "24..35",
+      "mean_ms": 2895.78,
+      "median_ms": 2816.3500000000004,
+      "fps": 0.345,
+      "times_ms": [
+        2773.5,
+        3026.2,
+        3327.4,
+        2778.5,
+        2810.3,
+        2669.5,
+        2780,
+        2886.3,
+        2822.4,
+        2697.6,
+        3064.5,
+        3113.1
+      ],
+      "delta": {
+        "end": 34.115989,
+        "start": 39.965365,
+        "43": 29.341958,
+        "3": 37.109253,
+        "45": 30.016693,
+        "sub": 18.084969,
+        "orbit": 26.080651,
+        "base": 5.415959,
+        "repeat": 0.0
+      },
+      "errors": []
+    },
+    {
+      "adapterMs": 7.9,
+      "readyMs": 280.2,
+      "identity": {
+        "vendor": "google",
+        "architecture": "swiftshader",
+        "fallback": true
+      },
+      "scene": "dunes",
+      "networkMs": 63.9,
+      "inflateMs": 182,
+      "prepareMs": 537.3,
+      "firstFrameMs": 4001.8,
+      "loadToFirstMs": 4539.3,
+      "packedBytes": 16415146,
+      "rawBytes": 23184856,
+      "poseBytes": 11573760,
+      "bufferBytes": 66938312,
+      "attachmentBytes": 31104000,
+      "triangles": 2760106,
+      "gate": [
+        540,
+        960
+      ],
+      "samples": 4,
+      "openMs": 4883.5,
+      "frames": "24..35",
+      "mean_ms": 3830.44,
+      "median_ms": 3859.95,
+      "fps": 0.261,
+      "times_ms": [
+        4155,
+        3609.5,
+        3467.7,
+        3660.7,
+        3974,
+        3869,
+        3863.4,
+        3913.3,
+        3805,
+        3954.7,
+        3856.5,
+        3836.5
+      ],
+      "delta": {
+        "end": 34.033336,
+        "start": 27.129334,
+        "43": 24.920658,
+        "3": 26.832878,
+        "45": 25.947589,
+        "sub": 3.269811,
+        "orbit": 20.765186,
+        "base": 1.145587,
+        "repeat": 0.0
+      },
+      "errors": []
+    },
+    {
+      "adapterMs": 7.8,
+      "readyMs": 354.7,
+      "identity": {
+        "vendor": "google",
+        "architecture": "swiftshader",
+        "fallback": true
+      },
+      "scene": "reef",
+      "networkMs": 63.5,
+      "inflateMs": 268.9,
+      "prepareMs": 493,
+      "firstFrameMs": 2870.5,
+      "loadToFirstMs": 3363.8,
+      "packedBytes": 19860909,
+      "rawBytes": 35960384,
+      "poseBytes": 11529120,
+      "bufferBytes": 60709368,
+      "attachmentBytes": 31104000,
+      "triangles": 2749720,
+      "gate": [
+        540,
+        960
+      ],
+      "samples": 4,
+      "openMs": 3764.599999997765,
+      "frames": "24..35",
+      "mean_ms": 2443.94,
+      "median_ms": 2338.2,
+      "fps": 0.409,
+      "times_ms": [
+        2908.1,
+        2867.9,
+        2690.7,
+        2550.7,
+        2324.7,
+        2260.8,
+        2351.7,
+        2376.3,
+        2278.5,
+        2216.1,
+        2306.2,
+        2195.6
+      ],
+      "delta": {
+        "end": 52.819899,
+        "start": 41.051398,
+        "43": 34.578447,
+        "3": 40.113925,
+        "45": 36.168196,
+        "sub": 7.630857,
+        "orbit": 21.717813,
+        "base": 16.921388,
+        "repeat": 0.0
+      },
+      "errors": []
+    }
+  ],
+  "args": [
+    "--no-sandbox",
+    "--enable-unsafe-webgpu",
+    "--use-vulkan=swiftshader",
+    "--enable-features=Vulkan",
+    "--use-angle=swiftshader",
+    "--disable-vulkan-surface"
+  ]
+}
