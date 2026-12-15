@@ -6,7 +6,7 @@ lines=json.load(open('lines.json'))
 font=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',18,index=2)
 cfg=json.load(open('profile.json'))
 start=cfg['source_in']
-with sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','270x480','-r','12','-i','-','-i',d/'mix.wav','-c:v','libx264','-crf','21','-preset','veryfast','-threads','3','-pix_fmt','yuv420p','-g','24','-c:a','aac','-b:a','96k','-movflags','+faststart','draft.mp4'],stdin=sp.PIPE) as enc:
+with sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','270x480','-r','12','-i','-','-i',d/'mix.wav','-c:v','libx264','-crf','21','-preset','veryfast','-threads','3','-pix_fmt','yuv420p','-g','24','-c:a','aac','-b:a','160k','-movflags','+faststart','draft.mp4'],stdin=sp.PIPE) as enc:
  for i in range(start,start+cfg["frames"]):
   t=(i-start)/12
   im=Image.open(d/'frames'/f'{i:03}.ppm').convert('RGB').filter(ImageFilter.GaussianBlur(.65))
@@ -16,7 +16,7 @@ with sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s
   if i==start+16:im.save('poster.jpg',quality=91)
   for a,b,sid,line in lines:
    if a<=t<max(b,a+.59):
-    ImageDraw.Draw(im).text((135,394),line,font=font,anchor='mm',stroke_width=2,stroke_fill='#1c120f',fill='#fff6da' if sid==95 else '#ffffff')
+    ImageDraw.Draw(im).text((135,394),line,font=font,anchor='mm',stroke_width=2,stroke_fill='#1c120f',fill='#fff6da' if sid=='son' else '#ffffff')
   enc.stdin.write(im.tobytes())
  enc.stdin.close()
  if enc.wait():raise RuntimeError('encoding failed')

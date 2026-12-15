@@ -1,6 +1,6 @@
 # 《妈，真拿不下了》首看验证
 
-[先看试片](https://lance-baba.github.io/all-movie/oranges/?v=2)。本页有剧透，首看前请勿转给受试者。
+[先看试片](https://lance-baba.github.io/all-movie/oranges/?v=3)。本页有剧透，首看前请勿转给受试者。
 
 ## 为什么选这一条
 

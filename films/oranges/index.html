@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#fff6e8;background:#191411;font-family:system-ui,"PingFang SC",sans-serif}
-body:before{content:'';position:fixed;inset:-50px;background:linear-gradient(#170e0bbf,#110d0bf5),url('poster.jpg?v=2') center / cover;filter:blur(34px);z-index:-1}
+body:before{content:'';position:fixed;inset:-50px;background:linear-gradient(#170e0bbf,#110d0bf5),url('poster.jpg?v=3') center / cover;filter:blur(34px);z-index:-1}
 main{--top:max(env(safe-area-inset-top),12px);--bottom:max(env(safe-area-inset-bottom),12px);min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:var(--top) 12px var(--bottom)}
 figure{margin:0;width:min(100%,520px,calc((100vh - 114px) * .5625));width:min(100%,520px,calc((100dvh - 92px - var(--top) - var(--bottom)) * .5625))}
 video{width:100%;aspect-ratio:9/16;background:#100e0d;display:block;object-fit:contain;border-radius:14px;box-shadow:0 15px 44px #0006}
@@ -26,18 +26,18 @@ p{margin:8px 0;font-size:14px;color:#f9c994}
 </style>
 <main>
 <figure>
-<video controls playsinline webkit-playsinline preload="metadata" poster="poster.jpg?v=2" src="draft.mp4?v=2" aria-label="妈，真拿不下了，普通话极速版">
-<a href="draft.mp4?v=2">打开手机版视频</a>
+<video controls playsinline webkit-playsinline preload="metadata" poster="poster.jpg?v=3" src="draft.mp4?v=3" aria-label="妈，真拿不下了，普通话极速版">
+<a href="draft.mp4?v=3">打开手机版视频</a>
 </video>
 <aside id="ask" hidden>
 <h2>看完的第一感觉</h2>
-<p>哪一秒最想划走？<br>用一句话讲，你刚看到什么？<br>你会发给谁？不想转发也算答案。</p>
+<p>哪一句听着不像家里人说话？<br>哪个声音太响、太假或没听清？</p>
 <button id="again">再看一次</button> <button id="close">收起</button>
 </aside>
 </figure>
 <footer>
-<div><h1>妈，真拿不下了</h1><small id="version">极速版 · 20 秒 · 无片头版</small></div>
-<nav><a href="draft.mp4?v=2">直接播放</a></nav>
+<div><h1>妈，真拿不下了</h1><small id="version">极速版 · 20 秒 · 新配音版</small></div>
+<nav><a href="draft.mp4?v=3">直接播放</a></nav>
 </footer></main>
 <script>
 const player=document.querySelector('video'),panel=document.querySelector('#ask');
