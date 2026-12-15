@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下一镜 · 开场试读</title>
+<style>
+*{box-sizing:border-box}body{background:#10191c;color:#f6eedb;font:16px/1.7 system-ui;margin:auto;max-width:620px;padding:26px 22px 60px}header{display:flex;justify-content:space-between;color:#a7c9c6;font:12px monospace;letter-spacing:.15em}h1{font:500 30px serif;letter-spacing:.07em;margin:30px 0 10px}small,p{color:#acbdba}article{background:linear-gradient(125deg,#253b3d,#19292d);min-height:186px;border-radius:12px;padding:20px;margin:20px 0 12px;font:22px/1.75 serif}article small{display:block;font:13px system-ui;color:#ffc17d;margin-bottom:14px}button{background:#ffcb8e;color:#181c1e;padding:13px 18px;font:bold 16px system-ui;border:1px solid transparent;border-radius:9px;cursor:pointer}button+button,button.alt{background:none;color:#c1d6d1;border:1px solid #547073}nav{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}button:disabled{opacity:.6}textarea{display:block;width:100%;background:#10191c;color:#f7eedf;font:16px/1.55 system-ui;border:1px solid #567071;padding:11px;border-radius:8px;min-height:74px}hr{border:none;border-top:1px solid #345058;margin:24px 0}b{color:#ffc17d}summary{cursor:pointer}details{margin:17px 0}a{color:#ffc17d}
+</style>
+<header>ALL MOVIE <span id="count"></span></header><main id="main"></main>
+<script>
+const stories=[{"title": "少一个人", "type": "家庭", "hooks": ["全家挤在沙发上，妈妈拍拍身旁唯一的空位。", "女孩翻过三张全家福。家人都在变老，举相机的爸爸只在玻璃倒影里。"], "setup": "今年，爸爸又端起相机。镜头里，女孩突然从沙发上跑了。", "question": "她为什么离开座位？", "turn": "女孩搬来一面穿衣镜，挪到沙发旁，冲爸爸招手。爸爸绕过镜子，想替她把镜子搬走。", "end": "女孩把他推回相机后，对准镜框。咔嚓。这次，连爸爸端着相机笑的样子，也被她留在了全家福里。", "send": "给家里每次负责拍照的那个人。", "choice": 1, "reason": "先让观众找出缺席者。第一种开场只知道有人没到，看不出年年这样。", "risk": "要让观众看出女儿想拍下爸爸平常给家人拍照的样子。镜中必须同时看得见相机和笑脸。"}, {"title": "请勿投喂", "type": "喜剧", "hooks": ["乌鸦往吃花生的男人手里放了枚硬币，又用嘴点了点那包花生。", "长椅上，男人把一把零钱揣进外套，拆开花生。树上一只乌鸦歪着头看。"], "setup": "长椅旁，乌鸦用一枚硬币换到一粒花生。它转身又飞了回去。", "question": "你猜它下一趟会带来什么？", "turn": "第三次、第四次。男人把硬币排成一列，乐得把整包花生都倒了出来。", "end": "他捏起那枚缺了个角的硬币，笑容僵住了。镜头绕到长椅背后，乌鸦正从他挂在那里的外套里叼出最后一枚硬币。", "send": "给那个总觉得自己占到便宜的朋友。", "choice": 0, "reason": "第一笔买卖就能建立规则。先拍零钱进口袋容易让人提前猜中。", "risk": "第一镜要让外套和口袋入画，留下一枚独特的带缺口硬币作为证据。按虚构寓言处理。"}, {"title": "一朵花的高度", "type": "幻想", "hooks": ["放学铃一响，女孩从爸爸车里探出头。一个背书包的孩子飞过车顶。", "校门口，几个孩子踩着喷蓝光的校鞋落地。车窗里，女孩看得出了神。"], "setup": "放学后，爸爸打开同款鞋盒。她把书包往背上一甩，冲出门，刚离地一朵花高就喊停。", "question": "她明早敢自己飞去上学吗？", "turn": "爸爸牵着她试飞，突来的雷电让爸爸的鞋熄火。她低头看见自己的鞋还亮着。", "end": "她把爸爸带回地面。第二天，爸爸像往常一样打开车门。女儿在车窗外悬停，笑着冲他摆摆手，追上了同学。", "send": "给刚刚放手让孩子独自上学的人。", "choice": 1, "reason": "校鞋落地、她坐车，一组对照同时交代惯例与愿望。之后再用花做反差。", "risk": "三个动作挤在三秒里可能看不清。前三秒只拍同学落地和女孩的视线，鞋盒留给下一镜。"}],main=document.querySelector('main'),count=document.querySelector('#count')
+const mode=location.hash.slice(1),assign=stories.map(()=>mode==='a'?0:mode==='b'?1:Math.random()<.5?0:1)
+let i=0,k=0,notes=[],last=''
+function show(){
+scrollTo(0,0)
+if(i===stories.length){
+count.textContent='回看'
+main.innerHTML='<h1>哪一步留住了你？</h1><p>下面可以看另一种开场和后续剧情。选择只留在当前页面，刷新即清空。</p>'+stories.map((s,j)=>'<hr><b>'+s.title+' · '+s.type+'</b><p>你看到的是 '+('AB'[assign[j]])+' 版</p>'+notes.filter(n=>n.j===j).map(n=>n.step+' · '+n.action).join('<br>')+'<details><summary>比较开场，读完故事</summary><p>A　'+s.hooks[0]+'</p><p>B　'+s.hooks[1]+'</p>'+s.setup+s.turn+s.end+'<p>编剧选择 '+('AB'[s.choice])+' 版。'+s.reason+'</p><p>还要验证的地方　'+s.risk+'</p></details>').join('')+'<hr><button id="copy">复制试读记录</button><textarea hidden id="log" style="display:none"></textarea>'
+document.querySelector('#copy').onclick=async e=>{const log=document.querySelector('#log');log.value=notes.map(n=>stories[n.j].title+' '+('AB'[assign[n.j]])+' · '+n.step+' · '+n.action+' '+n.note).join('\n');try{await navigator.clipboard.writeText(log.value);e.target.textContent='已复制'}catch{log.hidden=false;log.style.display='block';log.select()}}
+return}
+const s=stories[i],step=['第一眼','事情有了变化','下一步','结尾'][k]
+count.textContent='0'+(i+1)+' / 03'
+main.innerHTML='<h1>下一镜</h1><small>三个故事，按你平常刷视频的习惯选。文字试读，无需登录。</small>'+(k?'<details><summary>回看上一段</summary>'+last+'</details>':'')+'<article><small>'+step+'</small>'+[s.hooks[assign[i]],s.setup,s.turn,s.end][k]+'</article><nav><button id="yes">'+(k===3?'想转发':'想接着看')+'</button><button id="no">'+(k===3?'看完就好':'会划走')+'</button></nav><div id="ask"></div>'
+for(const ok of [true,false])document.querySelector(ok?'#yes':'#no').onclick=e=>{
+let action=e.target.textContent
+const ask=document.querySelector('#ask')
+ask.innerHTML='<label>'+(k===3?(ok?'你想发给谁，为什么？':'结尾有什么感觉？'):!ok?'哪里失去了兴趣？':k===0?'你觉得刚才发生了什么？':k===1?s.question:'猜猜结局？')+'<textarea placeholder="选填，留在本页" maxlength="250"></textarea></label><nav><button id="next">'+(k<3&&ok?'往下读':i===2?'查看对照':'换个故事')+'</button></nav>'
+document.querySelectorAll('nav:first-of-type button').forEach(b=>b.style.opacity=b===e.target?'1':'.58')
+document.querySelector('#next').onclick=()=>{notes.push({j:i,step,action,note:ask.querySelector('textarea').value});last=[s.hooks[assign[i]],s.setup,s.turn,s.end][k];if(!ok||k===3){i++;k=0}else k++;show()}
+}}
+show()
+</script></html>
