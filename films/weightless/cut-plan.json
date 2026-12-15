@@ -1,0 +1,16 @@
+{
+  "engine":"cinema-08-09", "study":"../../lab/weightless", "stage":"planning only",
+  "proof":"9767f403c056e7339de4eb0e964bd4b5594554db5f53fe90d3b99b3a56e4c38f",
+  "sets":{"forest":1,"alps":2,"dunes":3,"reef":4,"sunset":5},
+  "width":1600,"strata":7,"fps":24,"frames":696,
+  "cuts":[[0,71],[72,143],[144,263],[264,383],[384,503],[504,623],[624,695]],
+  "shots":[
+    {"id":0,"set":"forest","start":0,"stop":1,"risk":"右脚刚抬起，鞋底与落叶分开，需要可见的缝隙。","peak":6},
+    {"id":1,"set":"forest","start":0,"stop":1,"risk":"左手抬起后接近枝叶，林隙光束可能切过后脑。","peak":118},
+    {"id":2,"set":"alps","start":0,"stop":1,"risk":"切进山口时的臂线和暗色背包是否掩住头部。","peak":151},
+    {"id":3,"set":"dunes","start":0,"stop":1,"risk":"向左转身最急时，左手与飘带分离，红衣与沙脊分离。","peak":324},
+    {"id":4,"set":"reef","start":0,"stop":1,"risk":"俯拍转为抬升，手腕与岛岸反光是否重叠。","peak":470},
+    {"id":5,"set":"sunset","start":0,"stop":1,"risk":"穿出蒸腾云层后镜头停住，逐帧观察云边闪动。","peak":541},
+    {"id":6,"set":"forest","start":0,"stop":1,"risk":"回到开场同一刻，人物与当初同一片金叶在景深内错开。","peak":684}
+  ]
+}

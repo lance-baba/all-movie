@@ -41,3 +41,9 @@ python lib/v10rc/quality/form.py lab/weightless
 ```
 
 研发过程另建新目录，复制布景源文件和工作表，不复制审片意见。初次建模按 prep、mesh、cfg、lock 顺序运行 shoot.py，之后用 quality/form.py 的 --mesh-cache 参数建立三视图。人工逐套评估后运行 shoot.py capture，再以 quality/replay.py --study 复拍保护样本、studio.py screen 检查、复核全图和主体。不得重复使用先前批次的签核。本片尚无正式入库记录。
+
+## 轨迹预检
+
+[七镜预排](cut-plan.json)与 [飞行轨迹](route.h)只用于数值检查。重建缓存后运行 `bash films/weightless/preflight.sh`，按每秒 24 个时刻加各镜尾端点采样，七镜共 703 个时刻。逐顶点算裁切余量，沿每十三个三角面取一个点检查遮挡、对静态地形的连续碰撞，另测相机移动线段。测试不输出动态影像。
+
+最初的林中加速段在 4.92 秒附近有一处叶片相交，起始靴底也离路面过高。调整为先抬升再前移，提高近地跟拍机位。修正后 [记录](preflight.txt) 中抽测的视线、移动线段均无交点，画幅最小余量为 10.13%。仅作预检，未证明布料自碰撞、脚掌接触、光照稳定性或真实观感。动作清单通过 archive.py begin 建立，待试拍后登记实际表现。还需动态适配和规定的艺术、试拍、原速与批量验收。

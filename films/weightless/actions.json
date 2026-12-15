@@ -1,0 +1,42 @@
+{
+  "version": "9.5.1",
+  "timeline": "cut-plan.json",
+  "sha256": "9d91d65d194ae368aa85fb67baae8f9d6b3d4e5786348b4f5f96faa8764377f5",
+  "shots": [
+    {
+      "shot": 0,
+      "actions": [],
+      "reason": ""
+    },
+    {
+      "shot": 1,
+      "actions": [],
+      "reason": ""
+    },
+    {
+      "shot": 2,
+      "actions": [],
+      "reason": ""
+    },
+    {
+      "shot": 3,
+      "actions": [],
+      "reason": ""
+    },
+    {
+      "shot": 4,
+      "actions": [],
+      "reason": ""
+    },
+    {
+      "shot": 5,
+      "actions": [],
+      "reason": ""
+    },
+    {
+      "shot": 6,
+      "actions": [],
+      "reason": ""
+    }
+  ]
+}

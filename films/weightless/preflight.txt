@@ -1,0 +1,7 @@
+S01  samples=73  min_frame_margin=22.52%  below_m=0.030  camera_axis_m=1.146  sight_hits=0  swept_hits=0
+S02  samples=73  min_frame_margin=19.25%  below_m=0.929  camera_axis_m=8.341  sight_hits=0  swept_hits=0
+S03  samples=121  min_frame_margin=10.99%  below_m=1409.529  camera_axis_m=1408.655  sight_hits=0  swept_hits=0
+S04  samples=121  min_frame_margin=15.38%  below_m=64.062  camera_axis_m=67.148  sight_hits=0  swept_hits=0
+S05  samples=121  min_frame_margin=10.13%  below_m=336.301  camera_axis_m=344.505  sight_hits=0  swept_hits=0
+S06  samples=121  min_frame_margin=35.75%  below_m=1122.240  camera_axis_m=1127.970  sight_hits=0  swept_hits=0
+S07  samples=73  min_frame_margin=22.52%  below_m=0.030  camera_axis_m=1.146  sight_hits=0  swept_hits=0
