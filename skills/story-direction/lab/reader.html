@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下一镜 · 开场试读</title>
+<style>
+*{box-sizing:border-box}body{background:#10191c;color:#f6eedb;font:16px/1.7 system-ui;margin:auto;max-width:620px;padding:26px 22px 60px}header{display:flex;justify-content:space-between;color:#a7c9c6;font:12px monospace;letter-spacing:.15em}h1{font:500 30px serif;letter-spacing:.07em;margin:30px 0 10px}small,p{color:#acbdba}article{background:linear-gradient(125deg,#253b3d,#19292d);min-height:186px;border-radius:12px;padding:20px;margin:20px 0 12px;font:22px/1.75 serif}article small{display:block;font:13px system-ui;color:#ffc17d;margin-bottom:14px}button{background:#ffcb8e;color:#181c1e;padding:13px 18px;font:bold 16px system-ui;border:1px solid transparent;border-radius:9px;cursor:pointer}button+button,button.alt{background:none;color:#c1d6d1;border:1px solid #547073}nav{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}button:disabled{opacity:.6}textarea{display:block;width:100%;background:#10191c;color:#f7eedf;font:16px/1.55 system-ui;border:1px solid #567071;padding:11px;border-radius:8px;min-height:74px}hr{border:none;border-top:1px solid #345058;margin:24px 0}b{color:#ffc17d}summary{cursor:pointer}details{margin:17px 0}a{color:#ffc17d}
+</style>
+<header>ALL MOVIE <span id="count"></span></header><main id="main"></main>
+<script>
+const stories=/*DATA*/,main=document.querySelector('main'),count=document.querySelector('#count')
+const mode=location.hash.slice(1),assign=stories.map(()=>mode==='a'?0:mode==='b'?1:Math.random()<.5?0:1)
+let i=0,k=0,notes=[],last=''
+function show(){
+scrollTo(0,0)
+if(i===stories.length){
+count.textContent='回看'
+main.innerHTML='<h1>哪一步留住了你？</h1><p>下面可以看另一种开场和后续剧情。选择只留在当前页面，刷新即清空。</p>'+stories.map((s,j)=>'<hr><b>'+s.title+' · '+s.type+'</b><p>你看到的是 '+('AB'[assign[j]])+' 版</p>'+notes.filter(n=>n.j===j).map(n=>n.step+' · '+n.action).join('<br>')+'<details><summary>比较开场，读完故事</summary><p>A　'+s.hooks[0]+'</p><p>B　'+s.hooks[1]+'</p>'+s.setup+s.turn+s.end+'<p>编剧选择 '+('AB'[s.choice])+' 版。'+s.reason+'</p><p>还要验证的地方　'+s.risk+'</p></details>').join('')+'<hr><button id="copy">复制试读记录</button><textarea hidden id="log" style="display:none"></textarea>'
+document.querySelector('#copy').onclick=async e=>{const log=document.querySelector('#log');log.value=notes.map(n=>stories[n.j].title+' '+('AB'[assign[n.j]])+' · '+n.step+' · '+n.action+' '+n.note).join('\n');try{await navigator.clipboard.writeText(log.value);e.target.textContent='已复制'}catch{log.hidden=false;log.style.display='block';log.select()}}
+return}
+const s=stories[i],step=['第一眼','事情有了变化','下一步','结尾'][k]
+count.textContent='0'+(i+1)+' / 03'
+main.innerHTML='<h1>下一镜</h1><small>三个故事，按你平常刷视频的习惯选。文字试读，无需登录。</small>'+(k?'<details><summary>回看上一段</summary>'+last+'</details>':'')+'<article><small>'+step+'</small>'+[s.hooks[assign[i]],s.setup,s.turn,s.end][k]+'</article><nav><button id="yes">'+(k===3?'想转发':'想接着看')+'</button><button id="no">'+(k===3?'看完就好':'会划走')+'</button></nav><div id="ask"></div>'
+for(const ok of [true,false])document.querySelector(ok?'#yes':'#no').onclick=e=>{
+let action=e.target.textContent
+const ask=document.querySelector('#ask')
+ask.innerHTML='<label>'+(k===3?(ok?'你想发给谁，为什么？':'结尾有什么感觉？'):!ok?'哪里失去了兴趣？':k===0?'你觉得刚才发生了什么？':k===1?s.question:'猜猜结局？')+'<textarea placeholder="选填，留在本页" maxlength="250"></textarea></label><nav><button id="next">'+(k<3&&ok?'往下读':i===2?'查看对照':'换个故事')+'</button></nav>'
+document.querySelectorAll('nav:first-of-type button').forEach(b=>b.style.opacity=b===e.target?'1':'.58')
+document.querySelector('#next').onclick=()=>{notes.push({j:i,step,action,note:ask.querySelector('textarea').value});last=[s.hooks[assign[i]],s.setup,s.turn,s.end][k];if(!ok||k===3){i++;k=0}else k++;show()}
+}}
+show()
+</script></html>

@@ -1,0 +1,13 @@
+{
+  "brief_sha256":"","sha256":"","independent":false,"method":"","retelling":"",
+  "evidence":["","","","","","",""],"understood":[false,false,false,false,false,false,false],
+  "context":{
+    "world":{"quote":"","clear":false},
+    "person":{"quote":"","clear":false},
+    "want":{"quote":"","clear":false},
+    "rule":{"quote":"","clear":false}
+  },
+  "prediction":"","interest":"","exit":"","revision":"",
+  "viewer":"","viewer_context_clear":false,"viewer_wants_more":false,
+  "realtime":"","attention":"","director":false
+}

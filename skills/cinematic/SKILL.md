@@ -4,7 +4,7 @@ description: 使用 All Movie 仓库制作纯代码写实三维短片。用于�
 ---
 
 # All Movie 纯代码制作 · V10 RC1
-新故事先走[编剧、导演与独立盲审](../story-direction/SKILL.md)，交接通过后再进入正式拍摄。历史复拍沿用原锁。
+新故事先走[编剧与导演 V1.0 独立盲审](../story-direction/SKILL.md)，交接通过后再进入正式拍摄。历史复拍沿用原锁。
 
 ## 先证明拿到的是同一套工具
 
