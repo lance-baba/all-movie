@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101615">
+<title>失重一刻 · 三个地方的光</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif;color:#eae9e0;background:#101615}
+main{max-width:1050px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;min-height:100svh;padding:3vh 4vw}
+header{font:11px/1.6 ui-monospace,monospace;letter-spacing:.18em;color:#bdc9b9}
+h1{font-size:32px;letter-spacing:.11em;font-weight:530;line-height:1.4;margin:8px 0 24px}
+p{color:#bfc8c2;margin:.75em 0 1.2em}
+button,a{color:inherit;cursor:pointer;font:inherit}
+nav{display:flex;gap:8px}
+button{border:1px solid #4c5650;border-radius:5px;flex:1;background:#18201e;padding:8px 0;touch-action:manipulation}
+button[aria-pressed=true]{background:#e6cda2;border-color:#e6cda2;color:#142021}
+a{color:#efd4a4;text-underline-offset:4px}
+figure{margin:0;position:relative;width:100%;justify-self:end;aspect-ratio:9/16;max-width:52svh;background:#1e2827;overflow:hidden;--pos:50%}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-select:none;pointer-events:none}
+#top{clip-path:inset(0 0 0 var(--pos))}
+label{position:absolute;inset:0;touch-action:pan-y pinch-zoom;cursor:ew-resize}
+label:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+label::before{content:"";position:absolute;top:0;bottom:0;left:var(--pos);width:1.5px;background:#fff;box-shadow:0 0 4px #0005}
+label::after{content:"‹　›";position:absolute;left:var(--pos);top:72%;width:44px;text-align:center;font:500 19px/40px sans-serif;color:#fff;transform:translate(-50%,-50%);background:#10161585;border:1px solid #fffc;border-radius:24px}
+b{position:absolute;top:12px;background:#0b1718a0;color:#fff;padding:4px 10px;border-radius:3px;font-weight:500;font-size:12px}
+#before{left:12px}#after{right:12px}
+[hidden]{display:none!important}
+small{display:block;font-size:12px;letter-spacing:.05em;color:#91a29b;margin:14px 0}
+footer{display:flex;gap:21px;flex-wrap:wrap;font-size:14px}
+@media(max-width:700px){main{display:flex;flex-direction:column;gap:0;padding:0 12px 22px}section{display:contents}header{order:-3;width:100%;padding-top:14px;text-align:center}h1{font-size:20px;margin:4px 0 10px;order:-2}nav{width:100%;max-width:440px}#tabs{order:-1;margin-bottom:10px}figure{max-width:min(440px,36svh);margin-bottom:12px}button{padding:6px 0}p,small,footer{width:100%;max-width:440px}p{margin:10px 0 0}small{margin:8px 0}}
+</style>
+<main>
+<figure id="scene">
+<img id="base" alt="上一版同机位">
+<img id="top" alt="新版同机位">
+<b id="before" hidden>原版</b><b id="after">新版</b>
+<label id="drag" role="slider" tabindex="0" aria-label="左右拖动比较" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden></label>
+</figure>
+<section>
+<header>ALL MOVIE　 /　 WEIGHTLESS</header>
+<h1>失重一刻 · 环境对照</h1>
+<nav id="tabs"><button>雪山</button><button>沙海</button><button>群岛</button></nav>
+<p id="note" aria-live="polite"></p>
+<nav id="mode"><button>原版</button><button>拖动对照</button><button>新版</button></nav>
+<small>同一摄影机 · 每像素 49 次采样 · 纯代码静帧</small>
+<footer><a id="left">原版全图</a><a id="right">新版全图</a><a href="../fly/">原动态试拍</a></footer>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id),box=$('scene'),drag=$('drag')
+const sets=['alps','dunes','reef'],notes=['看左边的山肩和右上方的雪线。岩石露出的位置随坡度、海拔和汇水区变化。','沿人物右手向远处看。风吹出的沙脊渐渐变小，光照从缓坡过渡到背风面。','看右侧岛上的树冠，再沿着浅滩找到深水航道。水色随光线在海里的行进距离变化。']
+let mode=2,which=0,pos=50
+function mark(group,index){Array.from($(group).children).forEach((b,i)=>b.setAttribute('aria-pressed',i===index))}
+function move(v){
+ pos=Math.min(99,Math.max(1,Math.round(v)))
+ box.style.setProperty('--pos',(mode===1?pos:mode===0?100:0)+'%')
+ drag.setAttribute('aria-valuenow',pos)
+}
+function view(i){
+ mode=i;mark('mode',i);move(pos)
+ drag.hidden=i!==1;$('after').hidden=i===0;$('before').hidden=i===2
+ if(i!==2)$('base').src=$('left').href
+}
+function select(i){
+ which=i;mark('tabs',i)
+ $('note').textContent=notes[i]
+ $('left').href=sets[i]+'-old.webp';$('right').href=sets[i]+'.webp'
+ $('base').removeAttribute('src');$('top').src=$('right').href
+ view(mode)
+}
+for(let [id,fn] of [['tabs',select],['mode',view]])Array.from($(id).children).forEach((b,i)=>b.onclick=()=>fn(i))
+function pointer(e){let r=box.getBoundingClientRect();move(100*(e.clientX-r.left)/r.width)}
+drag.onpointerdown=e=>{drag.setPointerCapture(e.pointerId);pointer(e)}
+drag.onpointermove=e=>{if(drag.hasPointerCapture(e.pointerId))pointer(e)}
+drag.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){move(pos+(e.key==='ArrowLeft'?-4:4));e.preventDefault()}}
+select(Math.max(0,sets.indexOf(location.hash.slice(1))))
+</script>
+</html>
