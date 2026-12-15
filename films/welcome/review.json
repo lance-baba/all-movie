@@ -1,0 +1,21 @@
+{
+ "brief_sha256":"b4c8170ac96e63732215afa7215f813a0f6b527920f32670a4ad2dd494ba46a8",
+ "sha256":"8964fe51afa21d23a184a97b69d383512869a8ba0444f8d2b1dfa39faccca2a8",
+ "independent":true,
+ "method":"独立上下文仅获 A.mp4，先每秒抽 4 帧看前 15.5 秒并发送预测，再看余下部分。只测理解。",
+ "retelling":"顾客够不着意见箱，折纸飞机投诉“箱子太高了”。店员盖章受理，顾客还帮忙递了螺丝刀。结果箱子照旧，旁边多了块“禁止纸飞机”的牌子。他亲手递了工具，帮店家堵死自己唯一的办法。",
+ "evidence":["蓝衣顾客","投意见","够不着","箱子太高","纸条无法直接投入","折纸飞机","店家禁止纸飞机，箱子没降低"],
+ "understood":[true,true,true,true,true,true,true],
+ "context":{
+  "world":{"quote":"蓝衣顾客要把意见投进茶餐厅的红箱","clear":true},
+  "person":{"quote":"红袖店员架梯取出","clear":true},
+  "want":{"quote":"纸上投诉的就是“箱子太高了”","clear":true},
+  "rule":{"quote":"偏偏够不着，折纸飞机飞进去","clear":true}
+ },
+ "prediction":"我第一猜是店员真要把箱子往下移，让顾客终于够得着。若有反转，猜是越挂越高。",
+ "interest":"最想看 16–18.5 秒，梯子挪开，等着看他们改了啥。",
+ "exit":"最想划走 20 秒后，笑点已经看懂了。",
+ "attention":"想发给提过意见、结果公司又加了一条规定的同事。模型意见，非真人分享或留存数据。",
+ "revision":"正式试拍前把螺丝刀预放在梯子旁，缩短揭晓后停留，细化手、袖口和纸张接触。修改后重审。",
+ "viewer":null,"viewer_context_clear":null,"viewer_wants_more":null,"realtime":null,"director":false
+}

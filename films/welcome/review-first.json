@@ -1,0 +1,21 @@
+{
+ "brief_sha256":"b4c8170ac96e63732215afa7215f813a0f6b527920f32670a4ad2dd494ba46a8",
+ "sha256":"00aa0dda1ab72f39d686f22d4bed04947e7e0630234b4a0e308637e9e1b0291a",
+ "independent":true,
+ "method":"独立上下文只提供 A.mp4，要求每秒抽三帧，先看前 15.5 秒并提交预测，再看结尾。并非真实用户观看实验。",
+ "retelling":"蓝衣人想提意见，箱子太高够不着，就折纸飞机投进去。意见恰好是“箱子太高了”。店员盖章受理，还让他帮忙递工具。结果箱子照旧，旁边多了块“禁止纸飞机”的牌子。连唯一能投进去的办法也被堵了。",
+ "evidence":["蓝衣人","提意见","够不着","箱子太高","普通投递受阻","折飞机送进箱子","店家封堵了原来能投进去的办法"],
+ "understood":[true,true,true,true,true,true,true],
+ "context":{
+  "world":{"quote":"店员盖章受理，还让他帮忙递工具。","clear":true},
+  "person":{"quote":"蓝衣人想提意见","clear":true},
+  "want":{"quote":"写的竟是“箱子太高了”。","clear":true},
+  "rule":{"quote":"蓝衣人够不到意见箱，折纸飞机投进去","clear":true}
+ },
+ "prediction":"我猜要把箱子移低，让蓝衣人亲手投下一张。",
+ "interest":"最想看梯子挪开那一下。",
+ "exit":"第19秒就想划走，笑点已揭晓。",
+ "attention":"想发给提过意见却换来更多规定的同事。仅模型意见。",
+ "revision":"保留 22 秒作为本轮证据。后续可在 20.5 秒收尾，留足识别图形的时间。重拍要改善纸折痕和手势，解决袖子体积和螺丝刀接触。",
+ "viewer":null,"viewer_context_clear":null,"viewer_wants_more":null,"realtime":null,"director":false
+}

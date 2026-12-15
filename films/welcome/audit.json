@@ -1,0 +1,14 @@
+{
+  "frames": 264,
+  "seconds": 22,
+  "matching_gray_90x160": true,
+  "withdrawal_before_lowering_mm": 10.93,
+  "sampled_inbound_margin_mm": 10.99,
+  "decoded_audio_peak": 0.8269,
+  "sha256": {
+    "A.mp4": "8964fe51afa21d23a184a97b69d383512869a8ba0444f8d2b1dfa39faccca2a8",
+    "blind.html": "e95bf8c3004ce9054398c3993742e73bab40720db485153ea49d6996fb5e1b53",
+    "index.html": "71e0ec60cdbfb5b69b98e1e29d10bb5725206565b34bfcb8b43c1a8554b87809",
+    "watch.mp4": "11a9b2fc07fc1418e5ce30b309409c8a0db9ff8f6ee76f2209d312874696ab71"
+  }
+}
