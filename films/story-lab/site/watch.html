@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#181614">
+<title>看片 · 先别费劲</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#181614;color:#fff6e5;font:16px/1.55 system-ui,"PingFang SC",sans-serif}main{width:min(100% - 32px,440px);min-height:100vh;min-height:100svh;display:flex;justify-content:center;flex-direction:column;margin:auto;padding:18px 0}h1{font:700 32px/1.24 "Songti SC",serif;margin:10px 0}p{margin:10px 0 18px;color:#d2c7bc}small{font-size:13px;color:#d7a877;letter-spacing:.08em}button,a{color:inherit;font:inherit;cursor:pointer;display:inline-block}button{background:#f9d59f;color:#25190f;border:none;border-radius:25px;font-weight:650;min-height:46px;padding:9px 22px}a{text-underline-offset:5px;min-height:40px;font-size:14px}video{display:block;width:min(100%,calc((100vh - 120px)*.5625));width:min(100%,calc((100svh - 120px)*.5625));aspect-ratio:9/16;max-width:100%;margin:auto;object-fit:contain;background:#060606;border-radius:10px}nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}#stop{background:#38332f;color:#f5ecdc;flex-grow:1}#end{border-top:1px solid #69594a;padding-top:16px}#result{font-size:18px;color:#fff0d9}#msg{font-size:14px}section[hidden]{display:none}@media(max-height:420px){main{width:min(100% - 32px,600px)}#watch:not([hidden]){display:flex;gap:14px}video{width:calc((100svh - 42px)*.5625)}}
+</style>
+<main>
+<section id="intro">
+<small>先别费劲　 /　试片室 01</small>
+<h1>像平时刷视频一样看。</h1>
+<p>想划走时，点一下「划走」就行。没有正确答案，也不用特意看完。</p>
+<button id="go">开始播放　▶</button>
+<p style="font-size:13px">随机播放一版，有声音。试看片段的选择与停点只在当前页面显示，不上传反馈。</p>
+</section>
+<section id="watch" hidden>
+<video playsinline webkit-playsinline controls preload="none" aria-label="试看片段"></video>
+<nav><button id="stop">划走</button><a id="direct" href="a.mp4">直接打开视频</a></nav>
+<p id="msg" role="status" hidden>请点视频里的播放按钮。若仍无法播放，请使用直链，这次不记录停点。</p>
+</section>
+<section id="end" hidden>
+<small>先回想刚才的画面</small>
+<h1 id="question"></h1>
+<p id="recall"></p>
+<p id="result" role="status"></p>
+<p id="note"></p>
+<nav><button id="other">看另一版</button><a href="./">选题研究 ↗</a></nav>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id),v=document.querySelector('video');
+let cut=Math.random()<.5?'a':'b', n=0, seen=false, disrupted=false, live=false, last=0;
+function show(id){for (let s of document.querySelectorAll('section')) s.hidden=s.id!==id}
+function start(){
+ n++; live=true; show('watch'); $('msg').hidden=true;
+ v.src=$('direct').href=cut+'.mp4';last=0;seen=false;disrupted=false;
+ v.play().catch(()=>{$('msg').hidden=false});
+}
+v.onplaying=()=>{seen=true;$('msg').hidden=true};
+v.ontimeupdate=()=>{last=v.currentTime};
+v.onseeking=()=>{if(seen)disrupted=true};
+v.onratechange=()=>{if(v.playbackRate!==1)disrupted=true};
+v.onpause=()=>{if(live && seen && !v.ended && v.currentTime+0.1<v.duration)disrupted=true};
+document.addEventListener('visibilitychange',()=>{if(live&&document.hidden)disrupted=true});
+v.onerror=()=>{$('msg').hidden=false};
+$('direct').onclick=()=>{disrupted=true};
+function finish(done){
+ if(!live)return;
+ const t=v.currentTime||last;
+ live=false;v.pause();
+ const valid=seen&&t>0&&!disrupted;
+ $('question').textContent=done?'你会怎么讲给朋友听？':'哪一下让你不想看了？';
+ $('recall').textContent=done?'说说你记得的最后一个动作。还记得那件东西帮了什么忙吗？':'停下前，你已经猜到什么？如果画面没看懂，也可以直接说。';
+ $('result').textContent=(n===1?'首次':'对照')+' · '+cut.toUpperCase()+' 版 · '+(done?'看到片尾':('停在 '+t.toFixed(1)+' 秒'));
+ $('note').textContent=(!valid?'播放未开始或有中断，这次只作参考。':'')+(n===1?'请先记下第一反应，再看另一版。':'两版只有开头 1.5 秒的画面不同。第二次已经知道结局，只比较开头。');
+ $('other').textContent=n===1?'看另一版':'再换一版';
+ show('end');
+}
+$('go').onclick=start;
+$('other').onclick=()=>{cut=cut==='a'?'b':'a';start()};
+$('stop').onclick=()=>finish(false);v.onended=()=>finish(true);
+</script>
+</html>

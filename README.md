@@ -6,6 +6,8 @@
 
 **[▶ 播放《就抱一下》](https://lance-baba.github.io/all-movie/hug/)**　26 秒竖屏动态试片 · [手机直链](https://lance-baba.github.io/all-movie/hug/mobile.mp4) · [720p 直链](https://lance-baba.github.io/all-movie/hug/hug.mp4) · [分镜和复现](films/hug-cinema/)
 
+[选题笔记与三条分镜](https://lance-baba.github.io/all-movie/story-lab/) · [随机试看片](https://lance-baba.github.io/all-movie/story-lab/watch.html) · [12 条生活难题和留人试验](films/story-lab/)
+
 [下一集《爸，笑一个》剧本与导演分镜](films/family-portrait/) · 22 秒，待试拍
 
 [《就抱一下》角色复拍](lab/embrace/) · [同机位对比](lab/embrace/compare.jpg) · [小场景制作技能](skills/motion-comedy/SKILL.md) · [拍摄单](skills/motion-comedy/TEMPLATE.md)
