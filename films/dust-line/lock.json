@@ -1,0 +1,33 @@
+{
+  "engine": "cinema-08-09",
+  "core": "126090caf69f94beccb07cadd84b497aac55ccaf123f5b102e32b21364cdb05e",
+  "proof": "6e8e6c3b75341c7391ff34bb17bc14e1206aca6aab55f09f3d320e8e59929488",
+  "files": {
+    "WORKSHEET.md": "b5ee5b5b05c2ce510b624614db976ddd47c73d9757579ad8bb3a982fa1f17dcb",
+    "action.cpp": "1278db1103390ffc78c7d4605e4c458745ee1c0f12bb0e09c277fbc5f88b3731",
+    "camera.cpp": "d33b26ee0448a1fb85af8bfa4be7174612bd9bc952e79dc88d4624b1bc4c5580",
+    "cat.h": "e5afda070c14d6347e51a88221a271a53820485d02582d7a65211c231e27113e",
+    "compile.sh": "119e432c80cd6cc40540cde12be6272236273ab96c41b40f4848200ff23fa91b",
+    "decor.h": "724d986ac065cedcf9f0135f27d3fe798c4051f7528f372195f08bda2a84a71d",
+    "encode.sh": "ae87cc0aeb036437ed3ddd0f0d4a59e018f130308bcb64765d29dae8b59cb5d9",
+    "face.h": "9c740dfdf0a34cccfcdea7895ba3edc6c7ac5b1f548a94693c52be4dc5b96a7c",
+    "finish.py": "6ed611d45f06a6de935f6dd6b8f2185496ff91eddf2213482b2aef3ebbfa700d",
+    "hands.h": "0a1d5b47d15e6b77c3e3786819c50d6621f795f3a04a6e2f825c3464d39b4854",
+    "insert.h": "53e09ca819b3e2eb0ce8ef50eaf5c667e173cc946e891fa23dda66a6126dab2f",
+    "interior.h": "9cbd8d13ff4e7e319d659bdcaf29b2e620899e7f20a2938a64664976acb3ffbc",
+    "letters.py": "e2ac13a441b06ff864ee15f4cdabde3887202b21029370315c1ad4970cebdd4a",
+    "main.cpp": "3f59901f8eebc7656bd9bb2045fd75aeb16f4de8abd4513ed9c4db3b0cf891b0",
+    "plan.py": "a190ca6912c515ac525334ebaaae66023c6cb0e58b1055e24df6ae273586adae",
+    "profile.json": "1c2dc631bbdfbe3c23b259f43ebbb58a216321fd74bdd13b0dddf0e10733d467",
+    "resolve.cpp": "d0b5f2d19d85111e272881ddcb9e42ad5d6633d3ca106bfc5cfb4ef61c9c32d1",
+    "review.py": "2b486fb4377182446409116f63bd3e7ea7d762456e2672ed4f6139ca6383af85",
+    "roller.h": "1f1b3a07e86b03e2b3a05ad95843ba79ddc4133df7f27b9b9ffb679c40ca601d",
+    "run.sh": "0fb7d9bf50c6d7eb7f22904089098b73aeb25819d629637f1a9f66793b313557",
+    "shapes.h": "7b8aee3a791702138f830698e5a30920476a3642f145ecdbf58ee517ef992225",
+    "shoot.py": "e937d9dd14c24c3f64505240285566189b3accf5d555fffc8f2e9735ccf950ff",
+    "sound.py": "0dec3ec8bf327f964b7d156055e0861dd0187c03d3ee2f9aebbdd2e6f3b39fab",
+    "tailoring.h": "4ab1c75fa52d98bba384ea994fa4db81d639cedb6ac73a119830fcfb4df51fc2",
+    "talent.h": "06431de9dbc14159ffb462bee5291e698fbd4ac348f90235fc87dda25bc5566d",
+    "test.sh": "97268236e33e372f9d7e6e80dc7fe24abb9a0cadbb496b311b7c13c11a10a7cd"
+  }
+}

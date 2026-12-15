@@ -1,6 +1,10 @@
 # 爸，笑一个
 
-《先别费劲》下一集 · 编剧与导演稿 01 · 22 秒，含片头 · 尚未拍摄
+[▶ 手机播放](https://lance-baba.github.io/all-movie/family-portrait/) · 22 秒普通话动态试片 · [另一条《就差这一点》](https://lance-baba.github.io/all-movie/dust-line/)
+
+[![爸，笑一个](cover.jpg)](https://lance-baba.github.io/all-movie/family-portrait/)
+
+以下保留拍前导演稿。最终镜头安排见[拍摄单](WORKSHEET.md)，角色改为站立，使用模拟手表。
 
 一家三口拍合影。儿子有件从小到大都没办成的事，拍到爸笑。
 
@@ -71,4 +75,17 @@
 |功能不符合怎么办？|先用指定型号实测实时预览、是否可取消倒计时、屏幕可视角、遮挡和实际快门延迟。若仅支持固定延时，先按再逗，按实测时间重排。如果只有按键没有预览，换题。|
 |怎么判断本集是否成立？|让没看剧本的人说出爸爸看见什么才笑，听完“再来一张”猜他想干吗。若猜不到前者，补动作。若一眼猜中后者，检查爸爸抬肩和手指是否露早。|
 
-这是原创情景提案。尚未实测设备、制作画面、配音或进行观众测试。正式合作前核实型号说明、实拍证据、素材和声音授权，按投放要求披露广告。
+这是原创情景提案。尚未实测设备或进行观众测试。正式合作前核实型号说明、实拍证据、素材和声音授权，按投放要求披露广告。
+
+## 复现试片
+
+[拍摄单](WORKSHEET.md) · [动作](action.cpp) · [机位](camera.cpp) · [拟音与混音](sound.py) · [审片图](sheet.jpg) · [复核与限制](REVIEW.md)
+
+同分支保留 [婚房试景](../../lab/embrace/README.md) 和 lib/cinema、lib/v09、lab/daylight 等依赖。沿用《就抱一下》的工程，新增表演道具和独立镜头。运行需要 Linux 符号链接、Embree 4 头文件和运行库、OpenMP、Node、Python、Pillow、Numpy、Scipy、Noto CJK 字体与 FFmpeg / FFplay。使用本目录已有锁版和音频素材。使用干净检出，输出会更新本目录审片文件。拍摄脚本重建空房光场，本次拍摄用同一空房的缓存。不要把两条片的帧缓存混用。
+
+```sh
+D="$(mktemp -d)" bash run.sh
+python ../../skills/cinematic/gate.py . preview
+```
+
+v0 到 v4 为合成试听分轨，工程默认用随片的 WAV。重新合成需要 sherpa-onnx、同分支 hug-motion/tts.py 和本地模型 vits-zh-hf-fanchen-C，语音生成可能有细小差异，重做后需重新审听和锁定。手表显示取自同一场表演，手表模型和预览方式均为剧情示意。

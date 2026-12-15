@@ -1,0 +1,25 @@
+{
+  "film.mp4": {
+    "local_seek_seconds": [
+      0,
+      7.5,
+      19.8,
+      20.75
+    ],
+    "physical_phone_test": false
+  },
+  "mobile.mp4": {
+    "local_seek_seconds": [
+      0,
+      7.5,
+      19.8,
+      20.75
+    ],
+    "physical_phone_test": false
+  },
+  "ffplay": {
+    "seconds": 21.26,
+    "display": "SDL dummy, software, no frame drop",
+    "listened": false
+  }
+}
