@@ -1,0 +1,26 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "errors": [],
+  "manual": {
+    "alps": {
+      "staticRSSMiB": 451.5,
+      "liveRSSMiB": 723.3,
+      "adapter": "软件渲染 · swiftshader"
+    },
+    "dunes": {
+      "staticRSSMiB": 449.4,
+      "liveRSSMiB": 754.7,
+      "adapter": "软件渲染 · swiftshader"
+    },
+    "reef": {
+      "staticRSSMiB": 456.6,
+      "liveRSSMiB": 775.0,
+      "adapter": "软件渲染 · swiftshader"
+    }
+  },
+  "chromium": "156.0.8078.79",
+  "default": "静帧模式"
+}
