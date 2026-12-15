@@ -1,0 +1,1059 @@
+{
+  "study": {
+    "key": "243a99398cbcb3a732f9727db7bd7d1035e5ee5823221e5ebc61689b83cd0d51",
+    "approval": "e1945d6e5eaec4f6ed6b2120531e7050b386e2e206ae959793e56629871ec5d0",
+    "proof": "37bb5a11ad438c30c2c3eb9cc538f61fb6f84f2c7ce4a20f61669134c768975b",
+    "sources": {
+      "films/weightless/environment/retain.h": "2e6c90d8947c163941b7508a30f35d81df6c2eae83d8311247eb31c8e1480495",
+      "films/weightless/environment/motion_build.py": "baa1d2930c05d62347597ba7b4a0b2f1c1a978de9f4cf29046d1cae171d7e69a",
+      "films/weightless/environment/flight.json": "f0535f9a724fdbf286b7f0028dcb2649e0de1d60f62ea9b4a23dbe1937f1a771",
+      "films/weightless/environment/meter.py": "059eea7952138c1f6c4491fbc669ec6113b277354361011269341671292ae7bd",
+      "films/weightless/motion.cpp": "72704c4be36bc393e943c686215235c57284ad83f5bbce9499ab25eecaa2bffd",
+      "films/weightless/route.h": "d20f59e2102ba8c4643a09b89eb341c0696b021d7a775fdeffad4438355d0027",
+      "films/weightless/try.sh": "017c308131df54b380fd76cb19571d2e10c2f48d31db3fd01f577cfea848f1ea"
+    },
+    "renderer": "d09576655651877936e486d1279fefdbe5a9da0407299c12c6b3c16b79a90c3f"
+  },
+  "probes": {
+    "binding": {
+      "key": "243a99398cbcb3a732f9727db7bd7d1035e5ee5823221e5ebc61689b83cd0d51",
+      "approval": "e1945d6e5eaec4f6ed6b2120531e7050b386e2e206ae959793e56629871ec5d0",
+      "proof": "37bb5a11ad438c30c2c3eb9cc538f61fb6f84f2c7ce4a20f61669134c768975b",
+      "sources": {
+        "films/weightless/environment/retain.h": "2e6c90d8947c163941b7508a30f35d81df6c2eae83d8311247eb31c8e1480495",
+        "films/weightless/environment/motion_build.py": "baa1d2930c05d62347597ba7b4a0b2f1c1a978de9f4cf29046d1cae171d7e69a",
+        "films/weightless/environment/flight.json": "f0535f9a724fdbf286b7f0028dcb2649e0de1d60f62ea9b4a23dbe1937f1a771",
+        "films/weightless/environment/meter.py": "059eea7952138c1f6c4491fbc669ec6113b277354361011269341671292ae7bd",
+        "films/weightless/motion.cpp": "72704c4be36bc393e943c686215235c57284ad83f5bbce9499ab25eecaa2bffd",
+        "films/weightless/route.h": "d20f59e2102ba8c4643a09b89eb341c0696b021d7a775fdeffad4438355d0027",
+        "films/weightless/try.sh": "017c308131df54b380fd76cb19571d2e10c2f48d31db3fd01f577cfea848f1ea"
+      },
+      "renderer": "d09576655651877936e486d1279fefdbe5a9da0407299c12c6b3c16b79a90c3f"
+    },
+    "code": "8cd0410db0a0827885f69a6b9755691842c4c427f827675043e701c95c2b41d5",
+    "sets": {
+      "reef": {
+        "geometry": {
+          "terrain": "exact",
+          "actor_max_m": 0.0,
+          "faces": 2749720,
+          "sha": "4f1c3b21e5c0b9356827a1632c72de632abcf0c1100bce8369e04cdf2586dc25"
+        },
+        "frames": [
+          42,
+          43,
+          44
+        ],
+        "tiers": {
+          "selected": 49,
+          "measurements": {
+            "4": {
+              "full": [
+                3.4426,
+                33.9964,
+                5.1865
+              ],
+              "canopy": [
+                9.3695,
+                53.2102,
+                13.6774
+              ],
+              "shoals": [
+                4.2256,
+                28.5894,
+                6.3217
+              ],
+              "person": [
+                2.2892,
+                23.8015,
+                3.3653
+              ],
+              "sea": [
+                1.0905,
+                10.1523,
+                1.646
+              ],
+              "glint": [
+                2.2114,
+                16.7057,
+                3.5193
+              ]
+            },
+            "9": {
+              "full": [
+                2.3318,
+                24.4248,
+                3.5865
+              ],
+              "canopy": [
+                6.5094,
+                39.3774,
+                9.717
+              ],
+              "shoals": [
+                2.8419,
+                17.8112,
+                4.2097
+              ],
+              "person": [
+                1.4881,
+                14.469,
+                2.2342
+              ],
+              "sea": [
+                0.7111,
+                6.3488,
+                1.0997
+              ],
+              "glint": [
+                1.3286,
+                10.7124,
+                2.1931
+              ]
+            },
+            "16": {
+              "full": [
+                1.8286,
+                20.2828,
+                2.8374
+              ],
+              "canopy": [
+                5.1885,
+                33.314,
+                7.9522
+              ],
+              "shoals": [
+                2.249,
+                16.5878,
+                3.3084
+              ],
+              "person": [
+                1.1074,
+                10.961,
+                1.6707
+              ],
+              "sea": [
+                0.5254,
+                4.1573,
+                0.8396
+              ],
+              "glint": [
+                0.9713,
+                7.8568,
+                1.572
+              ]
+            },
+            "25": {
+              "full": [
+                1.5216,
+                17.4212,
+                2.3668
+              ],
+              "canopy": [
+                4.4411,
+                28.2086,
+                6.7329
+              ],
+              "shoals": [
+                1.8423,
+                13.351,
+                2.7049
+              ],
+              "person": [
+                0.9056,
+                8.1513,
+                1.3916
+              ],
+              "sea": [
+                0.4148,
+                3.0,
+                0.6634
+              ],
+              "glint": [
+                0.8159,
+                6.8738,
+                1.3461
+              ]
+            },
+            "36": {
+              "full": [
+                1.363,
+                15.2756,
+                2.1367
+              ],
+              "canopy": [
+                4.0254,
+                25.0101,
+                6.0445
+              ],
+              "shoals": [
+                1.6306,
+                11.4998,
+                2.4558
+              ],
+              "person": [
+                0.7945,
+                6.6378,
+                1.2033
+              ],
+              "sea": [
+                0.3747,
+                2.7874,
+                0.6046
+              ],
+              "glint": [
+                0.7177,
+                6.2059,
+                1.2155
+              ]
+            },
+            "49": {
+              "full": [
+                0,
+                0,
+                0
+              ],
+              "canopy": [
+                0,
+                0,
+                0
+              ],
+              "shoals": [
+                0,
+                0,
+                0
+              ],
+              "person": [
+                0,
+                0,
+                0
+              ],
+              "sea": [
+                0,
+                0,
+                0
+              ],
+              "glint": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "samples": {
+          "42.ppm.1": "fc37a6e3fe87abbdbb26bc2a0b1875c117d913df1924afd9c2e629bab189ce32",
+          "42.ppm.16": "8d445dfcbf402f32bbaf174e950df5798a70c0f8aec02f0030cdb01eaebc1383",
+          "42.ppm.25": "45abcac2a1c4259194c6102df0de60793a828d49e109387dad4e598303ab42ce",
+          "42.ppm.36": "5121c1ec033b9cc03b8af118378a966af8caa910e6bc907180e2b5cd58edb1aa",
+          "42.ppm.4": "81b21c209a20a16b336f9d494be729f082a158987954483f7fea3e0837ec0755",
+          "42.ppm.49": "5beec825dae0ad5dbdbf6048858507616e2bb7248aa119e7e1eac79031d8eb4d",
+          "42.ppm.9": "3c4b1198b794f3e844f9789495db6a0977800e672b1927d251123f9a064903aa",
+          "43.ppm.1": "c6a1b580f407d19870e704a3bce98da0d64905e5b2b4c0b2f6ac8cdbdfc6a1b6",
+          "43.ppm.16": "7174ff9fc42aae15723444587ad5ddc77cfb7ae2ceed061136165149cfda9c18",
+          "43.ppm.25": "67bc9bd758bdb31549c289e01b8b8e7187d75a0d51eb4c221e7140db87660bb3",
+          "43.ppm.36": "d7e6931a39c58402ebc31af79ef914e1e890403d1dbb65a9746120f250137bb7",
+          "43.ppm.4": "4a00be5dae5b6ced221b6343d702b88fc59abc949c009f119ad272145604e655",
+          "43.ppm.49": "8754b7ba57c9972e3bd2e620ccde7aa5e9dc683c6c1a547f4582f594c6777c6c",
+          "43.ppm.9": "ecf76ff722c4e04b96ef760a80cc8b1ce9cd926d9d7c461cbe7e5456e2353f58",
+          "44.ppm.1": "7b901d48d9d8867f10309204873b0f31a35cfe4a0b8fbf489d722a9d79928ffc",
+          "44.ppm.16": "49b875ae3028c2b490efa303ff50bd8e6abc376389c7e7a0d7970bc8bb708ebc",
+          "44.ppm.25": "0335e03100909e62592ce7926c78829602bf0cf0276ff0126ec57b15f9167003",
+          "44.ppm.36": "73a15b38ebda57eed3bfb8f3cfcfdd1c38a1bf4914df18d3319d1b11aaee039d",
+          "44.ppm.4": "78e4b6e9bfb28f361201d78c6bb2894c59aa4e6d5f2051511104fa9ac2acfc09",
+          "44.ppm.49": "707f8e21969f945721e4cde512f0bcc2a0ebccfe9a2f0e2b2666f49fe0fdf90e",
+          "44.ppm.9": "ca912d0663484b8003094835179a9b821f5d6a1073e4dd34dc6434d29d68d0dc"
+        }
+      },
+      "alps": {
+        "geometry": {
+          "terrain": "exact",
+          "actor_max_m": 0.0,
+          "faces": 2231930,
+          "sha": "b50a9bb47dc0753cd2ee6164fe20c810b9416f3223e935747eec4b1a635f1081"
+        },
+        "frames": [
+          2,
+          3,
+          4
+        ],
+        "tiers": {
+          "selected": 36,
+          "measurements": {
+            "4": {
+              "full": [
+                1.2906,
+                14.2808,
+                1.9896
+              ],
+              "sky": [
+                0.0101,
+                0.2126,
+                0.0198
+              ],
+              "sunlit": [
+                2.6556,
+                19.9704,
+                3.8049
+              ],
+              "person": [
+                4.8389,
+                29.9307,
+                7.2334
+              ],
+              "valley": [
+                1.2716,
+                10.7874,
+                2.0436
+              ]
+            },
+            "9": {
+              "full": [
+                0.7288,
+                8.0722,
+                1.1417
+              ],
+              "sky": [
+                0.0195,
+                0.7152,
+                0.0369
+              ],
+              "sunlit": [
+                1.4607,
+                11.3558,
+                2.1242
+              ],
+              "person": [
+                2.799,
+                19.2796,
+                4.2366
+              ],
+              "valley": [
+                0.727,
+                6.1404,
+                1.1881
+              ]
+            },
+            "16": {
+              "full": [
+                0.4854,
+                5.2086,
+                0.7651
+              ],
+              "sky": [
+                0.0114,
+                0.7152,
+                0.0222
+              ],
+              "sunlit": [
+                0.9819,
+                7.5207,
+                1.3995
+              ],
+              "person": [
+                1.8997,
+                13.6816,
+                2.9859
+              ],
+              "valley": [
+                0.4774,
+                4.0,
+                0.7933
+              ]
+            },
+            "25": {
+              "full": [
+                0.382,
+                4.1404,
+                0.6096
+              ],
+              "sky": [
+                0.0024,
+                0,
+                0.0047
+              ],
+              "sunlit": [
+                0.8029,
+                6.2126,
+                1.1552
+              ],
+              "person": [
+                1.4894,
+                10.8544,
+                2.3042
+              ],
+              "valley": [
+                0.3727,
+                3.1404,
+                0.6278
+              ]
+            },
+            "36": {
+              "full": [
+                0.3073,
+                3.2126,
+                0.4933
+              ],
+              "sky": [
+                0.0038,
+                0.0722,
+                0.007
+              ],
+              "sunlit": [
+                0.6465,
+                5.1404,
+                0.9389
+              ],
+              "person": [
+                1.2624,
+                9.1386,
+                1.9047
+              ],
+              "valley": [
+                0.2979,
+                2.4252,
+                0.5111
+              ]
+            }
+          }
+        },
+        "samples": {
+          "2.ppm.1": "b1966078e3412b39de3a51d2d9811106120f21c3a8b2ec5c949d1a2afc93a6c4",
+          "2.ppm.16": "4515f48aabd266da9d1d2d386b2a6939dda58beff38d7c691946bc90f7cb7b84",
+          "2.ppm.25": "a568cc1f239ec57e78de4d7d47c5b474ea7332f0ac6ca49463c81439f5238a3a",
+          "2.ppm.36": "4d92e343c99eaec7d5af7e20343a58510104394c9aba1506ed22d9ad7f66bf96",
+          "2.ppm.4": "1c26a25a9e5ac72c1b0c39c6d751cd4e798cdc082b5eadf90d5d226f316896de",
+          "2.ppm.49": "bf243322a1a0be6a259953159792324200c370b523ef65a39fc4927ed3dc6f73",
+          "2.ppm.9": "29497fc3c8993a1a053ea6a97704ad90d774c9c1863b808a04ce92a672dfdbd8",
+          "3.ppm.1": "1ed00c0127ab4234538484fda876c776daf4339f01d548467e61755bd1a77535",
+          "3.ppm.16": "dcf3566a57dfe3864742c61e543732585f94fc6757153f1a726c9a35ee0f5eea",
+          "3.ppm.25": "76806bd3f78a1b97bffe0c341930ba89b45399845bfdc84487e87173e0fa90c1",
+          "3.ppm.36": "a1e6c766d172e3579dc09de08b2be8ab7704f4f7f11e8c13b68445c81f9bf808",
+          "3.ppm.4": "4c129479faafd671843b3a9e3d813ab9ddd396b1f6637c6472b41353206ba696",
+          "3.ppm.49": "c451731a496fe01f1fc0aad3ab254d6af85285f137e19fe843d4e115103a4908",
+          "3.ppm.9": "81dac3ebe9a78ef2c7b2b1c761f83a87cca4bc6410b1f274d03fcc9ad57804a0",
+          "4.ppm.1": "a05e57684ac5d117ed125164fbf49682c86e15c3d57e17c5572ef516500f5b80",
+          "4.ppm.16": "e4701b0cc63fe65f942817dcfb592dc07cfb578275da4ace702eb8f63b69fa23",
+          "4.ppm.25": "5f507f33ccf1196fb20dcc7acd2f27f630615e217cb32d5bed7e74281e67839d",
+          "4.ppm.36": "e51a3da05e7dbee1734800be276c3730e0d02a061bcfdaa2b3c63015dc445abb",
+          "4.ppm.4": "11de9b5e668431fb37c871e12466b042c74467513f3dec1ecfc42918db384629",
+          "4.ppm.49": "4d35c3ee89cc9e1d63bbf52dc1ea2a012382248ea647b48178f87f0bdaa18089",
+          "4.ppm.9": "612d7e80555ca2108899dbcde8d97290d7841bf14118030ce69c6923ab3d8bf0"
+        }
+      },
+      "dunes": {
+        "geometry": {
+          "terrain": "exact",
+          "actor_max_m": 0.0,
+          "faces": 2760106,
+          "sha": "6c636a08375faaf8cc4cf4f28b15b0d5a916e0c36e1a39b1450bf8c1236968ea"
+        },
+        "frames": [
+          29,
+          30,
+          31
+        ],
+        "tiers": {
+          "selected": 9,
+          "measurements": {
+            "4": {
+              "full": [
+                0.454,
+                6.6404,
+                0.7419
+              ],
+              "ridge": [
+                0.4864,
+                6.8556,
+                0.8254
+              ],
+              "grains": [
+                0.5305,
+                5.5998,
+                0.8534
+              ],
+              "person": [
+                1.2937,
+                16.8816,
+                1.8788
+              ],
+              "sky": [
+                0.0069,
+                0.2126,
+                0.0126
+              ]
+            },
+            "9": {
+              "full": [
+                0.2613,
+                4.2808,
+                0.4447
+              ],
+              "ridge": [
+                0.3093,
+                4.996,
+                0.5305
+              ],
+              "grains": [
+                0.2801,
+                3.706,
+                0.4768
+              ],
+              "person": [
+                0.7243,
+                9.4737,
+                1.0727
+              ],
+              "sky": [
+                0.0135,
+                0.7152,
+                0.0255
+              ]
+            }
+          }
+        },
+        "samples": {
+          "29.ppm.1": "80a0255199e4c6d28139febd3163929de3b20b17cdfeb72303083682125837ed",
+          "29.ppm.16": "ba54862895e682421c0bf71d6c9c3fdeaa82a2e3439d37cbf7a5d907c16d0872",
+          "29.ppm.25": "ced32c3d3c90cc7b165f1807f2409e5bc0dbb6607c8df55024c9cdf9d2eaff80",
+          "29.ppm.36": "ae1c4495f4cc75b7517ea6feb2fa9d434168bfc09cb0c1a79a354a53456406d8",
+          "29.ppm.4": "ef36044b2e469145438c235a4f754d67f527ca995dc1641a4390b5275cf725f2",
+          "29.ppm.49": "19c642e49c2dbf596d6159d464949995cac679a892696ae39bcb466ca9477728",
+          "29.ppm.9": "6adc1101327ecaad5f34eb14533ebd83412f7a11f3ee22cce60e6160edc5900e",
+          "30.ppm.1": "7bf9d0eca3532fe9c620fd6d74821f5baaf061629db787245f44058f3109091d",
+          "30.ppm.16": "14175be2fc402478a364cfc62b186845d8b18bcc0490f508cc93b553a830d1ca",
+          "30.ppm.25": "bc0fa219a7a109076df33922b2bc22be0bac8f53e706c5c3ed1be4f25eb87d3f",
+          "30.ppm.36": "6dd1c1d2b8ca05f1ee7adfe3e3d13b5eaaa7cfec00995f31d98dfc3ccdc9902a",
+          "30.ppm.4": "d5988132702506c3ad670b1ff1f74cb3a9794a42f8641ae7b08a382004eeaae8",
+          "30.ppm.49": "952562451dfa6189cdcdb8a4f7cdf0a0cb6304c9c099ed3ce69ab9594c39990e",
+          "30.ppm.9": "f011d3e559e9aa60748fce20c64719da3e157e68be1aabb7ac31595aa3935cf0",
+          "31.ppm.1": "0839ce673c9a6fc554bd06af3301601ca107b1ad248337c165848249a90f11de",
+          "31.ppm.16": "456f5db8dcf41a1d7898289dda5b74276f21a83f63ab0e0fea1647abfbfdb356",
+          "31.ppm.25": "3ed95efe37b6b6e93afbb790bec3028f86bcf38454eeb42939d903c28d39e8a3",
+          "31.ppm.36": "5be78558bfe4388e5a22fd4397949f4f59a3f74911567b81b0f15e900268e773",
+          "31.ppm.4": "02f3db5c72156dafa18d4f142eb9791f980a0a166ab380e8de9c547b7e1ff50d",
+          "31.ppm.49": "388d816a851f7ec4e9ea81aafe46bb742f14564e3ea2d16500537cc2fe28a90e",
+          "31.ppm.9": "2fb4811653bad3a18efc6a5d71fae1fa126b9d4c17ad2519c910891f13b06180"
+        }
+      }
+    }
+  },
+  "records": {
+    "controls2": {
+      "name": "alps",
+      "proof": "2206f2ab35b702a75b1cbd8e5cf928fde137a83c049fc523b1f1d5cba5fb5fa9",
+      "phase": "controls",
+      "rate": 12,
+      "script": "06e178fe71397eb51ca1aba65e9eecd0d6a19b527c04283bd79b7758de80ea13",
+      "delta": {
+        "1": 0.477828,
+        "2": 20.238689,
+        "4": 9.493101,
+        "8": 3.686148,
+        "16": 24.694645,
+        "32": 8.320927
+      },
+      "seconds": 8.439,
+      "files": {
+        "1/3.ppm": "5a7ff55d4ffaff657cdad58362dc7ef4d361fa20a426acb44dc34a2dd9d9ad1c",
+        "16/3.ppm": "358461e29ef479500116eea63221ead51986fe9e0d78cb70e7250ae3a382ff5e",
+        "2/3.ppm": "d8f787f306ce3b11773d0dbaef63f2b6d57dc08c8dc389438fe8909934c8ceec",
+        "32/3.ppm": "438423db7e763d60759b293ba199a1df07b03e311bdac59b7883d8c59ed3307f",
+        "4/3.ppm": "f57d0edb17899275f5d04e4075a0b42ac9727e958fb3f77285dc34d6a94112da",
+        "8/3.ppm": "2943f4896974e8726d28c65956f72bd5d2f8eaee44795e8d2d5129aa74199b03"
+      }
+    },
+    "controls3": {
+      "name": "dunes",
+      "proof": "2206f2ab35b702a75b1cbd8e5cf928fde137a83c049fc523b1f1d5cba5fb5fa9",
+      "phase": "controls",
+      "rate": 12,
+      "script": "06e178fe71397eb51ca1aba65e9eecd0d6a19b527c04283bd79b7758de80ea13",
+      "delta": {
+        "1": 0.309949,
+        "2": 6.441559,
+        "4": 4.206815,
+        "8": 1.819914,
+        "16": 25.583097,
+        "32": 15.392871
+      },
+      "seconds": 6.948,
+      "files": {
+        "1/30.ppm": "a38085b8fc86ea5c54aa30d5a24e8809718496a3cf65032b93f10a218d27473d",
+        "16/30.ppm": "7ad021363ecc69cf42b3d31cfcac336752feb11f9ee73accc05c470caaec67d5",
+        "2/30.ppm": "b8d1cac0b07369ac167458ba5106b74d0cc5665a82353f858c5585fd654f8560",
+        "32/30.ppm": "a8683d4b786cefe8823d7461360f8ed568b749c586efe576d564e6080aae5fab",
+        "4/30.ppm": "b8f2a47157134225ff8f7f34bd24f7def86c8eb2fb09c7d9ea7a987f60465727",
+        "8/30.ppm": "1d303d1b339b6bd3a718e09ced9f7d6ae8d25f4e676430c07ff8411f6eece75a"
+      }
+    },
+    "controls4": {
+      "name": "reef",
+      "proof": "2206f2ab35b702a75b1cbd8e5cf928fde137a83c049fc523b1f1d5cba5fb5fa9",
+      "phase": "controls",
+      "rate": 12,
+      "script": "06e178fe71397eb51ca1aba65e9eecd0d6a19b527c04283bd79b7758de80ea13",
+      "delta": {
+        "1": 4.817111,
+        "2": 2.740138,
+        "4": 4.378056,
+        "8": 0.032625,
+        "16": 11.518282,
+        "32": 28.097799
+      },
+      "seconds": 8.478,
+      "files": {
+        "1/43.ppm": "6415c24865b0114af48debe92a02a399d7a097fc94180ff0b6873b92ec23a710",
+        "16/43.ppm": "9bda3725a6f7e51140c0df6fcdef62d20eee567cf2b802c9c192d7e808558e4b",
+        "2/43.ppm": "02868703731ec8c2d37a4632909d347132c373168d2a8667b96b74d4115046b7",
+        "32/43.ppm": "e4fcf5777e4fba404568de618aa48615d524cdd97d2f7edb9e988d6b21895588",
+        "4/43.ppm": "db5c0840b57c47bed4a7bdf5a6f3b9cd6fc646534a70763c9ed15b36e58b95d1",
+        "8/43.ppm": "98c206796628949b8c35d0d1844434cb7f9f515af40e622b7d18b3a1a31517d1"
+      }
+    },
+    "adaptive4": {
+      "name": "reef",
+      "proof": "2206f2ab35b702a75b1cbd8e5cf928fde137a83c049fc523b1f1d5cba5fb5fa9",
+      "phase": "adaptive",
+      "rate": 12,
+      "script": "06e178fe71397eb51ca1aba65e9eecd0d6a19b527c04283bd79b7758de80ea13",
+      "quality": {
+        "full": [
+          0.2027,
+          2.647,
+          0.3231
+        ],
+        "canopy": [
+          0,
+          0,
+          0
+        ],
+        "shoals": [
+          0,
+          0,
+          0
+        ],
+        "person": [
+          0.4328,
+          4.1404,
+          0.6396
+        ],
+        "sea": [
+          0.3985,
+          3.643,
+          0.6344
+        ],
+        "glint": [
+          0,
+          0,
+          0
+        ]
+      },
+      "qualified": true,
+      "seconds": 4.854,
+      "files": {
+        "42.ppm": "6099974e0c385cf209943612923f82a9ef1ef2e32362a9fa36539b3c8e02fa19",
+        "43.ppm": "5bf844c718bde066bb62e192b9d872908ac83a4b409ac73c66db663437e053ff",
+        "44.ppm": "1dd0c006a12b6fa11427c141cb746130e2268241668ef5e14ef49664af6c792b"
+      }
+    },
+    "trial2": {
+      "name": "alps",
+      "proof": "2206f2ab35b702a75b1cbd8e5cf928fde137a83c049fc523b1f1d5cba5fb5fa9",
+      "phase": "trial",
+      "rate": 12,
+      "script": "06e178fe71397eb51ca1aba65e9eecd0d6a19b527c04283bd79b7758de80ea13",
+      "spp": 36,
+      "adaptive": false,
+      "width": 1088,
+      "seconds": 193.226,
+      "files": {
+        "0.ppm": "283107f3793da07e80827f65bdbc9ba01af9f7a54d4aeaae164cc3d0ff792131",
+        "1.ppm": "4d6d08bc4d7fc3494ca17ab44fd03d778baf90d48c472f17691cb54998bd15e0",
+        "10.ppm": "46b473f3d6f3c2f668f1f361436b70404f841cf602407ffa8f30223038bf09c2",
+        "11.ppm": "32f6564a91f60128470a4207fcb6af3f77f3ee73f032b1c258ca47c291d13828",
+        "12.ppm": "99b33284c52d41cf7ab912c3dbb13efb510bcc0d8fb4beada31844cfc2daece9",
+        "13.ppm": "c2deb29bfcf81bc51e888e2e8a4bbc372f2b20b7ebbc1cef4af840e6d39b39a5",
+        "14.ppm": "2b9ac1be8ba065b30cfc7aaf70cd42023b925b11d4d8434639569db7d0eb832b",
+        "15.ppm": "d57f0051df7b53854b0f693be9c8e774e33832c3378222191b5c1f7b7424271e",
+        "16.ppm": "32f04ee403ee60087dba2631a5bca3d4152ef15369699d9928beffb2b153f577",
+        "17.ppm": "720d83fe4539d2a5f87fe2dbeace35b69c35178e6b5194091b1cbba77a9009ae",
+        "18.ppm": "75f9ad0c6ece3ed200df3123a483b87aa6771003277a27a5e4e474c6f236d20c",
+        "19.ppm": "fcb13ea0a2e3c04f16284309ff91f077590d1a42cebc6f3135ecaf5a45299e02",
+        "2.ppm": "fd96353b513660100f71e7ad19ef5b23aa1a60d7ced0afc2755470be70a34d55",
+        "20.ppm": "e5437bf6e25c71ec1120a3b1708e99dca1a783bf76f853f3540dec8f7fdda7f3",
+        "21.ppm": "4bb418e697f6b2969a4f770ad9b172d9397d7733e767d41b2c460a77a3d232e7",
+        "22.ppm": "f6a619be39ce2631e3f213c4922240cc22411b734097d42914e0797dcfab6776",
+        "23.ppm": "034da132ff7eb8a2b910a3dda3d51936c25a37e9b754bde2bceb9cd7007dba9f",
+        "24.ppm": "ce2585e89c9c081cccdcd33881fa75d7f7b1de06b5000718fc9ffb314d8dcd4a",
+        "25.ppm": "d4723131070a67445c5b1e6df73338eeb51dc7cc7a28f58dc7a0661439098e9a",
+        "26.ppm": "85773086d035c38e7eeb731c1bbb5711e7c4318cf68a7116a8e98ed11049e12f",
+        "27.ppm": "a1eeb0121613188412a725ccb957a90ff98a68f05552acb1c244d3e058141731",
+        "28.ppm": "33f1de15b2275a9244da8eed1901f26f90e6b282f089c4605d532b3d5b48fd29",
+        "29.ppm": "be3c2b2b256eb0a4005fe05a7b741a93ccdabbada734d6e0c5a3883a6f03bcd1",
+        "3.ppm": "058955a6f4087377a7663672b4c4743876f1a9ed601a33448f4ba936c7d737b3",
+        "30.ppm": "6b2449372e6df3c761d321836e2973ce593898aadea1d889e312e19ac8650fb7",
+        "31.ppm": "5938ff3d4cc1c2bf6b5b2c206534a2a88affa7c544547607506dedf7f66166b9",
+        "32.ppm": "3421ff7fa44131c8a6e836ce97db42ac572e2914855214c5a1b57e83af24f26f",
+        "33.ppm": "a524adae622ad6010549796b9c6ff2aa9c3b80b13078baaa979facbbdf49d47e",
+        "34.ppm": "6763dcfb6e0972ea8513ed1e43384caa4aa0f8667146647604878f61901bd00e",
+        "35.ppm": "5babbbd8c28b41a058c21aa48fc39d4120a7f270f548d67c6cc237c724674d3b",
+        "36.ppm": "61ab9d07ac1495bd630e673a7453100ddfde53d1ba08b7e556978c0c4f7899fd",
+        "37.ppm": "ea869ebb82e34b72ddeda57244c4e4173a70bcc58a2366f5e3683a07d407ba57",
+        "38.ppm": "cc00727848ee60993f204a7450a6a934a50584a46d7123cbf67d28569b54be09",
+        "39.ppm": "6b44441b0eaae45343270c633de1ca2e4a6f72f451298df3dcb28d6555bab9de",
+        "4.ppm": "3f96a80729a0030f165a3309a5467c219b10d4b2fd1fffd6f3d87f9f7c4ff2fc",
+        "40.ppm": "2f3dc31a805efaa16e77726a6d85652105be3f3197600b29cec391758b560737",
+        "41.ppm": "8d615039a8fe7fbe7951361b226b5416ce34aa153729992cab57a9bbbec84c53",
+        "42.ppm": "8e1fd4146e9cda3d14e30d9ce837952382a00e97043ca5ddbc8f9b4104f3cae4",
+        "43.ppm": "5d704e096959f570ca4cf40bc969569da5d8d9095711f15f60cbcb190d31c98f",
+        "44.ppm": "8094287fbc075a11875ade4156c0d50931f62abef4d43eb61985b290ac209bfc",
+        "45.ppm": "18b6169208ea21babd70a066482c2a15678bdb4bb4b5f18a7429d51598281f02",
+        "46.ppm": "34a672e8ab0458028ef14e3aa6c646fb8e975f10ef38cbc7de7ca02a941217af",
+        "47.ppm": "e063b2e67f4d037773262f19a7205aeb4b27b8f22c85b19eff9aeddfe0da1dc0",
+        "48.ppm": "811f0c798a34bafe3177ec162ced7c39dae7dfcbd9892fe44f37d6e344b2d6d6",
+        "49.ppm": "d16186767e040126a79bc9125faf6d6340dcd7abfd8f275e13ca46a35ffce638",
+        "5.ppm": "486ed376726eabfd0a20c4509133e050b67de455ced517756bb9d4b3525d321c",
+        "50.ppm": "00115496d2d05e55b738c4d0b446d1160f8396e40438ac97963b15f905d16b1d",
+        "51.ppm": "ee1717dacc48c9a98e19b732e8023a4cc26bf2fb2c2f56dca38953000677419a",
+        "52.ppm": "e28e2e446db6d8e0c852dbf61492d325ed0153771762ee9644a33b15567be608",
+        "53.ppm": "86a46dac3d987a749fadb44feefd0885137530e2d54ca66cd78b0b24b77e8bf6",
+        "54.ppm": "be2b3e25b3651f98a2c24fee904861380d9d3e30119d6b33ff29ea6d1dc79026",
+        "55.ppm": "369274b7439d5532e9508f0a704148b7e9887919ec43c8e23285275a3720167c",
+        "56.ppm": "918a70278c5ecee5d3eedc502cdb3548fc1a90e67b9b2e5345c2a3f2be6d05ab",
+        "57.ppm": "02534046e36b7ce9376d64e950489e8d9ac775e97b4f16ac549f1aa20d90821c",
+        "58.ppm": "571a072ffe11fccac77eff60c8fafb8ccb7f72ab23e4b0dab356fe0291c72f82",
+        "59.ppm": "6f8128735ba475e2cbe5a7927f59aef44ef541d86659c43ff87a26ce61e6812c",
+        "6.ppm": "81f2b4215a00e61811a38dcb17f71f77a9f67c7aa12a9dc49a2afd1501c4c94f",
+        "7.ppm": "e9bc1ef88be8aeff688bc3c7e3ae38f716f054ef32161bb697028f1b88f12850",
+        "8.ppm": "42deff1a688d6190d2f253d194e486ee04123c4c13b3f618220e05582289dcbd",
+        "9.ppm": "cb537354c0cc4e03b5b4e32f0d77f69330a286d6e3ba89d669f642c0aa423b59"
+      }
+    },
+    "trial3": {
+      "name": "dunes",
+      "proof": "2206f2ab35b702a75b1cbd8e5cf928fde137a83c049fc523b1f1d5cba5fb5fa9",
+      "phase": "trial",
+      "rate": 12,
+      "script": "06e178fe71397eb51ca1aba65e9eecd0d6a19b527c04283bd79b7758de80ea13",
+      "spp": 9,
+      "adaptive": false,
+      "width": 1088,
+      "seconds": 83.393,
+      "files": {
+        "0.ppm": "191c47f0741e17970486e072e813c829ae0aa72d0cbc133e14d14cf22103f9bc",
+        "1.ppm": "86cd2fe7f62bdba658c452af87da591b2ce6417e516cb080ac00a15583a49650",
+        "10.ppm": "a0b6d527140ae6e42a14d08f534d1174b3c3eee63806777b70e63a0c4efbb64d",
+        "11.ppm": "63562b07322833529553171e9d03a54cef5d3ce132a3d39dfc9176e130138831",
+        "12.ppm": "09d7a0eb4b1ccb4bd7704447e9acce719f78e64ef6e3ac1d6c61cf9d151a1ae0",
+        "13.ppm": "ea33d921ff601d8ef5a7108d31ffbb77cd51d47afd9e76eab7a7244e69a931f6",
+        "14.ppm": "34cce0c2f7943b01d00fef0e0bb1788a53569d8b4d5d4505ddfa274602dac1ad",
+        "15.ppm": "51681262955f9b44881365869c3e3670ccbe34e18c9478b28120f14e849cfae0",
+        "16.ppm": "5a2fade6042a7d702b933a17dcf0b765a38c5d5d6726081c67392c0682df601b",
+        "17.ppm": "fad2d671fab5b3939953d2a4cddbb14d1fde0ca7b92fab0bb9ebf0570515d3f0",
+        "18.ppm": "a67261c0a23a2e537e562cf94cbfad65a008923ba6a83658e547d6a83bbc9e2f",
+        "19.ppm": "a3b7177a562c1d34edfa9789ba30a159d31b171c4152b08c6295b41c550f2a37",
+        "2.ppm": "d2a3e4f7ca919e8d2bafe55e0c0bdaf0d290931f9367a7252d68cfc55bc2edc6",
+        "20.ppm": "f9e7f3071a0e7a45203902a68612457aaca0e8f6a510f0184a1f4da2a0291ff1",
+        "21.ppm": "37b4f9cb53dc215e9b7c0b98fd65e231e8c4ad1089ad1b0c816e7a8a82590e9d",
+        "22.ppm": "9093625a7e2fb2fa46441aadf86c44e644798a5125d99bd2f09edaf0201b4361",
+        "23.ppm": "a51a14818acfb4a7e8f7dcd0bacec955879c68f5a5ab98d62a63c86321bf712f",
+        "24.ppm": "6d639fe30ec118b9e5dc87c8f34a4c1f180dfd48e619a47da5fe2be5899cebe0",
+        "25.ppm": "971f37599435568cf8f8ae88154b1d3b90c43d4b9a7c256759f48a149305ffc7",
+        "26.ppm": "a26c9fedf21d18424748f0d1e8b2837c987fa4a2586e009f97baeb0ce36dd6ac",
+        "27.ppm": "034e7aab82fa6fd4883edadce1ce0c450da69c1ebfdae9614baf3342fcde349e",
+        "28.ppm": "846fa38720cc8f9eec98fad828e605ccd3d5ef29622f6833e18f58faa2ed80b8",
+        "29.ppm": "736fa350c922b53db843c36bd13b65dc692f003728c0d34637b54546be762362",
+        "3.ppm": "5e5a62d6ddfa1a27cfd13aa4cf57c373d84ad84bb34530f3fde67758707c3aac",
+        "30.ppm": "1f8255ad2e9566cc0fbeea8c9f637dd0e70ded441fd89bf0642bf103438c6db8",
+        "31.ppm": "c2458bed329345790498a6751b13861f62d459e47774e9433df43adfafe3ad20",
+        "32.ppm": "30000e06edc3746d80e57cd1092a1906a5e38334c6d9019c81a6129d33d51b09",
+        "33.ppm": "5c3e2d41063aa70fc9caa9511bc6d870f2ddeeef0ff0e28291247e3891fa4350",
+        "34.ppm": "0a11d0cc981ed495b7a7ccde07553b4542e6ecff5088e1b72a9d99e9f0594b78",
+        "35.ppm": "657005c464469f2eff794b58b3f9b0f30f83a7d022590f3ab2192e53758c8216",
+        "36.ppm": "30f3a4f6066dbe6f2e4936a5061b10b0b54a20869b354c45a95f7a509b7f3aad",
+        "37.ppm": "a4cb668b160659255a9d5faebdab014ddcd1c0047af4b8aa2895dedc2c1a2f2a",
+        "38.ppm": "486a42fe7acb3d15ebd1daacd7a67f6b7efb8ef59fb92efe30c57e0208568dc2",
+        "39.ppm": "4d0fb0aa98c725c51bb2419bacfcc9aa92607697527c182eb285a325fb7c4e75",
+        "4.ppm": "562a927c4282ec1d8258bdf4f8339b658a55e3ab8be45f1372754eb2f460edda",
+        "40.ppm": "d0f26d092c4fda742eb902ff76f00a7d6b4dcb0122202a9c55620b2730c23cd7",
+        "41.ppm": "e59b42325114ae4c60b1df2c1a1e8f7300534e7f9f029aeb54f7562287586941",
+        "42.ppm": "5fe3ee3c97e0c96778de79bc120b357d9aee109f7196285d710a3f3af1a72ee7",
+        "43.ppm": "6f90e9e024708381968a4e8484ec2924d441f13f29eb01a27154ca66aaf7e1d4",
+        "44.ppm": "bb5f8c5fbfe52885d475606c8c3aabd70241d5d449c448769d0c7b493df5c2cb",
+        "45.ppm": "ab8c20ecbcd0e2f3b2a27a9e5bcb16e9fd17a4e0ca6300573d2c37a2c69caa3e",
+        "46.ppm": "af4db19fac7bea3cdb14dabfdf05dae08ec342fc4c057607e78ca2ce46bbdabc",
+        "47.ppm": "a3ec8e9a7efebe6af52d0cbdf7fd6761ffc20828a44fb20b4248e788b47abf29",
+        "48.ppm": "cca21a010ac1f352b9712d2a18c0229b8f91b81782e59db697281ffbf0a034b1",
+        "49.ppm": "43cbdc83f1361c4b934d09063da135b3023d07780a96e14d59272b3ccddb06d4",
+        "5.ppm": "46d628cb260f92b39c7bf37caa6d736658c91998fd5db89c58d76699773bfe43",
+        "50.ppm": "44bff873ba8b0e1580718850a920f82ee1f58f909123228314af4a60b341639f",
+        "51.ppm": "105d87983048d754bdb1bb5d76e7cb220053d506bbf1b412b2a3d85e3f5138a3",
+        "52.ppm": "659c019c9058134d0112b19bbef703f70c242fbcf1808c7b1047b8691eb38a04",
+        "53.ppm": "96973657e1e3cd45e6e8f91dd2ba7f6a62ad3c27cf7e66d6c9c48ebe23490fe0",
+        "54.ppm": "fb26fe82af9b78d16a416b0c73a3601813104658cd446b1e4ea49bee1d9a0497",
+        "55.ppm": "fb82b008218335bc136e0675c0fb64fad2497c5d3a3fa20cbceda57492032ca9",
+        "56.ppm": "fb8c18802c89d6ee37649416d89563ed603a64a070f650fd756d536e9fed9f84",
+        "57.ppm": "02ac856bdfd69045bcd73e87a9980ce643b6cf36af3fca59a050831c00ed4b11",
+        "58.ppm": "fc0b4e8cfc38bb6ead702a182e9a7a4bec89aad8ab46c24f541f6a25a2dd59df",
+        "59.ppm": "68550bf29ace0bae77bb7fa5497df93f7765990940ad0cb382aceeb9bd984abf",
+        "6.ppm": "dd73d5c6a7e964cbd67306d34dc883c00e02fb2d4d4437f93b96d8dc941b6eca",
+        "7.ppm": "ac067a6fa63c6df488e839468d0869b18bdc7683f5ad8060dfee4aa669b5ad54",
+        "8.ppm": "6c941cccf8da7eb0fbcc0c40437d3a83658f1979378193d492b135439ec1fc7a",
+        "9.ppm": "5e451848c5af6987e1d9d24ad17c645f910e827e309f91fcd39dc9e55bbc6987"
+      }
+    },
+    "trial4": {
+      "name": "reef",
+      "proof": "2206f2ab35b702a75b1cbd8e5cf928fde137a83c049fc523b1f1d5cba5fb5fa9",
+      "phase": "trial",
+      "rate": 12,
+      "script": "06e178fe71397eb51ca1aba65e9eecd0d6a19b527c04283bd79b7758de80ea13",
+      "spp": 49,
+      "adaptive": true,
+      "width": 1088,
+      "seconds": 401.08,
+      "files": {
+        "0.ppm": "658ec4b7c4becada0e7dcb1e12d61afbcc2db3f6a26f81f8b39e5220e3d10b20",
+        "1.ppm": "ada3e007a715931acb240b81f6bad983234efb60019abee22f5f2cc4d13e0b80",
+        "10.ppm": "e636d8ee61ce92b3d6148acbbfc3b1b4cae3e2605d52a03bfe958095fdde194b",
+        "11.ppm": "5d81b310bac021ab6839b764fb1f265eff1a370b47911979a8e69542a2595d1a",
+        "12.ppm": "a1fd0b747fd7a5c4f2fd1d757d7863048032870d5562cdde3510fccb847575e9",
+        "13.ppm": "2b43071c5e1166025c3390562123523c64e282ce34a541b58bd1ba2fa12f5ebf",
+        "14.ppm": "e20bd60d4d9b7618cc884663902d55d4b15e03fc4b1cae522068d8bb84f51cca",
+        "15.ppm": "ebfa268956de50942cdf0511fae69de0d53bc6954cd5aee8dff07cb86a9cfdd2",
+        "16.ppm": "8e42eb431fe9343393f73b30c52f994068d4dfe9ae02910987187355c215efa5",
+        "17.ppm": "ec81dc8017d377de467291e057abeb578fdd941d79fb07fd7b8af00ad78c3953",
+        "18.ppm": "28ebc6e897b723f24a462189597b7a0f3a048702550a1cad11de4e3de66b3174",
+        "19.ppm": "9967765678f8bda0ab10690baa99dcecacb31e70dbce908fbb2093159fdb1d2a",
+        "2.ppm": "46b2f13457b8f34c01a68936397553b12e08e3456f1ebfe6cb346bea4a24127e",
+        "20.ppm": "12fa0425a0ec7a6562814a5cdf6f1ca8dcf46d88ddf2a5d5a2a61e0f0ccfbcca",
+        "21.ppm": "60a47c798fa65f82a25a5207313d311f07d421f376f14046fa5f514cc3aa145d",
+        "22.ppm": "841976f3100d41c699713567d9adb745780efe2fb40368c6e13ed5e1a8285823",
+        "23.ppm": "3045b90483976251a61566a53c4c1255fad5c4614c28469894addf8b474fe27c",
+        "24.ppm": "57371fd9618e4315ae14a9826ef812bbad81637e0b3dac03d20c5a3da1e3a964",
+        "25.ppm": "663e04720e3b63a9f9a6c61b69521028ea9c2527fafcb2e9e9bde0b7b731228f",
+        "26.ppm": "d99e504474ee291cfb4ca9a555f3c3d7102d048b61e3dcfc7a53b490550466c6",
+        "27.ppm": "47820289e66034723806713ff9b6a1faac633755680aacc239663051647db864",
+        "28.ppm": "029780a418837ceddd247e594767b20a718938b3f93bf062250b0ad20fa49c0b",
+        "29.ppm": "2afd103d70e081c3ae021808dc5e4d3095c9067b16c2e4d2946cb3ffae3fe156",
+        "3.ppm": "033aadb312041d374e7247b3ca23efab44fcb8b027a054477fe82b38cd361797",
+        "30.ppm": "d9e585cc75ab29e9b53038cdffa3291a20fce4b7b73305bb698948a7497a64d7",
+        "31.ppm": "a87980d5345cfbb0e61a61fde939d99d2d55f670c80b88819891774556e94364",
+        "32.ppm": "a2987164f5bf94efb3a5a8493f07efa0debd885e36f27966f9f7bd46201cc6ce",
+        "33.ppm": "0d12717948106cb346e18ca25c7b97b093a01b70ca33d4102c589f9a14ecb5e2",
+        "34.ppm": "6a10a517c33c6fc5d3c7d8d953c95f20a08eda0c2f38bf795ecd52930310670f",
+        "35.ppm": "4b30ceffa0b84c52e48ffca9348eec6f377a002fe1d47eefb3991d4a8a069897",
+        "36.ppm": "46a58f30ed1473610ca80051f55ae3e6bbb264c88347adb6e41c8b7567a8206d",
+        "37.ppm": "b9c13c8c918abbcf26cf7aae7d8adbf36052cffddcbf1196789d426df64524c3",
+        "38.ppm": "8125a2bb4cc0be30a17cb140aec88e1abfaa5d6a23b4f0ac61eea8254535e695",
+        "39.ppm": "b83e9095bab5ba4998bc660a17b6f301269f1f3a4b29aceb749e34e86366c54f",
+        "4.ppm": "3471e07f205933f066c4b559cec70295b8781bb2ab50ec68f382a345bb9e8c24",
+        "40.ppm": "a028805b825234a8b6d1a786e7733321daa57915e6d8809ba1aeba452e2688bf",
+        "41.ppm": "deb114944538d58bd15f85cd8b810c785aa18902bf6f4028a6b3ff98fd8c1d1c",
+        "42.ppm": "76ba1d18b05bebfef3d603d8d1e24d25b26caeae47e26f0db606ef08828b6d95",
+        "43.ppm": "068b297bc3966eeac1f6d71f29c433b82bdb25c659ad92976af268ae6026584e",
+        "44.ppm": "db46a17d9a2d138fa39d1f450b57efc124467ee6f637e6c3aca85e1801f6d68c",
+        "45.ppm": "9123dcef91041f2910d70448b4c3ea7016914a1a9a8121a309029d22f2cc9b54",
+        "46.ppm": "bc75470a1c74061b4e946fdf493abc06cebf0e3c17ba071ed743facf692e685c",
+        "47.ppm": "ae2a8d560da23a0ac2e4ec47ade56e8d22d0e9724ffa5573d4acd17f89b578ff",
+        "48.ppm": "c0d67e28c246c104efb7be37ccdf5d94ac2ace2648e2f1d0f3878cf9ba5be47b",
+        "49.ppm": "5d6668ba0c455b6841e735d823042b7d252d71c34fd8c5f3eec120f8ee92cbd9",
+        "5.ppm": "ea881cfadfbed77bf443b0d253db43bbc226619b3068fdc0a9be410abaaea89a",
+        "50.ppm": "a9de83bdcce24a500757bbac83d37cf3005abde9c9afb65b93ca640fa8598373",
+        "51.ppm": "260ddc618b603bb4a631f1fe3f75d28d2525ad8e2cb345c67b93fca05e6c7daa",
+        "52.ppm": "1256bf9c5a4604262f75eb987323790776073ae468ff085a703514599a4c820b",
+        "53.ppm": "c2ed63d59ecb90ec141a05222bd3776737476359c50651278a2f73a605399ada",
+        "54.ppm": "bf133c2585f46d236cee26436c67126eb3057aa5ea644ded5afea72242662533",
+        "55.ppm": "9860e26ac418dd7b18a0a1ffbd0c31964da6f3e7f053f1aaa58dac76804f7598",
+        "56.ppm": "bf6f925d5c7dc2c0393f4b87bd23da57537605760969ebbb17a7745572021150",
+        "57.ppm": "bde74a29dfe7106134a541eb501c2aa933e1d2e9cd89a2597d170441fda4c689",
+        "58.ppm": "7b9aacbf2eb22fcc998c6b1d76f452744a9ce61c1d7076cb624c845d74a4f84b",
+        "59.ppm": "c617755e66dac900dd346be8aed68f4b1acf614917b421d44bc14a757dcfe1dd",
+        "6.ppm": "42828fee497da15c73b39b948d848f644100fd34aa232ca4e328104e49a09552",
+        "7.ppm": "f47ab67137f0cf7696860a116aa809fd4a5d4ecf9b1a64665dde2463dbb4025a",
+        "8.ppm": "45d2b1df70a2eafaec7d3c7866b090bad024921c7168c7ea2400e26b6d954660",
+        "9.ppm": "f8d1125efadd7c7b453533f4277b34cdc0e57acd8bdfbb641481a003f6df8ac9"
+      }
+    }
+  },
+  "spots": {
+    "proof": "2206f2ab35b702a75b1cbd8e5cf928fde137a83c049fc523b1f1d5cba5fb5fa9",
+    "width": 1088,
+    "sets": {
+      "dunes": {
+        "frames": [
+          29,
+          30,
+          31
+        ],
+        "measurements": {
+          "full": [
+            0.1492,
+            2.651,
+            0.2683
+          ],
+          "ridge": [
+            0.1655,
+            2.7874,
+            0.3049
+          ],
+          "grains": [
+            0.1627,
+            2.5656,
+            0.2968
+          ],
+          "person": [
+            0.4137,
+            6.4934,
+            0.6608
+          ],
+          "sky": [
+            0.005,
+            0.2126,
+            0.0098
+          ]
+        },
+        "compared": [
+          "736fa350c922b53db843c36bd13b65dc692f003728c0d34637b54546be762362",
+          "1f8255ad2e9566cc0fbeea8c9f637dd0e70ded441fd89bf0642bf103438c6db8",
+          "c2458bed329345790498a6751b13861f62d459e47774e9433df43adfafe3ad20"
+        ],
+        "reference": [
+          "3c8b5b74d0b04e8f21ede73961b2baffd7546a669e477af39e861fa4e2dd8cdd",
+          "74ded0eb1ae7ac27fbd9a0f988c952006322be390b30dd3f95d4e0c00cbb4e38",
+          "2b89016e44d8c2126220648c09ffd24fbaa72128b7148cdb0b2bc9f98af09c12"
+        ],
+        "within_budget": true
+      },
+      "alps": {
+        "frames": [
+          2,
+          3,
+          4
+        ],
+        "measurements": {
+          "full": [
+            0.1691,
+            2.0,
+            0.2845
+          ],
+          "sky": [
+            0.0014,
+            0,
+            0.0028
+          ],
+          "sunlit": [
+            0.3736,
+            3.0,
+            0.5671
+          ],
+          "person": [
+            0.6674,
+            5.3083,
+            1.0701
+          ],
+          "valley": [
+            0.1647,
+            1.2126,
+            0.2944
+          ]
+        },
+        "compared": [
+          "fd96353b513660100f71e7ad19ef5b23aa1a60d7ced0afc2755470be70a34d55",
+          "058955a6f4087377a7663672b4c4743876f1a9ed601a33448f4ba936c7d737b3",
+          "3f96a80729a0030f165a3309a5467c219b10d4b2fd1fffd6f3d87f9f7c4ff2fc"
+        ],
+        "reference": [
+          "2cc0938726ee46df4120949d0f4d2fad12f5727bc1bdfe4bcfd4e1c032e66345",
+          "a04fcaebb2221a2cfbfefa235e02dc54562c0c1ef83cd11a10932941b5fe26c6",
+          "9b2e42dfd48252f79c3de5d546c98340186735d056757af56fde5c825e68d51d"
+        ],
+        "within_budget": true
+      },
+      "reef": {
+        "frames": [
+          42,
+          43,
+          44
+        ],
+        "measurements": {
+          "full": [
+            0.1494,
+            1.7874,
+            0.2392
+          ],
+          "canopy": [
+            0,
+            0,
+            0
+          ],
+          "shoals": [
+            0,
+            0,
+            0
+          ],
+          "person": [
+            0.3571,
+            2.7874,
+            0.518
+          ],
+          "sea": [
+            0.291,
+            2.0,
+            0.4695
+          ],
+          "glint": [
+            0,
+            0,
+            0
+          ]
+        },
+        "compared": [
+          "76ba1d18b05bebfef3d603d8d1e24d25b26caeae47e26f0db606ef08828b6d95",
+          "068b297bc3966eeac1f6d71f29c433b82bdb25c659ad92976af268ae6026584e",
+          "db46a17d9a2d138fa39d1f450b57efc124467ee6f637e6c3aca85e1801f6d68c"
+        ],
+        "reference": [
+          "1a5c7059d33aedf4b0e9b7b054ee5f16d9d5d79dd9d806a6d0a29b188c7754ec",
+          "c9f06cf800ebef066edca1b794bf5fc4b4bfc991a30434f40de26dfef74ba7a5",
+          "3370c9ca2541091fddebaa9597ff776150566ae965f9289b3f7a2c376b302d72"
+        ],
+        "within_budget": true
+      }
+    }
+  },
+  "previous": "587ba0d292e632899f151d732d5daa76ef6a460eeb2c3d510ebee356f83e96c7",
+  "audio": "80cfa5a30bb4ecaff963e884ee02d07a40a52c4b0aad41dbb9444ca8e3cad915",
+  "delivery": {
+    "deliver.py": "71ceffe7b8b7afd30d95c25bc3291e16421ac8c7c3e3e59670d6af42707f0e5c",
+    "spot.py": "decec5ab1825dc2f14dbd27b9bd366f5b830ebaaa39e41f4741464bb389b1310",
+    "split.html": "5c286e672148402b457d2d96db3f311bd1584399d3a87ae6fcf9a8645a60b692",
+    "review_player.py": "68d72f621b64412b46676696120db1bacdea7592b539f2850fe28b451443e1c6",
+    "audit_motion.py": "fbd818952247c19e80dbc6b49219e67c9783140c085cea7860c107c51671c2e7"
+  },
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 540,
+      "height": 960,
+      "avg_frame_rate": "12/1",
+      "duration": "29.000000",
+      "nb_frames": "348"
+    },
+    {
+      "codec_name": "aac",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "duration": "29.000000",
+      "nb_frames": "1361"
+    }
+  ],
+  "files": {
+    "compare.html": "d5f6d3e7aa97006d48ba09c62c7b51e403538451af20681f011625e5ce490448",
+    "cover.jpg": "45d7c7bc77f19b9ed1b2bc1efec3abdacbf99f92a6c5c62f63884d24bf21df90",
+    "frames.html": "e712b97011f1c1ef6011ef473026cae5c3253bccf332b348974fc232a3e127fa",
+    "index.html": "41c28dc5c36418d684dbb6444c9a2d30ae85261358257cb45db7b9ff6c598115",
+    "flight.mp4": "f4d38d71a53ea392e9cab2d897a4c4cb92a3767cd4cea525a3f7275fde060ba0"
+  }
+}

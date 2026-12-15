@@ -1,0 +1,11 @@
+{
+ "engine":"cinema-08-09","study":"../../../lab/wildflight","stage":"technical trial only",
+ "proof":"37bb5a11ad438c30c2c3eb9cc538f61fb6f84f2c7ce4a20f61669134c768975b",
+ "sets":{"alps":2,"dunes":3,"reef":4},"width":1600,"strata":7,"fps":24,"frames":360,
+ "cuts":[[0,119],[120,239],[240,359]],
+ "shots":[
+  {"id":0,"set":"alps","start":0,"stop":1,"peak":7,"risk":"雪峰高光与边缘细线在横滚时的变化。"},
+  {"id":1,"set":"dunes","start":0,"stop":1,"peak":180,"risk":"近处浅色沙脊、双靴和飘带。"},
+  {"id":2,"set":"reef","start":0,"stop":1,"peak":326,"risk":"海面高光移动到林冠和浅滩交界。"}
+ ]
+}

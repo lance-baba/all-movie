@@ -1,0 +1,9 @@
+{
+ "proof":"37bb5a11ad438c30c2c3eb9cc538f61fb6f84f2c7ce4a20f61669134c768975b",
+ "scope":"用户在三景对照页送审后回复“认可”。仅对整批静帧的认可进行转录。下列项目为画面范围索引，用户没有另作分项评价。本次允许动态试拍，不含成片放行或资产入库。",
+ "sets":{
+  "alps":{"reviewer":"用户","source":"本次会话《失重一刻》三景环境对照送审后回复，gh-pages 46abf68/weightless/landscapes/alps.webp","feedback":"认可","passed":true,"scale":true,"surface":true,"lighting":true,"composition":true,"realism":true,"notes":{"scale":"飞行者和山口","surface":"裸岩与积雪","lighting":"雪峰和暗谷","composition":"右侧高峰与人物","realism":"新版雪山整体"}},
+  "dunes":{"reviewer":"用户","source":"本次会话《失重一刻》三景环境对照送审后回复，gh-pages 46abf68/weightless/landscapes/dunes.webp","feedback":"认可","passed":true,"scale":true,"surface":true,"lighting":true,"composition":true,"realism":true,"notes":{"scale":"人体和近坡","surface":"风积脊线和沙纹","lighting":"低角度日照","composition":"转弯指向左侧沙脊","realism":"新版沙海整体"}},
+  "reef":{"reviewer":"用户","source":"本次会话《失重一刻》三景环境对照送审后回复，gh-pages 46abf68/weightless/landscapes/reef.webp","feedback":"认可","passed":true,"scale":true,"surface":true,"lighting":true,"composition":true,"realism":true,"notes":{"scale":"岛群与林冠","surface":"深浅水与海岸","lighting":"海面反光与山体投影","composition":"左下方飞行者和深水航道","realism":"新版群岛整体"}}
+ }
+}

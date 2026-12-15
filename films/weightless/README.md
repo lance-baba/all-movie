@@ -1,5 +1,7 @@
 # 失重一刻 · Weightless
 
+[修订版 29 秒](https://lance-baba.github.io/all-movie/weightless/soar/) · [中段 15 秒动态对照](https://lance-baba.github.io/all-movie/weightless/soar/compare.html) · [复拍说明](environment/)
+
 [观看 29 秒动态试拍](https://lance-baba.github.io/all-movie/weightless/fly/) · [逐帧备用](https://lance-baba.github.io/all-movie/weightless/fly/frames.html)
 
 [手机看五张图和有声分镜](https://lance-baba.github.io/all-movie/weightless/) · [MP4](https://lance-baba.github.io/all-movie/weightless/boards.mp4) · [布景、姿势与内审](../../lab/weightless/) · [分镜表](../../lab/weightless/WORKSHEET.md)
