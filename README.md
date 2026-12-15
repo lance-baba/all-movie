@@ -2,7 +2,7 @@
 
 共享电影制作库 · Studio 0.2.0
 
-## 先别费劲 · 程序化生活短剧 0.3
+## 先别费劲 · 程序化生活短剧 0.4
 
 **[▶ 播放《就抱一下》](https://lance-baba.github.io/all-movie/hug/)**　26 秒竖屏动态试片 · [手机直链](https://lance-baba.github.io/all-movie/hug/mobile.mp4) · [720p 直链](https://lance-baba.github.io/all-movie/hug/hug.mp4) · [分镜和复现](films/hug-cinema/)
 
@@ -10,7 +10,9 @@
 
 [▶ 爸，笑一个](https://lance-baba.github.io/all-movie/family-portrait/) · 22 秒普通话试片 · [分镜与工程](films/family-portrait/)
 
-[▶ 就差这一点](https://lance-baba.github.io/all-movie/dust-line/) · 21 秒无对白试片 · [分镜与工程](films/dust-line/)
+[▶ 就差这一点 · 新版](https://lance-baba.github.io/all-movie/dust-cut/) · 13 秒双人对白极速版 · [剪辑与工程](films/dust-cut/)
+
+[▶ 就差这一点 · 原版](https://lance-baba.github.io/all-movie/dust-line/) · 21 秒无对白试片 · [分镜与工程](films/dust-line/)
 
 [《就抱一下》角色复拍](lab/embrace/) · [同机位对比](lab/embrace/compare.jpg) · [小场景制作技能](skills/motion-comedy/SKILL.md) · [拍摄单](skills/motion-comedy/TEMPLATE.md)
 

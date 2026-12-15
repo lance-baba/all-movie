@@ -1,0 +1,11 @@
+{
+  "native_rays": [
+    270,
+    480
+  ],
+  "adjacent_identical": 1,
+  "min_change": 0.0,
+  "tracer": "3aeb3abab0bd1fb19ec32e6b31e5672414dd35d6216a4297ef069e0eba8b262b",
+  "grid": "e14cf07f367d98fe7e4940dbb0d4cb3927571c744445beb463cdc20f29816781",
+  "mesh": "9d341b6d9da61a9fbe2d67477099c687fe0e370ae6cd4f2f3e0318b790635245"
+}
