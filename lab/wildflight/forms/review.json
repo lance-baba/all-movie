@@ -1,0 +1,19 @@
+{
+  "reviewer":"Codex · 重新核对三向剪影和最终网格，三景人物各轴误差最大 0.00000011921 米，剪影与第一版相同",
+  "measured":"fdbe99b0d4a28e4b8a61e3f799218dcd8ae38e995a4d530bbe766a2b0566e0d4",
+  "sets":{
+    "alps":{
+      "flier":{"decision":"retain","blockers":[],"outline":"左脚分开，肩轴倾斜，侧身可辨小背包和翻起的头发。","scale":"展宽 1.595 米，三视轮廓与原图相符。","use":"借两肩高度差切向山谷。"},
+      "relief":{"decision":"retain","blockers":[],"outline":"切面上前峰与两侧山脊可分辨，俯视覆盖整块地形。","scale":"约 14 公里宽，最大高差约 3.29 公里。","use":"山口可见，近脊提供速度参照。"}
+    },
+    "dunes":{
+      "flier":{"decision":"retain","blockers":[],"outline":"斜飞，头高于肩，背包、带子和两鞋错开。","scale":"1.683 米展宽，俯视与原版一致。","use":"沿风向偏转。"},
+      "relief":{"decision":"retain","blockers":[],"outline":"横向大范围非常低平的非等距起伏，脊尖圆化。","scale":"2.2 公里宽，约 62 米高差。","use":"以低角度太阳分别照亮两种坡度。"}
+    },
+    "reef":{
+      "flier":{"decision":"retain","blockers":[],"outline":"侧向压低身体，俯视双腿间隔清楚。","scale":"1.692 米展宽，背包位置不变。","use":"沿深水通道俯冲。"},
+      "relief":{"decision":"retain","blockers":[],"outline":"台地上分布一高多低的岩峰，投影包含水下延伸段。","scale":"宽 4.3 公里，含远峰总高差约 713 米。","use":"凸出海面的塔峰控制近岸浪带，水下台地生成浅滩。"},
+      "groves":{"decision":"retain","blockers":[],"outline":"俯视岛群的空隙对应航道，山腰与陡壁间有林窗。","scale":"近岸林群跨度 1.30 公里，沿地表延伸约 1.86 公里。","use":"沿有土壤的坡面分布，根部插入地形，保留陡崖。"}
+    }
+  }
+}

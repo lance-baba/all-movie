@@ -1,0 +1,3 @@
+S03  samples=121  min_frame_margin=11.86%  below_m=1075.484  camera_axis_m=1077.267  sight_hits=0  swept_hits=0
+S04  samples=121  min_frame_margin=15.38%  below_m=39.857  camera_axis_m=43.627  sight_hits=0  swept_hits=0
+S05  samples=121  min_frame_margin=10.13%  below_m=336.301  camera_axis_m=344.505  sight_hits=0  swept_hits=0

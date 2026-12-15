@@ -1,0 +1,181 @@
+{
+  "engine": "cinema-08-09",
+  "media": "stills",
+  "sets": {
+    "alps": 2,
+    "dunes": 3,
+    "reef": 4
+  },
+  "width": 1600,
+  "strata": 7,
+  "controlWidth": 448,
+  "controlStrata": 3,
+  "switches": {
+    "reflection": 1,
+    "surface": 2,
+    "occlusion": 4,
+    "bounce": 8
+  },
+  "subjects": {
+    "alps": {
+      "flier": {
+        "mode": "new",
+        "kind": "hiker",
+        "faces": [
+          0,
+          33258
+        ],
+        "size_m": [
+          [
+            0.45,
+            2.1
+          ],
+          [
+            0.32,
+            2.15
+          ],
+          [
+            0.32,
+            2.16
+          ]
+        ]
+      },
+      "relief": {
+        "mode": "new",
+        "kind": "alps",
+        "faces": [
+          33258,
+          2231930
+        ],
+        "size_m": [
+          [
+            13000,
+            15200
+          ],
+          [
+            1800,
+            4400
+          ],
+          [
+            13500,
+            16100
+          ]
+        ]
+      }
+    },
+    "dunes": {
+      "flier": {
+        "mode": "new",
+        "kind": "hiker",
+        "faces": [
+          0,
+          33258
+        ],
+        "size_m": [
+          [
+            0.45,
+            2.1
+          ],
+          [
+            0.32,
+            2.15
+          ],
+          [
+            0.32,
+            2.16
+          ]
+        ]
+      },
+      "relief": {
+        "mode": "new",
+        "kind": "dunes",
+        "faces": [
+          33258,
+          2760106
+        ],
+        "size_m": [
+          [
+            2050,
+            2600
+          ],
+          [
+            25,
+            115
+          ],
+          [
+            2470,
+            2890
+          ]
+        ]
+      }
+    },
+    "reef": {
+      "flier": {
+        "mode": "new",
+        "kind": "hiker",
+        "faces": [
+          0,
+          33258
+        ],
+        "size_m": [
+          [
+            0.45,
+            2.1
+          ],
+          [
+            0.32,
+            2.15
+          ],
+          [
+            0.32,
+            2.16
+          ]
+        ]
+      },
+      "relief": {
+        "mode": "new",
+        "kind": "reef",
+        "faces": [
+          33258,
+          1817218
+        ],
+        "size_m": [
+          [
+            3980,
+            4700
+          ],
+          [
+            310,
+            1200
+          ],
+          [
+            4070,
+            4550
+          ]
+        ]
+      },
+      "groves": {
+        "mode": "new",
+        "kind": "canopy",
+        "faces": [
+          1817218,
+          2749720
+        ],
+        "size_m": [
+          [
+            950,
+            2100
+          ],
+          [
+            120,
+            550
+          ],
+          [
+            1300,
+            2600
+          ]
+        ]
+      }
+    }
+  }
+}

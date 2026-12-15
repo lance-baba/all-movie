@@ -1,0 +1,84 @@
+{
+  "inventory": "a90467518bbf224abd1625d711075809aacdbab31b0013583494bbafcd78fb5b",
+  "checker": "23bad55a350a3ee5c6907046c9d02ba9de221a552db98d4e542f75464e536580",
+  "sets": {
+    "alps": {
+      "mesh": "b50a9bb47dc0753cd2ee6164fe20c810b9416f3223e935747eec4b1a635f1081",
+      "objects": {
+        "flier": {
+          "geometry": "59b8da0be034bdf66a6d4dc21067484d108a8b83b127df11423a516dbf8813db",
+          "extent_m": [
+            1.5952,
+            1.0183,
+            1.6182
+          ],
+          "mask": "a35e3c6e6c08c911e1531a8408e55814db9130ac20d756f154ffc6fee7848c95"
+        },
+        "relief": {
+          "geometry": "f566a009203b7f86a3bb6fb6029482449ec33093d11c4879f4b5e5ca087f452b",
+          "extent_m": [
+            14139.6797,
+            3291.7402,
+            14198.6377
+          ],
+          "mask": "329d1cbeedad148a7fc29e095c38b342b6583737db10544db62ca617d7fa1456"
+        }
+      }
+    },
+    "dunes": {
+      "mesh": "6c636a08375faaf8cc4cf4f28b15b0d5a916e0c36e1a39b1450bf8c1236968ea",
+      "objects": {
+        "flier": {
+          "geometry": "717bb49f6862992f2066b1a42527b9714ce5cf508739e66ebdb8b7e3bd1c8894",
+          "extent_m": [
+            1.6827,
+            1.0354,
+            1.5432
+          ],
+          "mask": "86fe7a09feadfd88936b55ef68221a691941d4685eda47fd9faa423a6b1a0bc9"
+        },
+        "relief": {
+          "geometry": "60eac648c96cd94304968957c081f6049c475879b9edf1936567d4f9301b6fbd",
+          "extent_m": [
+            2204.7998,
+            62.0715,
+            2567.3198
+          ],
+          "mask": "4536b23b7acdcafad55078093cdfa9448fb46654bf3cfa05a0c1cbb4a62d21a9"
+        }
+      }
+    },
+    "reef": {
+      "mesh": "4f1c3b21e5c0b9356827a1632c72de632abcf0c1100bce8369e04cdf2586dc25",
+      "objects": {
+        "flier": {
+          "geometry": "16f23fd8528431dfd52ce2694fc05abe71cb2e6f0e88751516ffca559ea2c174",
+          "extent_m": [
+            1.6922,
+            1.0128,
+            1.706
+          ],
+          "mask": "437a234c92175125108d423b155d71f879ba3ea94dbb29889654f88a6b83181f"
+        },
+        "relief": {
+          "geometry": "54313571b80cf2700e0d46706290f6852b7fb52c4993fe4031c0e06caba79639",
+          "extent_m": [
+            4299.9399,
+            713.3805,
+            4317.8701
+          ],
+          "mask": "7eb88bfbdc04bee98c30611c700c9a437cf91d58d79dff600de62dbfa362fc3b"
+        },
+        "groves": {
+          "geometry": "b8c5843cfc279b87d63d919ed7d18d62d894a367f073d3b25e1fe59c9aae60a9",
+          "extent_m": [
+            1299.2063,
+            279.9837,
+            1863.0227
+          ],
+          "mask": "a1e97093a4e7bb7a43d197caddbf8d2ae4a8b18385fe4fbaf2df5bfe38d7663b"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "proof": "37bb5a11ad438c30c2c3eb9cc538f61fb6f84f2c7ce4a20f61669134c768975b",
+  "controls": [
+    "27b9564d53c0d3ce2e922d6a8e2f8ffb099cc36f95b8e1205ca631b0fec473c5",
+    "fdbe99b0d4a28e4b8a61e3f799218dcd8ae38e995a4d530bbe766a2b0566e0d4",
+    "38969c8ced7a670d4ab0628ba31d13128963e77a947e77bf4658721bb9ced0a9"
+  ],
+  "reviewer": "Codex",
+  "sets": {
+    "alps": {
+      "flier": {
+        "decision": "retain",
+        "blockers": [],
+        "silhouette": "肩膀和双腿斜向下排列，侧机辨出下颌。",
+        "proportion": "背包未超出腰髋。",
+        "function": "张臂进入山口。",
+        "comparison": "与原版三视图的轮廓摘要相同。",
+        "collateral": "身后暗色山腰衬托衣服，远山有余量。"
+      },
+      "relief": {
+        "decision": "retain",
+        "blockers": [],
+        "silhouette": "左右两山肩夹住远处峰线。",
+        "proportion": "三公里以上的落差，前后两层不粘连。",
+        "function": "提供高度参照与峡谷遮挡。",
+        "comparison": "从原先一组圆峰变为陡峭岩脊和汇水沟。",
+        "collateral": "人物未被新近坡遮挡，云与峰线相接。"
+      }
+    },
+    "dunes": {
+      "flier": {
+        "decision": "retain",
+        "blockers": [],
+        "silhouette": "双肩左低右高，飘带在腹侧。",
+        "proportion": "手臂相对背包的长度保持。",
+        "function": "斜入背风面。",
+        "comparison": "同姿态剪影保留，靴底前后错开。",
+        "collateral": "腿后亮面没有压掉鞋跟。"
+      },
+      "relief": {
+        "decision": "retain",
+        "blockers": [],
+        "silhouette": "风脊连贯，明暗过渡的尖点已经变圆。",
+        "proportion": "约 62 米高差，近坡横贯画面。",
+        "function": "沿起伏提供方向变化。",
+        "comparison": "近处大面积橘色改为细风纹和渐变。",
+        "collateral": "云底和远丘有空气层，肩膀轮廓清楚。"
+      }
+    },
+    "reef": {
+      "flier": {
+        "decision": "retain",
+        "blockers": [],
+        "silhouette": "从上方能看清背包和左侧飘带。",
+        "proportion": "两臂展宽约 1.69 米。",
+        "function": "面向水道下滑。",
+        "comparison": "旧的俯身姿势未换。",
+        "collateral": "远离上方岛屿，双腿没有混入浅滩。"
+      },
+      "relief": {
+        "decision": "retain",
+        "blockers": [],
+        "silhouette": "上方高岛与左侧两个塔峰形成狭窄间隙。",
+        "proportion": "深水通道与岛群宽度有对比。",
+        "function": "海面折射向下寻到实际浅床。",
+        "comparison": "旧版大块等色浅水改为分开的浅滩和深槽。",
+        "collateral": "视野右下有坡脚和水道，未遮挡背包。"
+      },
+      "groves": {
+        "decision": "retain",
+        "blockers": [],
+        "silhouette": "密集林冠间有灰岩露头。",
+        "proportion": "林群沿近岸山坡分布，不覆盖水面。",
+        "function": "真实枝干和冠层参与遮挡。",
+        "comparison": "由单层染色改为 27067 棵有根部定位的树。",
+        "collateral": "树冠没有通到海面，林间崖壁仍可辨。"
+      }
+    }
+  }
+}
