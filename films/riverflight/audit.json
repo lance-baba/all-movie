@@ -1,0 +1,21 @@
+{
+  "flight": {
+    "duration": 60,
+    "frames": 1440,
+    "bytes": 31900365,
+    "sha256": "3c28193bbff33df01da8ffadb856cc5c8c7d2b6535ac3ce3ee999f0c97ff59ee"
+  },
+  "first": {
+    "duration": 30,
+    "frames": 720,
+    "bytes": 16342663,
+    "sha256": "d33dbe45214de0b1a738750e269bdfb2f487955e776fc8713f1a4930dfb1f25c"
+  },
+  "last": {
+    "duration": 30,
+    "frames": 720,
+    "bytes": 15559488,
+    "sha256": "b16dfb0926fc402118cda2051e74df49212374d11a26767421184f625326cdce"
+  },
+  "match": true
+}
