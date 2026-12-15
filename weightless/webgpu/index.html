@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1416">
+<link rel="icon" href="data:,">
+<title>失重一刻 · WebGPU 试映室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1416;color:#f0eee8;font:15px/1.55 system-ui,"PingFang SC",sans-serif;color-scheme:dark}
+main{max-width:1130px;margin:auto;padding:22px clamp(14px,4vw,54px)}
+header,nav,.switch,.controls,.line,.meter,footer{display:flex;align-items:center;gap:9px}
+header,.line,footer{justify-content:space-between}
+header{margin:0 auto 23px;font:12px ui-monospace,monospace;letter-spacing:.14em;color:#bbcfcb}
+strong{font-weight:500;color:#f7ca91}.badge{font-size:12px;letter-spacing:0;padding:4px 12px;border-radius:20px;background:#203236;color:#b0dacf}
+section{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(22px,5vw,85px);align-items:center}
+figure{margin:0;width:min(100%,46svh);position:relative;aspect-ratio:9/16;background:#192124;align-self:center;justify-self:end;overflow:hidden;--x:50%;border-radius:4px}
+img,canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+#old{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+#split{position:absolute;inset:0;touch-action:pan-y pinch-zoom;cursor:ew-resize}
+#split:before{content:"";height:100%;width:1px;position:absolute;left:var(--x);background:#f4f2ee;box-shadow:0 0 5px #0007}
+#split:after{content:"‹　›";position:absolute;top:76%;left:var(--x);transform:translate(-50%,-50%);background:#09151883;color:white;font:21px/38px system-ui;border:1px solid #fffc;width:44px;text-align:center;border-radius:24px}
+#split:focus-visible{outline:2px solid #f7ca91;outline-offset:-2px}
+figcaption{position:absolute;inset:10px 10px auto;display:flex;gap:6px;justify-content:space-between;pointer-events:none}
+figcaption span{font:12px/1.6 ui-monospace,monospace;padding:4px 9px;border-radius:3px;background:#061014b8;color:#fef6e3}
+#b{margin-left:auto}
+h1{font-weight:500;font-size:clamp(30px,4.3vw,52px);line-height:1.25;margin:0 0 9px;letter-spacing:.07em}
+small,p,details{color:#a9bdbd}p{font-size:14px;margin:0 0 17px}
+nav{margin:18px 0 12px;gap:8px}
+button,input{font:inherit;cursor:pointer;color:inherit}
+button{background:#1b292d;border:1px solid #384b4d;border-radius:6px;flex:1;padding:10px 7px;min-height:42px}
+button[aria-pressed=true]{border-color:#f0ca91;color:#ffdfa7;background:#392f22}
+button:disabled{cursor:default;opacity:.55}
+.switch{background:#172326;padding:4px;border-radius:7px;gap:2px}
+.switch button{border:0;color:#a9bdbd;min-height:34px;font-size:14px;padding:5px 1px;background:none}
+.switch button[aria-pressed=true]{color:#0d1918;background:#d8e7df}
+#actions{margin:14px 0 8px}#try{flex:.56;font-size:14px}#run{width:100%;background:#f5cf94;color:#161e20;border:0;font-weight:620}
+#run[disabled]{background:#22363a;color:#cfdddd;opacity:1}
+#status{color:#aabfc0;font-size:13px;min-height:22px}
+.meter{justify-content:space-around;border-top:1px solid #304144;padding-top:15px;margin-top:15px}
+.meter div{display:grid;justify-items:center;gap:2px}.meter output{font:18px ui-monospace,monospace;color:#eed1a6}
+label{font-size:13px;color:#cadbd6}
+input{accent-color:#f4c881;display:block;margin:7px 0 12px;width:100%}
+details{font-size:13px;border-top:1px solid #304144;padding-top:15px;margin-top:18px}
+summary{cursor:pointer;color:#d9deda}details p{font-size:13px;margin:12px 0}
+output{font-variant-numeric:tabular-nums}
+footer{margin:20px 0 4px;border-top:1px solid #304144;padding-top:16px}
+a{color:#edca96;text-underline-offset:4px;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:720px){
+ main{max-width:455px;padding:10px 15px 16px}header{margin-bottom:10px;font-size:11px}
+ section{display:flex;flex-direction:column;gap:12px}figure{width:min(100%,34svh)}
+ article{width:100%}h1{font-size:22px;margin-bottom:3px}p{font-size:13px;margin-bottom:7px}
+ nav{margin:9px 0}button{padding:7px}#actions{margin-top:10px}#run{font-size:14px}
+}
+</style>
+<main>
+<header><strong>ALL MOVIE　/　R&amp;D</strong><span class="badge" id="device">检查 WebGPU…</span></header>
+<section>
+<figure>
+<img id="new" alt="WebGPU 软件设备渲染实测帧" src="alps-gpu.webp">
+<img id="old" alt="原版离线渲染基准" src="alps-cpu.webp">
+<canvas id="gpu" width="540" height="960" hidden></canvas>
+<canvas id="monitor" width="540" height="960" hidden></canvas>
+<figcaption><span id="a">原版</span><span id="b">WebGPU</span></figcaption>
+<div id="split" role="slider" tabindex="0" aria-label="调整新旧画面分界" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
+</figure>
+<article>
+<h1>失重一刻 · 三景实测</h1>
+<p id="caption">同机位静帧，左右拖动对照。右侧由 SwiftShader 渲染。</p>
+<nav id="scenes" aria-label="场景"><button aria-pressed="true">雪山</button><button>沙海</button><button>群岛</button></nav>
+<div id="modes" class="switch" aria-label="显示方式"><button>原版</button><button aria-pressed="true">拖动对照</button><button>WebGPU</button></div>
+<div id="camera" hidden>
+<div class="line"><label for="at">原轨迹</label><output id="frame"></output></div>
+<input id="at" type="range" min="0" max="59" value="30" step="1">
+<div class="line"><label for="move">摄影机横移</label><output id="offset"></output></div>
+<input id="move" type="range" min="-75" max="75" step="1" value="0">
+<div class="controls"><button id="reset">回到原机位</button><button id="still">返回静帧对照</button></div>
+</div>
+<div class="controls" id="actions"><button id="try" hidden>手动试镜</button><button id="run" disabled>检查本机支持…</button></div>
+<div id="status" role="status">静帧对照无需显卡。场景只在手动开始测试时下载。</div>
+<div class="meter" hidden>
+<div><output id="first">—</output><small>首次出图 · 秒</small></div>
+<div><output id="duration">—</output><small>平均每帧 · ms</small></div>
+<div><output id="fps">—</output><small>渲染帧率 · fps</small></div>
+</div>
+<details><summary>如何解读这次测试</summary>
+<p>拖动对照使用每景第 31 帧的无损静帧。原版来自 Embree，右侧是云端软件执行 WebGPU 的实际画布输出。</p>
+<p>手动试镜可直接调节机位。本机测试与手动试镜单独下载三维数据。地形、人物与镜头来自原工程，部分光照、树冠明暗和天空已预计算。相机移动、海面、细节材质与色调在本机计算。仅加载当前一景，不采集或上传设备数据。</p>
+<p>首次出图从点击到第一帧完成，受网络与缓存影响。之后按原路径尽快绘制 60 帧，逐帧等待完成。这里的帧率表示渲染吞吐，不是影片播放帧率。原轨迹 5 秒，试拍门槛 12 fps，正式影片至少 24 fps。测试期间请保持前台。</p>
+<p>画面为 540 × 960，采用四倍多重采样抗锯齿，与原版每像素多次光线采样开销不同。设备可用不代表一定经过硬件加速。</p>
+</details>
+<footer><a href="../soar/">原版 29 秒短片</a><a href="../landscapes/">原版高清静帧</a><a href="https://github.com/lance-baba/all-movie/tree/experiment/weightless-webgpu/films/weightless/webgpu">制作记录 ↗</a></footer>
+</article>
+</section>
+</main>
+<script type="module" src="./review.js"></script>
+</html>

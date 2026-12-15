@@ -1,0 +1,23 @@
+{
+  "dunes": {
+    "bake_s": 2.422,
+    "compress_s": 0.838,
+    "bytes": 16415146,
+    "unpacked": 23184856,
+    "sha256": "136f487da9b876486cb1c999443dd0527f19c2ffaef04e5b0251c1e2190c2d7d"
+  },
+  "alps": {
+    "bake_s": 1.901,
+    "compress_s": 0.76,
+    "bytes": 15148407,
+    "unpacked": 21039632,
+    "sha256": "8a3030385d1cc7e58b9c37c13fc58566f00cd5814640e19393615e7c9b1d0957"
+  },
+  "reef": {
+    "bake_s": 2.53,
+    "compress_s": 1.159,
+    "bytes": 19860909,
+    "unpacked": 35960384,
+    "sha256": "a030a8f96b40579406a1024fa64bd3a6d7a705562db3a30490b63606feb40edc"
+  }
+}
