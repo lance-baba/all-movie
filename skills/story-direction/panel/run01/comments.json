@@ -1,0 +1,11 @@
+{
+  "rows": 5000,
+  "unique": 5000,
+  "digest": "1b2eeabb0f4d73d58b7f4ef79621abe2a6a9541b22863fc6ab90e3be8f0ed2fc",
+  "counts": {
+    "confusion": 3,
+    "anticipation": 1,
+    "social": 12,
+    "laughter": 473
+  }
+}
