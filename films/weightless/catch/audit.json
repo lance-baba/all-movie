@@ -1,0 +1,22 @@
+{
+  "frames": 648,
+  "fps": 24,
+  "duration_s": 27.0,
+  "min_adjacent_mean_luma_change_108x192": 0.32436,
+  "miss_centers_m_and_s": [
+    0.1226,
+    13.396
+  ],
+  "hold_frames": 232,
+  "max_hold_center_error_m": 0.0,
+  "sampled_clearance_m_and_s": [
+    1.146,
+    20.604
+  ],
+  "sha256": {
+    "cover.jpg": "e805204ed91ca85372e7140a8476c197432895d24d1358b845e2b4b9851f7b44",
+    "flight.mp4": "68f39953753bd341cddd8d6831ed843e1ce6c15c0eed91d8dfca4a3dc663c38b",
+    "frames.html": "f8e1e492b07265deda4937afb86f27a62164dae772ad1f0d535229b2fc9ff3ef",
+    "index.html": "678af3b914b25f8c1e26fe5868bc85c18658147ede623413604c367b721ff97f"
+  }
+}
