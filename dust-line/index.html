@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#191411">
+<title>就差这一点 · 先别费劲</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff6e8;background:#191411;font-family:system-ui,"PingFang SC",sans-serif}
+body:before{content:'';position:fixed;inset:-50px;background:linear-gradient(#170e0bbf,#110d0bf5),url('cover.jpg') center / cover;filter:blur(34px);z-index:-1}
+main{--top:max(env(safe-area-inset-top),12px);--bottom:max(env(safe-area-inset-bottom),12px);min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:var(--top) 12px var(--bottom)}
+figure{margin:0;width:min(100%,520px,calc((100vh - 114px) * .5625));width:min(100%,520px,calc((100dvh - 92px - var(--top) - var(--bottom)) * .5625))}
+video{width:100%;aspect-ratio:9/16;background:#100e0d;display:block;object-fit:contain;border-radius:14px;box-shadow:0 15px 44px #0006}
+footer{width:min(100%,440px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}
+h1{font:700 19px/1.35 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:1px;margin:0}
+small{font-size:12px;color:#d1beb0}
+nav{display:flex;align-items:center;gap:12px}
+a{display:inline-flex;align-items:center;color:#ffe5be;text-decoration:underline;text-underline-offset:4px;min-height:44px;font-size:14px}
+#quality{padding:0 11px;border:1px solid #ffeed04a;border-radius:24px;text-decoration:none;background:#ffffff0c}
+p{margin:8px 0;font-size:14px;color:#f9c994}
+@media(max-height:480px) and (orientation:landscape){main{flex-direction:row;gap:24px}figure{width:calc((100dvh - 32px)*.5625)}footer{flex-direction:column;align-items:flex-start;width:auto}}
+</style>
+<main>
+<figure>
+<video controls playsinline webkit-playsinline preload="metadata" poster="cover.jpg" src="mobile.mp4" aria-label="就差这一点，无对白，原创音乐与拟音">
+<a href="mobile.mp4">打开手机版视频</a>
+</video>
+</figure>
+<footer>
+<div><h1>就差这一点</h1><small id="version">试片 · 21 秒 · 手机版</small></div>
+<nav><a href="../family-portrait/">上一条</a><a id="quality" href="film.mp4">高清</a><a id="direct" href="mobile.mp4">直链</a></nav>
+<p id="warn" role="status" hidden>如果播放失败，请点「直链」或使用 Safari。</p>
+</footer>
+</main>
+<script>
+const video=document.querySelector('video'), quality=document.getElementById('quality'),
+direct=document.getElementById('direct'),warn=document.getElementById('warn');
+let hd=false;
+video.addEventListener('error',()=>{warn.hidden=false});
+video.addEventListener('playing',()=>{warn.hidden=true});
+quality.addEventListener('click',e=>{
+ e.preventDefault();
+ const pos=video.ended?0:video.currentTime;
+ hd=!hd;
+ warn.hidden=true;
+ direct.href=hd?'film.mp4':'mobile.mp4';
+ quality.href=hd?'mobile.mp4':'film.mp4';
+ quality.textContent=hd?'标清':'高清';
+ document.getElementById('version').textContent='试片 · 21 秒 · '+(hd?'高清版':'手机版');
+ video.src=direct.href;
+ video.onloadedmetadata=()=>{if(pos>0)video.currentTime=pos};
+ video.play().catch(err=>{if(err.name!=='AbortError')warn.hidden=false});
+});
+</script>
+</html>
