@@ -1,0 +1,76 @@
+{
+  "inventory": "b209ce789a6d32638d713797bac21240c4dccbe8f6f1cec624dc64246ba0d130",
+  "checker": "23bad55a350a3ee5c6907046c9d02ba9de221a552db98d4e542f75464e536580",
+  "sets": {
+    "forest": {
+      "mesh": "85e84119862e994bf071a01dd4ebe9e09d20ef259c0916738065c04cad4d1377",
+      "objects": {
+        "flier": {
+          "geometry": "211cabe1b6c3c23c42f9d10b8729baefdc03cf9b618a81ce5e2e8c48f8f38e96",
+          "extent_m": [
+            1.2514,
+            1.9408,
+            0.7819
+          ],
+          "mask": "e479bfa9399e994a7245b210c09892668ae5307f49c0bd177a1deda1ac4ee03b"
+        }
+      }
+    },
+    "alps": {
+      "mesh": "593ab52d45ef6105a4ada39ef3bc72664bbeccf4a914dc93ceb6d7bed3d00b4d",
+      "objects": {
+        "flier": {
+          "geometry": "044b623284150b6d9c4e542c4118b881d95269e7adb6ea7eb5900a6d885bdca7",
+          "extent_m": [
+            1.5952,
+            1.0183,
+            1.6182
+          ],
+          "mask": "a35e3c6e6c08c911e1531a8408e55814db9130ac20d756f154ffc6fee7848c95"
+        }
+      }
+    },
+    "dunes": {
+      "mesh": "855cdb91cd6f8a6a9906b394ff136d9f2864bcf9f125b48ebbe2e772ce7c474e",
+      "objects": {
+        "flier": {
+          "geometry": "fd257cf7a6d838f8a8149112a5d294330431da636fbdfdc3e399f77a583f9281",
+          "extent_m": [
+            1.6827,
+            1.0354,
+            1.5432
+          ],
+          "mask": "86fe7a09feadfd88936b55ef68221a691941d4685eda47fd9faa423a6b1a0bc9"
+        }
+      }
+    },
+    "reef": {
+      "mesh": "5d3a59a89e64290334602faccb3d56fd719909d5949546d93bc2159fd43b176f",
+      "objects": {
+        "flier": {
+          "geometry": "892eef94b0bdf99403e1a04706734222c0dd8e7964a79c271235df80f277fb9c",
+          "extent_m": [
+            1.6922,
+            1.0128,
+            1.706
+          ],
+          "mask": "437a234c92175125108d423b155d71f879ba3ea94dbb29889654f88a6b83181f"
+        }
+      }
+    },
+    "sunset": {
+      "mesh": "8c7584383677e6cb74af0235007a08dc6f3907b3d8458791e694bf9e00519274",
+      "objects": {
+        "flier": {
+          "geometry": "57178f3adf1450e9a65d2480c9522f7a6a063f48a9de3810ee795f1cf2f53dbe",
+          "extent_m": [
+            1.7027,
+            1.5597,
+            1.3345
+          ],
+          "mask": "4d3c8a46dbac9f0356e5f874239afbe17a8135517c092f6d9c29c4f467bff32b"
+        }
+      }
+    }
+  }
+}

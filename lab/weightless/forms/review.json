@@ -1,0 +1,51 @@
+{
+  "reviewer": "Codex · second inspection after shoreline and foliage revision",
+  "measured": "57542bb1e89babb04318355755b4e17407f7a46768eeece469b75026d2c1c6fa",
+  "sets": {
+    "forest": {
+      "flier": {
+        "decision": "retain",
+        "blockers": [],
+        "outline": "双膝前后错开，肩膀外展，侧面有背包凸起",
+        "scale": "整套造型含靴尖的三轴范围为 1.2514 × 1.9408 × 0.7819 米。",
+        "use": "悬浮状态正寻找平衡"
+      }
+    },
+    "alps": {
+      "flier": {
+        "decision": "retain",
+        "blockers": [],
+        "outline": "从右肩向山谷偏转，能看清双膝及前后错开的靴底，抬头高于肩膀。",
+        "scale": "整套造型含靴尖的三轴范围为 1.5952 × 1.0183 × 1.6182 米。",
+        "use": "向左倾斜越过山口"
+      }
+    },
+    "dunes": {
+      "flier": {
+        "decision": "retain",
+        "blockers": [],
+        "outline": "上臂一高一低，右手抬过头顶，左脚弯屈，背包轮廓仍在身后。",
+        "scale": "整套造型含靴尖的三轴范围为 1.6827 × 1.0354 × 1.5432 米。",
+        "use": "随沙丘转向，双膝放松"
+      }
+    },
+    "reef": {
+      "flier": {
+        "decision": "retain",
+        "blockers": [],
+        "outline": "俯视时两臂向外张开，头颈前倾，衣带与肩部连接。",
+        "scale": "整套造型含靴尖的三轴范围为 1.6922 × 1.0128 × 1.706 米。",
+        "use": "放平躯干贴着海面飞过"
+      }
+    },
+    "sunset": {
+      "flier": {
+        "decision": "retain",
+        "blockers": [],
+        "outline": "肘关节外展，双腿向后延展",
+        "scale": "整套造型含靴尖的三轴范围为 1.7027 × 1.5597 × 1.3345 米。",
+        "use": "抬头爬升，张臂减速"
+      }
+    }
+  }
+}

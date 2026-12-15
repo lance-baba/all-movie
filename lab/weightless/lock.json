@@ -1,0 +1,20 @@
+{
+  "engine": "cinema-08-09",
+  "core": "126090caf69f94beccb07cadd84b497aac55ccaf123f5b102e32b21364cdb05e",
+  "files": {
+    "WORKSHEET.md": "2be4ca4bd20fe3a3ae44370628454c741fc00793226db514a97fbda8d2fd47be",
+    "clouds.h": "4b20d12055b7804c3cb7e86e9d5807b5807bfaf12f82a40ecb024044d0221aeb",
+    "develop.h": "54f4e29151f3e459a82af6d2249f1dbe80f8e206182e015ecf48236c91b29caa",
+    "land.h": "37cb6c95522c18903d49119ed0df9f651ff5dc755070921a7b3123ead9df9e3a",
+    "letters.py": "034fe82252539482fae4f23e21f87c8216686e8a5011802758123464c2751f21",
+    "main.cpp": "5825932ba1e1e0bdf9c019dd50f17e6562344b3b6d350bc09f468b4aa82a7cbf",
+    "profile.json": "ba0e38534d59032cb0cee7999836049f5a675c7985ea450898a60186e4fccf95",
+    "shoot.py": "5365425211e28096df071135b188ea55ad16b7d95815c839e07e23f9bb9856d6",
+    "walker.h": "1d26bcbfc940573bf3b5270be531ba69a13ecef500775bdc69e6d1a176e52d90",
+    "../understory/field.h": "12c23bf7dc8898756fd8fa450659d913f3bf17c1da2aedb45deac70ccb77d593",
+    "../understory/light.h": "5c54d2ff1d1dba2adbfcf7d3b4e4aff1ec7ccfe756c8f6e0579a9f50cc3713c1",
+    "../../lib/v10/lock.json": "759114c81d3520bc0f61a7deef29cf421f84d57a98ac8ec02ceacd07295ff01d",
+    "../../lib/v10/exposure.h": "e37a0e82514be0f0c5e8e38a106469b6780d8118b98dc2f20d894c92e9c53fda",
+    "../../lib/v10/calibration.json": "fc6f9b9d7b626436f3b685231ae81e0a5bf176bb72c28b4b70f4ebb2222a73e8"
+  }
+}

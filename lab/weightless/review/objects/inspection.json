@@ -1,0 +1,66 @@
+{
+  "proof": "9767f403c056e7339de4eb0e964bd4b5594554db5f53fe90d3b99b3a56e4c38f",
+  "controls": [
+    "27b9564d53c0d3ce2e922d6a8e2f8ffb099cc36f95b8e1205ca631b0fec473c5",
+    "57542bb1e89babb04318355755b4e17407f7a46768eeece469b75026d2c1c6fa",
+    "b72b1f46a938b5414acb3aef6d926239e4b6c76f5cae4842a80bbff1075d3eb0"
+  ],
+  "reviewer": "Codex",
+  "sets": {
+    "forest": {
+      "flier": {
+        "decision": "retain",
+        "blockers": [],
+        "silhouette": "头、双臂、偏开的双脚与树干分离。",
+        "proportion": "小包落在肩腰之间，鞋长和小腿比例正常。",
+        "function": "双手略向外张开，双脚自然下垂可交代失重。",
+        "comparison": "与最初稿相比，后脑与帽领之间已有间距。",
+        "collateral": "靴旁有落叶，手指没有被树根或蕨叶截断。"
+      }
+    },
+    "alps": {
+      "flier": {
+        "decision": "retain",
+        "blockers": [],
+        "silhouette": "高低肩和两只鞋都清楚，后脑在右上。",
+        "proportion": "透视缩短时背包未盖过脖子，肘仍在前臂和上臂之间。",
+        "function": "伸展双臂平衡倾侧，腿在身后微曲。",
+        "comparison": "对比林中造型，帽领、背带和两侧鞋底延续。",
+        "collateral": "左臂穿过雪的亮区，颜色仍有对比度。"
+      }
+    },
+    "dunes": {
+      "flier": {
+        "decision": "retain",
+        "blockers": [],
+        "silhouette": "左低右高，两膝错开，轮廓明显向左压。",
+        "proportion": "前伸头颈及靴底在侧视可读，臂长没有随姿势变化。",
+        "function": "金带从包侧拖出，肩带贴住外套。",
+        "comparison": "和雪山镜头斜向相反，衣物仍为同一个徒步者。",
+        "collateral": "深裤未并入地形阴面，右手伸入浅褐背景。"
+      }
+    },
+    "reef": {
+      "flier": {
+        "decision": "retain",
+        "blockers": [],
+        "silhouette": "俯视后双手张开，双靴均未并在一起。",
+        "proportion": "头部和上背有间隔，肩宽保持，背包窄于肩。",
+        "function": "身体拉平，腿部跟随朝海峡俯冲的方向。",
+        "comparison": "与沙海镜头对比，两条浅褐色背带扣仍可见。",
+        "collateral": "光斑留在身侧，手指和岛岸没有相接。"
+      }
+    },
+    "sunset": {
+      "flier": {
+        "decision": "retain",
+        "blockers": [],
+        "silhouette": "头发不与云顶重叠，腿垂直下落，双臂逐渐打开。",
+        "proportion": "背包位置稳定，两只手腕都超过肘关节。",
+        "function": "抬胸减速，脚尖分离，飘带往下落。",
+        "comparison": "衣着和林间起飞姿态呼应，双手比开头举得高。",
+        "collateral": "背后为暗红天空，没有把靴子和暗面并成剪影。"
+      }
+    }
+  }
+}

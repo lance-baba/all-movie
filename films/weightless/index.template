@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>失重一刻 · 静帧审片</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e9eae8;background:#0d171b;font:15px/1.55 system-ui,sans-serif;--gold:#ffbd7c;color-scheme:dark}
+main{max-width:980px;min-height:100svh;margin:auto;display:grid;grid-template-columns:minmax(300px,49%) 1fr;gap:42px;align-items:center;padding:24px}
+figure{margin:0;background:#121515;position:relative;overflow:hidden;width:100%;max-width:calc(86svh * .5625);aspect-ratio:9/16;justify-self:center}
+video{display:block;width:100%;height:100%;object-fit:cover}
+button,a{color:var(--gold);cursor:pointer;font:inherit}button{border:none;outline-offset:3px}button:focus-visible{outline:2px solid var(--gold)}
+#go{position:absolute;inset:0;background:linear-gradient(0deg,#02131eb3,transparent 37%);display:flex;justify-content:center;align-items:end;padding:0 0 12%}
+#go[hidden]{display:none}#go b{padding:.78em 1.55em;font-weight:560;background:#ffe4bf;border-radius:30px;color:#252321;box-shadow:0 6px 28px #10253550}
+aside{min-width:0}header,footer{display:flex;align-items:center;justify-content:space-between}
+header{font:12px monospace;letter-spacing:2px;color:var(--gold)}
+h1{font-size:clamp(32px,5.2vw,56px);letter-spacing:.12em;margin:.56em 0 0}
+p{color:#adbec0;margin:6px 0 22px;font-size:15px}
+nav{border-top:1px solid #6273786b}
+nav div{display:grid;align-items:center;grid-template-columns:1fr auto;border-bottom:1px solid #6273786b}
+nav button{padding:13px 0;background:none;text-align:left;font-weight:550;color:#e9ecea}
+nav button[aria-pressed=true]{color:var(--gold)}
+nav span{font:13px monospace;display:inline-block;color:#8dabad;width:5em}
+a{font-size:14px;text-underline-offset:4px;text-decoration-thickness:1px}footer{margin:22px 0;color:#97a7a9;font-size:13px}small{letter-spacing:1px;font:11px monospace;color:#8dabad}
+@media(max-width:700px){main{display:flex;flex-direction:column;padding:0;gap:0}figure{max-width:calc(77svh * .5625)}aside{width:100%;padding:20px 22px}h1{margin:.24em 0 0}p{font-size:14px;margin-bottom:15px}}
+</style><main><figure><video id="screen" controls poster="forest.jpg" playsinline webkit-playsinline preload="metadata"></video>
+<button id="go"><b>▶　播放有声分镜</b></button></figure>
+<aside><header><span>ALL MOVIE　/　V10</span><span>00′29″</span></header><h1>失重一刻</h1>
+<p>一片树叶落地，要多久？<br>够他飞过雪山、沙海和一整片海洋。</p>
+<nav id="list"></nav><footer><a href="boards.mp4">打开分镜 MP4 ↗</a><span>五张静帧 · 原创配乐</span></footer>
+<small>STORYBOARD　·　@@PROOF@@</small></aside></main>
+<script>
+const v=document.querySelector('video'),go=document.querySelector('#go'),list=document.querySelector('#list');
+const cues=[0,6,11,16,21],names=['森林 · 离地','雪山 · 迎风','沙海 · 转弯','珊瑚海 · 俯冲','云顶 · 悬停'],files=['forest','alps','dunes','reef','sunset'];
+v.src=URL.createObjectURL(new Blob([Uint8Array.from(atob('@@MEDIA@@'),x=>x.charCodeAt(0))],{type:'video/mp4'}));
+function play(){go.hidden=true;v.play().catch(()=>{go.hidden=false;go.firstChild.textContent='请点击下方 MP4 打开'})}
+go.onclick=()=>{if(v.ended)v.currentTime=0;play()};
+v.onplay=()=>go.hidden=true;v.onended=()=>{go.firstChild.textContent='▶　再看一遍';go.hidden=false};
+names.forEach((s,i)=>{const d=document.createElement('div');
+d.innerHTML='<button><span>00:'+String(cues[i]).padStart(2,'0')+'</span>'+s+'</button><a href="'+files[i]+'.jpg">看原图 ↗</a>';list.appendChild(d);
+d.firstChild.onclick=()=>{v.currentTime=cues[i];play();v.scrollIntoView({block:'center',behavior:'smooth'})}});
+function tick(){let index=v.currentTime>=26?0:cues.filter(t=>t<=v.currentTime).length-1;
+list.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index))}
+v.ontimeupdate=tick;tick();
+</script></html>
