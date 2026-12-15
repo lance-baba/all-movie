@@ -1,5 +1,14 @@
 {
-  "draft.mp4": {
+  "film.mp4": {
+    "local_seek_seconds": [
+      0,
+      5,
+      10,
+      19.5
+    ],
+    "physical_phone_test": false
+  },
+  "phone.mp4": {
     "local_seek_seconds": [
       0,
       5,
@@ -9,7 +18,7 @@
     "physical_phone_test": false
   },
   "ffplay": {
-    "seconds": 20.98,
+    "seconds": 20.26,
     "display": "SDL dummy, software, no frame drop",
     "listened": false
   }

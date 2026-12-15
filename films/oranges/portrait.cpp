@@ -60,14 +60,14 @@ void player(int id){
   grid([&](float u,float v){return lid(u,v);},0xfff7eb,40,8);
   float gaze=.004*(sin(yaw*2)-look)+.0025*beat(3.49,.18);
   float cx=.035*s+gaze,cy=.002-.002*(look+hug)-.002*nod;
-  for(int i=0;i<46;i++)for(int j=0;j<22;j++){
-   float u=(i+.5f)/46,v=(j+.5f)/22;
+  for(int i=0;i<144;i++)for(int j=0;j<80;j++){
+   float u=(i+.5f)/144,v=(j+.5f)/80;
    V q=lid(u,v);
    float dx=q.x-cx,dy=q.y-cy,d=sqrtf(dx*dx+.78f*dy*dy);
    if(d>.0108f)continue;
    int col=d>.0091||d<.0049?0x1a131e:dy>.001?0x412432:dy>-.004?0x895038:0xe99e46;
    if(hypotf(dx+.003,dy-.004)<.0024||hypotf(dx-.004,dy+.004)<.001)col=0xffffff;
-   auto cell=[&](int a,int b){return lid(a/46.f,b/22.f,.00045);};
+   auto cell=[&](int a,int b){return lid(a/144.f,b/80.f,.00045);};
    quad(cell(i,j),cell(i+1,j),cell(i+1,j+1),cell(i,j+1),M(col,col==0xffffff?LIGHT:PLAIN));
   }
   for(int i=0;i<28;i++){

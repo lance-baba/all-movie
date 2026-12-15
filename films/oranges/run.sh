@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-: "${D:?give a clean draft cache path}"
+: "${D:?give a clean HD cache path}"
 export D="$(realpath -m "$D")" OMP_NUM_THREADS=4
 mkdir -p "$D"/{stage,frames} review
 python ../../skills/cinematic/gate.py . plan

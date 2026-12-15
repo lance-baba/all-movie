@@ -2,7 +2,9 @@
 
 《先别费劲》 · 家庭轻喜剧 · 20 秒 · 竖屏 · 未投放
 
-[手机审片](https://lance-baba.github.io/all-movie/oranges/?v=3) ｜ [视频](https://lance-baba.github.io/all-movie/oranges/draft.mp4?v=3) ｜ [无字封面](https://lance-baba.github.io/all-movie/oranges/poster.jpg?v=3) ｜ [同长度配乐和拟音](https://lance-baba.github.io/all-movie/oranges/bed.m4a?v=3)
+[▶ 播放成片](https://lance-baba.github.io/all-movie/oranges/?v=4) ｜ [1080p 发布文件](https://lance-baba.github.io/all-movie/oranges/film.mp4) ｜ [无字封面](https://lance-baba.github.io/all-movie/oranges/cover.jpg) ｜ [540p 省流版](https://lance-baba.github.io/all-movie/oranges/phone.mp4)
+
+上传选用 **film.mp4**。竖屏 1080 × 1920，24 帧/秒，20 秒，H.264 + AAC。片中已有普通话、配乐、动作音与底部字幕，发布端不叠加片名、自动字幕或额外配乐。封面选用 **cover.jpg**。若需替换配音，可下载[独立配乐和拟音](https://lance-baba.github.io/all-movie/oranges/bed.m4a)。
 
 ## 首发备选
 
@@ -51,10 +53,10 @@
 
 ## 发布前
 
-- 当前文件是 270 × 480、12 帧的审片版。本版已更换全部对白和拟音，使用四种预设合成音色。见[素材许可与标注](SOUND.md)。正式上传前在目标手机预览字幕遮挡和声音。
+- 本版沿用已确认的四种预设合成音色，未使用真人声音克隆。见[素材许可与标注](SOUND.md)。正式上传前在目标手机预览字幕遮挡和声音。
 - 无品牌合作。故事里的取件服务省去转车时拎重物的麻烦。不要把动画纸箱当成鲜果包装教程，或据此承诺价格、时效和保鲜效果。若有赞助，另核服务条款并披露商业合作。
 
-## 首发后只记一行
+## 首发后记录
 
 发布后 24 小时和 72 小时分别留一次记录。记录平台实际提供的口径，缺少的数据记「未提供」。没有发布前不填数字。
 

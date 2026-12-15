@@ -1,6 +1,6 @@
 {
-  "digest": "ad1736518bc09e610c6f613fc02fda2f716e433789406ba7d23a00f65946b341",
-  "lock": "c0c0b416e8dc6e9fa897adf18247979fb5ad80134509e50f826f0687d35eba27",
+  "digest": "25967845bcceb4637279c5ef908e22d58f6ce73ea3f356142fca07d08a9b06d9",
+  "lock": "c5d08bee48a8a7e697f7824c78c96ab3cc06306628916993f435cb8c118a9b9d",
   "technical": {
     "decode": "review/decode.json",
     "frames": "review/frames.json",
@@ -10,9 +10,11 @@
   },
   "technical_pass": true,
   "art_direction": {
-    "passed": false
+    "passed": true,
+    "record": "review/art_direction.md"
   },
   "normal_speed_review": {
-    "passed": false
+    "passed": true,
+    "record": "review/normal_speed_review.md"
   }
 }

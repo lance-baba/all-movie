@@ -1,13 +1,25 @@
 # 妈，真拿不下了
 
-[▶ 打开手机审片页](https://lance-baba.github.io/all-movie/oranges/?v=3) · [直接播放 MP4](https://lance-baba.github.io/all-movie/oranges/draft.mp4?v=3)
+[▶ 播放 20 秒竖屏短片](https://lance-baba.github.io/all-movie/oranges/?v=4) · [高清 MP4](https://lance-baba.github.io/all-movie/oranges/film.mp4) · [省流 MP4](https://lance-baba.github.io/all-movie/oranges/phone.mp4) · [无字封面](https://lance-baba.github.io/all-movie/oranges/cover.jpg)
 
-20 秒，普通话，单版极速试片。请先按平时的观看习惯看一次。片尾问题只在浏览器里显示，不收集回答。剧情已确认，封面和正片均无片名。未在短视频平台投放。
+**[标题、最终剧本和平台发布单](PUBLISH.md)**
 
-**[单独打开剧本、标题与平台发布单](PUBLISH.md)**
+《先别费劲》家庭轻喜剧。普通话，画面 9∶16。无片名卡和顶部说明。已提供发布文件，未代发到短视频平台。
 
-[拍前编排](WORKSHEET.md) · [对白时间轴](lines.json) · [首看验证](TEST.md) · [审片记录](REVIEW.md) · [逐镜抽查](review/actions.jpg) · [制作技能](../../skills/motion-comedy/SKILL.md)
+|文件|用途|
+|---|---|
+|film.mp4|1080 × 1920，24 帧/秒，供发布和高清观看|
+|phone.mp4|540 × 960，24 帧/秒，供低带宽观看|
+|cover.jpg|从橙子递近箱口的镜头单独导出，不带标题或字幕|
+|bed.m4a|同长度配乐和拟音，不含人声|
+|draft.mp4|[已确认剧情和配音的 12 帧试片](https://lance-baba.github.io/all-movie/oranges/preview.html)，仅复用其 AAC 音轨|
 
-全片 240 帧使用代码逐帧渲染，沿用《爸，笑一个》的角色造型与已审室内光场。改用日常衣装和新表演。行李箱、网兜、橙子、纸箱、门与人物均在三维场景中。新版采用 Qwen3-TTS 预设声线、Kenney 的 CC0 动作音和原创音乐。见[声音来源、声线和复现说明](SOUND.md)。
+高清版按 24 帧/秒重新计算人物动作、相机、光照和口型。480 帧均由三维渲染器生成。保留原定镜头时长，字幕按高清尺寸重排。对白使用千问的四种预设合成声线，动作声选用 Kenney 的 CC0 素材。
 
-在检出完整分支且保留符号链接的 Linux 环境中，安装 C++17、OpenMP、Embree 4、Node、Python、NumPy、SciPy、Pillow、Noto CJK 和含 ffplay 的 FFmpeg。进入本目录运行 `D="$(mktemp -d)" bash run.sh`。如有同版本室内灯光缓存，可设置 ROOM_CACHE 复用。默认使用留存的 WAV。调整镜头或音频后，先复查编排、关键帧，再用 `python plan.py` 更新制作清单。preview 只说明通过技术预览检查。
+[拍摄单](WORKSHEET.md) · [对白时间轴](lines.json) · [声音来源](SOUND.md) · [首看验证](TEST.md) · [复核记录](REVIEW.md) · [逐镜抽查](review/actions.jpg)
+
+## 复现
+
+检出保留符号链接的完整制作分支。Linux 环境需要 C++17、OpenMP、Embree 4、Node、Python、NumPy、SciPy、Pillow、Noto CJK 和带 ffplay 的 FFmpeg。在本目录运行 `D="$(mktemp -d)" bash run.sh`。如有同一版本的室内光场，设置 ROOM_CACHE 复用缓存。口型用保存的录音重算。导出时从 draft.mp4 复制已确认的 AAC 数据包，视频只使用本次渲染的 1080p 画面。
+
+[制作技能](../../skills/motion-comedy/SKILL.md) · [文件摘要](SHA256SUMS) · [技术记录](review/results.json)

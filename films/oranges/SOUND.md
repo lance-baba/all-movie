@@ -1,6 +1,8 @@
 # 声音复拍 03 · 妈，真拿不下了
 
-[手机播放](https://lance-baba.github.io/all-movie/oranges/?v=3) ｜ [配乐和拟音，不含对白](https://lance-baba.github.io/all-movie/oranges/bed.m4a?v=3)
+[手机播放](https://lance-baba.github.io/all-movie/oranges/?v=4) ｜ [配乐和拟音，不含对白](https://lance-baba.github.io/all-movie/oranges/bed.m4a?v=3)
+
+高清版和省流版均直接复制已确认试片的 AAC 音轨。原始配音和无对白音轨分别保留。两份成片的音频包校验值见[声音复核](review/audio.json)。
 
 ## 台词
 

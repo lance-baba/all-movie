@@ -20,7 +20,7 @@ int main(int argc,char**argv){
  float voice[624];readBytes("../speech",voice,sizeof voice);
  int w=atoi(argv[1]);
  for(int j=2;j<argc;j++){
-  int i=atoi(argv[j]);t=i/12.f;speech=voice[i];double start=omp_get_wtime();
+  int i=atoi(argv[j]);t=i/24.f;speech=voice[i];double start=omp_get_wtime();
   seed=1731;F=Frame{};
   for(auto &s:sets){s.tri.clear();s.mat.clear();}
   room(false);action();camera();
