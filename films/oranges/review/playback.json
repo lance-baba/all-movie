@@ -1,0 +1,16 @@
+{
+  "draft.mp4": {
+    "local_seek_seconds": [
+      0,
+      5,
+      10,
+      19.5
+    ],
+    "physical_phone_test": false
+  },
+  "ffplay": {
+    "seconds": 21.12,
+    "display": "SDL dummy, software, no frame drop",
+    "listened": false
+  }
+}
