@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1015">
+<title>失重一刻 · 三景试镜 | All Movie</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 38% 14%,#1b303d,transparent 62%),#0a1015;color:#f1f4f4;font:15px/1.55 system-ui,sans-serif;min-height:100vh}
+main{max-width:920px;margin:auto;padding:clamp(12px,3vh,40px) 20px 32px}
+header,footer,.h,.time{display:flex;justify-content:space-between;align-items:center;gap:8px}
+header,small,.time,output{font:12px/1.3 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:.05em;color:#a7beca}
+header{margin-bottom:20px;letter-spacing:.16em}header strong{color:#f0cd9a}
+article{display:grid;grid-template-columns:min(43vw,45vh,426px) 1fr;gap:clamp(26px,5vw,60px);align-items:center}
+section{min-width:0}figure{margin:auto;position:relative;width:100%;aspect-ratio:9/16;background:#090d10;overflow:hidden;border-radius:10px;box-shadow:0 8px 26px #0004}
+video,img,canvas{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+#badge{position:absolute;bottom:10px;left:10px;color:#fff;background:#091117bd;padding:4px 8px;font-size:12px;letter-spacing:.1em;border-radius:5px}
+#wait{position:absolute;top:45%;left:5%;width:90%;border-radius:8px;background:#071116ed;padding:12px;text-align:center;font-size:13px;color:#f4e0c2}
+h1{margin:0 0 14px;font-weight:600;letter-spacing:.12em;font-size:32px}h1 span{font-size:14px;color:#a7beca;letter-spacing:.14em;font-weight:400}
+.row{display:flex;gap:6px;margin:10px 0}.row>*{flex:1}
+button{font:inherit;cursor:pointer;min-height:43px;padding:7px 6px;border-radius:8px;border:1px solid #324653;background:#15212b;color:#deeaef;touch-action:manipulation}
+button:disabled{opacity:.5}button:active{filter:brightness(1.3)}
+button[aria-pressed=true],#play{background:#eec999;color:#14202a;border-color:#eec999;font-weight:600}
+#shots button{background:none;color:#a7beca;border-color:transparent;border-radius:0;border-bottom:2px solid #263a48}
+#shots button[aria-pressed=true]{color:#ffdaa6;border-color:currentColor}
+.time{margin-top:18px}.time output{color:#ffdaa6;font-size:16px}input{accent-color:#f1c992;cursor:pointer}
+input[type=range]{display:block;margin:0;width:100%;height:36px}#clock{touch-action:pan-y}
+.controls{border-top:1px solid #2b3f4b;margin-top:16px;padding-top:12px}
+.controls .h{font-size:14px}.controls label{flex:none;width:4.4em}.controls output{min-width:55px;text-align:right}
+#rates button{font-size:13px;min-height:35px;background:none;border-color:transparent;color:#adc2cc}#rates button[aria-pressed=true]{color:#f4cf9e;border-color:#7e6d54;background:#252825}p{color:#adbfcb;font-size:14px;margin:12px 0 0}#error{color:#ffd4a4}#note{color:#d0e0e8}
+footer{border-top:1px solid #293c4a;margin-top:20px;padding-top:15px;font-size:13px}
+a{color:#b7cfdc;text-decoration:none;border-bottom:1px solid #5b707a}
+@media(max-width:720px){
+main{max-width:500px;padding:12px 15px calc(20px + env(safe-area-inset-bottom))}
+header{font-size:10px;letter-spacing:.1em;margin-bottom:9px}article{display:flex;flex-direction:column;gap:6px}figure{width:min(69vw,31vh);width:min(69vw,31svh)}section{width:100%}h1{display:none}.row{margin:7px 0}button{font-size:14px;min-height:40px}.time{margin-top:10px}.controls{margin-top:9px;padding-top:6px}p{margin-top:8px;font-size:13px}footer{font-size:12px;flex-wrap:wrap}
+}
+</style>
+<main>
+<header><strong>ALL MOVIE　/　失重一刻</strong><span>三景试镜　01—03</span></header>
+<article>
+<figure>
+<video id="film" playsinline muted preload="auto" poster="alps-30.webp" aria-label="原片节选，无声"></video>
+<img id="still" alt="第 31 帧试镜" hidden>
+<canvas id="monitor" width="540" height="960" hidden aria-label="本机绘制的画面"></canvas>
+<span id="badge">原片 · 雪山</span><div id="wait" hidden></div>
+</figure>
+<section>
+<h1>失重一刻 <span> / 三维试镜</span></h1>
+<nav class="row" id="modes" aria-label="试镜方式">
+<button data-mode="film" aria-pressed="true">原片回看</button>
+<button data-mode="still">材质对照</button>
+<button data-mode="live">本机三维</button>
+</nav>
+<div class="row" id="shots" aria-label="场景">
+<button data-scene="0">01　雪山</button>
+<button data-scene="1">02　沙海</button>
+<button data-scene="2">03　群岛</button>
+</div>
+<div id="timeline">
+<div class="time"><output id="tc">00.00 s</output><span id="frame"></span><span>15.00 s</span></div>
+<input id="clock" type="range" min="0" max="15" step="0.0001" value="0" aria-label="跳到指定时间">
+<div class="row">
+<button id="prev">− 一帧</button><button id="play">播放</button><button id="next">＋ 一帧</button>
+</div>
+<div class="row" id="rates" aria-label="播放方向和速度">
+<button data-speed="-1">倒放</button><button data-speed="0.5">半速</button><button data-speed="1">正放</button>
+</div>
+</div>
+<div id="look" hidden>
+<div class="row">
+<button data-view="base">简化材质</button><button data-view="30">完整材质</button><button data-view="orbit">换机位</button>
+</div>
+<p>同一时刻的三维实测截图，每景第 31 帧。简化版保留原有光照，关闭地表细节并简化海水。换机位用完整材质，向侧面转 4° 并横移 45 厘米。</p>
+</div>
+<div class="controls" id="camera" hidden>
+<div class="h"><label for="yaw">绕人物转</label><input id="yaw" type="range" min="-4" max="4" step="0.1" value="0"><output id="degrees"></output></div>
+<div class="h"><label for="shift">横移</label><input id="shift" type="range" min="-75" max="75" step="1" value="0"><output id="cm"></output></div>
+<div class="row"><button id="actor">隐藏人物</button><button id="mat">简化材质</button><button id="reset">还原机位</button></div>
+</div>
+<p id="error" role="alert" hidden></p><p id="note"></p>
+<p id="help">原片第 6 到 21 秒，无声，12 帧/秒。拖动时间条即可来回看。切换至本机三维后可调机位，每景首次加载约 15–20 MB。</p>
+<noscript>请启用 JavaScript 或点下方逐帧版。</noscript>
+</section>
+</article>
+<footer><a href="../soar/frames.html">原片逐帧版 ↗</a><a href="../webgpu/">离线渲染对照 ↗</a><a href="https://github.com/lance-baba/all-movie/tree/experiment/weightless-three/films/weightless/three">实验记录 ↗</a></footer>
+</main>
+<canvas id="gpu" hidden></canvas>
+<script type="module" src="./review.js"></script>
+</html>
