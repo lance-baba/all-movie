@@ -17,10 +17,10 @@ for name,w in zip(clips,[270]):
     streams=json.loads(run('ffprobe','-v','error','-show_streams','-of','json',name))['streams']
     v,a=streams
     assert (v['codec_name'],a['codec_name'],v['width'],v['height'],v['pix_fmt'])==('h264','aac',w,w*16//9,'yuv420p')
-    assert int(v['nb_frames'])==252 and v['avg_frame_rate']=='12/1' and abs(float(a['duration'])-cfg["frames"]/12)<.05
+    assert int(v['nb_frames'])==cfg["frames"] and v['avg_frame_rate']=='12/1' and abs(float(a['duration'])-cfg["frames"]/12)<.05
     raw=Path(name).read_bytes()
     assert 0<raw.find(b'moov')<raw.find(b'mdat')
-    meta[name]={'frames':252,'size':[w,w*16//9],'seconds':float(v['duration']),'audio':float(a['duration']),'faststart':True,'bytes':len(raw),'sha256':sha(name)}
+    meta[name]={'frames':cfg["frames"],'size':[w,w*16//9],'seconds':float(v['duration']),'audio':float(a['duration']),'faststart':True,'bytes':len(raw),'sha256':sha(name)}
     log=sp.run(['ffmpeg','-nostdin','-hide_banner','-xerror','-i',name,'-af','ebur128=peak=true','-f','null','-'],check=True,stderr=sp.PIPE).stderr.decode()
     loud=float(re.findall(r'I:\s+([-\d.]+) LUFS',log)[-1])
     peak=float(re.findall(r'Peak:\s+([-\d.]+) dBFS',log)[-1])
@@ -31,7 +31,7 @@ for name,w in zip(clips,[270]):
         assert len(frame)==w*w*16//9*3
     play[name]={'local_seek_seconds':[0,5,10,19.5],'physical_phone_test':False}
 save(root/'decode.json',meta);save(root/'audio.json',levels)
-frames=np.frombuffer(run('ffmpeg','-v','error','-i','draft.mp4','-vf','scale=180:320','-pix_fmt','rgb24','-f','rawvideo','-'),np.uint8).reshape(252,320,180,3)
+frames=np.frombuffer(run('ffmpeg','-v','error','-i','draft.mp4','-vf','scale=180:320','-pix_fmt','rgb24','-f','rawvideo','-'),np.uint8).reshape(cfg["frames"],320,180,3)
 assert frames.mean((1,2,3)).min()>5
 delta=np.mean(abs(np.diff(frames.astype(np.int16),axis=0)),axis=(1,2,3))
 assert np.median(delta)>0 # Deliberate pauses, count identical adjacent frames below.
@@ -41,16 +41,16 @@ def sheet(seq,cols,file):
     im.save(file,quality=95)
 edges=[j for start,end in cfg['cuts'][1:] for j in [start-1,start]]
 sheet(edges,6,root/'cuts.jpg')
-sheet([int(x) for x in np.linspace(19,len(frames)-9,20)],5,'sheet.jpg')
+sheet([int(x) for x in np.linspace(0,len(frames)-9,20)],5,'sheet.jpg')
 sheet([v for a,b in cfg['cuts'] for v in (a,(a+b)//2,b)],6,root/'actions.jpg')
 save(root/'frames.json',{'native_rays':[270,480],'adjacent_identical':int((delta==0).sum()),'min_change':float(min(delta)),'tracer':sha(cache/'tracer.h'),'grid':sha(cache/'stage/volume.bin'),'mesh':sha(cache/'stage/mesh.bin')})
 assert sha(cache/'tracer.h')==json.load(open('../../lib/cinema/core.json'))['tracer']
 start=time.monotonic()
 sp.run(['ffplay','-v','error','-autoexit','-nostats','-hide_banner','-noframedrop','draft.mp4'],check=True,timeout=60,env={**os.environ,'SDL_AUDIODRIVER':'dummy','SDL_VIDEODRIVER':'dummy','SDL_RENDER_DRIVER':'software'})
 duration=time.monotonic()-start
-assert 20<duration<40
+assert abs(duration-cfg["frames"]/cfg["fps"])<2
 play['ffplay']={'seconds':round(duration,2),'display':'SDL dummy, software, no frame drop','listened':False}
 save(root/'playback.json',play)
-Path('SHA256SUMS').write_text(''.join(sha(p)+'  '+p+'\n' for p in clips+['poster.jpg','sheet.jpg']))
+Path('SHA256SUMS').write_text(''.join(sha(p)+'  '+p+'\n' for p in clips+['bed.m4a','poster.jpg','sheet.jpg']))
 save(root/'results.json',dict(digest=sha('SHA256SUMS'),lock=sha('lock.json'),technical=dict(decode='review/decode.json',frames='review/frames.json',audio='review/audio.json',cuts='review/cuts.jpg',playback='review/playback.json'),technical_pass=True,art_direction={'passed':False},normal_speed_review={'passed':False}))
 print(meta,levels,play)

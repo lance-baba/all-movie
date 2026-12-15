@@ -83,8 +83,13 @@ for j,n in enumerate([59,54,50]):pluck(18.46+j*.228,n,.09,.68)
 key(19.28,1174,.72,.08)
 rustle(19.6,.31,.038);thump(19.95,162,.10)
 for j,n in enumerate([54,57,62,74]):pluck(20.03+j*.085,n,.115,.83)
+# Keep Foley and facial animation on the original take's timebase.
+offset=json.load(open('profile.json'))['source_in']/12
 lip=np.zeros(624,'f')
+bed=dry.copy()
+reflections=room.copy()
 for i,(t,b,sid,line) in enumerate(json.load(open('lines.json'))):
+ t+=offset;b+=offset
  r,v=wavfile.read(f'v{i}.wav')
  x=resample_poly(v.astype(float)/32768,3,1)
  if i==7:x=resample_poly(x,112,100)
@@ -98,7 +103,14 @@ lip.tofile(Path(os.environ["D"])/"speech")
 for ch in range(2):
  x=clock(1.0)
  ir=noise(1,120,4280)*np.exp(-x*7.2);ir[:1260]=0
+ reflections[:,ch]=fftconvolve(reflections[:,ch],ir/np.linalg.norm(ir))[:N]
  room[:,ch]=fftconvolve(room[:,ch],ir/np.linalg.norm(ir))[:N]
-mix=np.tanh((dry+room)*1.41)*.77
+start=round(sr*offset)
+mix=np.tanh((dry+room)[start:]*1.41)*.77
+mix[:720]*=np.linspace(0,1,720)[:,None]
+bed=np.tanh((bed+reflections)[start:]*1.41)*.77
+bed[:720]*=np.linspace(0,1,720)[:,None]
+bed[-5100:]*=np.linspace(1,0,5100)[:,None]
+subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar','48000','-ac','2','-i','-','-c:a','aac','-b:a','160k','bed.m4a'],input=bed.astype('f').tobytes(),check=True)
 mix[-5100:]*=np.linspace(1,0,5100)[:,None]
 wavfile.write(Path(os.environ['D'])/'mix.wav',sr,(mix*32767).astype('int16'))

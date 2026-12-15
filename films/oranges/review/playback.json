@@ -9,7 +9,7 @@
     "physical_phone_test": false
   },
   "ffplay": {
-    "seconds": 21.12,
+    "seconds": 20.19,
     "display": "SDL dummy, software, no frame drop",
     "listened": false
   }
