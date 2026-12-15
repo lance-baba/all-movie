@@ -1,0 +1,11 @@
+{
+  "proof":"9767f403c056e7339de4eb0e964bd4b5594554db5f53fe90d3b99b3a56e4c38f",
+  "scope":"对本批五张画面和人物造型的整体认可。下列分项是对审阅图片所含范围的索引，用户未另作分项评论。只用于动态试拍。",
+  "sets":{
+    "forest":{"reviewer":"用户","source":"本对话《失重一刻》五张静帧送审后回复，gh-pages 5738bf8/weightless/forest.jpg","feedback":"认可","passed":true,"scale":true,"surface":true,"lighting":true,"composition":true,"realism":true,"notes":{"scale":"人物与树根","surface":"林地、冲锋衣","lighting":"林间斜光","composition":"背面悬停","realism":"晨雾林间整体造型"}},
+    "alps":{"reviewer":"用户","source":"本对话《失重一刻》五张静帧送审后回复，gh-pages 5738bf8/weightless/alps.jpg","feedback":"认可","passed":true,"scale":true,"surface":true,"lighting":true,"composition":true,"realism":true,"notes":{"scale":"人物和雪峰","surface":"裸岩和积雪","lighting":"冷色山影","composition":"侧倾飞向山口","realism":"冰脊整体画面"}},
+    "dunes":{"reviewer":"用户","source":"本对话《失重一刻》五张静帧送审后回复，gh-pages 5738bf8/weightless/dunes.jpg","feedback":"认可","passed":true,"scale":true,"surface":true,"lighting":true,"composition":true,"realism":true,"notes":{"scale":"沙丘与人","surface":"风纹沙脊","lighting":"金色侧光","composition":"向左转弯","realism":"沙海整体画面"}},
+    "reef":{"reviewer":"用户","source":"本对话《失重一刻》五张静帧送审后回复，gh-pages 5738bf8/weightless/reef.jpg","feedback":"认可","passed":true,"scale":true,"surface":true,"lighting":true,"composition":true,"realism":true,"notes":{"scale":"群岛和水道","surface":"浅水礁石","lighting":"海面天光","composition":"高角度俯视","realism":"群岛整体画面"}},
+    "sunset":{"reviewer":"用户","source":"本对话《失重一刻》五张静帧送审后回复，gh-pages 5738bf8/weightless/sunset.jpg","feedback":"认可","passed":true,"scale":true,"surface":true,"lighting":true,"composition":true,"realism":true,"notes":{"scale":"远处人物与云海","surface":"体积云","lighting":"日落逆光","composition":"太阳右上，人物居下","realism":"云顶整体画面"}}
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "version": "156.0.8078.79",
+  "primary": {
+    "duration": 29,
+    "rate": 1,
+    "total": 348,
+    "dropped": 0,
+    "width": 540,
+    "height": 960,
+    "error": null
+  },
+  "fallback": {
+    "duration": 29,
+    "atlases": 29,
+    "seek": 192,
+    "error": null
+  }
+}
