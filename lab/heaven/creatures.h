@@ -64,9 +64,22 @@ void riverDragon(float t){
     return point(row+.31+length*f,phi+width*v*(1-.19*f),.994+.032*ease(-.62,.84,f));
    };
    V apex=point(row+.48,phi,1.039+.018*h);
-   for(int z=0;z<9;z++){
-    float angle=z*TAU/9;
-    tri(apex,rim(angle),rim(angle+TAU/9),m.scale(.86+.23*cosf(angle)));
+   // Local convex normals across each shield, discontinuous across its rim.
+   V normal=(apex-center(row+.48)).unit(),tangent=axis(row+.48);
+   V cross=tangent.cross(normal);
+   int first=hideCorners.size();
+   hideCorners.push_back({F.vec(normal),m.c*1.19});
+   V ring[12];
+   for(int z=0;z<12;z++){
+    float a=z*TAU/12;
+    ring[z]=rim(a);
+    V n=(normal+tangent*(.25*cosf(a))+cross*(.41*sinf(a))).unit();
+    float edge=.48+.21*cosf(a)+.22*hash2(i+j,z);
+    hideCorners.push_back({F.vec(n),m.c*edge});
+   }
+   for(int z=0;z<12;z++){
+    int next=(z+1)%12;
+    tri(apex,ring[z],ring[next],M(V(first,first+1+z,first+1+next),57));
    }
   }
   float power=1-s/182;
@@ -104,15 +117,26 @@ void riverDragon(float t){
     if(w>.5){
      int cols=w>1?17:12,rows=w>1?12:10;
      for(int row=0;row<rows;row++)for(int col=0;col<cols;col++){
-      float f=(row+.13*hash2(col,row))/rows,phi=(col+.5*(row%2))*TAU/cols;
+      float f=(row+.26*hash2(col,row))/rows,phi=(col+.5*(row%2))*TAU/cols;
       float step=1.f/rows,da=TAU/cols;
-      V crest=skin(f+.58*step,phi,1.122);
+      V crest=skin(f+.58*step,phi,1.085);
       M hue=M(mix(rgb(0x1a4549),rgb(0x699483),.19+.58*hash2(col,row)),54);
       auto rim=[&](float theta){
        float h=cosf(theta);
        return skin(f+step*(.57+.64*h),phi+.61*da*sinf(theta)*(1-.26*h),.973+.089*ease(-.55,.85,h));
       };
-      for(int q=0;q<10;q++)tri(crest,rim(q*TAU/10),rim((q+1)*TAU/10),hue.scale(.81+.34*cosf(q*TAU/10)));
+      int first=hideCorners.size();
+      V radial=x*cosf(phi)+y*sinf(phi),across=y*cosf(phi)-x*sinf(phi);
+      hideCorners.push_back({F.vec(radial),hue.c});
+      for(int q=0;q<10;q++){
+       float angle=q*TAU/10;
+       V direction=(radial+n*(.28*cosf(angle))+across*(.46*sinf(angle))).unit();
+       hideCorners.push_back({F.vec(direction),hue.c*(.62+.19*cosf(angle))});
+      }
+      for(int q=0;q<10;q++){
+       int next=(q+1)%10;
+       tri(crest,rim(q*TAU/10),rim(next*TAU/10),M(V(first,first+1+q,first+1+next),57));
+      }
      }
     }
     V last[21];
@@ -144,11 +168,22 @@ void riverDragon(float t){
     V p=b+side*.58;
     lockOfHair(p,p+side*.53,p+v*(1.5+l*.12)+side*1.32,p+v*(2.7+l*.19)+up*(.51*sin(l)+.81*curl)+side*(.7+.074*l),.16,M(0xb09a68,55));
    }
-   oval(c,V(.63),M(0x746948,53),18);
+   // The carpal pad tapers into the fingers, with no circular wrist band.
+   V wrist=mix(b,c,.79)+side*.255;
+   for(int i=0;i<7;i++){
+    float f=i/6.f;
+    V p=mix(wrist,c-v*.35-up*.19,f);
+    oval(p,V(.45+.064*f,.46-.105*f,.45+.08*f),M(0x36534d,54),16);
+   }
    for(int k=-1;k<=1;k++){
-    V q=c-v*(1.52-.28*abs(k))-up*.47+side*(1.08*k);
-    joint(c,q,.32,.19,M(0xb39458,53));
-    lockOfHair(q+v*.21,q-v*.57,q-v*.53-up*.78,q+v*.14-up*1.16,.22,ivory,12,.98);
+    V q=c-v*(1.52-.28*abs(k))-up*(.47+.26*k)+side*(1.08*k);
+    joint(c,q,.39,.185,M(0x465849,54));
+    for(int m=0;m<6;m++){
+     float f=(m+.32)/6;
+     V node=mix(c,q,f)+side*(.42*sin(PI*f));
+     oval(node,V(.36-.14*f),M(m%2?0x3b564d:0x4c5e49,54),13);
+    }
+    lockOfHair(q+v*.21,q-v*.57,q-v*.53-up*.78,q+v*.14-up*1.16,.20,M(0xb9a478,53),12,.98);
    }
    lockOfHair(c,c+v*1.28,c+v*1.5-up*.34,c+v*.77-up*1.16,.32,ivory,13,.96);
   }
@@ -341,10 +376,10 @@ void riverDragon(float t){
   }
   V mouth=muzzle(0,.79,j==1?-.236:PI+.236);
   float gust=sin(t*1.9+.64*j);
-  V root=mouth+V(5.1*j,2.9+1.16*gust,4.7);
-  V bow=V(14*j,1.8*cos(t+.42*j)-.24,9.4);
+  V root=mouth+V(4.8*j,-1.16+.63*gust,4.1);
+  V bow=V(12*j,1.3*cos(t+.42*j)-1.9,10.8);
   V end=V(9*j,4.7*sin(t+.86*j),22+2*gust);
-  lockOfHair(mouth,root,bow,end,.105,whisker,48,1);
+  lockOfHair(mouth,root,bow,end,.096,M(0xb1915d,55),48,1);
  }
  F=prev;
 }
