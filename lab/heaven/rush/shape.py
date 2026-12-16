@@ -2,7 +2,8 @@ from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import forms
-OBJECTS=forms.OBJECTS
+OBJECTS=[(name,op.replace("9.43","10.32").replace("9.81","10.70"),y,d) for name,op,y,d in forms.OBJECTS]
+forms.OBJECTS=OBJECTS
 OBJECTS.extend([('crossing','bridge(0,0,-80,80,true)',-14,129),
                 ('citadel','palace({},1,4,true)',24,81),
                 ('gatehouse','palace({},.58,2,true)',8,52)])
