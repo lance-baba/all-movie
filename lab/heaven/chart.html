@@ -31,17 +31,18 @@
 <g class="monument" transform="translate(181 315)"><path d="M-14 0V-19H-10V0ZM14 0V-19H10V0ZM-23-23L-13-22L-7-27H7L13-22L23-23L18-18H-18ZM-19-15H19" /></g>
 <g id="labels"><text x="267" y="37">神木</text><text x="249" y="75">凌霄殿</text><text x="30" y="139">观星台</text><text x="242" y="222">悬钟楼</text><text x="67" y="221">悬崖长廊</text><text x="221" y="264">云桥</text><text x="219" y="310">南天门</text><text x="91" y="388">起点</text><text class="tiny" x="16" y="23">N ↑</text></g>
 <path id="line" stroke="#ebd1a0" stroke-width="1.8" fill="none" stroke-dasharray="3 4"/>
+<g id="drake" opacity="0"><path id="spine" fill="none" stroke="#88e3c6" stroke-width="2" stroke-linecap="round"/><circle id="crest" fill="#c4fff4" stroke="#235854" r="3.5"/><text id="tag" x="0" y="-10" text-anchor="middle" style="font-size:11px;fill:#baffed">青龙</text></g>
 <g id="fan"><path d="M0 0L-57-73Q0-94 57-73Z" fill="url(#light)"/><path d="M0 0V-73" stroke="#f6d89c" stroke-dasharray="2 4"/><circle r="7" fill="#192e31" stroke="#ffda93" stroke-width="2"/></g>
 </svg>
-<figcaption>金色扇面是你的视野方向　·　虚线是飞行路线</figcaption>
+<figcaption>金色扇面为朝向　·　虚线为航线　·　青线为龙身</figcaption>
 </figure>
 <div><audio id="music" preload="metadata" src="../heaven-audio/ask-sky.mp3"></audio>
 <nav><button id="go">播放</button><input id="seek" aria-label="时间" type="range" min="0" max="24" step=".01" value="0"><time id="stamp">00 / 24s</time></nav>
 <div id="error"></div>
 <div class="stats"><span>相对高度<b id="alt"></b></span><span>转向<b id="turn"></b></span><span>俯仰<b id="pitch"></b></span></div>
 <article><div class="row" id="read"><h2 id="title"></h2><time id="view"></time></div><p id="line2"></p><section id="cues"></section></article>
-<div id="note">运镜示意，非影片画面。机位按每秒 24 个采样点绘制，远景压缩，地标不按比例。暂停后可拖动查看路线。</div>
-<footer>《问天》管弦版 · 24 秒<a href="../heaven-audio/?v=ask">分轨试听 ↗</a></footer>
+<div id="note">主观飞行路线示意，非影片画面。速度按每秒 24 个三维位置估算。青龙只标出交会区间的俯视投影，远景压缩，地标不按比例。暂停后可拖动查看路线。</div>
+<footer>《问天》管弦版 · 24 秒<a href="../heaven-audio/?v=flight3">分轨试听 ↗</a></footer>
 </div></div></main>
 <script>
 const track=CAMERA_POSITIONS, $=id=>document.getElementById(id);
@@ -75,7 +76,18 @@ function show(t){
  $('turn').textContent=polar(yaw,'左','右');
  const i=cues.filter(c=>c[0]<=t).length-1;
  $('title').textContent=cues[i][1];$('line2').textContent=cues[i][2];
- $('view').textContent='第一人称';
+ const prev=track[Math.max(0,frame-1)],next=track[Math.min(576,frame+1)];
+ const speed=Math.hypot(...prev.slice(0,3).map((v,k)=>next[k]-v))*(frame===0||frame===576?24:12);
+ $('view').textContent='约 '+Math.round(speed*3.6)+' km/h';
+ // Ground projection of the same spineAt() samples as the scene.
+ const u0=frame/24;
+ const spine=Array.from({length:92},(_,i)=>{
+  const a=-32*(u0-9.4)+2*i;
+  return point(a,256-8*Math.sin(.041*a+.86*u0));
+ });
+ $('drake').setAttribute('opacity',Math.min(1,Math.max(0,(t-6.8)*1.8),Math.max(0,(15.7-t)*1.5)));
+ $('spine').setAttribute('d','M'+spine.map(v=>v.join(' ')).join('L'));
+ for(const id of ['crest','tag'])$(id).setAttribute('transform','translate('+spine[0].join(' ')+')');
  [...$('cues').children].forEach((e,n)=>e.setAttribute('aria-current',n===i?'true':'false'));
  seek.value=t;
 }
