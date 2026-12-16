@@ -1,0 +1,56 @@
+{
+  "201": {
+    "pairs": 6542,
+    "above": 6422,
+    "below": 3,
+    "miss": 117
+  },
+  "209": {
+    "pairs": 6542,
+    "above": 6420,
+    "below": 3,
+    "miss": 119
+  },
+  "214": {
+    "pairs": 6542,
+    "above": 6426,
+    "below": 4,
+    "miss": 112
+  },
+  "220": {
+    "pairs": 6542,
+    "above": 6436,
+    "below": 3,
+    "miss": 103
+  },
+  "221": {
+    "pairs": 6542,
+    "above": 6436,
+    "below": 3,
+    "miss": 103
+  },
+  "226": {
+    "pairs": 6542,
+    "above": 6436,
+    "below": 2,
+    "miss": 104
+  },
+  "235": {
+    "pairs": 6542,
+    "above": 6428,
+    "below": 2,
+    "miss": 112
+  },
+  "242": {
+    "pairs": 6542,
+    "above": 6433,
+    "below": 3,
+    "miss": 106
+  },
+  "244": {
+    "pairs": 6542,
+    "above": 6433,
+    "below": 3,
+    "miss": 106
+  }
+}

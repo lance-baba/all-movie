@@ -9,7 +9,7 @@ def compare(old,new,out):
         ['git','show',BASE+':lab/heaven/pose-check.json'],cwd=root))
     current=json.loads(Path(__file__).with_name('pose-check.json').read_text())
     boxes={'214':(650,0,1600,430),'220':(492,0,1092,275),
-           '235':(342,0,1047,425),'244':(0,0,735,390)}
+           '235':(342,0,1047,425),'242':(0,0,855,475),'244':(0,0,735,390)}
     out.mkdir(exist_ok=False,parents=True)
     for key,box in boxes.items():
         w,h=box[2]-box[0],box[3]-box[1]

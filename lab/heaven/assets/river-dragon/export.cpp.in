@@ -1,4 +1,5 @@
 #define DRAGON_CAGE
+static FILE* plates=nullptr;
 template<class Panels>
 void saveCage(const vector<V>& vertices,const Panels& panels){
  FILE* out=fopen("net.bin","wb");if(!out)abort();
@@ -20,8 +21,10 @@ V journey(float){abort();} // cranes are outside this single-asset export
 int main(int argc,char** argv){
  if(argc!=3)return 1;
  float t=atoi(argv[1])/24.f;
+ if(atoi(argv[2])==2){plates=fopen("plates.bin","wb");if(!plates)abort();}
  F.o=-spineAt(t,0);riverDragon(t);
- if(atoi(argv[2])){
+ if(plates && fclose(plates))abort();
+ if(atoi(argv[2])==1){
   FILE* file=fopen("mesh.bin","wb");if(!file)abort();
   auto& s=sets[0];
   for(size_t i=0;i<s.tri.size();i++){

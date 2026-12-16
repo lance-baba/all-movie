@@ -22,6 +22,9 @@ def build(out):
         hook='saveCage(skin,cells);'
         code=header.read_text()
         if code.count(hook)!=1:raise ValueError('cage export hook changed')
+        edge='for(int r=0;r<4;r++)for(int z=0;z<2;z++){'
+        if code.count(edge)!=1:raise ValueError('scale export hook changed')
+        code=code.replace(edge, 'if(plates){fwrite(samples,sizeof(V),15,plates);fwrite(&n,sizeof(V),1,plates);}'+edge)
         header.write_text(code.replace(hook,hook+' saveRoots(roots);'))
         prefix=(LAB/'main.cpp').read_text().split('#include "creatures.h"')[0]
         (lab/'main.cpp').write_text(prefix+(HERE/'export.cpp.in').read_text())
