@@ -61,9 +61,42 @@ void riverDragon(float t){
    }
   }
   if(i==22||i==98)for(int j:{-1,1}){
-   V a=point(s,j>0?0:PI,.69),b=a+V(3,-5,j*5),c=b+V(-5,-3,j*1.5);
-   curve(a,a-Y*3,b-X,b,1.39,jadeM,14,.68);curve(b,b-Y*3,c+Y,c,.99,ivory,14,.42);
-   for(int k=-1;k<=1;k++)curve(c,c+Z*k,c+Z*k*1.7-X*2,c+Z*k*1.7-X*2-Y*2,.31,whisker,9);
+   // Articulate in the travelling spine frame. Left stays left through the turn.
+   V v=axis(s),side=Y.cross(v).unit()*j,up=v.cross(side)*j;
+   float curl=sin(t*2.3+j+.057*s);
+   V a=point(s,j>0?-.27:PI+.27,.72);
+   V b=a+v*(i==22?3.73:-2.64)-up*(3.27+.53*curl)+side*2.66;
+   V c=b+v*(i==22?-3.68:3.27)-up*(2.63+.66*curl)+side*1.53;
+   auto joint=[&](V a,V b,float w,float r,M tone){
+    V n=(b-a).unit(),x=ortho(n),y=n.cross(x);
+    V last[21];
+    for(int k=0;k<=16;k++){
+     float f=k/16.f;
+     V p=mix(a,b,f)+side*(.42*sin(PI*f));
+     float size=mix(w,r,f)*(1+.16*sin(PI*f*1.32));
+     V prev,left;
+     for(int m=0;m<=20;m++){
+      float phi=m*TAU/20;
+      V q=p+(x*cos(phi)+y*sin(phi))*size;
+      if(k&&m)quad(prev,last[m],q,left,tone.scale(.76+.28*N(k*.36,m*.32)));
+      prev=last[m];left=q;last[m]=q;
+     }
+    }
+   };
+   joint(a,b,1.53,.85,jadeM);
+   oval(b,V(.88),jadeM,21);
+   joint(b,c,.86,.51,M(0x426264,54));
+   for(int l=0;l<14;l++){
+    V p=b+side*.58;
+    lockOfHair(p,p+side*.53,p+v*(1.5+l*.12)+side*1.32,p+v*(2.7+l*.19)+up*(.51*sin(l)+.81*curl)+side*(.7+.074*l),.16,M(0xb09a68,55));
+   }
+   oval(c,V(.63),M(0x746948,53),18);
+   for(int k=-1;k<=1;k++){
+    V q=c-v*(1.52-.28*abs(k))-up*.47+side*(1.08*k);
+    joint(c,q,.32,.19,M(0xb39458,53));
+    lockOfHair(q+v*.21,q-v*.57,q-v*.53-up*.78,q+v*.14-up*1.16,.22,ivory,12,.98);
+   }
+   lockOfHair(c,c+v*1.28,c+v*1.5-up*.34,c+v*.77-up*1.16,.32,ivory,13,.96);
   }
  }
  V z=axis(0),u=Y.cross(z).unit();
@@ -102,7 +135,7 @@ void riverDragon(float t){
   V eyeSide(j*3.91,.46,-4.37);
   oval(eyeSide,{.62,.78,1.19},M(0x122328),30);
   oval(eyeSide+X*j*.31,{.53,.56,.87},M(0x9d490d,54),32);
-  oval(eyeSide+X*j*.54-Z*.13,{.38,.426,.59},glow({1.32,.61,.069}),24);
+  oval(eyeSide+X*j*.54-Z*.13,{.38,.426,.59},glow({1.09,.47,.049}),24);
   oval(eyeSide+X*j*.91-Z*.22,{.079,.38,.16},M(0x120e09),20);
   oval(eyeSide+V(j*.971,.17,-.31),V(.075),glow({4,3.7,2.5}),10);
   for(int i:{-1,1}){

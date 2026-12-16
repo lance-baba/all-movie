@@ -143,27 +143,45 @@ void fall(V a,float length,float width){
    quad(b,b+d*.53+w,b+d,b+d*.43-w,M(0x44552b,LEAF));
   }
  }
- // Continuous sheet attached to a spillway, plus disrupted foam at the edges.
- V row[129];
- for(int j=0;j<=56;j++){
-  float v=j/56.f;
-  V l,prev;
-  for(int i=0;i<=128;i++){
-   float x=i/128.f-.5f,n=fb(x*8+a.z*.024,v*2.84,4);
-   V p=a+V(width*(x*(1+.28*v)+.114*v*v*(n+1)),
-    -v*v*length*(.98+.084*n)-width*(.094*N(x*9,a.z)+.06*cos(19*x)),width*((1.25+n*.51)*v-.17+.096*n));
-   float flow=fb(x*12+a.z,v*.62,3);
-   if(i&&j&&flow>.259+.12*v+.14*abs(x))quad(prev,row[i],p,l,M(0xcadce0,25).scale(.23+.41*n));
-   prev=row[i];l=p;row[i]=p;
-  }
- }
- for(int i=0;i<192;i++){
-  float x=R(-.49,.49)*width,z=R(-.13,.13),w=width*R(.002,.012),a0=R(.77,1.1),v0=R(1.22,1.81);
-  if(N(x*2.2,a.z)<.41)continue;
-  auto track=[&](float u){return a+V(x*(1+.28*u)+u*R(-.11,.11)+width*.21*u*u,-length*u*u*a0,z+width*(u*v0-.12));};
-  V p=track(.05);
-  for(int j=1;j<=28;j++){
-   V q=track(.05+.95*j/28.f);quad(p,p+X*w,q+X*w*R(.21,1.2),q,M(0xc6d9de,25).scale(R(.36,.85)));p=q;
+ // Each rivulet leaves a different notch. Air entrainment breaks the surface
+ // into turbulent streaks and spray after the first metres of free fall.
+ for(int channel=0;channel<21;channel++){
+  float start=(channel-10)*.043+R(-.011,.011);
+  float flux=N(start*7.6,a.z)+R(-.14,.14);
+  if(flux<.28)continue;
+  float depth=width*R(-.13,.02),rate=R(.61,1.32);
+  float edge=width*(.012+.062*flux);
+  float phase=R(-16,16),speed=R(.72,1.14),spin=R(-.13,.13);
+  auto flow=[&](float t){
+   float y=length*t*t;
+   float v=sin(y*1.58+phase)*.019+sin(y*.41+phase)*.084;
+   float air=ease(.18,4.1,y);
+   return a+V(width*(start+spin*t+.29*start*t)+air*v,
+     -y*speed-width*(.07*N(start*11,a.z)+.043*cos(17*start)),
+     depth+width*(rate*t-.131)+air*.057*cos(y*1.68+phase));
+  };
+  for(int strand=0;strand<19;strand++){
+   float offset=R(-1,1),r=R(.21,1.1),w=edge*R(.048,.195);
+   V side=disk(R(-.75,.75));
+   V b,c;
+   int count=width<7?127:87;
+   for(int i=0;i<=count;i++){
+    float u=i/float(count),h=u*u*length;
+    float foam=ease(.36,11,h);
+    float rough=N(phase+offset*6,h*2.54);
+    V p=flow(u)+V(offset*edge*(.64+foam)+foam*(rough-.5)*.16,0,edge*(r+u*r*3));
+    V q=p+side*w*(.35+rough+foam*.52);
+    if(i&&rough>.025+.35*foam*abs(offset)){
+     M m=M(0xb1cdd4,25).scale(.21+.28*r+.42*rough);
+     quad(b,c,q,p,m);
+    }
+    if(i>6&&i<73&&R()<.52){
+     V drop=p+ball()*(.059+foam*.27);
+     float s=R(.004,.027);
+     tri(drop-X*s,drop+X*s,drop-Y*s*R(1.49,5.28),M(0xd1dce6,25).scale(.93));
+    }
+    b=p;c=q;
+   }
   }
  }
  seed=keep;
