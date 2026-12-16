@@ -1,0 +1,12 @@
+{
+  "technical": {
+    "decode": "review/decode.txt",
+    "cuts": "review/cuts.json",
+    "frames": "review/frames.json",
+    "playback": "review/playback.txt",
+    "audio": "review/audio.txt"
+  },
+  "technical_pass": true,
+  "digest": "e4c73dd67605b12df66a3681c5de6bc791199f0a51876e83681f798be5eaebb5",
+  "lock": "fdb8f46b80fb02f6d291b228907718eb1fea398bebe4d482656b3a13a8cfbedf"
+}
