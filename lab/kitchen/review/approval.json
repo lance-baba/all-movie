@@ -1,0 +1,15 @@
+{
+  "proof": "a34ee40e4cd0cdaab6f9ba37fe9fc362907bec58c1dbc5fd422c0a3662a69067",
+  "sets": {
+    "kitchen": {
+      "reviewer": "Codex 模型目视复核，非真人签名",
+      "feedback": "用户同意晴窗厨房第二版进入极速试拍。复核同机位的洁净墙和试擦图，台面与水槽已分离，陶罐与锅具支撑明确。灶后亮斑处需核查湿痕对比，仅通过静态选景。",
+      "passed": true,
+      "scale": true,
+      "surface": true,
+      "lighting": true,
+      "composition": true,
+      "realism": true
+    }
+  }
+}
