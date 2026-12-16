@@ -3,15 +3,22 @@
 float contour(float y,int col){
  static const float original[][4]={{-105,.1,84,83},{-103,8,91,64},{-94,19,95,29},{-78,38,94,-18},{-55,56,95,-49},{-28,71,96,-74},{-9,76,96,-88},{14,75,98,-94},{40,74,99,-92},{66,69,92,-83},{88,56,74,-66},{106,36,48,-42},{116,1,5,4}};
 #ifdef JADE_PROFILE
- // Restore 10% of the previous width reduction at the three lower chin rings.
+ // Shorter lower face, with a broad rounded base and the same cheek anchors.
  // Keep eye spacing and forehead. Round the tip while tapering below the cheek.
  static const float revised[][4]={
- {-105,.1,72,71},{-103,7.1,79,54},{-94,16.3,84,21},{-78,32.6,83.5,-17},
+ {-98,.1,72,71},{-96,13,79,49},{-90,23.5,84,16},{-78,36,83.5,-17},
  {-55,49,86.5,-45},{-28,66.5,90,-71},{-9,74,93,-88},{14,75,96,-94},
  {40,74,99,-92},{66,69,92,-83},{88,56,74,-66},{106,36,48,-42},{116,1,5,4}};
  const auto& S=refineProfile?revised:original;
 #else
  const auto& S=original;
+#endif
+#ifdef JADE_PROFILE
+ if(refineProfile&&col==1&&y<=-96){
+ // Tangent of the chin flattens towards the centre.
+ float h=sat((y+98)*.5f);
+ return sqrtf(.01f+h*(220.f-51.01f*h));
+ }
 #endif
  int i=0;while(i<11&&y>S[i+1][0])i++;
  float d=S[i+1][0]-S[i][0],u=sat((y-S[i][0])/d);
@@ -43,7 +50,14 @@ void portrait(V head,float run,float lean,int grade){
  M flesh(0xfbd3b6,38),dark(0x241827,39);
  const int W=208,H=196; V last[W+1];
  for(int j=0;j<=H;j++){
- float y=-105+221.f*j/H,w=contour(y,1),d=contour(y,2),b=contour(y,3);
+ float y=-105+221.f*j/H;
+#ifdef JADE_PROFILE
+ if(refineProfile&&y<-55){
+ float t=(y+105)/50.f;
+ y=-98+43*t*(.2f+.8f*t);
+ }
+#endif
+ float w=contour(y,1),d=contour(y,2),b=contour(y,3);
  V old,left;
  for(int i=0;i<=W;i++){
  float a=i*TAU/W,x=w*cos(a),s=sin(a);
