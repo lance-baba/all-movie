@@ -50,3 +50,19 @@ diff -u "$a/lap.json" "$tmp/lap.json"
 ```
 
 独立导出器第二个参数为 2 时记录每片鳞的 15 个真实顶点和皮肤法线。lap.py 在前 125 圈的主体区域，按 48 条主列的生成顺序取连续两片，从前片自由缘中点沿皮肤法线向内投射，和后片 16 个三角面求交。above 是探针落在后片上方的数量，below 是中心压到后片以下或齐平，miss 是投影落在后片外。一个中心点不能代表整片鳞，不能外推到四肢、尾尖或其他模型。切换列数、排布或曲面采样时也要更新分列和探针索引。
+
+## 第十一轮 · 反光材质
+
+保留第十轮 GLB 与 OBJ 作为形体基准。GLB 的统一粗糙度只用于通用查看器。影片实际效果需用 [keratin.h](../../keratin.h) 与原渲染器，安装方式参见 [build](../../build)。没有把光影烤进顶点色。新编译器路径重导出 GLB 可能有浮点末位差异，check_snapshot 校验的是已归档原件。
+
+* [coat-235.npy](coat-235.npy) 为第 235 帧 16,700 × 9 个 float32。按程序生成的鳞片顺序排列。列名见 [coat.json](coat.json)。panel 从 0 起，指向原始网格 cells 的面序号，u、w 是双线性坐标。不是 GLB 的顶点索引。最后三列为该姿态下的世界空间生长方向，移动时必须重算。
+* 前六列与姿态无关。基础粗糙度在鳞片内部还会按鳞脊、边缘和局部纹理调整。一个主片 15 个顶点，按五道截线、每道三点排序。变动布局后要同步更新插值与检查。毛发着色需要每个三角形的第二到第三顶点沿发丝，不适用于任意重排的三角网格。
+* 先按前文创建 tmp 并编译导出器。光学探针直接编译实际材质函数，在固定灯光和可切换遮挡的测试环境中运行。使用 g++ 默认断言，不加 -DNDEBUG。
+
+```bash
+g++ -std=c++17 -O2 -Ilab/heaven -Ilab/daylight -Ilib/v10/vendor "$a/probe.cpp" -o "$tmp/probe"
+"$tmp/probe"
+python -B "$a/materials.py" "$tmp/export" "$tmp/coat" > "$tmp/coat.json"
+diff -u "$a/coat.json" "$tmp/coat.json"
+cmp "$a/coat-235.npy" "$tmp/coat/coat-235.npy"
+```

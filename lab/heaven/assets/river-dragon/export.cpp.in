@@ -24,6 +24,14 @@ int main(int argc,char** argv){
  if(atoi(argv[2])==2){plates=fopen("plates.bin","wb");if(!plates)abort();}
  F.o=-spineAt(t,0);riverDragon(t);
  if(plates && fclose(plates))abort();
+ if(atoi(argv[2])==3){
+  FILE *file=fopen("coat.bin","wb");if(!file)abort();
+  for(auto m:Keratin::coats){
+   float values[]={m.rough,m.patina,m.axis.x,m.axis.y,m.axis.z};
+   fwrite(values,4,5,file);
+  }
+  if(fclose(file))abort();
+ }
  if(atoi(argv[2])==1){
   FILE* file=fopen("mesh.bin","wb");if(!file)abort();
   auto& s=sets[0];
