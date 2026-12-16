@@ -1,0 +1,31 @@
+{
+  "engine": "cinema-08-09",
+  "core": "126090caf69f94beccb07cadd84b497aac55ccaf123f5b102e32b21364cdb05e",
+  "files": {
+    "../../lib/home/entry.h": "822082106de55da1b39793251acf185b0e8d09a2772c3699784f36c9f2c07da4",
+    "../../lib/home/linen.h": "82035776b27c7d7bdba5b66a722d9dbfc21fef8ae205873548567bc05248ef32",
+    "../../lib/home/objects.h": "3de96a5b9688a3d5ef4c8ef07198010d316b0f3c196b41e24319461c019bb2ff",
+    "../../lib/home/paper.h": "721be34670c7f20ddb93a90ef362cce8d4594ae9f070bed7f39e993bf9466208",
+    "../../lib/home/surface.h": "7abb0cf1011c0a17209deea56469845119b93f65504598b577fd2dc1d8119126",
+    "../../lib/home/tabletop.h": "fbb565496635b907b29088b174f89ebd1e13aef74d107ceb8216663e97e6ed3e",
+    "WORKSHEET.md": "64bebc120b0c32a7d90cae3da31bf48bb9c4dc42e09ea1a6ce2c7bec9a18035a",
+    "breakfast.h": "782e25d2aadc6c329944cbf5c0cd16fd6327a1c1fd593494ca3b4f6b518b4b58",
+    "build.sh": "c14404eec8e862b5623c0aaa291cb62592e22c59f1560e2cca7353c468223b59",
+    "finish.h": "89b5dd42b9ee10e6fe30bcf323f5203c9dd244140a749cb894c2ccef0066d48a",
+    "furniture.h": "64e1dbc2be65a6cb0f484d2810648c21bcd71d5c3913d2ea8d86cecec45272e5",
+    "gallery.py": "7751a38225e1d5afc587b12a4c317194e822326724f23f0348900e82966a89bc",
+    "garden.h": "7fb61e82f488289081fa4ee40b98f00c411d23200065a6fd0ce80d15acb33847",
+    "kitchen.h": "ef7e0a7970cd2dbb17030311fffd09e9b8b87878228f5cb5c746f79fd51b5246",
+    "lens.h": "f403b8215ba618e2765ea728aaf5d1f3731ebeb97b6db2b5c9c49a91babd2894",
+    "letters.py": "6f06d49004849a695435f5e4036af31e7c67090ec2684a600c20387de79651c0",
+    "lived.h": "e61895638214280e6a291323b63f17382d58178419e4edc2e160fb3c81da8673",
+    "lock.py": "25f237c8f2be2d30b5ea3534ad9b82dc7ca3390f49f7572eddee37a65a3a115a",
+    "main.cpp": "2fff14bffdedd8300a99196abd79ad91df7e3541647ad2319967885ccd0858ae",
+    "materials.h": "e4d9c021cc990c0e8abe34b06f03f79fdea127f482a359c4db6809d73ca61807",
+    "pack.py": "a872c049914909a84531783e9bc501a9ccd7201597ad52bfec9d8847a4f10bac",
+    "profile.json": "bd0c53a8184fe03322e7e319d77966f77cf1ca9ac8d16a030c90bd307f6de525",
+    "shapes.h": "7b8aee3a791702138f830698e5a30920476a3642f145ecdbf58ee517ef992225",
+    "shoot.py": "ae5f488fd05d90d13f9bc0a9ce9a5c8ebfec4efe4aac26ac548369e06f23f663",
+    "test.sh": "933bc128af7a05e6a897e2256a2f99083881b51dee76da8dcadad1267560d4c1"
+  }
+}

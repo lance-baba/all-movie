@@ -1,0 +1,14 @@
+CANDIDATE door dc1d9498676a
+CANDIDATE double-flash-v1 ae949a1cb036
+CANDIDATE haiyan-ramp-v1 1d199c674b8a
+CANDIDATE ignition-coupe-v1 a46f9b0d8ba6
+CANDIDATE pickup 604e9a8f3385
+CANDIDATE reveal 36f2cc583f1a
+CANDIDATE shake 95d1ccd05de2
+CANDIDATE slide 5f5d84ad3619
+CANDIDATE sway 7e94ccd5259b
+CANDIDATE tick 3a2fec8165d5
+CANDIDATE tip 5a24fc2b6b0f
+CANDIDATE twice-beam-v1 d63d0b24431b
+CANDIDATE twice-circuit-v1 f462033e0b72
+CANDIDATE twice-signal-v1 726deb981323

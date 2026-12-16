@@ -1,0 +1,11 @@
+c769425ec37828fa41a893532049b2489b4c64e0
+PASS pinned source
+PASS pinned source
+PASS doctor 7.901
+PASS fresh build CALIBRATION/base/cache
+PASS technical only CALIBRATION/base/preview/trial.mp4 526fddf61484521a2f5f8d22744d3e0ccab14e2f3c2750d7cba47a93147b8a42
+PASS pinned reports only, 54/54 matching preview, 108 production. Use demo for new rendering.
+Ran 61 tests in 8.262s
+OK
+Ran 4 tests in 3.024s
+OK
