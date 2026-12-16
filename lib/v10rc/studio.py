@@ -242,6 +242,19 @@ def main():
     for opt in ('plan','cache','trials','output'):ap.add_argument('--'+opt,type=Path)
     ap.add_argument('--shot',type=int)
     args=ap.parse_args()
+    if args.study.resolve()==(ROOT/'lab/leap').resolve():
+        need(args.command in ('screen','pilot','check') and args.cache,'leap: one technical pilot only')
+        cache=args.cache.resolve()
+        driver='check.py' if args.command=='check' else 'pilot.py'
+        command=[sys.executable,'-B',str(args.study.resolve()/driver),str(cache/'ref'),str(cache/'replay')]
+        if args.command!='screen':
+            need(args.trials and args.shot==0,'leap: --trials and --shot 0 required')
+            command.append(str(args.trials.resolve()))
+        if args.command=='check':
+            need(args.output,'leap: --output required')
+            command.extend([str(cache/'score.wav'),str(args.output.resolve())])
+        sp.run(command,check=True)
+        return
     # One scoped pilot. No flight batch or release.
     if args.study.resolve() in [(ROOT/'lab/heaven'/n).resolve() for n in ('flight','rush','crown')]+[(ROOT/'lab/ascend').resolve()]:
         if args.command in ('pilot','check'):
