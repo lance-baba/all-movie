@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f2e9">
+<title>晴窗客厅 · 先别费劲</title>
+<meta name="description" content="转动视角，看看沙发、茶几、窗边与玄关。另有八个高清机位，包含生日布置。">
+<meta property="og:image" content="https://lance-baba.github.io/all-movie/sunroom/views/sunroom.jpg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f2e9;color:#263f36;font:15px/1.55 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}
+main{width:min(1220px,94vw);margin:auto;padding:22px 0 26px}
+header,.bar,.modes,.meta,footer,h1,.acts{display:flex;align-items:center;gap:12px}
+header,.bar,.meta,footer{justify-content:space-between}
+header{padding-bottom:18px}
+h1{font-size:clamp(22px,2.3vw,31px);margin:0;letter-spacing:.04em}
+h1 svg{width:38px}
+.eyebrow{font-size:12px;letter-spacing:.15em;color:#a14829;font-weight:700}
+button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+button{border:0;background:none;padding:0}
+.modes{gap:0;padding:4px;border-radius:28px;background:#e6e4d9}
+.modes button{font-size:14px;padding:8px 17px;border-radius:26px;font-weight:550}
+.modes .on{background:#254c40;color:white}
+[hidden]{display:none!important}
+#stage{position:relative;border-radius:17px;overflow:hidden;background:#d6c7ae;isolation:isolate;aspect-ratio:2/1;width:100%;margin:auto}
+#stage.room{aspect-ratio:auto;height:clamp(365px,59svh,725px)}
+#stage.tall{width:auto;height:min(68svh,760px);aspect-ratio:9/16;max-width:100%}
+#stage:fullscreen{width:100%;height:100%;background:#131814;border-radius:0}
+#photo,canvas{width:100%;height:100%;display:block}
+#photo{object-fit:contain}
+canvas{cursor:grab;touch-action:none;outline-offset:-4px}
+canvas:active{cursor:grabbing}
+.bar{position:absolute;bottom:16px;left:16px;right:16px;pointer-events:none}
+.bar>*{pointer-events:auto}
+.badge,.acts{color:#fffef8;background:#15291fd9;border-radius:24px;font-size:13px;backdrop-filter:blur(9px)}
+.badge{padding:8px 15px}
+.acts{gap:0}
+.acts button{display:grid;place-items:center;width:42px;height:40px;font-size:22px}
+.acts button:hover{color:#ffbc79}
+.acts svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.55;fill:none}
+#hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#172f26cf;color:white;padding:10px 20px;border-radius:28px;pointer-events:none;white-space:nowrap}
+.meta{margin:15px 0 12px}
+.meta strong{font-size:19px}
+#subtitle{color:#666c61;margin-left:12px;font-size:14px}
+a{font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#rail{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+#rail button{font-size:13px;text-align:left;color:#4b5a50}
+#rail img{width:100%;aspect-ratio:1.8;object-fit:cover;display:block;border-radius:9px;margin-bottom:6px}
+#rail .on{color:#a6421b;font-weight:700}
+#rail .on img{outline:2px solid #b95026;outline-offset:2px}
+footer{border-top:1px solid #d6d7c9;margin-top:21px;padding:13px 0;color:#637267;font-size:12px;flex-wrap:wrap}
+footer a{font-size:13px}
+@media(max-width:800px){
+ main{width:92vw;padding:15px 0}
+ .modes button{padding:7px 12px;font-size:13px}
+ h1{gap:7px;font-size:20px}
+ h1 svg{width:29px}
+ header{gap:4px;padding-bottom:12px}
+ .eyebrow{font-size:10px;letter-spacing:.08em}
+ #stage.room{height:55svh;min-height:265px}
+ #stage.tall{height:min(60svh,150vw);aspect-ratio:9/16}
+ #stage{border-radius:12px}
+ #rail{margin:0 -4vw;padding:4px 4vw 9px;display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:12px}
+ #rail button{width:27vw;flex:none;scroll-snap-align:center}
+ .meta{margin:12px 0 8px;gap:6px}
+ .meta strong{font-size:16px}
+ #subtitle{display:block;margin:1px 0;font-size:12px}
+ .bar{bottom:9px;left:8px;right:8px}
+ .acts button{width:37px;height:37px}
+ .badge{font-size:11px;padding:7px 10px}
+ footer{margin-top:4px;gap:6px}
+ a{font-size:12px;white-space:nowrap}
+}
+@media(max-width:370px){h1 svg{display:none}.modes button{padding:7px 8px}.acts button{width:32px}}
+#stage.frame{width:auto;aspect-ratio:9/16;height:min(62svh,145vw);max-width:100%}
+#stage.frame:fullscreen{width:100%;height:100%}
+#rail button[hidden]{display:none}
+@media(max-width:410px){.modes button{padding:7px 9px}h1{font-size:18px}.eyebrow{font-size:9px}h1 svg{display:none}}
+</style>
+</head><body>
+<main>
+<header>
+<div><div class="eyebrow">先别费劲　/　常驻场景 01</div>
+<h1><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#db673a"/><path d="M1 37V24Q19 11 39 21V37" fill="#286052"/><path d="M1 25Q23 15 39 31V37H1" fill="#8fa98a"/><path stroke="#f5f2e9" stroke-width="2" d="M20 0v40M0 20h40"/></svg>晴窗客厅</h1></div>
+<div class="modes"><button id="tour" class="on">360° 环视</button><button id="flat">横屏</button><button id="portrait">竖屏</button></div>
+</header>
+<div id="stage" class="room">
+<img id="photo" src="views/sunroom.jpg" alt="客厅全景" hidden>
+<canvas id="pano" tabindex="0" aria-label="拖动环视，可用方向键转动，用加减键变焦"></canvas>
+<div id="hint">正在加载全景…</div>
+<div class="bar">
+<span class="badge" id="badge">360°　自由视角</span>
+<div class="acts">
+<button id="minus" aria-label="拉远">−</button><button id="plus" aria-label="拉近">+</button>
+<button id="reset" aria-label="回到初始视角"><svg viewBox="0 0 20 20"><path d="M4 5a8 8 0 1 1-1.8 7M4 1v5h5"/></svg></button>
+<button id="tall" aria-label="切换竖屏取景"><svg viewBox="0 0 20 20"><rect x="5" y="1" width="10" height="18" rx="2"/><path d="M8 16h4"/></svg></button>
+<button id="expand" aria-label="切换全屏"><svg viewBox="0 0 20 20"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button>
+</div></div>
+</div>
+<div class="meta"><div><strong id="title">日常布置</strong><span id="subtitle">拖动看四周，点下方小图切换高清机位</span></div><a href="views/sphere.jpg" id="full">原图 ↗</a></div>
+<div id="rail"></div>
+<footer><span>7.4 × 5.5 米　/　室内自然光　/　程序化三维</span><a href="../party-room/">回看三版试景 ↗</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const shots=[
+ ['sunroom','客厅全景','从玄关看向转角窗与沙发'],
+ ['sofa','沙发主景','从阅读角看向沙发和入户门'],
+ ['window','窗边阅读','单人椅、落地灯和边几'],
+ ['coffee','茶几近景','杯子、书、遥控器和果盘'],
+ ['entrance','玄关','换鞋凳、挂钩和穿衣镜'],
+ ['reverse','客厅反打','从沙发前看向电视墙'],
+ ['screen','电视墙','从另一侧看向阅读角'],
+ ['party','生日布置','撤掉茶几，摆上拱门、蛋糕和礼物'],
+ ['v56','推回泵','人物、桌面与沙发主景'],
+ ['v175','手吹','侧窗前的表情近景'],
+ ['v300','按气嘴','蓝泵与手部操作'],
+ ['v420','生日拱门','同一空间的竖屏成果镜头']
+]
+const cn=$('pano'),stage=$('stage'),photo=$('photo'),hint=$('hint')
+let idx=0,live=true,yaw=-.16,pitch=-.115,angle=1.36,ready=false
+function mode(on){
+ live=on
+ $('tour').classList.toggle('on',on);$('flat').classList.toggle('on',!on&&idx<8)
+ $('portrait').classList.toggle('on',!on&&idx>=8)
+ stage.classList.toggle('frame',!on&&idx>=8)
+ for(const id of ['minus','plus','reset','tall'])$(id).hidden=!on
+ cn.hidden=!on;photo.hidden=on;hint.hidden=true
+ stage.classList.toggle('room',on);stage.classList.remove('tall')
+ const [name,title,note]=shots[idx]
+ $('badge').textContent=on?'360°　自由视角':String(idx%8+1).padStart(2,'0')+(idx>=8?' / 04':' / 08')
+ $('title').textContent=on?'日常布置':title
+ $('subtitle').textContent=on?'拖动看四周，点下方小图切换高清机位':note
+ $('full').href='views/'+(on?'sphere':name)+'.jpg'
+ photo.src='views/'+name+'.jpg';photo.alt=title
+ Array.from($('rail').children).forEach((b,i)=>{b.classList.toggle('on',!on&&i===idx);b.hidden=(i>=8)!==(!on&&idx>=8)})
+ if(on)draw()
+}
+shots.forEach(([name,title],i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<img src="thumb/'+name+'.jpg" alt="">'+title
+ b.hidden=i>=8;b.onclick=()=>{idx=i;mode(false)}
+ $('rail').append(b)
+})
+$('tour').onclick=()=>mode(true);$('flat').onclick=()=>{if(idx>=8)idx=0;mode(false);$('rail').scrollLeft=0}
+$('portrait').onclick=()=>{if(idx<8)idx=8;mode(false);$('rail').scrollLeft=0}
+$('expand').onclick=()=>document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen()
+if(!stage.requestFullscreen)$('expand').hidden=true
+$('tall').onclick=()=>{stage.classList.toggle('tall');draw()}
+$('reset').onclick=()=>{yaw=-.16;pitch=-.115;angle=1.36;draw()}
+$('plus').onclick=()=>{angle-=.18;draw()};$('minus').onclick=()=>{angle+=.18;draw()}
+const tex=new Image()
+let paint,software=false
+function cpu(){
+ const ctx=cn.getContext('2d'),buf=document.createElement('canvas')
+ buf.width=2048;buf.height=1024
+ const c=buf.getContext('2d')
+ c.drawImage(tex,0,0,2048,1024)
+ const data=new Uint32Array(c.getImageData(0,0,2048,1024).data.buffer)
+ paint=(x,y)=>{
+  let w=cn.width,h=cn.height,frame=ctx.createImageData(w,h),out=new Uint32Array(frame.data.buffer)
+  const u=Math.cos(pitch),v=Math.sin(pitch)
+  for(let j=0;j<h;j++){
+   const b=(1-2*(j+.5)/h)*y,z=u-b*v,f=b*u+v
+   for(let i=0;i<w;i++){
+    const a=(2*(i+.5)/w-1)*x
+    const s=Math.floor(1024+325.94932*(Math.atan2(a,z)+yaw))&2047
+    const t=Math.min(1023,Math.floor(512-325.94932*Math.atan2(f,Math.sqrt(a*a+z*z))))
+    out[j*w+i]=data[t*2048+s]
+   }
+  }
+  ctx.putImageData(frame,0,0)
+ }
+ software=true
+}
+function setup(){
+ const g=cn.getContext('webgl',{antialias:false,alpha:false})
+ if(!g){cpu();return}
+ const program=g.createProgram()
+ function compile(kind,src){
+  let s=g.createShader(kind);g.shaderSource(s,src);g.compileShader(s)
+  if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s))
+  g.attachShader(program,s)
+ }
+ compile(g.VERTEX_SHADER,'attribute vec2 p; varying vec2 uv;void main(){uv=p;gl_Position=vec4(p,0.,1.);}')
+ compile(g.FRAGMENT_SHADER,`precision highp float;
+ varying vec2 uv;uniform vec4 lens;uniform sampler2D img;
+ void main(){
+ vec3 v=normalize(vec3(uv*lens.zw,1.0));
+ float y=v.y*cos(lens.y)+v.z*sin(lens.y),z=v.z*cos(lens.y)-v.y*sin(lens.y);
+ gl_FragColor=texture2D(img,vec2(fract(0.5+(atan(v.x,z)+lens.x)/6.2831853),0.5-asin(clamp(y,-1.0,1.0))/3.14159265));
+ }`)
+ g.linkProgram(program);if(!g.getProgramParameter(program,g.LINK_STATUS))throw Error('pano')
+ g.useProgram(program)
+ const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b)
+ g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW)
+ const i=g.getAttribLocation(program,'p')
+ g.enableVertexAttribArray(i);g.vertexAttribPointer(i,2,g.FLOAT,false,0,0)
+ const t=g.createTexture(),type=g.TEXTURE_2D;g.bindTexture(type,t)
+ if(g.getParameter(g.MAX_TEXTURE_SIZE)<tex.width)throw Error('texture')
+ g.texImage2D(type,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,tex)
+ g.texParameteri(type,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE)
+ g.texParameteri(type,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(type,g.TEXTURE_MAG_FILTER,g.LINEAR)
+ const lens=g.getUniformLocation(program,'lens')
+ paint=(x,y)=>{g.viewport(0,0,cn.width,cn.height);g.uniform4f(lens,yaw,pitch,x,y);g.drawArrays(g.TRIANGLE_STRIP,0,4)}
+}
+function draw(){
+ if(!live||!ready)return
+ pitch=Math.min(1.53,Math.max(-1.53,pitch));angle=Math.min(1.77,Math.max(.42,angle))
+ const r=software?Math.min(1,790/Math.max(cn.clientWidth,cn.clientHeight)):Math.min(2,devicePixelRatio||1),w=Math.round(cn.clientWidth*r),h=Math.round(cn.clientHeight*r)
+ if(!w||!h)return
+ if(cn.width!==w||cn.height!==h){cn.width=w;cn.height=h}
+ let k=Math.tan(angle/2)/Math.max(h,w*.64)
+ paint(k*w,k*h)
+}
+tex.onload=()=>{try{setup();ready=true;draw()
+ hint.textContent='按住拖动 · 环看四周';setTimeout(()=>hint.hidden=true,1900)
+ }catch(e){fallback()}}
+function fallback(){mode(false);$('tour').hidden=true;$('flat').textContent='高清机位'}
+tex.onerror=fallback;tex.src='views/sphere.jpg'
+new ResizeObserver(draw).observe(stage)
+let drag=null
+cn.onpointerdown=e=>{hint.hidden=true;drag=e;cn.setPointerCapture(e.pointerId)}
+cn.onpointermove=e=>{if(!drag||drag.pointerId!==e.pointerId)return
+ const k=angle/Math.max(cn.clientHeight,cn.clientWidth*.64)
+ yaw-=(e.clientX-drag.clientX)*k;pitch+=(e.clientY-drag.clientY)*k;drag=e;draw()}
+cn.onlostpointercapture=()=>drag=null
+cn.onwheel=e=>{e.preventDefault();angle+=.001*e.deltaY;draw()}
+cn.onkeydown=e=>{let step={ArrowLeft:[-.13,0,0],ArrowRight:[.13,0,0],ArrowUp:[0,.1,0],ArrowDown:[0,-.1,0],'+':[0,0,-.12],'-':[0,0,.12]}[e.key];if(step){e.preventDefault();yaw+=step[0];pitch+=step[1];angle+=step[2];draw()}}
+</script>
+</body></html>
