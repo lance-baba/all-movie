@@ -35,8 +35,8 @@ V cel(V p,V n,V d,V c,V amb,float li,int k){
  float outline=powf(1-sat(-cap.dot(d)),4)*ease(136,105,m.y)*ease(-32,12,m.y);
  return solar*(.105*outline*ease(-.49,.29,cap.dot(sun))*(.54+.46*abs(n.y)))+c*(bounce+V(.59)+solar*li*.69)
  +V(.025,.029,.051)*sheen*(.24+.76*abs(n.dot(cranial.z)))
- +solar*((.017+glint)*(.036f+.051f*visible))
- +(ambient*.082+solar*(.13*visible+.026))*edge;}
+ +solar*((.017+glint)*(.027f+.021f*visible))
+ +(ambient*.082+solar*(.046*visible+.018))*edge;}
  float cheek=pulse(42,24,abs(m.x))*pulse(-21,19,m.y);
  float shade=1-.28*ease(18,62,m.y)*ease(-48,-86,m.z)-.11*pulse(31,20,abs(m.x))*pulse(5,11,m.y);
  c=c*shade;

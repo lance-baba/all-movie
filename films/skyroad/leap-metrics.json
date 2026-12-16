@@ -1,0 +1,75 @@
+{
+  "frames": 144,
+  "shots": [
+    {
+      "id": 0,
+      "first": 0,
+      "last": 15,
+      "face_px": [
+        89.9,
+        104.9
+      ],
+      "chin_px": [
+        48.3,
+        57.0
+      ],
+      "blocked_frames": []
+    },
+    {
+      "id": 1,
+      "first": 16,
+      "last": 40,
+      "face_px": [
+        20.5,
+        22.8
+      ],
+      "chin_px": [
+        11.0,
+        12.3
+      ],
+      "blocked_frames": []
+    },
+    {
+      "id": 2,
+      "first": 41,
+      "last": 59,
+      "face_px": [
+        67.9,
+        80.1
+      ],
+      "chin_px": [
+        36.7,
+        43.5
+      ],
+      "blocked_frames": []
+    },
+    {
+      "id": 3,
+      "first": 60,
+      "last": 115,
+      "face_px": [
+        9.6,
+        16.8
+      ],
+      "chin_px": [
+        5.1,
+        9.0
+      ],
+      "blocked_frames": []
+    },
+    {
+      "id": 4,
+      "first": 116,
+      "last": 143,
+      "face_px": [
+        85.7,
+        113.0
+      ],
+      "chin_px": [
+        46.3,
+        61.5
+      ],
+      "blocked_frames": []
+    }
+  ]
+}

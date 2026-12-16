@@ -85,6 +85,9 @@ void home(){
  for(int i=0;i<4;i++)pipe({-2,.12f+i*.06f,-23.1f+i*.11f},{2,.08f+i*.064f,-23.18f+i*.11f},.113,old,12);
  for(float s:{51.15f,72.05f})for(int x=-5;x<5;x++)for(int j=0;j<(s>60?5:3);j++)box({x*.53f,.135f+j*.257f,-s+R(-.043,.043)},{.51,.25,.46},M(0x876951,ROCK).scale(R(.61,1.13)));
 }
+#ifdef JADE_LEAP
+V leapOrigin;
+#endif
 void first(float t){
  float s=t*5.5+max(0.f,t-19)*max(0.f,t-19)*1.92;
  float h=0,tuck=0,run=1,crouch=0;
@@ -101,6 +104,9 @@ void first(float t){
  crouch+=.22*pulse(16.65,.16,t)+.246*pulse(19.105,.209,t);
  float phase=t*TAU*1.82;
  V p(.21*sinf(.91*t),h,-s);
+#ifdef JADE_LEAP
+ leapOrigin=p;
+#endif
  V base=p-Y*min(.96f,h*.26f);
  float ang=.248*sin(t*.74)+1.11*pulse(18.91,.98,t);
  float dist=3.66+1.83*ease(2,9,t)+1.16*sin(.63*t)-.97*pulse(0,2,t)+1.49*pulse(17.76,2.36,t);

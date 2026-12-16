@@ -1,7 +1,7 @@
 // Head-local measurements in millimetres. The front points down -Z.
 // Control sections from the chin to the skull, with shared contours for lids and lips.
 float contour(float y,int col){
- static const float S[][4]={{-101,0.1,85,84},{-99,11,91,61},{-93,21,96,26},{-78,45,94,-21},{-55,62,95,-54},{-28,73,96,-74},{-9,76,96,-88},{14,75,98,-94},{40,74,99,-92},{66,69,92,-83},{88,56,74,-66},{106,36,48,-42},{116,1,5,4}};
+ static const float S[][4]={{-105,.1,84,83},{-103,8,91,64},{-94,19,95,29},{-78,38,94,-18},{-55,56,95,-49},{-28,71,96,-74},{-9,76,96,-88},{14,75,98,-94},{40,74,99,-92},{66,69,92,-83},{88,56,74,-66},{106,36,48,-42},{116,1,5,4}};
  int i=0;while(i<11&&y>S[i+1][0])i++;
  float d=S[i+1][0]-S[i][0],u=sat((y-S[i][0])/d);
  int a=max(0,i-1),b=min(12,i+2);
@@ -28,7 +28,7 @@ void portrait(V head,float run,float lean,int grade){
  M flesh(0xfbd3b6,38),dark(0x241827,39);
  const int W=208,H=196; V last[W+1];
  for(int j=0;j<=H;j++){
- float y=-101+217.f*j/H,w=contour(y,1),d=contour(y,2),b=contour(y,3);
+ float y=-105+221.f*j/H,w=contour(y,1),d=contour(y,2),b=contour(y,3);
  V old,left;
  for(int i=0;i<=W;i++){
  float a=i*TAU/W,x=w*cos(a),s=sin(a);

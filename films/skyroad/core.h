@@ -85,12 +85,13 @@ V fog(V c,V d,float t){
 #endif
 #ifdef FOREST_FOCUS
 thread_local bool distant;
+float focusLimit=2.6f;
 #endif
 V raycolor(V o,V d,int secondary=0){
  RTCRayHit r{};r.ray=ray(o,d);r.hit.geomID=RTC_INVALID_GEOMETRY_ID;
  rtcIntersect1(world,&r);rtcIntersect1(actors,&r);
 #ifdef FOREST_FOCUS
- if(!secondary)distant=r.hit.geomID==RTC_INVALID_GEOMETRY_ID||r.ray.tfar>2.6;
+ if(!secondary)distant=r.hit.geomID==RTC_INVALID_GEOMETRY_ID||r.ray.tfar>focusLimit;
 #endif
  if(r.hit.geomID==RTC_INVALID_GEOMETRY_ID)return sky2(d);
  float t=r.ray.tfar;V p=o+d*t,n=V(r.hit.Ng_x,r.hit.Ng_y,r.hit.Ng_z).unit();
@@ -163,6 +164,13 @@ V raycolor(V o,V d,int secondary=0){
  a=c*(amb*.61+solar*li*.55)+solar*li*lobe*.113+ambient*band*.066+
  V(.037,.028,.019)*rim*(.29+.71*li); }}
 #ifdef JADE
+ // Preserve the indigo dye when crossing hard patches of sunlight.
+ if(character&&k==33){
+ float wrap=ease(-.41,.82,nl);
+ V dye=mix(c,c*V(.68,.84,1.12),ease(.02,.10,c.z-c.x));
+ a=dye*(ambient*.52+amb*.48+V(.05)+solar*(.022+.078*wrap+.16*li))
+   +V(.033,.043,.057)*powf(1-sat(-n.dot(d)),3);
+ }
  if(character&&(k==38||k==39||k==41||k==42||k==44))a=cel(p,n,d,c,amb,li,k);
 #endif
  if(scene==3&&r.hit.geomID==2&&t<12)a=a+c*V(.28,.35,.41);if(k==28){float wet=ease(.39,.66,N(g*1.32,h*.55));a=a+solar*(li*wet*.75*powf(sat(n.dot((sun-d).unit())),84));}

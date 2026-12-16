@@ -55,6 +55,20 @@ void tailor(V waist,V sh,V head,float run,float spread,int grade,float lean,floa
  float f=(.009*sin(12*a+3*v)+.005*sin(21*a-6*v)+.009*sin(38*v+4*sin(a*2+v))*pulse(.24,.22,v))*(1-.56*v);
  return o+V((r+f)*cos(a),.04*v-.054*powf(abs(cos(a)),4)*v*v,(.113+.028*sin(v*PI)+f)*sin(a)-sway*v*cos(a));};
  weave(96,62,coat,[&](float a,float v){return v>.965?trim:cloth;});
+#ifdef JADE
+ // Two overlapping lapels follow the same surface as the tunic.
+ for(int side:{-1,1}){
+ int steps=side==1?55:105;
+ auto seam=[&](int i,float u){
+ float t=i/105.f;
+ float a=1.5*PI+side*(.67-1.42*t)+u*.092;
+ return coat(a,.996-.73*t)+disk(a)*(.004+.0015*side);};
+ for(int i=0;i<steps;i++){
+ for(int j=-2;j<2;j++){
+ float u=.5*j;
+ quad(seam(i,u),seam(i+1,u),seam(i+1,u+.5),seam(i,u+.5),M(j==-2?0x896844:0x243442,33));}}
+ }
+#endif
  for(int j:{-1,1}){
  float a=PI*.5+j*.42;
  for(int i=0;i<36;i++){
@@ -79,7 +93,7 @@ void tailor(V waist,V sh,V head,float run,float spread,int grade,float lean,floa
  float r=.115-.023*v+.006*sin(16*v+sin(a*3))+.003*sin(8*a);
 #ifdef JADE
  // Tuck the bottom of the scarf beneath the front seam.
- r-=.017*ease(.43,0,v)*ease(-.52,-.92,sin(a));
+ r-=(.017+.033*run)*ease(.5,0,v)*ease(-.52,-.92,sin(a));
 #endif
  return sh+disk(a)*r+Y*(.003+v*.105+.017*cos(a*2+v)+.007*sin(3*a));},[&](float,float){return red;});
  for(int j:{-1,1}){
