@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Build and time one reference run and one separate clean replay. No image export.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+dir=$(realpath -m "${1:?new result directory}")
+mkdir "$dir" && mkdir "$dir/clean" || exit 1
+git archive HEAD lab/heaven lab/sky-gate lab/daylight films/skyroad lib/v10/vendor | tar -xf - -C "$dir/clean"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
+hold() {
+  local code=0
+  "$@" || code=$?
+  if [[ $code != 3 ]]; then echo "unexpected status $code" >&2; exit 1; fi
+}
+hold env HEAVEN_REFERENCE=1 python -B lab/heaven/review.py "$dir/ref"
+hold env -u HEAVEN_REFERENCE python -B "$dir/clean/lab/heaven/review.py" "$dir/fast"
+hold python -B lab/heaven/screen.py "$dir/ref" "$dir/fast"
+python -B lab/heaven/benchmark.py "$dir/ref" "$dir/fast" > "$dir/times.json"
+cat "$dir/times.json"
+echo 'HOLD: stills diagnostics only'
+exit 3

@@ -34,4 +34,7 @@ grep -q 'spill(p,c' "$tmp/core.h"
 grep -q 'if(fancy)coffers' "$tmp/palace.h"
 # Both density envelopes have zero support here. Keep the signed source intact.
 sed -i '/^float cloud(V p){/a\ if(!referencePass \&\& p.y>48 \&\& (p.y<175 || p.y>429 || (p.z>-554 \&\& abs(p.x)<139)))return 0;' "$tmp/air.h"
+sed -i '/^V fog(V c,V d,float t)/i #include "cascade.h"
+s/return scatter(c,d,t);/return riverMist(c,d,t);/' "$tmp/core.h"
+grep -q 'return riverMist' "$tmp/core.h"
 g++ -DJADE -DJADE_PERFORMANCE -DJADE_LEAP -DJADE_PROFILE -DRIDGE -DLOOM -DCHIFFON -DBREEZE -DSERENE -DJADE_WIND -O3 -march=native -ffast-math -fopenmp -std=c++17 -Wno-narrowing -I"$tmp" -Ilab/daylight -Ilib/v10/vendor "$tmp/main.cpp" -l:libembree4.so.4 -o "$out/heaven"

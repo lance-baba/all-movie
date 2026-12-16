@@ -76,7 +76,7 @@ void spur(V origin,float radius,float ht,int steps=48){
     float band=fb(az+u*1.9,v*2.3,4);
     float fin=powf(sat(1-abs(strata-.48)*3.4),3);
     float crown=ease(.09,.54,edge);
-    offset=Y*(radius*high*crown*(.07+.31*wild)*(1.45*(band-.47)+.69*(strata-.44)+.42*fin))
+    offset=Y*(radius*high*crown*(.068+.206*wild)*(1.45*(band-.47)+.69*(strata-.44)+.11*fin))
        +disk(az*3)*radius*(.07+.24*wild)*high*edge*(band+.05);
     r*=1+.31*high*(strata-.47);
    }
@@ -163,6 +163,7 @@ void fall(V a,float length,float width){
    quad(b,b+d*.53+w,b+d,b+d*.43-w,M(0x44552b,LEAF));
   }
  }
+ if(a.z>-150){cataracts.push_back({a,width});seed=keep;return;}
  // Each rivulet leaves a different notch. Air entrainment breaks the surface
  // into turbulent streaks and spray after the first metres of free fall.
  for(int channel=0;channel<21;channel++){
