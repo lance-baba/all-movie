@@ -242,6 +242,12 @@ def main():
     for opt in ('plan','cache','trials','output'):ap.add_argument('--'+opt,type=Path)
     ap.add_argument('--shot',type=int)
     args=ap.parse_args()
+    # Isolated stills only. No flight route to pilot, batch or approval.
+    if args.study.resolve()==(ROOT/'lab/heaven/flight').resolve():
+        need(args.command in ('screen','submit') and args.cache,'flight stills require --cache')
+        sp.run([sys.executable,'-B',str(ROOT/'lab/heaven/flight/inspect_pass.py'),args.command,
+                str(args.cache.resolve()),*([str(args.output.resolve())] if args.output else [])],check=True)
+        return
     if args.command in ('screen','submit') and (args.study/'proof.json').exists() and not (args.study/'profile.json').exists():
         import sky_screen
         import veto_sky
