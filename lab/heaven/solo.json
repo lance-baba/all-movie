@@ -1,0 +1,17 @@
+{
+  "frames": [
+    214,
+    312,
+    350
+  ],
+  "previous": {
+    "setup": 12.997686,
+    "main_views": 13.345206,
+    "whole_run": 26.695553
+  },
+  "current": {
+    "setup": 11.148929,
+    "main_views": 11.459313,
+    "whole_run": 22.964134
+  }
+}

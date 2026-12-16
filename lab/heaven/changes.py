@@ -9,7 +9,7 @@ from review import FRAMES, root, check
 from screen import audit
 from check_research import verify_source
 
-BASE = 'b0dd2e3ce331a1c2a6e39a327e8ab4fc9496021a'
+BASE = '88c4b069b578a6d276aebef732f4533d5e238e93'
 # Original 1600x900 sensor coordinates. The first two frames protect the falls.
 REGIONS = {
     15: ('water', (860, 540, 1200, 900)),
@@ -25,6 +25,12 @@ REGIONS = {
     556: ('peak', (1120, 200, 1600, 680)),
 }
 
+def wall_stats(image):
+    # Display-space only. Include foliage/sky in both crops to avoid hand-picked pixels.
+    y = image @ np.array([.2126,.7152,.0722])
+    edges = np.abs(y[:,4:]-y[:,:-4])
+    return ' '.join(f'{x:.1f}' for x in (*np.percentile(y,[10,50,90]), np.percentile(edges,95)))
+
 def compare(old, new):
     proof = json.loads(subprocess.check_output(
         ['git','show', BASE+':lab/heaven/research-check.json'], cwd=root))
@@ -37,12 +43,16 @@ def compare(old, new):
         def pixels(folder):
             with Image.open(folder/f'{frame:03}-hero.png') as im:
                 return np.asarray(im, dtype=np.int16)
-        delta = np.abs(pixels(new)-pixels(old)).max(axis=2)
+        before, after = pixels(old), pixels(new)
+        delta = np.abs(after-before).max(axis=2)
         l,t,r,b = rect
         patch = delta[t:b,l:r]
         # Magnitude is for triage only. A change does not imply improvement.
         print(f'{frame:03} {name:12} region >8: {(patch>8).mean():7.2%}  '
               f'full frame >8: {(delta>8).mean():7.2%}')
+        if name == 'wall':
+            print('    Y10 Y50 Y90 horizontal_4px_p95:',
+                  wall_stats(before[t:b,l:r]), '->', wall_stats(after[t:b,l:r]))
     print('HOLD: inspect the original frames. No automatic visual verdict.')
 
 if __name__ == '__main__':
