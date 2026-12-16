@@ -72,7 +72,7 @@ V sky2(V d){
  return c*(1+flash*2);
 }
 V fog(V c,V d,float t){
- float f=1-expf(-density*t);if(scene==2&&t>21){V q=eye+d*t;float cloud=expf(-abs(q.y+16+6*N(q.x*.063,q.z*.038))*.115f);f=f+(1-f)*cloud*.85;}
+ float f=1-expf(-density*t);if(scene==0&&t>30){float y=eye.y+d.y*t;f=mix(f,1-expf(-density*t*(.60f+.57f*expf(-abs(y-12)*.047f))),ease(30,90,t));}if(scene==2&&t>21){V q=eye+d*t;float cloud=expf(-abs(q.y+16+6*N(q.x*.063,q.z*.038))*.115f);f=f+(1-f)*cloud*.85;}
  return mix(c,mist*(.82+flash)+solar*(.18*powf(sat(sun.dot(d)),9)),f);
 }
 V raycolor(V o,V d,int secondary=0){
@@ -124,6 +124,11 @@ V raycolor(V o,V d,int secondary=0){
  }
  amb=amb*(1-oc);}
  V a=c*(amb+solar*li+V(.6,.88,1.32)*flash);
+ if(k==38||k==39){
+ V soft=(ambient*.46+amb*.56)*(.75+.17*n.y)+solar*(.059+.61*li+.11*sat(nl));
+ float pores=hash2(r.hit.primID,41)-.5;
+ a=c*soft*(.97+.05*pores)+V(.038,.026,.021)*powf(sat(n.dot((sun-d).unit())),26);}
+ if(k==37)a=c*(ambient*(.82+.13*n.y)+solar*(.082+.27*li))*(.39+.88*fb(x*.21+z*.18,y*.48,5)+.23*N(x*3+y,z*5));
  if(k==33||k==34){
  float rim=powf(1-sat(-d.dot(n)),3);
  a=a+V(1,.83,.59)*(.082*rim+.14*li*powf(sat(n.dot((sun-d).unit())),12));

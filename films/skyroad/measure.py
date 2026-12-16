@@ -24,4 +24,4 @@ def analyse(tag):
     delta=np.abs(np.diff(arr,axis=0)).mean((1,2))
     assert min(delta)>0
     return dict(frames=len(arr),peak_change_at=int(delta.argmax()+1),mean_change=round(float(delta.mean()),3),peak_change=round(float(delta.max()),3))
-print(json.dumps(dict(bone_ranges_metres=bones(),clips={tag:analyse(tag) for tag in ('run','lift','court')}),indent=2))
+print(json.dumps(dict(bone_ranges_metres=bones(),clips={tag:analyse(tag) for tag in ('run','lift','court')+(('valley',) if (base/'valley.mp4').exists() else ())}),indent=2))

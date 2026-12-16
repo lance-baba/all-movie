@@ -17,7 +17,9 @@ void willow(V p,float h,int hue){
  b=c;}
  }}
  F=f;}
+#include "watershed.h"
 void ridge(){
+ if(scene==0){watershed();return;}
  for(int k=0;k<3;k++)for(int i=0;i<28;i++){
  V pos(R(-406,406),-18,-R(259,426)-126*k);
  float w=R(22,66),h=R(43,124)+k*47;

@@ -59,7 +59,7 @@ void traveller(V origin,float yaw,float phase,float run,float tuck,float crouch,
  hand=e+(hand-e+V(0,.039*j*spread,-.039*spread)).unit()*.269;
  sleeve(sh,e,hand,j,spread,silk,grade);
  }
- pipe(shoulders,head,.071,skin,20);
+ pipe(shoulders,head,.055,M(0xb27c5d,38),44,.047);
  tailor(waist,shoulders,head,run,spread,grade,lean,phase);
  F=oldf;
 }

@@ -56,7 +56,14 @@ void twig(V p,V d,float r,int n,int hue){
  V e=p+d;pipe(p,e,r,old,6,r*.63,false);
  if(!n){
  if(hue)for(int i=0;i<44;i++){
- V a=e+ball()*R(.1,.76);tri(a,a+ball()*.28,a+ball()*.32,M(hue,LEAF).scale(R(.56,1.39)));}
+ V a=e+ball()*R(.1,.76),b=ball(),c=ball();float lum=R(.56,1.39);
+ if(scene!=0){tri(a,a+b*.28,a+c*.32,M(hue,LEAF).scale(lum));continue;}
+ V base=mix(e,a,.77f);
+ V mid=base+(b+Y*.12)*.107,tip=mid+b*.107-Y*.052,side=b.cross(c).unit()*.059;
+ M leaf=M(hue,LEAF).scale(lum*(.8+.27*b.y));
+ quad(base,mid+side,tip,mid-side+Y*.016,leaf);
+ if(i%3==0)pipe(e,base,.004,old,3,.001,false);
+ }
  return;}
  for(int k=0;k<3;k++)twig(e,(d.unit()+ball()*R(.66,1.38)+Y*.18).unit()*d.len()*R(.51,.83),r*.55,n-1,hue);
 }

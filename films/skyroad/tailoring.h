@@ -1,5 +1,6 @@
 // Pattern coordinates follow the cloth so the dye does not swim when the figure turns.
 const M braid(0x292220,34),threadM(0xb0844f,33),band(0x302a26,33);
+#include "portrait.h"
 template<class Point,class Dye>
 void weave(int around,int rows,Point pt,Dye dye){
  vector<V> last(around+1);
@@ -62,7 +63,9 @@ void tailor(V waist,V sh,V head,float run,float spread,int grade,float lean,floa
  for(int i=0;i<3;i++){
  V a=waist+V(-.124+i*.014,.034,.127);
  curve(a,a+Z*.11-Y*.12,a+X*.19+Z*.17-Y*.23,waist+V(.113,.038,.12),.004,grade?threadM:hideM,22,.97);}
- for(int i=0;i<6;i++)pipe(sh+Y*(.025+i*.012),sh+Y*(.055+i*.012),.111+.012*sin(i*.91),red.scale(.62+i*.08),32);
+ weave(72,30,[&](float a,float v){
+ float r=.115-.023*v+.006*sin(16*v+sin(a*3))+.003*sin(8*a);
+ return sh+disk(a)*r+Y*(.003+v*.105+.017*cos(a*2+v)+.007*sin(3*a));},[&](float,float){return red;});
  for(int j:{-1,1}){
  auto scarf=[&](float v,float w){
  float h=v*9-5*T+j;
@@ -70,50 +73,44 @@ void tailor(V waist,V sh,V head,float run,float spread,int grade,float lean,floa
  for(int i=0;i<44;i++)for(int k=0;k<9;k++){
  float v=i/44.f,b=v+1/44.f,w=k/4.5f-1,u=w+1/4.5f;
  quad(scarf(v,w),scarf(v,u),scarf(b,u),scarf(b,w),red.scale(k==0?2:1.3));}}
- // The head is primarily seen in profile during the leap.
- // Continuous jaw, cheeks, brow, nose and lips on one surface.
- auto face=[&](float a,float v){
- float y=.242*v-.124;
- float jaw=.72+.28*ease(-.113,-.028,y);
- float x=.093*cos(a)*jaw*sqrtf(sat(1-powf(abs(2*v-1),4)));
- float depth=.095*sqrtf(sat(1-powf(abs(2*v-1),3)));
- float z=depth*sin(a)-.018-.022*ease(-.038,-.12,y);
- if(sin(a)<0){
- float u=abs(x);
- z+=.005*pulse(.035,.021,u)*pulse(.006,.012,y)
- -.006*pulse(.036,.025,u)*pulse(.024,.012,y)
- -.008*pulse(.042,.026,u)*pulse(-.023,.023,y)
- -.013*pulse(0,.013,u)*pulse(-.005,.034,y)
- -.01*pulse(0,.014,u)*pulse(-.023,.009,y)
- -.006*pulse(0,.025,u)*pulse(-.056,.01,y)
- -.009*pulse(0,.023,u)*pulse(-.096,.017,y);
- }
- return head+V(x,y,z);};
- weave(144,86,face,[&](float a,float v){return skin;});
- for(int j:{-1,1}){
- V eyeCorner=head+V(j*.036,.007,-.099);
- oval(eyeCorner,{.014,.003,.004},braid,16);
- V brow=eyeCorner+Y*.014-Z*.011;
- curve(brow-X*j*.018,brow+Y*.003,brow+X*j*.019+Y*.012,brow+X*j*.038+Z*.035,.0037,braid,9,.36);
- oval(head+X*j*.092-Y*.012-Z*.026,{.013,.026,.017},skin,14);}
- curve(head-X*.021-Z*.113-Y*.055,head-Z*.125-Y*.054,head-Z*.125-Y*.054,head+X*.021-Z*.113-Y*.055,.002,M(0x7f4133),9,.58);
- V cap=head+V(0,.038,.032);
- oval(cap,{.107,.122,.111},braid,38);
- for(int j:{-1,1})for(int i=0;i<14;i++){
- float u=i/14.f;
- V start=cap+V(.071*j,.066,-.063);
- curve(start,start+V(j*.041,-.067,-.047),head+V(.104*j,-.13,-.086+u*.055),head+V(j*(.101+.028*u),-.177-.09*u,.049+.14*run+.021*sin(T*6+u)),.0032,braid,15);}
- V tie=cap+V(0,.086,.09);
- for(int i=0;i<145;i++){
- float a=i*2.4;V d=disk(a);
- V o=cap+V(.105*d.x,-.041-.059*d.z,.109*d.z);
- curve(o,o+d*.024+Y*.092,cap+d*.069+Y*.151,tie+d*.035,.005,braid.scale(.56+hash2(i,1)),9,.71);}
- oval(tie+Y*.04,{.052,.067,.051},braid,26);
- for(int i=0;i<5;i++)pipe(tie+Y*.009*i,tie+Y*(.009*i+.009),.058,i==2?threadM:grade?bronze:red,24);
+ portrait(head,run,lean,grade);
+ V tie=head+V(.003,.116,.038);
+ auto hair=[&](float a,float v){
+ float h=sin(a),c=cos(a),fore=ease(-.43,-.91,h);
+ float y=mix(-.01f-.046f*h,.061f+.004f*sin(a*7),fore)+.002*sin(19*a);
+ V start=head+V(.079*c*(1-.16*sat(h)),y,h*(h<0?.092:.067));
+ V arch=head+V(.101*c,.098+.012*h,.139*h);
+ V top=head+V(.045*c,.156+.008*h,.031+.071*h);
+ float t=1-v;
+ return start*(t*t*t)+arch*(3*v*t*t)+top*(3*v*v*t)+(tie+disk(a)*.022)*(v*v*v);};
+ weave(150,38,hair,[&](float a,float v){return braid.scale(.68);});
+ for(int i=0;i<369;i++){
+ float a=TAU*i/369;
+ V b=hair(a,0);M shade=braid.scale(.39+hash2(i,5));
+ for(int j=1;j<=23;j++){
+ float v=j/23.f;V p=hair(a+.043*sin(4*v+i*.1)*v,v)+disk(a)*(.001+.004*hash2(i,22))*sinf(v*PI);
+ pipe(b,p,.00094,shade,4,-1,false);b=p;}}
+ for(int i=0;i<87;i++){
+ float a=.29+hash2(i,1)*2.6;
+ V root=hair(a,.43),end=hair(a,0)-Y*(.021+.052*hash2(i,2));
+ curve(root,hair(a,.14)+Z*.014,hair(a,.01)+Z*.008,end+X*.014*sin(4*T+a)+Z*.012,.00142,braid,12);}
+ for(int i=0;i<82;i++){
+ float k=hash2(i,71),a=4.7+(i%2?1:-1)*k*.99;
+ V root=hair(a,.46),tip=hair(a,0)+V(.023*sin(a*4),-.002-.017*hash2(i,45),-.002);
+ curve(root,hair(a+.09,.22)-Z*.01,hair(a+.12,.08)-Z*.011,tip,.00059,braid.scale(.55+k),18);}
+ for(int j:{-1,1})for(int i=0;i<32;i++){
+ float f=hash2(i,6),u=hash2(i,5);
+ V a=hair(4.71239+j*(.89+.22*f),.28);
+ curve(a,head+V(.085*j,.024,-.067),head+V(.08*j,-.082,-.066+.037*f),head+V(j*(.086+.017*f),-.076-.171*u,-.022+.105*run+.042*sin(T*6+3*u)),.00089,braid.scale(.46+f),22);}
+ oval(tie+Y*.035,{.036,.033,.033},braid,38);
+ for(int i=0;i<72;i++){
+ V u=disk(i*2.4);
+ curve(tie+u*.019,tie+u*.051+Y*.04,tie+u*.031+Y*.067,tie+Y*.065,.0018,braid.scale(.48+hash2(i,9)),13,.6);}
+ for(int i=0;i<4;i++)pipe(tie+Y*.005*i,tie+Y*(.005*i+.006),.04,i==2?threadM:grade?bronze:red,24);
  if(grade)pipe(tie-X*.127+Y*.035,tie+X*.122+Y*.068,.005,gold,10);
  for(int i=0;i<160;i++){
  float f=hash2(i,31),x=.029*sin(2.4*i),h=.028*cos(i*2.4);
  V o=tie+V(x,.018+h,.015);
- V end=V(x*(i%5?1.64:3.86)+.074*sin(T*4+f*1.3)+.16*lean,-.42-.17*f+.061*sin(T*4.7+f)+h,.223+.11*run+.19*spread+.178*f);
- curve(o,o+V(x,.042,.136),tie+end*.69+V(.03*sin(5*T),.12,.061),tie+end,i%5?.0041:.0011,braid.scale(.48+1.53*hash2(i,17)),19,.046);}
+ V end=V(x*(i%5?1.64:3.86)+.074*sin(T*4+f*1.3)+.16*lean,-.42-.17*f+.061*sin(T*4.7+f)+h,.123+.11*run+.17*spread+.137*f);
+ curve(o,o+V(x,.042,.082),tie+end*.69+V(.03*sin(5*T),.12,.061),tie+end,i%5?.0041:.0011,braid.scale(.48+1.53*hash2(i,17)),19,.046);}
 }
