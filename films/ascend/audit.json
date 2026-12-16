@@ -1,0 +1,27 @@
+{
+  "ascend": {
+    "duration": 88,
+    "frames": 2112,
+    "bytes": 39940543,
+    "sha256": "573944b97ef089d70a8e91eb46ea2a02a87d5c662d350cf290a861d7713b4256"
+  },
+  "p0": {
+    "duration": 30,
+    "frames": 720,
+    "bytes": 13571749,
+    "sha256": "b0174cd03b5e9f1f5c219c2e22699f45bdf2de8d0aaba6a07ba157ae82590610"
+  },
+  "p1": {
+    "duration": 30,
+    "frames": 720,
+    "bytes": 13366333,
+    "sha256": "3cd64bcfa9f96fb0adaae2bd28b50dee66974d9ceb2cc1e988d7d3136b21cd58"
+  },
+  "p2": {
+    "duration": 28,
+    "frames": 672,
+    "bytes": 13003071,
+    "sha256": "15ca090eb272dbe2b935563788bb10be3f0af5ba9db12d8c881457c8583a5fd8"
+  },
+  "match": true
+}

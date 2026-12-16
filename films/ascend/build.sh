@@ -1,0 +1,3 @@
+set -e
+g++ -O3 -march=native -ffast-math -fopenmp -std=c++17 -Wno-narrowing -Ilab/daylight -Ilib/v10/vendor films/ascend/main.cpp -l:libembree4.so.4 -o "$D/asc.tmp"
+mv "$D/asc.tmp" "$D/asc"
