@@ -32,7 +32,13 @@ void weave(int around,int rows,Point pt,Dye dye){
  old=last[i];last[i]=prev=p;}}
 }
 #ifdef CHIFFON
+#ifdef LOOM
+#include "loom.h"
 #include "chiffon.h"
+#else
+#include "chiffon.h"
+#endif
+
 #endif
 void sleeve(V p,V elbow,V hand,int j,float open,M cloth,int grade){
  V a=(elbow-p).unit(),b=(hand-elbow).unit();
@@ -141,7 +147,12 @@ void tailor(V waist,V sh,V head,float run,float spread,int grade,float lean,floa
  pipe(coat(a,v),coat(a,b),.0024,trim,4,-1,false);}
  }
 #ifdef JADE_WIND
+#ifdef LOOM
+ loom::train(waist,cloth);
+#else
  wind::panels(waist,cloth,trim);
+#endif
+
 #endif
  weave(104,54,[&](float a,float v){
  float x=cos(a),z=sin(a),back=ease(-.68,.92,z);

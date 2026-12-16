@@ -15,7 +15,12 @@ int main(int argc,char**argv){
  fprintf(stderr,"frame,shot,face_px,chin_px,visible,scene_time\n");
 #ifdef SERENE
 #ifdef BREEZE
+#ifdef LOOM
+ for(int i=0;i<288;i++){
+#else
  for(int i=0;i<288;i+=step){
+#endif
+
 #else
  for(int i=96;i<288;i+=step){
 #endif
@@ -25,7 +30,12 @@ int main(int argc,char**argv){
  T=(372+i)/24.f;
  swap(sets[0],sets[2]);sets[0].tri.clear();sets[0].mat.clear();
  seed=716;flash=0;first(T);
+#ifdef LOOM
+ swap(sets[0],sets[2]);if(i%step)continue;motion();
+#else
  swap(sets[0],sets[2]);motion();
+#endif
+
  V face=cranial.pt({0,0,-.096});
  V target,cam;float lens,roll;
  int shot=i<16?0:i<41?1:i<60?2:i<116?3:4;

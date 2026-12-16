@@ -1,5 +1,10 @@
 // Vertex normals and cloth coordinates are indexed by the actual actor triangles.
+#ifdef LOOM
+struct SilkVertex {V n;float u,v;V warp;};
+#else
 struct SilkVertex {V n;float u,v;};
+#endif
+
 vector<array<SilkVertex,3>> silkHits;
 template<class Point,class Dye>
 void silkGrid(int cols,int rows,bool loop,Point pt,Dye dye){
@@ -17,7 +22,14 @@ void silkGrid(int cols,int rows,bool loop,Point pt,Dye dye){
  if(loop)for(int j=0;j<=rows;j++){
  int a=j*stride,b=a+cols;
  attr[a].n=attr[b].n=attr[a].n+attr[b].n;}
+#ifdef LOOM
+ for(int j=0;j<=rows;j++)for(int i=0;i<=cols;i++){
+ auto& t=attr[j*stride+i];t.n=t.n.unit();
+ t.warp=F.vec(points[min(rows,j+1)*stride+i]-points[max(0,j-1)*stride+i]).unit();}
+#else
  for(auto& t:attr)t.n=t.n.unit();
+#endif
+
  silkHits.resize(sets[0].tri.size());
  for(int j=0;j<rows;j++)for(int i=0;i<cols;i++){
  int a=j*stride+i,b=a+1,c=b+stride,d=a+stride;

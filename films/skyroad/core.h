@@ -184,12 +184,28 @@ V raycolor(V o,V d,int secondary=0){
  V indigo=mix(dye,dye*V(.55,.78,.99),ease(.018,.09,c.z-c.x));
 #ifdef CHIFFON
  if(textile){
+#ifdef LOOM
+ auto& qv=silkHits[r.hit.primID];
+ V fibre=qv[0].warp*(1-r.hit.u-r.hit.v)+qv[1].warp*r.hit.u+qv[2].warp*r.hit.v;
+ fibre=(fibre-n*fibre.dot(n)).unit();
+ V across=n.cross(fibre);
+ auto strip=[&](V L){
+ V h=(L-d).unit();float x=h.dot(fibre),y=h.dot(across);
+ return sat(n.dot(h))*(expf(-53*x*x-6*y*y)+.22*expf(-9*x*x-48*y*y));};
+ V window=V(-.54,.82,-.26).unit();
+ float room=sat(.48+.52*n.dot(window)),edge=powf(1-sat(-n.dot(d)),3);
+ float sheen=.066*strip(window)+.11*strip(sun)*li+.016*edge;
+ a=indigo*V(1.32,1.04,.96)*(ambient*.16+amb*(.28+.79*room)+solar*(.015+.14*li))+
+ (V(.39,.61,.73)+indigo*.5)*sheen*(.43+amb.y);
+
+#else
  float facing=sat(-n.dot(d)),edge=powf(1-facing,2);
  V window=V(-.52,.83,-.18).unit();
  float crest=powf(sat(n.dot((window-d).unit())),11);
  float sky=sat(.48+.52*n.dot(window));
  a=indigo*(ambient*.19+amb*(.29+.75*sky)+solar*(.009+.14*li))
  +V(.073,.112,.139)*(.5+amb.y)*(.28*crest+.13*edge+.07*sky);
+#endif
  }else
 #endif
  a=indigo*(ambient*.49+amb*.51+V(.04)+solar*(.021+.072*soft+.112*li));

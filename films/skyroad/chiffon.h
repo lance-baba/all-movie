@@ -6,6 +6,31 @@ float gust(float t){return sin(6.2*t)+.48*sin(10.1*t+.7)+.23*sin(15.7*t);}
 void arm(V p,V e,V h,int j,M dye){
  V a=(e-p).unit(),b=(h-e).unit();
  float air=ease(16.7,17.56,T),lift=reach(T,j);
+#ifdef LOOM
+ auto& m=loom::sleeves[j>0];if(m.x.empty())m.init(32,24,true);
+ for(int row=0;row<=m.rows;row++)for(int i=0;i<m.cols;i++){
+ float v=float(row)/m.rows,u=TAU*i/m.cols;
+ float bend=ease(.31,.69,v);
+ V axis=mix(a,b,bend).unit();
+ V back=(Z-axis*axis.z).unit(),up=back.cross(axis)*j;
+ V c=mix(p+(e-p)*(2*v),e+(h-e)*(1.94*(v-.5)),bend);
+ float hang=.5-.5*sin(u),bell=ease(.025,1,v);
+ float fall=.54*bell*hang*hang;
+ float flute=bell*(.028*sin(6*u+1.1*v)+.013*sin(11*u-2*v));
+ float r=.072+.032*bell+.006*sin(6*u+3*v);
+ int k=m.id(i,row);
+ m.rest[k]=V(v*.576+flute+.034*bell*sin(4*u),r*sin(u)-fall,r*cos(u)+.027*bell*sin(8*u));
+ m.goal[k]=c+(back*cos(u)+up*sin(u))*r+V(.02*j,-.91,.414)*fall+axis*flute;
+ m.inv[k]=(row<2||(sin(u)>.925f&&row>17))?0:1;
+ }
+ m.evolve(j,p,e,h);
+ silkGrid(96,80,true,[&](float x,float s){
+ if(s>=.1)return m.surface(x,(s-.1f)/.9f);
+ float f=1-10*s;
+ return p+V(-.093*j,-.006,-.013*j)*f+(m.surface(x,0)-p)*sqrtf(sat(1-f*f));},
+ [&](float x,float s){return loom::dye(x,s,1-s,dye);});
+
+#else
  // A continuous cap to cuff surface. Soft bend around the elbow.
  silkGrid(80,90,true,[&](float x,float s){
  float u=x*TAU,v=(s-.17f)/.83f,cap=sat(-v/.205f);
@@ -30,6 +55,7 @@ void arm(V p,V e,V h,int j,M dye){
  +Y*(lift*.004*pulse(.02,.27,v));},
  [&](float,float s){return s>.985?M(0xd5af75,33):s>.94?M(0x243344,33):
  s>.928?M(0xa48354,33):s>.90?dye.scale(1.48):dye;});
+#endif
 }
 struct Wrap {
  V waist,sh;float sway;
