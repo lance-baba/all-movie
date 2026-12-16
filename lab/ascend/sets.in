@@ -112,16 +112,37 @@ void forest(){
  }
  for(int i=0;i<117;i++)wildGarden({(i%2?1:-1)*R(1.6,7),0,R(-38,-3)},R(.19,.59));
 }
+// Select a real vertex on the upper slope. The crown rarely reaches the nominal radius.
+V rootAt(int start,V target){
+ V best;float cost=1e30;
+ for(int i=start;i<int(cliffPoints.size());i++){
+  V d=cliffPoints[i]-target;
+  float v=d.x*d.x+d.z*d.z+.21*d.y*d.y;
+  if(v<cost){best=cliffPoints[i];cost=v;}
+ }
+ return best;
+}
 void firstLight(bool riding){
  for(int j:{-1,1})for(int k=0;k<10;k++){
   float r=R(14,43);
   V p(j*(r+R(24,99)),R(9,179),-34*k);
+  int first=cliffPoints.size();
   spur(p,r,320,65);
-  for(int n=0;n<20;n++)mountainPine(p+disk(n*2.4)*r*.72-Y*3,R(7,23));
+  for(int n=0;n<20;n++){
+   V oldSite=p+disk(n*2.4)*r*.72-Y*3;
+   float height=R(7,23);auto local=seed;
+   mountainPine(rootAt(first,p+disk(n*2.4)*r*(.45+.33*sin(n*13.7))-Y*6),height*.87);
+   seed=local;int bunch=hypotf(oldSite.x,oldSite.z+130)<145?9:3;
+   for(int z=0;z<1+12*(1+bunch*4);z++)R();
+  }
   if(k%3==0)fall(p+V(-j*r*.54,-4,r*.72),188,9);
  }
  V h(-50,96,-137);
+ int hill=cliffPoints.size();
  spur(h,18,190,91);palace(h,.48,1,true);
+ auto saved=seed;
+ for(int k=0;k<23;k++)mountainPine(rootAt(hill,h+V(R(-16,16),-3,R(-16,-7))),R(4,13));
+ seed=saved;
  for(int i=0;i<17;i++)crane({R(-28,35),R(95,125),R(-119,-41)},1.38,i*.76,X);
  for(int k=0;k<4;k++)spur({-120+k*91,48,-250-37*k},56,240,78);
  auto state=seed;
@@ -145,7 +166,11 @@ void firstLight(bool riding){
    quad(p-w,p+w,m+w,m-w,g);tri(m-w,m+w,tip,g);}
  }
  for(int k=0;k<3;k++)box(h-Y*(.39+k*.81),V(21-k,.88,15-k),rock.scale(.68));
- for(int k=0;k<11;k++)mountainPine(h+V(R(-10,10),-1,-9),R(5,10));
+ for(int k=-4;k<=4;k++){
+  V foot=h+V(k*2.4,-2,6.9);
+  pipe(foot,foot-Y*18,.38,old.scale(.72),8);
+  pipe(foot-Y*4,foot-Z*4,.22,old,8);
+ }
  seed=state;
  if(!riding)return;
  Frame orig=place(eye-upV*.42+dirV*.37+rightV*.095,rightV*.63,upV*.94,-dirV*1.59);
