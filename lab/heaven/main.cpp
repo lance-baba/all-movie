@@ -71,20 +71,45 @@ Move dolly(float t){
  V p=journey(t),d=(journey(t+.25)-journey(t-.25)).unit();
  V h=V(d.x,0,d.z).unit(),right=h.cross(Y);
  float bank=.31*sin(t*.92)+.26*sin(t*.657)*pulse(11,5,t);
- float wide=ease(4,9,t),far=ease(18,24,t);
- float orbit=.19*sin(t*1.02)+.59*pulse(4.6,1.45,t)+.74*pulse(11.73,2.15,t)-.43*pulse(17.6,2.78,t)+.71*pulse(20.87,1.27,t);
- V cam=p+(right*sin(orbit)-h*cos(orbit))*(7.96+2.57*wide+5*far)+Y*(2.04+.37*cos(t*.96)-d.y*1.04+4*pulse(12.7,2.3,t)+far*3.1);
- V target=p+Y*(1.21+.45*wide+1.56*far)+h*.96+X*.39;
- camera(cam,target,.34*bank,.806+.079*wide+.04*far);
+ // Overtake on the rider's right. No model or scene switch.
+ float pass=ease(1.4,6.8,t),cross=pulse(4.41,1.32,t);
+ V cam=p+right*(1.85*(1-pass)+2.74*cross-1.49*pulse(2.26,.62,t))+h*mix(-9.7f,1.03f,pass)+Y*(2.59-.95*pass+1.09*cross);
+ float yaw=-.058+.158*pulse(1.38,1.52,t)+.245*pulse(8.58,1.57,t)-.11*pulse(12.28,1.29,t)+.435*pulse(14.13,1.52,t)
+           -.475*pulse(18.43,1.63,t)+.203*ease(19,24,t);
+ float pitch=-.081+.114*pass+.073*pulse(8.2,1.13,t)-.34*pulse(13.06,1.28,t)
+            +.619*pulse(17.54,2.12,t)-.105*ease(19,23.4,t);
+ V gaze=mix(h,-Z,ease(4,8,t)*.88)+X*yaw+Y*pitch;
+ camera(cam,cam+gaze,bank*.36-.076*pulse(18.2,1.6,t),.838+.087*pass-.163*ease(20,24,t));
  return {p,d,bank};
 }
 int main(int argc,char**argv){
  if(argc<4)return 2;
  int W=atoi(argv[1]),S=atoi(argv[2]);if(W%64||W<320||W>1920||!(S==4||S==9||S==16||S==49))return 2;
- scene=2;seed=587;realm();commit();dev=rtcNewDevice("threads=3");
+ scene=2;seed=587;
+ if(getenv("SHAPES")){
+  clayOnly=true;
+  for(int j=0;j<3;j++){
+   sets[0].tri.clear();sets[0].mat.clear();
+   if(j==0)belfry({});
+   if(j==1)observatory({},47);
+   if(j==2)gallery({},0,11,8,9,false);
+   commit();dev=rtcNewDevice("threads=3");motion();
+   V p=Y*(j==0?36:j==1?-8:6);
+   for(V v:{Z,V(.88,.22,.47),V(0,1,.01)}){
+    camera(p+v*(j==2?112:157),p,0,j==2?.82:.85);
+    draw(W,S);
+   }
+   rtcReleaseScene(world);rtcReleaseScene(actors);rtcReleaseDevice(dev);
+   actors=nullptr;
+  }
+  return 0;
+ }
+ realm();commit();dev=rtcNewDevice("threads=3");
  for(int f=0;f<=576;f++){
    T=f/24.f;auto m=dolly(T);
    V head=m.p+Y*1.48;
+   float focus=(head-eye).unit().dot(dirV);
+   fprintf(stderr,"pov,%d,%.5f,%.5f,%.5f\n",f,focus,(head-eye).len(),(head-eye).dot(rightV));
    auto r=ray(eye,(head-eye).unit(),(head-eye).len());rtcOccluded1(world,&r);
    int near=0;
    for(int k=0;k<20;k++){

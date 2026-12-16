@@ -3,8 +3,8 @@ struct Air{V c;float tr=1;};
 constexpr int AW=352,AH=198,AZ=70;
 Air air[AH+1][AW+1][AZ+1];
 float cloud(V p){
- if(p.y>48){float h=p.y-258;float v=fb(p.x*.005+.01*T,p.z*.005,5)+.31*fb(p.z*.022,h*.026+p.x*.019,4);float upper=.22*ease(.61,.9,v)*ease(90,295,-p.z-465)*ease(82,14,abs(h));
-  float wisp=.13*ease(.63,.82,v)*ease(140,345,abs(p.x))*ease(105,37,abs(p.y-323));
+ if(p.y>48){float h=p.y-258;float v=fb(p.x*.005+.01*T,p.z*.005,5)+.31*fb(p.z*.022,h*.026+p.x*.019,4);float upper=.083*ease(.663,.936,v)*ease(90,295,-p.z-465)*ease(82,14,abs(h));
+  float wisp=.038*ease(.68,.86,v)*ease(140,345,abs(p.x))*ease(105,37,abs(p.y-323));
   return upper+wisp;}
  float x=p.x*.013+T*.005,z=p.z*.011;
  float y=100*(fb(x,z,5)-.61)+18*(fb(x*3.7+p.y*.042,z*4,4)-.45);
@@ -21,9 +21,9 @@ void atmospherePass(){
    if(a.tr>.004){
     V p=eye+d*u;
     float b=cloud(p),low=expf(-abs(p.y-16)*.042);
-    float airD=.00048+.0043*low,water=.106*b;
+    float airD=.000425+.0038*low,water=.106*b;
     float sunlit=1;
-    if(u<212&&p.y<250)sunlit=blocked(p,sun,385)?.22:1;
+    if(u<237&&p.y<380)sunlit=blocked(p,sun,385)?.22:1;
     V col=mix(V(.082,.17,.26),mist+solar*(.27*glint),sunlit*.93);
     if(b>.001){
      float light=sunlit*expf(-.76*cloud(p+sun*9)-1.36*cloud(p+sun*26)-.9*cloud(p+sun*48));

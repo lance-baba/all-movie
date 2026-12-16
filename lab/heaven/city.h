@@ -79,7 +79,7 @@ void palace(V p,float s,int count,bool detail){
  Frame f=place(p,X*s,Y*s,Z*s);
  for(int k=0;k<count;k++){
   tier(Y*13*k,38-4*k,10,13-k*2,detail);
-  if(detail&&count>=3){
+  if(detail&&k==0&&count>=2){
    V a(0,13*k,(38-4*k)*.664);
    // Deep entrance, red drum columns, layered cornice, carved circular screen.
    box(a+Y*5.3,{13,9,.46},ebony);
@@ -121,20 +121,23 @@ void bridge(float z,float y,float l,float r,bool detail){
    auto pt=[&](float v){return a+X*(i*20*(1-cos(v)))+Y*(19*sin(v)-21);};
    box(pt(t),{2.41,2.62,7.91},rock);beam(pt(t),pt(u),2.23,8.21,chalk);
   }
-  if(detail){V b=a+Y*2;roof(b+Y*7,8.1,3.7,4);for(int i:{1,-1})for(int j:{1,-1})pipe(b+V(i*4.5,0,j*3),b+V(i*4.5,7,j*3),.36,vermilion);}
+  if(detail&&int(x+180)%120==0){V b=a+Y*2;roof(b+Y*7,8.1,3.7,4);for(int i:{1,-1})for(int j:{1,-1})pipe(b+V(i*4.5,0,j*3),b+V(i*4.5,7,j*3),.36,vermilion);}
  }
 }
+#include "districts.h"
+#include "altitude.h"
 void realm(){
  atmosphere({-.86,.51,-.23},{4.65,3.78,2.55},{.259,.395,.54},{.68,.763,.851},{.064,.198,.33},.002);
  exposure=.773;
- for(int i=0;i<140;i++){
+ for(int i=0;i<72;i++){
   float a=R(0,TAU),r=R(510,1010);V o=disk(a)*r-Z*330;
-  if(o.z>70)continue;
+  if(o.z>70||abs(o.x)<380)continue;
   o.y=R(94,406);
   spur(o,R(44,134),o.y+140,40);
  }
  // The canyon is a continuous flight corridor, not a collection of inverted cones.
  for(int side:{-1,1}){
+  seed=4817+side;
   for(int i=0;i<11;i++){
    float z=-i*16+11;
    V p(side*(R(27,40)+.08*i),R(18,79),z);
@@ -150,8 +153,8 @@ void realm(){
   for(int i=0;i<18;i++){
    V p(side*R(112,298),R(32,148),-209-29*i);
    float r=R(38,64);spur(p,r,325,56);
-   if(i%2)temple(p,2.64,3+i%3);
-   else palace(p,R(.46,1.07),2,false);
+   if(i%5==1)hamlet(p,.43*side,10,1);
+   else if(i%5==2)gallery(p,.58*side,8,7,6,true);
    for(int k=0;k<24;k++)pine(p+disk(k*2.4)*r*.43-Y*3,R(5,22));
   }
  }
@@ -161,50 +164,36 @@ void realm(){
   V a(j*55,10,-160);
   spur(a,37,135,92);palace(a+X*j*39,1.1,2,true);
   for(int i=0;i<7;i++)cypress(a+V(j*R(-24,21),0,R(2,18)),R(11,24),i%2?0xaf3421:0x414e26);
-  temple({j*69.f,18,-290},4.12,6,true);spur({j*69.f,18,-290},39,237,80);
-  V b(j*103,62,-466);
-  spur(b,67,300,90);palace(b,1.45,3,true);
-  for(int i=0;i<6;i++)cypress(b+V(R(-36,36),0,R(22,34)),R(17,32),0xb04821);
-  fall(b+Z*38,178,16);
  }
- bridge(-320,34,-180,180,true);bridge(-437,17,-180,180,false);
- for(int j:{-1,1}){
-  V o(j*207,137,-619);
-  spur(o,105,360,112);
-  temple(o,9.3,7,true);
-  cypress({j*119.f,121,-594},72,0xb63a26);
- }
- // Summit: seven plinths, four roofs, flanking courtyards and waterfalls.
- V center(0,129,-679);
- spur(center-Y*43,189,375,144);
+ seed=41277;
+ V drum(80,12,-325);
+ spur(drum,45,258,126);belfry(drum);
+ V ledge(-83,35,-308);
  for(int i=0;i<7;i++){
-  float w=374-i*14;
-  V v=center-Y*(45-i*6.6);
-  box(v,{w,8,w*.64},M(0x746656,ROCK));box(v+Y*4,{w+3,.87,w*.64+2},chalk);
-  for(int j=-18;j<=18;j++){
-   V pier=v+V(j*w/38,0,w*.32);
-   box(pier,{1.54,8,2.34},rock);
-   if(j%3==1)for(int n=0;n<4;n++)pine(pier+V(n*1.74,4,1.4),R(5,11));
-  }
+  V a=ledge+V(-24,R(1,27),7-i*27);
+  spur(a,54,267,102);
+  for(int k=0;k<18;k++)pine(a+disk(k*2.4)*29-Y*4,R(8,19));
  }
- palace(center,3.36,4,true);
- for(int j:{-1,1})for(int i=0;i<6;i++){
-  V a(j*(111+69*(i%3))+19*cos(i),206+36*i+18*j,-805-62*i+31*j);
-  spur(a,67,500,64);
-  if((i+j+1)%3==0)palace(a,1.42,2,false);
-  else temple(a,4.15+2.46*hash2(i,j+1),4+(i+2+j)%4,true);
+ for(int k=0;k<8;k++){
+  V a(-59,25+7*sin(k*2.4),-288-k*16);
+  spur(a,22,191,79);
+  for(int i=0;i<13;i++)pine(a+disk(i*2.37)*R(3,12)-Y*2,R(5,14));
  }
- V upper(0,286,-989);spur(upper,170,524,112);palace(upper,3.6,4,true);
- for(int j:{-1,1}){
-  palace(center+V(j*111,0,61),.79,2,true);
-  fall(center+V(j*76,-8,112),202,13);
-  for(int k=0;k<16;k++)pine(center+V(j*R(40,105),-2,R(52,87)),R(12,27));
- }
-
+ gallery(ledge+V(36,17,-26),-1.49,17,8,9,true);
+ gallery(ledge+V(45,2,-41),-1.49,13,8,7,true);
+ bridge(-320,34,-180,180,true);
+ V garden(125,78,-487);
+ spur(garden,76,300,111);
+ palace(garden,1.52,1,true);
+ for(int i=0;i<11;i++)cypress(garden+V(R(-36,36),-1,R(22,34)),R(17,34),0xb04821);
+ V city(-112,97,-521);
+ spur(city,73,362,141);hamlet(city,1.03,15,1.59);
+ highCity();
  for(int j:{1,-1}){
+  seed=1719+j;
   for(int i=0;i<12;i++){
    float z=-18-i*12;
-   V p(j*(13.5+R(0,6)),11+R(0,14),z);
+   V p(j*(15.5+R(0,6)),11+R(0,14),z);
    spur(p,5.8,68,32);
    cypress(p-Y,9+i*.61,i%3?0x45613e:0xde6c2c);
    wildGarden(p-Y*.39,1.72);
@@ -216,46 +205,10 @@ void realm(){
    spur(o,11,117,24);
    for(int k=0;k<6;k++)pine(o+disk(k*2.4)*R(1,5)-Y,h*.56+2);
   }
-  for(int k=0;k<11;k++){
-   V a(j*R(62,147),126,-590-R(0,32));
-   cypress(a,R(17,36),k%3?0xc05227:0xe2aa63);
-  }
  }
- for(int k=0;k<10;k++){
-  V p(k%2?111:-111,285,-968-k*5);
-  cypress(p,57,k%3?0xe9a68a:0xbb4624);
- }
-
- // Gilded sun wheel behind the cloud capital. Its thickness and relief cast real shadows.
- V halo(0,438,-1137);
- for(int i:{0,1,2})ring(halo,X,Y,163+i*6,i==1?1.1:2.77,gold,256);
- for(int i=0;i<144;i++){
-  V a=dir(i*TAU/144),b=a.cross(Z);
-  box3(halo+a*169,a*(i%12?12:37),b*2.4,Z*3,bronze);
-  if(i%12==0){
-   ring(halo+a*169+Z*2,X,Y,8.6,1.5,gold);
-   oval(halo+a*169+Z*3,V(4.3),ember,12);
-  }
- }
- for(int i=0;i<16;i++){
-  V p((i%2?1:-1)*R(119,462),R(279,430),-980-R(28,289));
-  spur(p,69,543,72);
-  if(i%5==1)temple(p,R(3.8,6.1),4);
-  else if(i%3)palace(p,R(.61,1.36),1+i%3,false);
-  else cypress(p,104,0xb95a2d);
- }
- for(int i=0;i<24;i++){
-  float phi=i*TAU/24;V n=disk(phi);
-  V p=V(0,220,-951)+n*R(245,341);
-  p.y+=R(-54,50);
-  spur(p,39,367,64);
-  for(int k=0;k<6;k++)pine(p+disk(k*2.4)*19,28);
-  if(i%4==0)temple(p,3.1,4);
- }
-
  // A sacred ginkgo towers behind the inner sanctuary. Five intertwined trunks
  // flow into unequal crowns. The upper fork remains visible inside the wheel.
- V root(-37,324,-1205);
+ V root(145,371,-1371);
  spur(root,99,612,89);
  for(int k=0;k<5;k++){
   V a=root+disk(k*2.4)*18;
@@ -268,7 +221,7 @@ void realm(){
   }
  }
  for(int k=0;k<17;k++){
-  V a(k%2?139:-152,288+R(-4,5),-1018+R(-55,75));
+  V a(60+(k%2?134:-132),302+R(-2,2),-1098+R(-27,13));
   cypress(a,R(42,88),k%3?0x992a16:0xffb54d);
  }
 }

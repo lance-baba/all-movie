@@ -44,24 +44,49 @@ void riverDragon(float t){
  }
  V z=axis(0),u=Y.cross(z).unit();
  Frame prev=place(center(0),u,z.cross(u),z);
- // Jaw, nose bridge, cheek plates, paired branched horns and long mobile barbels.
- oval({0,.4,-1.4},{4.23,3.91,5.52},jadeM,32);
- oval({0,-1.26,-5.7},{3.22,1.96,5.13},ivory,32);
- oval({0,-2.82,-6.11},{2.91,1.19,4.55},ivory,32);
- oval({0,-2.12,-7.3},{3.07,.24,3.56},ebony,30);
- oval({0,-.5,-9.98},{3.22,1.31,1.47},jadeM,32);
+ // Continuous transverse sections. The lower jaw opens about the back molar.
+ float gape=.2+1.58*pulse(9.43,.82,t);
+ auto muzzle=[&](int lower,float f,float a){
+  float s=f*12.8f,g=ease(2,7,s),nose=pulse(10.84,1.47,s);
+  float w=(4.08-.92*g+.33*nose+.24*pulse(4,1.63,s))*sqrtf(1-ease(10.86,12.81,s));
+  float line=-1.91+.62*nose-.22*pulse(6.7,1.51,s);
+  float h=lower?(.95+.36*(1-g)-.31*nose):(3.01-1.96*g+.38*nose);
+  float y=lower?line-.18-h-gape*ease(3,12,s):line+h;
+  float b=sin(a),x=cos(a);
+  return V((lower?.88:1)*w*copysign(powf(abs(x),.87),x),
+    y+h*copysign(powf(abs(b),.73),b)*sqrtf(1-ease(11.14,12.82,s)),-s);
+ };
+ for(int lower:{0,1})for(int i=0;i<92;i++)for(int j=0;j<64;j++){
+  float a=TAU*j/64,b=TAU*(j+1)/64,f=i/92.f,h=f+1/92.f;
+  float lip=sin(a)*(lower?1:-1);
+  M m=lip>.81?M(0x562720):lower?ivory:lip>.32?M(0xb49b69):M(0x1d5257);
+  quad(muzzle(lower,f,a),muzzle(lower,h,a),muzzle(lower,h,b),muzzle(lower,f,b),m.scale(.82+.29*hash2(i/2,j/2)));
+ }
+ oval({0,-2.31,-5.1},{2.76,1.04,3.1},M(0x3d201a),28);
  for(int j:{-1,1}){
-  oval({j*1.79,.15,-11.02},{.67,.4,.4},ebony,18);
-  oval({j*3.33,.61,-4.05},{1.06,.86,1.38},bronze,24);
-  oval({j*3.76,.58,-4.45},{.66,.43,1.12},glow({2.5,1.2,.19}),22);
-  oval({j*4.39,.61,-4.63},{.13,.48,.29},ebony,16);
+  oval({j*1.87,1.07,-11.24},{.92,.39,.97},bronze,20);
+  oval({j*1.87,1.23,-11.44},{.63,.32,.62},ebony,20);
+  V eyeSide(j*3.94,.48,-4.23);
+  oval(eyeSide,{.69,.83,1.19},ebony,30);
+  oval(eyeSide+X*j*.33,{.57,.56,1.02},M(0xc37014),32);
+  oval(eyeSide+X*j*.5-Z*.19,{.43,.41,.47},glow({2.22,.89,.124}),24);
+  oval(eyeSide+X*j*.892-Z*.24,{.076,.38,.13},ebony,16);
+  for(int i=0;i<12;i++){
+   V a=muzzle(0,.457+.037*i,j==1?-.81:PI+.81);
+   float l=.51+.68*pulse(9,1.24,i);
+   curve(a,a-Y*l*.5,a-Y*l+Z*.1,a-Y*l+Z*.39,.21,ivory,9,.012);
+  }
+  for(int k=0;k<13;k++){
+   V b(j*(3.1+.084*k),.62+.17*k,-6.18+.27*k);
+   curve(b,b+V(.85*j,.5,1),b+V(2*j,2.8,2),b+V(2.3*j,1+sin(.42*k),6),.36,k%3?whisker:bronze,16);
+  }
   for(int i=0;i<8;i++){
    float y=1.5+.23*i;
    V p(2.4*j,y,-6);
    curve(p,p+V(3*j,1,-1),{j*5.4,y+1,0},{j*(5.7+i*.53),y+3,5+i*.52},.53,whisker,13);
    V a(3.63*j,1-i*.54,-2.2);
    curve(a,a+V(2*j,0,1),a+V(5*j,-3,5),a+V(4*j,-2*sin(i+t),11+.61*i),.71,i%2?ivory:whisker,13);
-   pipe({j*2.69,-1.74,-5-i*.6},{j*2.58,-2.73,-5.27-i*.6},.25,ivory,9,.01);
+
   }
   V a(1.82*j,2.77,-1),b(4.68*j,8.96,10);
   curve(a,a+Y*4,b-Y*2,b+Y*3,.84,whisker,21);
@@ -71,14 +96,14 @@ void riverDragon(float t){
   }
   for(int k=0;k<19;k++){
    float v=k/19.f;
-   V p(j*(1.67+1.12*sin(PI*v)),-3.4,-8.73+v*4.8);
+   V p=muzzle(1,.695-.35*v,j==1?-.64:PI+.64);
    curve(p,p+V(j,-2,1),p+V(j*2,-3,4),p+V(j*(1+.4*cos(k)),-2+sin(k*3+t),8+2*cos(k)),.17,k%4?ivory:whisker,12);
   }
   for(int k=0;k<7;k++){
    V p(j*(.85+.41*k),1.76,-5.76+.41*k);
    curve(p,p+V(j*.45,1,-2),p+V(j*2.1,2,1),p+V(j*2.86,2,2.4),.46,whisker,12);
   }
-  V mouth(j*2.6,-.46,-10);
+  V mouth=muzzle(0,.79,j==1?-.236:PI+.236);
   curve(mouth,mouth+V(11*j,-5,-7),{21*j,4*cos(t),1},{13*j,6*sin(t),22},.14,whisker,38);
  }
  F=prev;

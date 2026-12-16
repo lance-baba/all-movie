@@ -88,14 +88,29 @@ void spur(V origin,float radius,float ht,int steps=48){
  }
 }
 void fall(V a,float length,float width){
- for(int i=0;i<110;i++){
-  float x=R(-.5,.5)*width,z=R(-.33,.4),w=width*R(.002,.015),a0=R(.87,1.23),v0=R(1.3,2.8);
-  auto track=[&](float u){return a+V(x*(1+.32*u)+u*R(-.45,.45)+width*.45*u*u,-length*u*u*a0,z+u*width*v0);};
-  V p=track(0);
-  for(int j=1;j<=20;j++){
-   V q=track(j/20.f);quad(p,p+X*w,q+X*w*R(.21,1.2),q,M(0xb2c5c6,25).scale(R(.39,.95)));p=q;
+ unsigned keep=seed;
+ // Continuous sheet attached to a spillway, plus disrupted foam at the edges.
+ V row[129];
+ for(int j=0;j<=56;j++){
+  float v=j/56.f;
+  V l,prev;
+  for(int i=0;i<=128;i++){
+   float x=i/128.f-.5f,n=fb(x*8+a.z*.024,v*2.84,4);
+   V p=a+V(width*(x*(1+.28*v)+.114*v*v*(n+1)),
+    -v*v*length*(.98+.084*n),width*((1.25+n*.51)*v-.17+.096*n));
+   if(i&&j)quad(prev,row[i],p,l,M(0xcadce0,25).scale(.33+.45*n));
+   prev=row[i];l=p;row[i]=p;
   }
  }
+ for(int i=0;i<192;i++){
+  float x=R(-.48,.48)*width,z=R(-.13,.13),w=width*R(.002,.012),a0=R(.77,1.1),v0=R(1.22,1.81);
+  auto track=[&](float u){return a+V(x*(1+.28*u)+u*R(-.11,.11)+width*.21*u*u,-length*u*u*a0,z+width*(u*v0-.12));};
+  V p=track(0);
+  for(int j=1;j<=28;j++){
+   V q=track(j/28.f);quad(p,p+X*w,q+X*w*R(.21,1.2),q,M(0xc6d9de,25).scale(R(.36,.85)));p=q;
+  }
+ }
+ seed=keep;
 }
 void wildGarden(V p,float s){
  for(int n=0;n<23;n++){

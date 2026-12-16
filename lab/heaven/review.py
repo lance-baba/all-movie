@@ -10,19 +10,29 @@ def check(ok,reason):
     if not ok:
         raise ValueError(reason)
 
+FRAMES=(15,96,124,156,214,281,312,350,429,489,556)
 def measure(log):
     rows={}
     for line in log.splitlines():
         name,*args=line.split(',')
-        if name in ('path','range'):
+        if name in ('path','range','pov'):
             rows.setdefault(name,[]).append([float(v) for v in args])
     p,r=(np.asarray(rows[n]) for n in ('path','range'))
     for a,w in [(p,9),(r,6)]:
         check(a.shape==(577,w) and np.isfinite(a).all() and np.array_equal(a[:,0],np.arange(577)), 'path data')
+    pov=np.asarray(rows.get('pov',[]))
+    check(pov.shape==(577,4) and np.array_equal(pov[:,0],p[:,0]) and np.isfinite(pov).all(),'pov data')
+    head=r[:,3:]+np.array([0,1.48,0])-p[:,1:4]
+    distance=np.linalg.norm(head,axis=1)
+    gaze=(head*p[:,4:7]).sum(1)/distance
+    check(np.allclose(distance,pov[:,2],atol=.001) and np.allclose(gaze,pov[:,1],atol=.001),'view geometry')
+    check(gaze[0]>.9 and np.all(gaze[168:]<0) and np.count_nonzero(np.diff(np.signbit(gaze)))==1,'not a single pass')
+    check(min(distance)>.8,'camera too close to head')
     def step(x):return np.linalg.norm(np.diff(x,axis=0),axis=1)
     forward=p[:,4:7]
     check(np.allclose(np.linalg.norm(forward,axis=1),1,atol=.0001),'aim')
-    stats=dict(camera_step_m=max(step(p[:,1:4])),rider_step_m=max(step(r[:,3:])),
+    stats=dict(head_min_m=float(min(distance)),pass_frame=int(np.where(gaze<0)[0][0]),
+               camera_step_m=max(step(p[:,1:4])),rider_step_m=max(step(r[:,3:])),
                max_turn_deg=float(np.degrees(2*np.arcsin(max(step(forward))*.5))),
                near_flock_m=min(r[:,1]),dragon_spine_m=min(r[:,2]),
                climb_m=r[-1,4]-r[0,4],path_m=sum(step(r[:,3:])))
@@ -36,10 +46,14 @@ def capture(out,frames):
     out.mkdir(parents=True,exist_ok=False)
     subprocess.run(['bash',str(here/'build'),str(out)],cwd=root,check=True)
     labels=['hero','clay','clay-left','clay-right','clear','air','side','mobile']
-    result={'status':'HOLD','rgb':{}}
+    files=[here/'build',here/'main.cpp',here/'review.py',here/'screen.py']
+    for directory in [here,root/'lab/sky-gate',root/'lab/daylight',root/'films/skyroad',root/'lib/v10/vendor']:
+        files.extend(directory.rglob('*.h'))
+    sources={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+    result={'status':'HOLD','rgb':{},'source':hashlib.sha256(json.dumps(sources,sort_keys=True).encode()).hexdigest()}
     with (out/'track.csv').open('wb') as log,subprocess.Popen(
             [str(out/'heaven'),'1600','9',*map(str,frames)],cwd=root,stderr=log,
-            env=dict(os.environ,PROOF='1',OMP_NUM_THREADS='4'),stdout=subprocess.PIPE) as proc:
+            env=dict({k:v for k,v in os.environ.items() if k!='SHAPES'},PROOF='1',OMP_NUM_THREADS='4'),stdout=subprocess.PIPE) as proc:
         for frame in frames:
             for name,w in zip(labels,[1600]+[512]*6+[384]):
                 size=(w,w*9//16)
@@ -60,8 +74,8 @@ def capture(out,frames):
 if __name__=='__main__':
     if sys.argv[1]=='compare':
         a,b=(json.loads((Path(x)/'report.json').read_text()) for x in sys.argv[2:])
-        check(a==b and len(a['rgb'])==48,'replay mismatch')
-        print('48 decoded samples agree. Art review still required.')
+        check(a==b and len(a['rgb'])==len(FRAMES)*8,'replay mismatch')
+        print(len(a['rgb']),'decoded samples agree. Art review still required.')
     else:
-        capture(Path(sys.argv[1]).resolve(),[15,124,214,312,429,556])
+        capture(Path(sys.argv[1]).resolve(),FRAMES)
     sys.exit(3)

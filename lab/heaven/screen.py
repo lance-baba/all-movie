@@ -3,14 +3,14 @@ import hashlib, json, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
-from review import check,measure
+from review import check,measure,FRAMES
 
 def audit(folder):
     info=json.loads((folder/'report.json').read_text())
     path=measure((folder/'track.csv').read_text())
     check(info['path']==path,'mismatched path')
     results={}
-    for frame in (15,124,214,312,429,556):
+    for frame in FRAMES:
         def sample(name):
             key=f'{frame:03}-{name}'
             with Image.open(folder/(key+'.png')) as image:
