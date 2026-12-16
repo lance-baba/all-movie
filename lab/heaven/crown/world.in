@@ -1,7 +1,7 @@
 // Preserve the original valley. Add secondary axes behind the eastern bell tower.
 void summitWard(){
  unsigned oldSeed=seed;seed=91276;
- panel({0,11.2,-118},X*156,-Z*295,M(0x103139,WATER));
+ panel({0,11.2,-342},X*540,-Z*795,M(0x103139,WATER));
  bridge(-415,35,-140,140,false);
  gallery({59,35,-415},0,10,7,8,false);
  for(int side:{-1,1}){
@@ -29,5 +29,15 @@ void summitWard(){
  V high(59,395,-1307);
  spur(high,102,398,139);palace(high,2.52,4,true);
  for(int i=0;i<32;i++)cypress(high+disk(i*2.4)*83,41+18*hash2(i,4),i%4?0xa5311c:0xe3a148);
+ for(int i=0;i<7;i++){
+  V p(-94-i*5,96+6*sin(i*1.9),-474-i*7);
+  spur(p,18,193,65);
+  for(int k=0;k<8;k++)mountainPine(p+disk(k*2.4)*14-Y*3,9+13*hash2(i,k));
+ }
+ for(int k=0;k<16;k++){
+  V p(-82-k*1.5,96+3*sin(k*1.7),-488-k*3);
+  buttress(p,10,114,521+k); creepers(p,14,726+k);
+  mountainPine(p-Y*2,12+7*hash2(k,37));
+ }
  seed=oldSeed;
 }
