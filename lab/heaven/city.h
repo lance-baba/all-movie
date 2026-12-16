@@ -208,13 +208,19 @@ void realm(){
  }
  // A sacred ginkgo towers behind the inner sanctuary. Five intertwined trunks
  // flow into unequal crowns. The upper fork remains visible inside the wheel.
- V root(145,371,-1371);
+ V root(119,366,-1395);
  spur(root,99,612,89);
  for(int k=0;k<5;k++){
   V a=root+disk(k*2.4)*18;
   V b=a+V(31*sin(k*2.4),130,12*cos(k*2.4));
   V c=b+V(-155+83*k,46+39*sin(k*.86),-9*k);
-  curve(a,a+V(64,82,-16),b-X*19,b,23,old.scale(.56),27,.57);
+  V last=a;
+  for(int j=1;j<=36;j++){
+   float t=j/36.f;
+   V o=mix(a,b,t)+disk(k*2.4+t*3)*sin(t*PI)*18;
+   pipe(last,o,20-.21*(j-1),old.scale(.46),18,20-.21*j,true);
+   last=o;
+  }
   curve(b,b+Y*44,c-X*(k-2)*41,c,14,old.scale(.62),29,.42);
   for(int j=0;j<8;j++){
    bough(c,disk(j*2.4+k)*R(39,84)+Y*R(26,72),6,3,k%2?0xffb43a:0xe07514,false);

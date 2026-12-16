@@ -123,6 +123,56 @@ void highCity(){
   fall(b+V(0,-8,16),150,17);
   for(int i=0;i<15;i++)pine(b+V(R(-16,13),-3,R(-8,9)),R(6,18));
  }
+ // Buttresses tie the temple platforms into the ridge instead of leaving
+ // the outermost shelf cantilevered over an empty wall.
+ unsigned stash=seed;seed=99871;
+ for(int j:{-1,1})for(int i=0;i<13;i++){
+  V p=court+V(j*(175-4*i+R(-11,9)),-8*i-R(1,21),-98+37*i);
+  spur(p,R(38,67),445,87);
+  for(int k=0;k<33;k++)pine(p+disk(k*2.4)*R(3,24)-Y*R(1,6),R(8,28));
+  if(i%2==0)cypress(p-Y*5,R(28,56),i%4?0x8b3417:0x43572f);
+  if(i%3==1){
+   V b=p+Y*3;
+   pipe(b-Y*12,b,23,basalt,10);
+   tier(b,18,8,7,false);
+  }
+ }
+ for(int i=0;i<12;i++){
+  V p=base+V(-62+i*18,-7-R(4,35),69+R(-12,12));
+  spur(p,R(32,53),332,91);
+  for(int j=0;j<18;j++)pine(p+disk(j*2.4)*R(2,17)-Y*3,R(11,24));
+ }
+ for(int i=0;i<16;i++){
+  V p=base+disk(i*PI*.125)*60;
+  pipe(p-Y*65,p+Y*5,11.6,basalt,12,8.9);
+  pipe(p+Y*1,p+Y*6,10,stone,12);
+ }
+ // The drum supporting the instrument passes through the top of the roof.
+ pipe(base+Y*26,base+Y*53,53,vermilion,24,46);
+ for(int i=0;i<10;i++)pipe(base+Y*(43+1.24*i),base+Y*(44.4+1.24*i),45+1.93*i,i%3?basalt:bronze,24);
+ for(int i=0;i<48;i++){
+  V a=base+disk(i*TAU/48)*61+Y*55,b=base+disk((i+1)*TAU/48)*61+Y*55;
+  pipe(a,a+Y*5,.79,stone,8);beam(a+Y*4,b+Y*4,.7,.8,stone);
+ }
+ for(int k=0;k<7;k++){
+  V a=court+V(0,-14*k,53*k);
+  for(int j:{-1,1}){
+   V b=a+V(j*(123-6*k),0,22);
+   box(b-X*j*34+Y*2.7,{68,5.5,1.5},plaster);
+   for(int m=-1;m<=1;m++)
+    beam(b+V(0,6,m*1.2),b+V(-j*68,6,m*1.2),1.42,.58,blacktile);
+   if((k+j+2)%3==0){
+    V z=b-X*j*23;
+    pipe(z-Y*8,z+Y*4,11,basalt,8);
+    for(int i=0;i<6;i++){
+     V p=z+disk(i*TAU/6)*8;
+     pipe(p,p+Y*18,.83,vermilion);
+    }
+    roof(z+Y*17,15,9,6,true);
+   }
+  }
+ }
+ seed=stash;
  ridgeBand(1280,-2680,5480,969,268);
  ridgeBand(1232,-1930,3520,396,245);
 }
