@@ -1,0 +1,33 @@
+{
+  "skyroad": {
+    "duration": 102,
+    "frames": 2448,
+    "bytes": 94328281,
+    "sha256": "3fd58b1cf7ca4543e8375d38c565621ffd8a156be3d0c49cd86a3ea006704c44"
+  },
+  "p0": {
+    "duration": 30,
+    "frames": 720,
+    "bytes": 29013265,
+    "sha256": "2de19c9ac4908998751eefaef57a131188a748b6b187bcd082b979e5a2fd09cf"
+  },
+  "p1": {
+    "duration": 30,
+    "frames": 720,
+    "bytes": 25250898,
+    "sha256": "145f5095a2c77f9f1fba35cef071c243dd5d4ce4cbbcf413c52895f7f13fd3e2"
+  },
+  "p2": {
+    "duration": 30,
+    "frames": 720,
+    "bytes": 29095005,
+    "sha256": "92e9c041692d207042732b66823b62291afd14306d31cee4fe11d4f079a3aa9d"
+  },
+  "p3": {
+    "duration": 12,
+    "frames": 288,
+    "bytes": 10972969,
+    "sha256": "4dde2c946ebb1db104507b5a5443829b3c649ddb673593d7adb234dd887b440b"
+  },
+  "match": true
+}

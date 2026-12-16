@@ -1,0 +1,5 @@
+scene 0 static clearance 0.519 @19.458 s, largest view axis change 2.59 degrees/frame @9.833 s
+scene 1 static clearance 0.808 @13.083 s, largest view axis change 2.96 degrees/frame @8.833 s
+scene 2 static clearance 14.226 @17.333 s, largest view axis change 4.97 degrees/frame @10.417 s
+scene 3 static clearance 4.078 @13.542 s, largest view axis change 2.44 degrees/frame @8.083 s
+scene 4 static clearance 1.193 @26.417 s, largest view axis change 1.11 degrees/frame @0.083 s
