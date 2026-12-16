@@ -1,6 +1,7 @@
 // Pattern coordinates follow the cloth so the dye does not swim when the figure turns.
 const M braid(0x292220,34),threadM(0xb0844f,33),band(0x302a26,33);
 #include "portrait.h"
+#include "locks.h"
 template<class Point,class Dye>
 void weave(int around,int rows,Point pt,Dye dye){
  vector<V> last(around+1);
@@ -73,30 +74,39 @@ void tailor(V waist,V sh,V head,float run,float spread,int grade,float lean,floa
  for(int i=0;i<44;i++)for(int k=0;k<9;k++){
  float v=i/44.f,b=v+1/44.f,w=k/4.5f-1,u=w+1/4.5f;
  quad(scarf(v,w),scarf(v,u),scarf(b,u),scarf(b,w),red.scale(k==0?2:1.3));}}
+ Look g=focus(T);
+ V right=disk(g.yaw),back=right.cross(Y);
+ Frame body=place(head,right,Y*cos(g.pitch)+back*sin(g.pitch),back*cos(g.pitch)-Y*sin(g.pitch));
+ cranial=F;head=V(0);
  portrait(head,run,lean,grade);
  V tie=head+V(.003,.116,.038);
  auto hair=[&](float a,float v){
  float h=sin(a),c=cos(a),fore=ease(-.43,-.91,h);
- float y=mix(-.01f-.046f*h,.061f+.004f*sin(a*7),fore)+.002*sin(19*a);
- V start=head+V(.079*c*(1-.16*sat(h)),y,h*(h<0?.092:.067));
- V arch=head+V(.101*c,.098+.012*h,.139*h);
- V top=head+V(.045*c,.156+.008*h,.031+.071*h);
+ float y=mix(-.006f-.049f*h,.061f+.004f*sin(a*7),fore)+.002*sin(19*a);
+ V start=head+V(.079*c*(1-.16*sat(h)),y,h*(h<0?.092:.062));
+ V arch=head+V(.102*c,.095+.015*h,.152*h);
+ V top=head+V(.039*c,.154+.008*h,.022+.063*h);
  float t=1-v;
  return start*(t*t*t)+arch*(3*v*t*t)+top*(3*v*v*t)+(tie+disk(a)*.022)*(v*v*v);};
- weave(150,38,hair,[&](float a,float v){return braid.scale(.68);});
+ weave(150,38,hair,[&](float a,float v){return M(braid.c*.68,42);});
  for(int i=0;i<369;i++){
  float a=TAU*i/369;
- V b=hair(a,0);M shade=braid.scale(.39+hash2(i,5));
+ V b=hair(a,0);M shade=M(braid.c*(.48+hash2(i,5)),42);
  for(int j=1;j<=23;j++){
- float v=j/23.f;V p=hair(a+.043*sin(4*v+i*.1)*v,v)+disk(a)*(.001+.004*hash2(i,22))*sinf(v*PI);
- pipe(b,p,.00094,shade,4,-1,false);b=p;}}
+ float v=j/23.f;V p=hair(a+.043*sin(4*v+i*.1)*v,v)+disk(a)*(.001+.002*hash2(i,22)+.002*sin(13*a+v))*sinf(v*PI);
+ pipe(b,p,.00066,shade,4,-1,false);b=p;}}
  for(int i=0;i<87;i++){
  float a=.29+hash2(i,1)*2.6;
  V root=hair(a,.43),end=hair(a,0)-Y*(.021+.052*hash2(i,2));
  curve(root,hair(a,.14)+Z*.014,hair(a,.01)+Z*.008,end+X*.014*sin(4*T+a)+Z*.012,.00142,braid,12);}
+ for(int i=0;i<29;i++){
+ float a=4.712+(hash2(i/5,11)-.5)*1.57+.065*hash2(i,82);
+ V begin=hair(a,.32),mid=hair(a+.23,.07);
+ V end=hair(a+.39,0)+V(0,-.008-.028*hash2(i,8),-.002);
+ curve(begin,mid-Z*.017,mid-Z*.013-Y*.045,end,.00044,braid,20,.12);}
  for(int i=0;i<82;i++){
  float k=hash2(i,71),a=4.7+(i%2?1:-1)*k*.99;
- V root=hair(a,.46),tip=hair(a,0)+V(.023*sin(a*4),-.002-.017*hash2(i,45),-.002);
+ V root=hair(a,.46),tip=hair(a,0)+V(.023*sin(a*4),-.002-.022*hash2(i,45),-.002);
  curve(root,hair(a+.09,.22)-Z*.01,hair(a+.12,.08)-Z*.011,tip,.00059,braid.scale(.55+k),18);}
  for(int j:{-1,1})for(int i=0;i<32;i++){
  float f=hash2(i,6),u=hash2(i,5);
@@ -108,9 +118,6 @@ void tailor(V waist,V sh,V head,float run,float spread,int grade,float lean,floa
  curve(tie+u*.019,tie+u*.051+Y*.04,tie+u*.031+Y*.067,tie+Y*.065,.0018,braid.scale(.48+hash2(i,9)),13,.6);}
  for(int i=0;i<4;i++)pipe(tie+Y*.005*i,tie+Y*(.005*i+.006),.04,i==2?threadM:grade?bronze:red,24);
  if(grade)pipe(tie-X*.127+Y*.035,tie+X*.122+Y*.068,.005,gold,10);
- for(int i=0;i<160;i++){
- float f=hash2(i,31),x=.029*sin(2.4*i),h=.028*cos(i*2.4);
- V o=tie+V(x,.018+h,.015);
- V end=V(x*(i%5?1.64:3.86)+.074*sin(T*4+f*1.3)+.16*lean,-.42-.17*f+.061*sin(T*4.7+f)+h,.123+.11*run+.17*spread+.137*f);
- curve(o,o+V(x,.042,.082),tie+end*.69+V(.03*sin(5*T),.12,.061),tie+end,i%5?.0041:.0011,braid.scale(.48+1.53*hash2(i,17)),19,.046);}
+ pony(tie,run,spread,lean);
+ F=body;
 }

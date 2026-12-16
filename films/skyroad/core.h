@@ -11,6 +11,7 @@ int durations[]={24,16,20,14,28};
 float T,flash;
 V rightV,upV,dirV,solar,ambient,mist,zenith;
 float density;
+#include "look.h"
 struct Key{float t;V p;};
 using Path=vector<Key>;
 V path(const Path& a,float t){
@@ -75,6 +76,7 @@ V fog(V c,V d,float t){
  float f=1-expf(-density*t);if(scene==0&&t>30){float y=eye.y+d.y*t;f=mix(f,1-expf(-density*t*(.60f+.57f*expf(-abs(y-12)*.047f))),ease(30,90,t));}if(scene==2&&t>21){V q=eye+d*t;float cloud=expf(-abs(q.y+16+6*N(q.x*.063,q.z*.038))*.115f);f=f+(1-f)*cloud*.85;}
  return mix(c,mist*(.82+flash)+solar*(.18*powf(sat(sun.dot(d)),9)),f);
 }
+#include "skin.h"
 V raycolor(V o,V d,int secondary=0){
  RTCRayHit r{};r.ray=ray(o,d);r.hit.geomID=RTC_INVALID_GEOMETRY_ID;
  rtcIntersect1(world,&r);rtcIntersect1(actors,&r);
@@ -124,15 +126,24 @@ V raycolor(V o,V d,int secondary=0){
  }
  amb=amb*(1-oc);}
  V a=c*(amb+solar*li+V(.6,.88,1.32)*flash);
- if(k==38||k==39){
- V soft=(ambient*.46+amb*.56)*(.75+.17*n.y)+solar*(.059+.61*li+.11*sat(nl));
- float pores=hash2(r.hit.primID,41)-.5;
- a=c*soft*(.97+.05*pores)+V(.038,.026,.021)*powf(sat(n.dot((sun-d).unit())),26);}
+ if(k==38||k==39||k==41)a=portraitLight(p,n,d,c,amb,li,k,t);
  if(k==37)a=c*(ambient*(.82+.13*n.y)+solar*(.082+.27*li))*(.39+.88*fb(x*.21+z*.18,y*.48,5)+.23*N(x*3+y,z*5));
+ if(k==42){
+ V m=localHead(p);
+ V nCap=cranial.vec(V(m.x*1.36,m.y-.017,m.z).unit());
+ float soft=powf(sat(nCap.dot((sun-d).unit())),13);
+ float edge=powf(1-sat(-d.dot(nCap)),3);
+ float glint=powf(sat(n.dot((sun-d).unit())),17);
+ a=c*(amb+solar*(.1+.59*li))+solar*(.029*soft+.067*glint*li)+ambient*edge*.041;}
  if(k==33||k==34){
  float rim=powf(1-sat(-d.dot(n)),3);
  a=a+V(1,.83,.59)*(.082*rim+.14*li*powf(sat(n.dot((sun-d).unit())),12));
- if(k==34)a=a+V(.062,.055,.049)*powf(sat(n.dot(V(-.45,.62,.65).unit())),12);}
+ if(k==34){
+
+ float lobe=powf(sat(n.dot((sun-d).unit())),17);
+ float band=powf(sat(n.dot((V(-.42,.78,-.47).unit()-d).unit())),9);
+ a=c*(amb*.61+solar*li*.55)+solar*li*lobe*.113+ambient*band*.066+
+ V(.037,.028,.019)*rim*(.29+.71*li); }}
  if(scene==3&&r.hit.geomID==2&&t<12)a=a+c*V(.28,.35,.41);if(k==28){float wet=ease(.39,.66,N(g*1.32,h*.55));a=a+solar*(li*wet*.75*powf(sat(n.dot((sun-d).unit())),84));}
  if(k==METAL){
  V b=d-n*(2*d.dot(n));

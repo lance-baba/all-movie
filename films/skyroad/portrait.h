@@ -37,16 +37,12 @@ void portrait(V head,float run,float lean,int grade){
  float blush=pulse(44,18,abs(x))*pulse(-23,17,y);
  float under=pulse(31,19,abs(x))*pulse(0,9,y);
  V tint=mix(flesh.c,rgb(0xbc6553),.32*blush+.24*pulse(0,14,x)*pulse(-30,12,y));
- if(s<0)tint=tint*(1-.39*under-.43*pulse(9,4,abs(x))*pulse(-38,2,y));
+ if(s<0)tint=tint*(1-.24*under-.43*pulse(9,4,abs(x))*pulse(-38,2,y));
  // Keep the scalp under the swept hair, including the rear hairline.
  bool scalp=y>78 || (s>.24 && y>-45*s);
  quad(old,last[i],p,left,scalp?braid:M(tint,38));}
  old=last[i];last[i]=left=p;}}
- // eyelid closure follows the corneal surface; the highlight vanishes at closure.
- float blink=0;
- for(float center:{1.19f,4.97f,9.81f,15.42f,20.6f,24.8f})
- blink=max(blink,ease(center-.081,center,T)*ease(center+.13,center+.017,T));
- float gaze=1.92*sinf(lean)+.86*sin(1.61*T)+.65*run;
+ float blink=focus(T).blink;
  for(int sign:{-1,1}){
  V ear=V(.074*sign,-.014,.002);
  oval(ear,{.011,.03,.016},flesh,28);
@@ -56,27 +52,25 @@ void portrait(V head,float run,float lean,int grade){
  pipe(helix(k*.171),helix((k+1)*.171),.0023,flesh,7);}
  auto lid=[&](float u,float v){
  float x=30+u*15,arch=powf(sat(1-u*u),.74);
- float y=.4+u*1.15+arch*(v*(8.94+.34*sign)*(1-.994*blink)-4.14+blink*1.76);
+ float y=.4+u*1.15+arch*(v*(9.56+.37*sign)*(1-.994*blink)-4.14+blink*1.76);
  return atFace(sign*x,y,.82+arch*(1.4+3.1*sin(PI*v)*(1-blink)));};
  for(int i=0;i<56;i++){
  float u=i/28.f-1,t=u+1/28.f;
  for(int k=0;k<18;k++){
  float v=k/18.f,h=v+1/18.f;
- V p=lid(u,v);float l=hypotf(u*15+.41-gaze*sign,p.y*1000-1.2);
- M eye=l<2.95?M(0x100e0d,39):l<6.3?M(0x472a1c,39):M(0xd6c4ac,39);
- quad(p,lid(t,v),lid(t,h),lid(u,h),eye.scale(.87-.42*v));}
+ V p=lid(u,v);
+ quad(p,lid(t,v),lid(t,h),lid(u,h),M(V(.93-.43*v-.15*abs(u)),41));}
  for(int k:{0,1}){
  V p=lid(u,k),q=lid(t,k);
- pipe(p,q,k?.00087:.00049,k?dark:M(0x954d3a,38),6,-1,false);
+ pipe(p,q,k?.00061:.00034,k?dark:M(0x954d3a,38),6,-1,false);
  V o=V(0,k?.0036+.006*blink:-.0023,.002);
  quad(p+Z*.0002,q+Z*.0002,q+o,p+o,M(0xbc7e64,38));
  if(k&&abs(u)<.86)pipe(p+o-Y*.00057,q+o-Y*.00057,.00036,M(0x754034,38),5,-1,false);
  if(k&&i%2==0)pipe(p,p+Y*.001-Z*(.0015+.001*u)+X*sign*.0008,.00026,dark,4,.00006,false);}
- V brow=atFace(sign*(12+42*i/56.f),11.3+sign*.73+5.55*sin(2.75*i/56.f),1.2);
+ V brow=atFace(sign*(12+42*i/56.f),12.7+sign*.81+1.6*focus(T).up+5.55*sin(2.75*i/56.f),1.2);
  for(int k=0;k<4;k++){
- V p=brow+Y*(.0044*(hash2(i,k)-.5)*(1-.39*u));
- curve(p,p+X*sign*.002+Y*.002,p+X*sign*.004+Y*.002,p+X*sign*.006+Y*(.001-.0026*u)+Z*.003,.00039,dark,4,.12);}}
- oval(lid((.13+gaze/15)*sign,.61)-Z*.0006,V(.00083*(1-blink)),glow({1.4,1.2,.98}),10);
+ V p=brow+Y*(.0041*(hash2(i,k)-.5)*(1-.39*u));
+ curve(p,p+X*sign*.002+Y*.002,p+X*sign*.004+Y*.002,p+X*sign*.006+Y*(.001-.0026*u)+Z*.003,.00031,dark,4,.12);}}
  oval(atFace(sign*9,-38,.19),{.003,.0013,.0009},M(0x5c2c23,38),16);}
  for(int i=-40;i<40;i++){
  auto lip=[&](int k,float v){

@@ -1,0 +1,38 @@
+{
+  "controls": [
+    "gaze frame 11, head frame 14, blink 0.9983, target error 0.000057 mm",
+    "root drift 0.000000 mm, maximum segment strain 0.000%, largest tip step 60.362 mm, mean 26.483 mm"
+  ],
+  "clips": {
+    "angle3": {
+      "frames": 72,
+      "rate": "24/1",
+      "largest_luma_change": 3.4249,
+      "peak_frame": 46
+    },
+    "angle4": {
+      "frames": 72,
+      "rate": "24/1",
+      "largest_luma_change": 1.637,
+      "peak_frame": 20
+    },
+    "run": {
+      "frames": 36,
+      "rate": "24/1",
+      "largest_luma_change": 17.4283,
+      "peak_frame": 9
+    },
+    "lift": {
+      "frames": 36,
+      "rate": "24/1",
+      "largest_luma_change": 13.7872,
+      "peak_frame": 33
+    },
+    "court": {
+      "frames": 36,
+      "rate": "24/1",
+      "largest_luma_change": 3.5872,
+      "peak_frame": 30
+    }
+  }
+}
