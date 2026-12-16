@@ -18,6 +18,7 @@ if [[ ${2-} == sky ]]; then
  python lib/v10rc/sky.py replay "$dest/evidence" "$dest/base/preview"
  python lib/v10rc/studio.py screen "$dest/evidence"
  echo "HOLD inspect every view in $dest/evidence. No motion adapter for this study."
+ exit 3
 elif [[ -n ${2-} ]]; then
  echo 'HOLD unsupported study' >&2;exit 1
 else
