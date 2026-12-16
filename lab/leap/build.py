@@ -17,7 +17,7 @@ sed -i 's/airborne=0,riding=0,bank=0/airborne=wind::air(T),riding=wind::ride(T),
 ''' +sh[sh.index('g++ -DJADE'):]
     (b/'build').write_text(sh)
     (b/'serene.in').write_text((root/'films/skyroad/serene.h').read_text())
-    air=(h/'air.h').read_text().replace('352,AH=198','128,AH=72')
+    air=(h/'air.h').read_text().replace('352,AH=198','192,AH=108')
     haze=(a/'haze.in').read_text().replace('T<7 && u<101','eye.z>10 && u<101').replace('T<5?.016:.042','.032*ease(10,38,eye.z)').replace('T<5?.24:.47','.44').replace('ease(100,23,u)','ease(42,12,u)').replace('ss<7','ss<3').replace('step/7','step/3').replace('1.f/7','1.f/3')
     (b/'air.h').write_text(air.replace('    if(b>.001){',haze+'\n    if(b>.001 && water>0){'))
     sets=(a/'sets.in').read_text()

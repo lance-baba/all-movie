@@ -75,14 +75,19 @@ void frame(float t,bool warm=false){
  look=mix(look,V(f.x*.68,clamp(f.y*.83f,-.32f,.53f)-.149f,-1),view*(1-back));
  look=mix(look,V(0,-.189+.121*far,-1),back);
  look=look-x*(side*.152-.071*(1-view)-.236*lift);
+ // Drop beside the lead boot, keeping the bridge on the same side.
+ float reveal=ease(4.83,6.29,t)*ease(8.38,6.43,t);
+ float yaw=.89*reveal;
+ o=o+x*(-arm*sin(yaw)+1.42*lift*reveal)+z*(arm*(cos(yaw)-1))-Y*(1.22*reveal+lift*reveal);
+ look=mix(look,(p+Y*.84-o).unit(),reveal);
  camera(o,o+look,bank+.039*sin(t*1.8)*(1-back),.789+.09*lift+.075*view-.124*back+.155*far);
  swap(sets[0],sets[2]);sets[0].tri.clear();sets[0].mat.clear();
  Frame store=place(p,x,Y,z);
  traveller({},0,phase,run,jump*.69,.081*pulse(1.48,.12,t)+.103*pulse(2.57,.13,t)+.136*pulse(3.92,.13,t),.32*jump,1);
  if(warm){F=store;swap(sets[0],sets[2]);return;}
  if(t>5.12){
-  float gap=1-ease(5.24,6.30,t);
-  Frame b=place(V(4*gap,-.03-6.4*gap,.95+gap*1.1),X*2.05,Y,Z*3.43);
+  float gap=1-ease(5.46,6.37,t);
+  Frame b=place(V(4*gap,-.021-6.4*gap,.95+gap*1.1),X*2.05,Y,Z*3.43);
   blade(.56+.36*pulse(6.42,.18,t));F=b;
   b=place(V(4*gap,-6.4*gap,1.1*gap));
   for(int j:{-1,1}){
@@ -92,12 +97,12 @@ void frame(float t,bool warm=false){
  }
  F=store;
  // Shards of condensation are emitted at the instant the downward motion breaks.
- if(t>=6.27&&t<7.23){
-  float a=t-6.27;
+ if(t>=6.37&&t<7.23){
+  float a=t-6.37;
   for(int n=0;n<103;n++){
     float u=hash2(n,4),r=hash2(7,n);
     V d=disk(n*2.4);
-    V start=flight(6.27)+d*(.08+a*(3+r*4.7))+Z*(.54-r*.98-a*6)+Y*(a*(-18+u*5)-a*a*4.9);
+    V start=flight(6.37)+d*(.08+a*(3+r*4.7))+Z*(.54-r*.98-a*6)+Y*(a*(-18+u*5)-a*a*4.9);
     pipe(start,start+d*.09+Y*.04,.013*ease(.95,.2,a),ice.scale(u*.43),4,.002);
   }
  }

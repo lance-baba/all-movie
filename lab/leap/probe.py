@@ -1,8 +1,8 @@
 import subprocess as sp,os,sys
 from pathlib import Path
 from PIL import Image
-anchors=[0,48,96,123,141,154,176,196,211,256,270,363,408,437,479]
-W=768
+anchors=[0,48,96,123,141,149,153,154,158,165,176,196,211,256,270,363,408,437,479]
+W=1280
 def verify(log):
  rows=log.splitlines()
  assert not any(r.startswith(('danger ','body ')) for r in rows)
