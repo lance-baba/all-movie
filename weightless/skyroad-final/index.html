@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d191b">
+<title>一剑凌霄 · 踏风 | ALL MOVIE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f6f1df;background:radial-gradient(ellipse at 70% 0%,#29413e,transparent 62%),#0d191b;min-height:100svh;font:15px system-ui,sans-serif}main{max-width:960px;margin:auto;padding:6vh 5vw}header,footer,nav{display:flex;justify-content:space-between;align-items:center;gap:14px}header,footer{letter-spacing:.14em;font:12px monospace;color:#b5c9c3}b,a{color:#ecc88b}h1{font:500 clamp(26px,5vw,46px) serif;letter-spacing:.13em;margin:1.3em 0 .65em}video{display:block;width:100%;aspect-ratio:16/9;background:black;box-shadow:0 16px 40px #0005}nav{margin:24px 0 36px;flex-wrap:wrap}a{text-decoration:none}a[download]{background:#ebc78c;color:#182325;padding:12px 18px;border-radius:5px}footer{border-top:1px solid #fff2;padding-top:18px}p{line-height:1.8;color:#b7c8c4}button{background:transparent;color:inherit;font:inherit;border:1px solid #fff4;padding:9px;cursor:pointer}
+</style>
+<main>
+<header><b>ALL MOVIE</b><span>完整版　/　01:46</span></header>
+<h1>一剑凌霄 · 踏风</h1>
+<video id="movie" controls preload="metadata" playsinline poster="poster.jpg" src="skyroad-720p.mp4"></video>
+<p id="notice" role="status" hidden></p>
+<nav><a href="skyroad-720p.mp4" download="一剑凌霄-踏风.mp4">下载完整版</a><a href="skyroad-720p.mp4">直接播放 MP4 ↗</a></nav>
+<p>分章观看 · 每段 14 至 28 秒</p>
+<div id="chapters">
+<a href="ch0.mp4">凡骨</a><a href="ch1.mp4">筑基</a><a href="ch2.mp4">金丹</a><a href="ch3.mp4">渡劫</a><a href="ch4.mp4">剑尊</a>
+</div>
+<footer><span>纯代码三维动画</span><span>720P　/　24 FPS</span></footer>
+</main>
+<style>#chapters{display:flex;gap:6px;margin:0 0 30px}#chapters a{flex:1;text-align:center;border:1px solid #ecc88b55;border-radius:4px;padding:13px 0;color:#ffebca}a:hover{filter:brightness(1.15)}</style>
+<script>
+const movie=document.querySelector('video'),info=document.querySelector('#notice');
+async function fallback(){
+ info.hidden=false;info.textContent='正在加载完整版，也可以点下方章节单独播放。';
+ try{
+ const r=await fetch('skyroad-720p.mp4');
+ if(!r.ok)throw Error();
+ movie.src=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'video/mp4'}));
+ info.textContent='加载完成，请点播放。';
+ movie.onplaying=()=>info.hidden=true;
+ movie.onerror=()=>info.textContent='请点下方章节单独播放。';
+ }catch{info.textContent='请点下方章节单独播放。'}
+}
+if(movie.error)fallback();else movie.addEventListener('error',fallback,{once:true});
+</script>
+</html>
