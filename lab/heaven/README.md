@@ -8,6 +8,13 @@
 
 [第三轮记录](ROUND3.md)列出近景、地貌和生物的同机位复查与未解决项。
 
+[第四轮记录](ROUND4.md)和[计时数据](timing.json)列出近瀑、龙肩、岩壁的复查以及同画质速度对照。完成环境校准后可用以下命令替代下方 A、B 两套渲染与检查。两个命令正常完成都返回 3（HOLD）。
+
+```bash
+bash lab/heaven/bench "$work/diagnostic"
+python -B lab/heaven/check_research.py "$work/diagnostic/ref" "$work/diagnostic/fast"
+```
+
 ## 调度
 
 同一个世界，一条三维曲线。视线跟随原相机，旧角色轨迹仅作为安全距离对照。没有按时间替换场景，近处的树、山门和飞檐会真实遮挡远处物体。t=24 是曲线末端检查点，若将来做 24 fps 动态，对应帧号为 0 至 575。
