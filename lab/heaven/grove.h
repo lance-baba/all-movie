@@ -36,39 +36,52 @@ void mountainPine(V a,float h){
  seed=stash;
 }
 
+// Adjacent outcrops expose the same dipping beds, even across mesh boundaries.
+float bedRelief(V p){
+ float x=p.x+.64*p.z,h=p.y+.19*p.x-.08*p.z;
+ float fold=fb(x*.047,h*.052,4);
+ float ledge=h*.143+fold*.55;
+ float joint=fb(x*.147+fold*.66,h*.032+.13*p.z,4);
+ float seam=ease(.17,.026,abs(ledge-floorf(ledge)-.5));
+ return 2.8*(joint-.48)+1.7*(fold-.47)-seam*(.31+.77*joint);
+}
 // Eroded buttresses. Their long axis sinks into the parent cliff.
 // The horizontal shelves carry sparse shrubs and hanging creepers.
 void buttress(V base,float r,float height,int salt){
  unsigned stash=seed;seed=873738u+salt*31181u;
- V tilt=disk(R(0,6.28))*r*.58;
- const int slices=54;
- V grid[34][slices];
+ V tilt=disk(R(0,6.28))*r*1.31;
+ const int slices=62,rows=68;
+ V grid[rows+1][slices];
  float phase=R(-8,8);
- for(int j=0;j<=33;j++){
-  float t=j/33.f;
+ for(int j=0;j<=rows;j++){
+  float t=j/float(rows);
 
   for(int i=0;i<=slices;i++){
    V u=disk((i%slices)*TAU/slices);
    float fissure=fb(u.x*3.14+phase+t,u.z*2.49+t*.93,4);
    float q=1-ease(.74,1,t);
-   float w=r*(.46+.86*fissure+.097*sin(27*t+phase)+.31*(1-t))*sqrtf(q);
+   float w=r*(.46+.86*fissure+.024*sin(18*t+phase)+.31*(1-t))*sqrtf(q);
    V p=base+tilt*(1-t)+u*w-Y*((1-t)*height+r*q*(.44*fissure+.23*u.x));
-   if(i&&j){
-
-    if(t>.78&&t<.98&&R()<.058)mountainPine(p-Y*r*.076,r*R(.27,.75));
+   if(base.z<-170)p=p+u*(bedRelief(p)*sqrtf(q));
+   if(i&&j&&t>.53&&t<.98){
+    V normal=(p-grid[j-1][i%slices]).cross(p-grid[j][i-1]).unit();
+    if(normal.dot(u)<0)normal=-normal;
+    float soil=fb(.23*p.x+.05*p.y,.21*p.z,3);
+    if(normal.y>.31&&soil>.51&&R()<.043)
+      mountainPine(p-Y*r*.093,r*R(.29,.72));
    }
    grid[j][i%slices]=p;
   }
  }
  int start=cliffNormals.size();
- for(int j=0;j<=33;j++)for(int i=0;i<slices;i++){
+ for(int j=0;j<=rows;j++)for(int i=0;i<slices;i++){
   int r=(i+1)%slices,l=(i+slices-1)%slices;
-  V dx=grid[j][r]-grid[j][l],dy=grid[min(j+1,33)][i]-grid[max(j-1,0)][i];
-  cliffNormals.push_back(j==33?Y:dy.cross(dx).unit());
+  V dx=grid[j][r]-grid[j][l],dy=grid[min(j+1,rows)][i]-grid[max(j-1,0)][i];
+  cliffNormals.push_back(j==rows?Y:dy.cross(dx).unit());
   if(!j)continue;
   int x=start+j*slices+i,y=start+j*slices+r;
   tri(grid[j-1][i],grid[j-1][r],grid[j][r],M(V(x-slices,y-slices,y),50));
-  if(j<33)tri(grid[j][r],grid[j][i],grid[j-1][i],M(V(y,x,x-slices),50));
+  if(j<rows)tri(grid[j][r],grid[j][i],grid[j-1][i],M(V(y,x,x-slices),50));
  }
  seed=stash;
 }

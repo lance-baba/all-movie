@@ -38,15 +38,16 @@ void riverDragon(float t){
   for(int j=0;j<30;j++){
    float a=j*TAU/30,b=a+TAU/30;
    V l=point(s,a,1),m=point(s,b,1),r=point(s+.7,b,1),k=point(s+.7,a,1);
-   bool belly=sin(a)<-.56;
+   float flank=fb(s*.156,cos(a)*2.1+sin(a)*.53,3);
+   bool belly=sin(a)<-.65+.31*(flank-.5);
    float bloom=N(i*.087,j*.28);
-   M scale=belly?ivory.scale(.69+.26*bloom):M(mix(rgb(0x123941),rgb(0x468482),sat(bloom+.18*cos(a*3))),54);
+   M scale=belly?M(mix(rgb(0x566c5b),rgb(0xdaba82),sat(.28+.95*flank-.38*bloom)),53):M(mix(rgb(0x123941),rgb(0x468482),sat(bloom+.18*cos(a*3))),54);
    scale=scale.scale(.81+.43*hash2(i,j));
    quad(l,m,r,k,scale.scale(.56));
    V u=point(s+.58,(a+b)*.5,1.039),tip=point(s+1,(a+b)*.5,1.027);
    tri(l,m,u,scale);tri(l,u,k,scale);tri(m,r,u,scale);
    tri(k,u,tip,scale.scale(1.58));tri(tip,u,r,scale);
-   if(!belly&&j%4==0)pipe(k,tip,.026,whisker,4);
+   if(!belly&&j%4==0&&flank>.41)pipe(k,tip,.026,whisker,4);
   }
   float power=1-s/182;
   if(i%2==0){
@@ -135,7 +136,7 @@ void riverDragon(float t){
   float s=f*12.8f,g=ease(2,7,s),nose=pulse(10.84,1.47,s);
   float w=(4.08-.92*g+.33*nose+.24*pulse(4,1.63,s))*sqrtf(1-ease(10.86,12.81,s));
   float line=-1.91+.39*nose-.22*pulse(6.7,1.51,s);
-  float h=lower?(1.02+.32*(1-g)-.09*nose):(3.01-1.96*g+.38*nose);
+  float h=lower?(.80+.51*(1-g)-.14*nose+.09*sin(2*s)):(3.01-1.96*g+.38*nose);
   float y=lower?line-.18-h-gape*ease(3,12,s):line+h;
   float b=sin(a),x=cos(a);
   return V((lower?.88:1)*w*copysign(powf(abs(x),.87),x),
@@ -144,7 +145,7 @@ void riverDragon(float t){
  for(int lower:{0,1})for(int i=0;i<92;i++)for(int j=0;j<64;j++){
   float a=TAU*j/64,b=TAU*(j+1)/64,f=i/92.f,h=f+1/92.f;
   float lip=sin(a)*(lower?1:-1);
-  M m=lip>.81?M(0x562720):lower?ivory:lip>.32?M(0xb49b69):M(0x255355,54);
+  M m=lip>.81?M(0x562720):lower?M(mix(rgb(0x355650),rgb(0xaa9767),sat(.28-.39*lip+.33*N(i*.086,j*.13))),54):lip>.32?M(0xb49b69):M(0x255355,54);
   quad(muzzle(lower,f,a),muzzle(lower,h,a),muzzle(lower,h,b),muzzle(lower,f,b),m.scale(.88+.23*N(i*.19,j*.15)));
  }
  oval({0,-2.31,-5.1},{2.76,1.04,3.1},M(0x3d201a),28);
@@ -176,6 +177,28 @@ void riverDragon(float t){
    V a=muzzle(0,.487+.039*i,j==1?-.87:PI+.87);
    float l=.31+.35*m+.81*pulse(7,.72,i);
    lockOfHair(a,a-Y*l*.53,a-Y*l+Z*.16,a-Y*l+Z*.42,.13+.077*m,ivory,10,.97);
+  }
+  // The mandible carries a darker lip, scalloped scales and a fringe at the chin.
+  for(int i=0;i<31;i++){
+   float f=.044+.028*i,df=.031;
+   auto chin=[&](float s,float a){return muzzle(1,s,j>0?a:PI-a);};
+   V root=chin(f,.4);
+   pipe(root,chin(f+df,.4),.097,M(0x412824),7);
+   for(int k=0;k<5;k++){
+    float a=.32-.257*k,s=f+.014*(k%2);
+    V c=chin(s,a)+V(.103*j,.104*a,0);
+    M tone=M(mix(rgb(0x204447),rgb(0xb59b64),.091*k+.46*hash2(i,k)),54);
+    for(int m=0;m<8;m++){
+     auto edge=[&](float phi){return chin(s+.020*cosf(phi),a+.178*sinf(phi));};
+     tri(c,edge(m*TAU/8),edge((m+1)*TAU/8),tone.scale(.84+.22*cosf(m*TAU/8)));
+    }
+   }
+   if(i<24){
+    V b=chin(f,-.78);
+    float length=.49+1.56*hash2(i,13);
+    lockOfHair(b,b+V(.15*j,-.43,.44),b+V(.31*j,-length,1.32),
+      b+V(.48*j,-length*.92,2.4+length),.126,M(i%3?0x567a6b:0xc49c55,55),11);
+   }
   }
   // Tear-drop cheek scales and a dark line at the corner of the mouth.
   for(int i=0;i<15;i++)for(int k=0;k<9;k++){

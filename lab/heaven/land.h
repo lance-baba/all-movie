@@ -51,6 +51,8 @@ void spur(V origin,float radius,float ht,int steps=48){
  bool middle=origin.z<-164&&origin.z>-810&&abs(origin.x)<320;
  if(middle&&radius>18){nx=max(nx,int(min(299.f,radius*3.07f)));ny=max(ny,124);}
  if(radius>32&&!middle){nx=max(nx,97);ny=max(ny,65);}
+ bool ledge=radius>68&&abs(origin.x)<135&&origin.z<-460&&origin.z>-536;
+ if(ledge){nx=512;ny=240;}
  // Spend most of the vertical resolution on the exposed upper half.
  auto sample=[&](float a,float b){
    V n=disk(a);
@@ -80,6 +82,11 @@ void spur(V origin,float radius,float ht,int steps=48){
        +disk(az*3)*radius*(.07+.24*wild)*high*edge*(band+.05);
     r*=1+.31*high*(strata-.47);
    }
+   if(ledge){
+    V anchor=origin+offset+n*r-Y*y;
+    float ramp=ease(.51,.88,b)*edge;
+    r+=ramp*(bedRelief(anchor)-radius*(.067*(grooves-.34)+.085*(u-.49)));
+   }
    return origin+offset+n*r-Y*(y+radius*(cap*(.125*(w-.51)+.04*(u-.51))+lip*shelf*.65))+
       disk(az)*radius*(.064*sin(4*b+.41)*cap);
  };
@@ -102,6 +109,18 @@ void spur(V origin,float radius,float ht,int steps=48){
  for(int j=0;j<ny;j++)for(int i=0;i<nx;i++){
    int a=at(i,j),b=at(i+1,j),c=at(i+1,j+1),d=at(i,j+1);
    face(a,b,c);if(j+1<ny)face(c,d,a);
+ }
+ // Root small groves on upward-facing shelves. Keep the layout RNG isolated.
+ if(ledge){
+   unsigned saved=seed;seed=174029;
+   for(int j=ny/2;j<ny-2;j++)for(int i=0;i<nx;i++){
+    V p=field[at(i,j)],normal=cliffNormals[begin+at(i,j)];
+    if(normal.dot(p-origin+Y*(origin.y-p.y))<0)normal=-normal;
+    if(normal.y<.34||p.y>origin.y-3||R()>.031)continue;
+    float soil=fb(p.x*.088+p.y*.038,p.z*.084,4);
+    if(soil>.51)mountainPine(p-Y*1.02,R(2.1,6.3));
+   }
+   seed=saved;
  }
  // Keep anchor sampling independent of tessellation.
 
