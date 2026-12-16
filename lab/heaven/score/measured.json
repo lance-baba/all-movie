@@ -1,0 +1,30 @@
+{
+  "ask-sky.mp3": {
+    "LUFS": -16.4,
+    "LRA": 4.3,
+    "dBTP": -1.9,
+    "frames": 1152000,
+    "mono_delta_dB": -1.52
+  },
+  "ask-music.mp3": {
+    "LUFS": -16.4,
+    "LRA": 4.3,
+    "dBTP": -1.7,
+    "frames": 1152000,
+    "mono_delta_dB": -1.53
+  },
+  "ask-music.flac": {
+    "LUFS": -16.4,
+    "LRA": 4.3,
+    "dBTP": -1.8,
+    "frames": 1152000,
+    "mono_delta_dB": -1.53
+  },
+  "ask-foley.mp3": {
+    "LUFS": -23.2,
+    "LRA": 11.7,
+    "dBTP": -1.8,
+    "frames": 1152000,
+    "mono_delta_dB": -0.76
+  }
+}
