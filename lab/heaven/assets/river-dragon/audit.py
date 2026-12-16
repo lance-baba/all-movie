@@ -1,3 +1,4 @@
+if not __debug__:raise RuntimeError("audit requires assertions")
 import numpy as np,sys
 from pathlib import Path
 def read(path):
@@ -31,6 +32,18 @@ def inspect(p,q):
     assert len(np.unique(np.sort(edges,axis=1),axis=0))==len(pair)+boundary.sum()
     assert boundary.sum()==76 and np.all((ids[e[boundary]]<38)|((ids[e[boundary]]>=259*38)&(ids[e[boundary]]<260*38)))
     assert len(p)-len(pair)-boundary.sum()+len(tri)==0
+    graph=[[] for _ in p]
+    for u,v in edges.tolist():
+        graph[u].append(v)
+        graph[v].append(u)
+    seen={0}
+    todo=[0]
+    while todo:
+        for v in graph[todo.pop()]:
+            if v not in seen:
+                seen.add(v)
+                todo.append(v)
+    assert len(seen)==len(p)
     return ids,tri,dots.min()
 if __name__=='__main__':
     inspect(*read(Path(sys.argv[1])))

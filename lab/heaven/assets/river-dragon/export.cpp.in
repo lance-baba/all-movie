@@ -3,7 +3,7 @@ template<class Panels>
 void saveCage(const vector<V>& vertices,const Panels& panels){
  FILE* out=fopen("net.bin","wb");if(!out)abort();
  int sizes[]={int(vertices.size()),int(panels.size())};
- fwrite(sizes,4,2,out);fwrite(vertices.data(),sizeof(V),vertices.size(),out);
+ fwrite(sizes,4,2,out);for(V v:vertices){v=v+F.o;fwrite(&v,sizeof(V),1,out);}
  for(auto q:panels){int face[]={q.a,q.b,q.c,q.d,q.branch};fwrite(face,4,5,out);}
  if(fclose(out))abort();
 }
