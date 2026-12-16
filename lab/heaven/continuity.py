@@ -12,6 +12,8 @@ def between(code,a,b):
     section=code[code.index(a):code.index(b,code.index(a))]
     return re.sub(rb'\s+',b'',re.sub(rb'//[^\n]*',b'',section))
 def lock():
+    import lighting
+    lighting.verify()
     for name in ['lab/sky-gate/core.h','lab/heaven/sunrise.h','lab/heaven/air.h','lab/heaven/score/tianque.py','lab/heaven/score/air.py','lab/heaven/score/stage.py','lab/heaven/score/bank.json']:
         check((root/name).read_bytes()==prior(name),'protected source changed: '+name)
     for name,beg,end in [

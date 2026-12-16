@@ -31,42 +31,66 @@ void riverDragon(float t){
  auto point=[&](float s,float theta,float factor){
   V v=axis(s),u=Y.cross(v).unit(),w=v.cross(u);
   float r=(3.83+.16*sin(s*.26))*powf(max(0.f,1-s/182),.74)*factor;
-  return center(s)+(u*cos(theta)+w*sin(theta))*r;
+  // A broader scapula, narrower waist and paired bands of neck muscle.
+  float scap=pulse(15.4,4.6,s)+.83*pulse(68.6,4.7,s);
+  float mass=.16*pulse(5.1,5.4,s)+.25*scap-.072*pulse(27,6,s);
+  float tendon=pulse(-.28+.23*sin(s*.35),.31,sin(theta));
+  float flex=sin(t*2.3+.057*s+cos(theta));
+  return center(s)+u*(cos(theta)*r*(1+mass*(.57+.63*tendon)+.041*flex*scap))
+    +w*(sin(theta)*r*(1+.42*mass)-r*.076*scap);
  };
  const M ivory(0xbfa978,53),jadeM(0x25575c,54),whisker(0xe7be73,55);
  for(int i=0;i<260;i++){
   float s=i*.7;
-  for(int j=0;j<30;j++){
-   float a=j*TAU/30,b=a+TAU/30;
-   V l=point(s,a,1),m=point(s,b,1),r=point(s+.7,b,1),k=point(s+.7,a,1);
-   float flank=fb(s*.156,cos(a)*2.1+sin(a)*.53,3);
-   bool belly=sin(a)<-.65+.31*(flank-.5);
-   float bloom=N(i*.087,j*.28);
-   M scale=belly?M(mix(rgb(0x566c5b),rgb(0xdaba82),sat(.28+.95*flank-.38*bloom)),53):M(mix(rgb(0x123941),rgb(0x468482),sat(bloom+.18*cos(a*3))),54);
-   scale=scale.scale(.81+.43*hash2(i,j));
-   quad(l,m,r,k,scale.scale(.56));
-   V u=point(s+.58,(a+b)*.5,1.039),tip=point(s+1,(a+b)*.5,1.027);
-   tri(l,m,u,scale);tri(l,u,k,scale);tri(m,r,u,scale);
-   tri(k,u,tip,scale.scale(1.58));tri(tip,u,r,scale);
-   if(!belly&&j%4==0&&flank>.41)pipe(k,tip,.026,whisker,4);
+  // The skin is watertight beneath overlapping, staggered scutes.
+  constexpr int count=38;
+  for(int j=0;j<count;j++){
+   float a=j*TAU/count,b=(j+1)*TAU/count;
+   quad(point(s,a,1),point(s,b,1),point(s+.7,b,1),point(s+.7,a,1),M(0x173739,54));
+   if(i>=258)continue;
+   float g=hash2(i,j),h=hash2(j,91+i);
+   float phi=a+(.5*(i%2)+.32*(h-.5))*TAU/count+.063*sin(s*.28+a*2);
+   float row=s+.15*(g-.5)+.25*sin(phi*3+s*.26);
+   float flank=fb(s*.148,cos(phi)*2.5+sin(phi)*.81,4);
+   float belly=ease(-.49,-.87,sin(phi)+.31*(flank-.46));
+   float hue=fb(s*.22+sin(phi),cos(phi)*3.4,4);
+   V back=mix(rgb(0x102d36),rgb(0x4c9280),sat(1.42*hue-.29+.21*g));
+   V underside=mix(rgb(0x436056),rgb(0xcfaf78),sat(flank+.21*h));
+   M m=M(mix(back,underside,belly),54).scale(.74+.5*h);
+   float length=(.57+.17*g)*(1-.22*belly);
+   float width=(.102+.018*h)*(1+.16*belly);
+   auto rim=[&](float k){
+    float f=cosf(k),v=sinf(k);
+    return point(row+.31+length*f,phi+width*v*(1-.19*f),.994+.032*ease(-.62,.84,f));
+   };
+   V apex=point(row+.48,phi,1.039+.018*h);
+   for(int z=0;z<9;z++){
+    float angle=z*TAU/9;
+    tri(apex,rim(angle),rim(angle+TAU/9),m.scale(.86+.23*cosf(angle)));
+   }
   }
   float power=1-s/182;
   if(i%2==0){
-   for(int j:{1,-1})for(int k=0;k<8;k++){
-    float g=hash2(i,3*k+j),phase=t*3-s*.34+1.16*g;
-    float sweep=1.37+.93*sin(.217*s+2*t)+.73*cos(.348*s-t);
-    V a=point(s,PI*.5+j*(.088+k*.048),.965);
-    V b=a+V(1.44+g,.37+.72*sweep+g,j)*power;
-    V c=a+V(4.21+g,1.1+sweep+.91*sin(phase),j*1.89)*power;
-    V e=a+V(7+6*g,sweep+1.85*sin(phase-.6)+g,j*(2+.6*cos(phase)))*power;
-    lockOfHair(a,b,c,e,(.16+.28*g)*power,M(k%3?0x315356:0x9f753f,55).scale(.55+.72*g),9);
+   // Clumps share a bend but have independent flyaways and tip lengths.
+   for(int j:{1,-1})for(int k=0;k<7;k++){
+    float clump=hash2(i/6,7+j),g=hash2(i,3*k+j),wave=.31*s-2.66*t+1.9*clump;
+    float length=(5+6*clump+2.4*g)*power;
+    float lift=(.6+1.78*clump+.84*sin(wave)+.44*g)*power;
+    V side=Y.cross(axis(s)).unit()*j;
+    V a=point(s,PI*.5-j*(.06+k*.046),.941);
+    V b=a+axis(s)*length*.22+Y*(lift+.54*power)+side*(.26+g)*power;
+    V c=point(s+length*.63,PI*.5-j*.17,1.03)+Y*(lift+.48*cos(wave))+side*(.88+g)*power;
+    V e=point(s+length,PI*.5-j*(.23+.32*g),1.03)+Y*(lift*.46+power*.94*sin(wave-.91))+side*(.71+g)*power;
+    M tone=M(k==4&&clump>.61?0xc08843:0x245058,55).scale(.43+.99*g);
+    lockOfHair(a,b,c,e,(.14+.25*g)*power,tone,11,.49);
+    if(k%3==1)lockOfHair(a,b+Y*.11,c+side*.19,e+axis(s)*power*(1+g)+Y*(g-.5),.061*power,tone.scale(1.61),12);
    }
   }
   if(i==22||i==98)for(int j:{-1,1}){
    // Articulate in the travelling spine frame. Left stays left through the turn.
    V v=axis(s),side=Y.cross(v).unit()*j,up=v.cross(side)*j;
    float curl=sin(t*2.3+j+.057*s);
-   V a=point(s,j>0?-.27:PI+.27,.72);
+   V a=point(s,j>0?-.32:PI+.32,.76);
    V b=a+v*(i==22?3.73:-2.64)-up*(3.27+.53*curl)+side*2.66;
    V c=b+v*(i==22?-3.68:3.27)-up*(2.63+.66*curl)+side*1.53;
    auto joint=[&](V a,V b,float w,float r,M tone){
@@ -105,7 +129,7 @@ void riverDragon(float t){
      }
     }
    };
-   joint(a,b,1.53,.85,jadeM);
+   joint(a,b,1.94,.94,jadeM);
    oval(b,V(.88),jadeM,21);
    for(int k=0;k<28;k++){
     float f=k/27.f;
@@ -132,16 +156,17 @@ void riverDragon(float t){
  V z=axis(0),u=Y.cross(z).unit();
  Frame prev=place(center(0),u,z.cross(u),z);
  // Continuous transverse sections. The lower jaw opens about the back molar.
- float gape=.2+1.58*pulse(9.43,.82,t);
+ float gape=.57+1.91*pulse(9.43,.82,t);
  auto muzzle=[&](int lower,float f,float a){
   float s=f*12.8f,g=ease(2,7,s),nose=pulse(10.84,1.47,s);
-  float w=(4.08-.92*g+.33*nose+.24*pulse(4,1.63,s))*sqrtf(1-ease(10.86,12.81,s));
+  float w=(4.08-.92*g+.33*nose+.24*pulse(4,1.63,s))*sqrtf(max(.00001f,1-powf(f,lower?13.f:9.f)));
   float line=-1.91+.39*nose-.22*pulse(6.7,1.51,s);
-  float h=lower?(.87+.47*(1-g)-.09*nose+.047*sin(2*s)):(3.01-1.96*g+.38*nose);
-  float y=lower?line-.18-h-gape*ease(3,12,s):line+h;
+  float h=lower?(1.01+.37*(1-g)+.12*nose+.036*sin(2*s)):(3.01-1.96*g+.38*nose);
+  float opening=gape*sat((s-3.1f)/9.7f);
+  float y=lower?line-.14-h-opening+.43*ease(10.4,12.8,s):line+h;
   float b=sin(a),x=cos(a);
   return V((lower?.88:1)*w*copysign(powf(abs(x),.87),x),
-    y+h*copysign(powf(abs(b),.73),b)*sqrtf(1-ease(11.14,12.82,s)),-s);
+    y+h*copysign(powf(abs(b),.73),b)*sqrtf(max(.00001f,1-powf(f,lower?19.f:12.f))),-s+(lower?.68f:0.f)*ease(9,12.8,s));
  };
  // Sample both sides of the seam with the same angular coordinate.
  for(int lower:{0,1}){
@@ -153,7 +178,7 @@ void riverDragon(float t){
    V along=pt(min(1.f,f+.003f),angle)-pt(max(0.f,f-.003f),angle);
    V around=pt(f,angle+.022)-pt(f,angle-.022);
    V n=along.cross(around).unit(),p=pt(f,angle);
-   float lip=sin(angle)*(lower?1:-1);
+   float lip=sin(angle)*(lower?1:-1)*ease(1,.93,f);
    float fleck=fb(p.x*3.5+p.z*1.8,p.y*4.1-p.z,4);
    float fold=fb(p.x*.86+p.z*.54,p.y*.95,3);
    V tint=lower?mix(rgb(0x2a4a43),rgb(0x9a8356),sat(.23-.39*lip+.29*fold)):
@@ -170,9 +195,42 @@ void riverDragon(float t){
    tri(l,r,u,M(V(A,B,C),57));tri(u,v,l,M(V(C,D,A),57));
   }
  }
- oval({0,-2.31,-5.1},{2.76,1.04,3.1},M(0x3d201a),28);
+ // Floor of mouth and tongue follow the mandible. The commissure
+ // joins both gum lines, so the throat never opens onto the background.
+ oval({0,-2.31,-4.12},{3.08,1.14,2.43},M(0x331b1c),32);
+ auto tongue=[&](float f,float x){
+   V q=muzzle(1,f,PI*.5);
+   float dome=sin(PI*(f-.26)/.637);
+   return q+V(x*(1.64+.19*dome)*sqrtf(sat(dome)),(.16+.36*dome)*(1-x*x)-.079*pulse(0,.16,x)-.13,0);
+ };
+ for(int i=0;i<42;i++)for(int k=0;k<22;k++){
+   float f=.26+.637*i/42,h=f+.637/42,x=k/11.f-1,y=x+1/11.f;
+   quad(tongue(f,x),tongue(h,x),tongue(h,y),tongue(f,y),M(0x843e40,53).scale(.75+.38*N(i*.3,k*.41)));
+ }
+ for(int side:{-1,1}){
+   auto gum=[&](int lower,float f){
+    float a=lower?.85:-.84;
+    return muzzle(lower,f,side>0?a:PI-a);
+   };
+   for(int i=0;i<44;i++){
+    float f=.247+.694*i/44,h=f+.694/44;
+    for(int l:{0,1})pipe(gum(l,f),gum(l,h),.143,M(0x653435,53),9,.14,false);
+    if(f<.55){
+     V a=gum(0,f),b=gum(1,f),c=gum(1,h),d=gum(0,h);
+     V crease=X*side*(.14+.12*sin(f*60));
+     quad(a,d,(c+d)*.5+crease,(a+b)*.5+crease,M(0x452429));
+     quad((a+b)*.5+crease,(c+d)*.5+crease,c,b,M(0x6b3831));
+    }
+   }
+   for(int i=0;i<9;i++){
+    float f=.56+.039*i;
+    V a=gum(1,f)-X*side*.24-Y*.07;
+    float len=.17+.13*hash2(i,12)+.18*pulse(6,.88,i);
+    lockOfHair(a,a+Y*len*.52,a+Y*len+Z*.07,a+Y*len+Z*.19,.105,ivory,9,.94);
+   }
+ }
  for(int j:{-1,1}){
-  V nose=muzzle(0,.851,j==1?.93:PI-.93)+V(.04*j,-.15,0);
+  V nose=muzzle(0,.851,j==1?.93:PI-.93)+V(.04*j,-.26,0);
   oval(nose,{.86,.39,.88},M(0x235255,54),24);
   oval(nose+V(j*.19,.27,-.17),{.45,.126,.48},M(0x17161a),20);
   for(int l=0;l<13;l++)for(int k=0;k<8;k++){
@@ -202,8 +260,8 @@ void riverDragon(float t){
   }
   for(int i=0;i<10;i++){
    float m=hash2(i,j);
-   V a=muzzle(0,.487+.039*i,j==1?-.87:PI+.87);
-   float l=.31+.35*m+.81*pulse(7,.72,i);
+   V a=muzzle(0,.523+.039*i,j==1?-.76:PI+.76);
+   float l=.25+.27*m+.64*pulse(7,.64,i);
    lockOfHair(a,a-Y*l*.53,a-Y*l+Z*.16,a-Y*l+Z*.42,.13+.077*m,ivory,10,.97);
   }
   // The mandible carries a darker lip, scalloped scales and a fringe at the chin.
@@ -247,8 +305,8 @@ void riverDragon(float t){
    float w=hash2(i,84),h=hash2(i,15),s=hash2(i,241),wind=sin(.91*i+4*t);
    V p(j*(2.89+.76*w),-2.48+5.18*s,-3.08+2.91*h);
    V b=p+V(j*(1.86+w),2.05*(s-.57),.66+h);
-   V e(j*(4.27+2.16*w),-2.3+7.94*s+1.53*wind,3+7.2*h+2.7*s);
-   V mid=p+V(j*(4.76+1.45*h),5.6*(s-.57)+.82*cos(i*8+t),3.6);
+   V e(j*(4.27+2.16*w),-2.3+7.94*s+1.53*wind,2+6.1*h+2.7*s+3.7*hash2(int(s*8),j));
+   V mid=p+V(j*(4.76+1.45*h),5.6*(s-.57)+1.14*cos(int(s*8)*2+t)+.47*cos(i*8+t),3.6);
    M tone=M(i%7==0?0xd2a761:s>.53?0x246063:0x91b7a5,55).scale(.5+.82*w);
    lockOfHair(p,b,mid,e,.13+.37*h,tone,15,.48);
    lockOfHair(p+Y*.14,b+Y*.16,mid+Y*.31,e+V(j*.33,wind,.66),.067,tone.scale(1.51),13);
@@ -269,11 +327,16 @@ void riverDragon(float t){
    V end=start+V(j*(2.67-h*1.8),3.4+.68*sin(h*10),h*2.8-1.52);
    lockOfHair(start,start+V(j,.6,.1),end-Y*1.4-Z*.6,end,.53-h*.29,bone,21,1);
   }
-  for(int k=0;k<64;k++){
+  for(int k=0;k<49;k++){
    float v=hash2(k,5),r=hash2(k,29);
    V p=muzzle(1,.766-.44*v,j==1?-.64:PI+.64);
-   lockOfHair(p,p+V(j,-1-r,1),p+V(j*2,-3-r,3),p+V(j*(1+.73*cos(k)),-1.52+1.13*sin(k*3+2*t),5+6*r),.08+.11*v,
-              M(k%5?0xe5d7a9:0xb38046,55).scale(.6+.6*r),15);
+   float group=hash2(int(v*8),j+31),bend=sin(4*group+2.1*t);
+   float sweep=1.65+6*group+1.8*r,drop=1.3+2.25*group+.51*r;
+   V b=p+V(j*.38,-drop*.47,.57),mid=p+V(j*(.51+group),-drop,.62*sweep);
+   V tip=p+V(j*(.8+group+.5*bend),-drop*(.4+.38*r)+.7*bend,sweep);
+   M color=M(k%5?0xcbbd8d:0x7b6647,55).scale(.46+.51*r);
+   lockOfHair(p,b,mid,tip,.087+.124*v,color,16,.62);
+   lockOfHair(p,b+Y*.12,mid-X*j*.14,tip+V(j*.18,.45*r,.78),.041,color.scale(1.41),16);
   }
   V mouth=muzzle(0,.79,j==1?-.236:PI+.236);
   lockOfHair(mouth,mouth+V(11*j,-5,-7),{21*j,4*cos(t),1},{13*j,6*sin(t),22},.17,whisker,48,1);

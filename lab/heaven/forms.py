@@ -17,7 +17,19 @@ OBJECTS=[
     ('ledge','buttress({},6,18,7)',-8,21),
     ('fir','mountainPine({},12)',6,16),
     ('dragon','F.o=-spineAt(9.2,0);riverDragon(9.2);F=Frame{}',0,44)]
+# Head-sized inspections from the side, oblique and above. The model moves,
+# the verification camera does not alter the locked production path.
+for name,t,yaw in [('relaxed',8.27,0),('open',9.43,.54),('turn',9.81,-.42)]:
+    code=(f'V a=spineAt({t},0);V axis=(spineAt({t},.14)-spineAt({t},-.14)).unit();'
+          'V side=Y.cross(axis).unit(),up=axis.cross(side);'
+          'auto rotate=[&](V v){return V(v.dot(axis),v.dot(up),-v.dot(side));};'
+          'F.x=rotate(X);F.y=rotate(Y);F.z=rotate(Z);F.o=-F.vec(a)+X*6;'
+          f'riverDragon({t});F=Frame{{}}')
+    OBJECTS.append((name,code,-1,21))
+
 def inspect(out):
+    import lighting
+    lighting.verify()
     out.mkdir(parents=True,exist_ok=False)
     with tempfile.TemporaryDirectory() as t:
         top=Path(t)
@@ -35,6 +47,7 @@ def inspect(out):
         code=code[:start]+calls+code[end:]
         code=code.replace('for(int j=0;j<3;j++){\n   sets',f'for(int j=0;j<{len(OBJECTS)};j++){{\n   sets')
         code=code.replace('Y*(j==0?36:j==1?-8:6)','Y*y').replace('v*(j==2?112:157)','v*distance')
+        code=code.replace('camera(p+v*distance', 'if(j>=12&&v.x>.5)v=V(-.8,.08,.6);camera(p+v*distance')
         (lab/'main.cpp').write_text(code)
         sp.run(['bash',lab/'build',top],check=True)
         rgb=sp.check_output([top/'heaven','512','4','0'],env=dict(os.environ,SHAPES='1',OMP_NUM_THREADS='4'))

@@ -52,6 +52,8 @@ def measure(log):
     return stats
 
 def capture(out,frames):
+    import lighting
+    lighting.verify()
     out.mkdir(parents=True,exist_ok=False)
     subprocess.run(['bash',str(here/'build'),str(out)],cwd=root,check=True)
     labels=['hero','clay','clay-left','clay-right','clear','air','side','mobile']
