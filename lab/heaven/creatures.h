@@ -200,7 +200,7 @@ void riverDragon(float t){
 #ifdef DRAGON_CAGE
  saveCage(skin,cells);
 #endif
- for(size_t i=0;i<skin.size();i++)hideCorners.push_back({F.vec(normals[i]),rgb(0x153639)});
+ for(size_t i=0;i<skin.size();i++)hideCorners.push_back({F.vec(normals[i]),rgb(0x27535a)});
  for(const Panel &q:cells){
   V a=skin[q.a],b=skin[q.b],c=skin[q.c],d=skin[q.d];
   tri(a,b,c,M(V(q.a,q.b,q.c),57));
@@ -251,7 +251,11 @@ void riverDragon(float t){
   along=min(along,root.gap*3.f);
   cross=min(cross,root.gap*2.3f);
   float len=along*(.75+.055*seedA),width=cross*(.65+.09*seedB+.055*belly);
-  float lift=min(width,len)*(.159+.027*seedB);
+  // The curved junction needs shorter reach, fuller flanks and a softer rim.
+  float joint=q.branch?1.f:max(pulse(22,9,i+w),pulse(98,9,i+w))*pulse(-.31,.71,sinf(TAU*(j+u)/around));
+  width=mix(width,.875f*root.gap,joint);
+  len=mix(len,1.08f*root.gap,joint);
+  float lift=min(width,len)*(.18+.04*seedB);
   float band=fb((i+w)*.095+q.branch*4,cosf(TAU*(j+u)/around)*2.1+1.3*sinf(TAU*(j+u)/around),4);
   V tone=mix(rgb(0x153746),rgb(0x43867a),sat(1.28*band-.12+.10*seedB));
   tone=mix(tone,mix(rgb(0x536255),rgb(0xb39d70),band),belly);
@@ -263,15 +267,16 @@ void riverDragon(float t){
   const float Xs[]={-.71f,-.12f,.54f,.91f,1.f};
   const float Ws[]={.54f,1.f,.92f,.52f,.14f};
   for(int r=0;r<5;r++)for(int z=0;z<3;z++){
-   float x=Xs[r],y=(z-1)*Ws[r];
+   float x=Xs[r],y=(z-1)*Ws[r]*(1+.09*joint);
+   if(z!=1)x-=.085f*ease(.2,1,x);
    float keel=(z==1?.18f:0.f)*(1-.59f*belly);
-   float height=lift*(.39+.62*x+keel-.15*y*y-(r==4?.14:0))
+   float height=lift*(.46+.58*x+keel-.22*y*y-(r==4?.16:0)+joint*(.36-.28*x*x))
                  -.5f*curve*y*y*width*width/max(.01f,du.len());
    V v=p+tangent*(len*x)+across*(width*y)+n*height;
    samples[r][z]=v;
-   float stria=.022*(hash2(number+z,r)-.5);
-   V normal=(n+across*(y*(.098+.6*curve)+stria)+tangent*(r==4?.24:-.05)).unit();
-   float luma=(.68+.34*ease(-.7,.56,x))*(1+.065*keel-.07*y*y+stria);
+   float stria=.067*(hash2(number+z,r)-.5);
+   V normal=(n+across*(y*(.224+.45*curve)+stria)+tangent*(r==4?.28:.16*x-.075+stria)).unit();
+   float luma=(.63+.41*ease(-.7,.56,x))*(1+.43*keel-.205*y*y+stria);
    V color=tone*luma;
    if(r==4)color=mix(color,rgb(0x86a993),.085+.075*seedB);
    hideCorners.push_back({F.vec(normal),color});
