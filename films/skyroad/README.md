@@ -1,3 +1,5 @@
+> 本分支为[人物与物件研究](STUDY.md)，未发布新成片。以下播放链接及历史验收资料对应旧版 4b5b74f。若要复现该片，请先切回 film/skyroad。
+
 # 一剑凌霄 · 踏风
 
 [横屏观看](https://lance-baba.github.io/all-movie/weightless/skyroad/) · [下载 MP4](https://raw.githubusercontent.com/lance-baba/all-movie/gh-pages/weightless/skyroad/skyroad.mp4) · [上一版](https://lance-baba.github.io/all-movie/weightless/ascend/)

@@ -12,6 +12,7 @@ void draw(int W,int S){
  V c;
  for(int k=0;k<S;k++){
  float h=(k+.5)/S-.5,g=((i+j)&1)?-h:h;
+ if(S==4){h=.25*((k&1)*2-1);g=.25*((k/2)*2-1);}
  float u=(2*(i+h+.5f)-W)/W,v=(H-2*(j+g+.5f))/W;
  V rayD=(dirV+(rightV*u+upV*v)*fov).unit();
  V a=raycolor(eye,rayD);c=c+V(min(a.x,15.f),min(a.y,15.f),min(a.z,15.f));}

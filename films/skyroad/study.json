@@ -1,0 +1,44 @@
+{
+  "bone_ranges_metres": {
+    "original": [
+      [
+        0.2392,
+        0.4075
+      ],
+      [
+        0.1789,
+        0.3868
+      ]
+    ],
+    "constrained": [
+      [
+        0.302,
+        0.302
+      ],
+      [
+        0.269,
+        0.269
+      ]
+    ]
+  },
+  "clips": {
+    "run": {
+      "frames": 36,
+      "peak_change_at": 9,
+      "mean_change": 16.69,
+      "peak_change": 17.966
+    },
+    "lift": {
+      "frames": 36,
+      "peak_change_at": 27,
+      "mean_change": 17.753,
+      "peak_change": 21.177
+    },
+    "court": {
+      "frames": 36,
+      "peak_change_at": 31,
+      "mean_change": 3.394,
+      "peak_change": 3.941
+    }
+  }
+}

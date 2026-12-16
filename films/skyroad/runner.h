@@ -24,13 +24,14 @@ void mount(V p,float angle,int level){
  pipe(Z*.84,Z*(-2.14),.012,light);
  F=f;
 }
+#include "tailoring.h"
 void traveller(V origin,float yaw,float phase,float run,float tuck,float crouch,float spread,int grade,float lean=0){
  Frame oldf=place(origin,disk(yaw),Y,disk(yaw+PI/2));
- M silk=grade==0?linen:grade==1?M(0xaac9c2):M(0xebe6d5);
+ M silk(grade==2?0xdfd6bf:grade?0x73908b:0x677378,33);
  float w=cosf(phase),q=sinf(phase);
  V waist(.026*run*q,.949-.09*run-.044*run*cosf(phase*2)-crouch-.093*tuck,0);
  V shoulders=waist+V(-lean*.18,.493-.034*run-.056*crouch,-.129*run-.084*tuck-.39*crouch);
- V head=shoulders+Y*.232-Z*.048;
+ V head=shoulders+Y*.195-Z*.048;
  for(int j:{-1,1}){
  float a=j*w,sw=max(0.f,-q*j),stance=max(0.f,q*j);
  V hip=waist+X*j*.101;
@@ -43,48 +44,23 @@ void traveller(V origin,float yaw,float phase,float run,float tuck,float crouch,
  loopBody(hip,knee,.115,.083,ink);
  oval(knee,V(.087),ink,10);
  loopBody(knee,foot,.081,.053,hideM);
- for(int l=1;l<7;l++)pipe(mix(knee,foot,l*.117f),mix(knee,foot,l*.117f+.033f),.089-.0037*l,l==1?bronze:linen.scale(.57),9);
+ for(int l=1;l<7;l++)pipe(mix(knee,foot,l*.117f),mix(knee,foot,l*.117f+.033f),.089-.0037*l,band.scale(1.33),9);
  float tilt=sw*run*.98+.29*tuck;
  V toe=V(0,-sin(tilt),-cos(tilt)),up=X.cross(toe);
  Frame ff=place(foot,X,up,-toe);
  oval({0,-.031,-.049},{.074,.06,.155},hideM,12);
  oval({0,-.083,-.055},{.081,.022,.161},ink,12);
  oval(V(0),{.067,.085,.079},hideM,10);F=ff;
- V sh=shoulders+V(j*.189,-.032,-.061*a*run);
+ V sh=shoulders+V(j*.183,-.032,-.061*a*run);
  V e=sh+V(j*(.083+.203*spread),-.272+.198*spread+.086*abs(a)*run,.102+.251*a*run+.119*tuck);
+ // Preserve fixed bone lengths even during an exaggerated swing.
+ e=sh+(e-sh).unit()*.302;
  V hand=e+V(j*(.013+.228*spread),-.239+.198*run+.168*spread-.174*a*run,-.204*run+.159*a*run+.109*spread);
- loopBody(sh,e,.114,.081,silk);oval(sh,V(.111),silk,12);oval(e,V(.085),silk,10);
- loopBody(e,mix(e,hand,.72f),.094,.084+.083*spread,silk);
- pipe(mix(e,hand,.65f),mix(e,hand,.74f),.089+.083*spread,ink,12);
- pipe(mix(e,hand,.73f),hand,.046,hideM,9);
- oval(hand,V(.045,.069,.053),skin,12);
+ hand=e+(hand-e+V(0,.039*j*spread,-.039*spread)).unit()*.269;
+ sleeve(sh,e,hand,j,spread,silk,grade);
  }
- loopBody(waist,shoulders,.164,.219,silk,.673);
- oval(shoulders-Y*.023,{.211,.078,.116},silk,16);
- pipe(waist-Y*.04,waist+Y*.056,.177,hideM,22);
- pipe(waist+Y*.024,waist+Y*.04,.18,bronze,24);
- auto robe=[&](float a,float u){
- float r=.161+.131*u+.018*u*sinf(13*a+T*3);
- return waist+V(r*cosf(a)+u*u*.066*sin(6*T+a),-.038-u*(grade?.61:.36)+u*u*(.076*sin(5*a+T*4)+.094*run),r*sinf(a)+u*u*(.21+.39*spread+.087*sin(T*6+a)));};
- for(int k=0;k<52;k++)for(int l=0;l<6;l++){
- if(k>29&&k<49&&l>=2)continue;
- float a=k*TAU/52,b=a+TAU/52,v=l/6.f,u=v+1/6.f;
- quad(robe(a,v),robe(b,v),robe(b,u),robe(a,u),l==5?ink:k==11||k==15?bronze:silk);}
- pipe(shoulders,head,.077,skin,10);
- oval(head,V(.126,.171,.138),skin,18);
- oval(head+V(0,.042,.025),V(.145,.159,.151),sable,20);
- oval(head+V(0,.182,.075),V(.094,.092,.11),sable,16);
- pipe(head+V(0,.122,.072),head+V(0,.154,.072),.101,bronze,16);
- for(int i=0;i<33;i++){
- float x=.067*sin(i*2.4),z=.061*cos(i*2.4);
- V p=head+V(x,.15,z+.095);
- curve(p,p+V(.03,.103,.23),head+V(x,.036+.118*sin(T*7),.31),head+V(x+.101*sin(T*6)+.13*lean,-.451+.114*sin(T*5.2+i*.06),.616+.13*hash2(i,7)),.019,sable.scale(.67+hash2(i,3)),9);}
- pipe(shoulders+Y*.013,shoulders+Y*.122,.138,rust,18,.116);
- for(int j:{-1,1}){
- auto scarf=[&](float u){return shoulders+V(-u*(j*.123+.293*lean)+.112*u*sin(11*u-T*5),.067+(.135*sin(8*u-6.8*T)+.088*j-.13*run)*u,.105+u*(1.03+.27*j+.24*spread));};
- for(int k=0;k<26;k++){
- V a=scarf(k/26.f),b=scarf((k+1)/26.f);V l=V(.047,.063*cos(k*.35-T*4),0);
- quad(a,b,b+l,a+l,rust.scale(1.43));}}
+ pipe(shoulders,head,.071,skin,20);
+ tailor(waist,shoulders,head,run,spread,grade,lean,phase);
  F=oldf;
 }
 void chase(V p,float yaw,float bank,float dip,int grade,float arms=.68){

@@ -4,7 +4,7 @@
 #include <functional>
 float ease(float a,float b,float t){return smooth(sat((t-a)/(b-a)));}
 float pulse(float a,float w,float t){return expf(-powf((t-a)/w,2));}
-const M gold(0xb98b4f,METAL),bronze(0x9d5922,METAL),ebony(0x322327,WOOD),jade(0x22616a),vermilion(0x672e21,WOOD),old(0x745039,WOOD),rock(0x615957,ROCK),blacktile(0x263131,SHINGLE),chalk(0xbab3a4,CONCRETE);
+const M gold(0xa28356,METAL),bronze(0x785234,METAL),ebony(0x322327,WOOD),jade(0x22616a),vermilion(0x672e21,WOOD),old(0x745039,WOOD),rock(0x615957,ROCK),blacktile(0x263131,SHINGLE),chalk(0xbab3a4,CONCRETE);
 M glow(V c){return M(c,LIGHT);}
 M ember=glow({7,2.33,.32}),ice=glow({.24,3.71,7});
 int durations[]={24,16,20,14,28};
@@ -102,19 +102,37 @@ V raycolor(V o,V d,int secondary=0){
  c=c*(.24+.95*l+.31*r+.19*N(g*9,h*12));
  if(k==ROCK)c=c*(.59+.7*N(g*1.8,h*.21));
  if(k==28){
- float e=abs(N(g*3.1,h*3.5)-.5);c=c*(.65+.38*sat(32*e));}
+ float track=pulse(.98,.162,abs(x+.076*sin(z*.45)));c=c*(.53+.69*fb(g*12,h*12,4)+.31*N(g*108,h*108)-.27*track);}
  }
+ if(k==35){float stains=fb(x*.57,z*.76,5);c=c*(.228+.93*stains+.37*N(x*33,z*33)+.19*N(x*141,z*141));n=(n+V(.057*(N(x*7,z*9)-.5),0,.069*(N(x*8,z*13)-.5))).unit();}
+ if(k==CONCRETE&&scene==0){float r=fb(g*2,y*2,5);c=c*(.58+.5*ease(.1,1.28,y+r-.5))*(.61+.56*r+.18*N(g*108,y*106));if(r>.67)c=c*V(.63,.53,.41);}
  float nl=n.dot(sun);bool leaf=k==LEAF;
  float li=leaf?.26+.54*abs(nl):sat(nl);
  if(li>.001&&t<210&&blocked(leaf?p+sun*.003:q,sun,scene==0?49:240))li=0;
- if(li>0&&scene==0&&t<21){auto rr=ray(q,sun,14);rtcOccluded1(actors,&rr);if(rr.tfar<0)li=0;}
+ if(li>0&&t<21){auto rr=ray(q,sun,14);rtcOccluded1(actors,&rr);if(rr.tfar<0)li=0;}
  V amb=ambient*(.68+.32*n.y);
  if(!secondary&&t<24&&!leaf&&k!=METAL&&blocked(q,(n+V(-.26,.84,.34)).unit(),.93))amb=amb*.43;
+ bool character=r.hit.geomID==2&&t<22;
+ if(character||(!secondary&&t<14&&k!=LEAF)){
+ float oc=0;
+ V axis=ortho(n),bin=n.cross(axis);
+ for(int i=0;i<4;i++){
+ V b=(n+axis*cosf(i*2.4f)+bin*sinf(i*2.4f)).unit();
+ auto test=ray(q,b,character?.23f:.66f);rtcOccluded1(actors,&test);
+ if(test.tfar>0&&!character)rtcOccluded1(world,&test);
+ if(test.tfar<0)oc+=.194;
+ }
+ amb=amb*(1-oc);}
  V a=c*(amb+solar*li+V(.6,.88,1.32)*flash);
+ if(k==33||k==34){
+ float rim=powf(1-sat(-d.dot(n)),3);
+ a=a+V(1,.83,.59)*(.082*rim+.14*li*powf(sat(n.dot((sun-d).unit())),12));
+ if(k==34)a=a+V(.062,.055,.049)*powf(sat(n.dot(V(-.45,.62,.65).unit())),12);}
  if(scene==3&&r.hit.geomID==2&&t<12)a=a+c*V(.28,.35,.41);if(k==28){float wet=ease(.39,.66,N(g*1.32,h*.55));a=a+solar*(li*wet*.75*powf(sat(n.dot((sun-d).unit())),84));}
  if(k==METAL){
  V b=d-n*(2*d.dot(n));
  a=a*.71+c*(sky2(b)*.56+V(.27,.19,.11)+solar*(li*powf(sat(b.dot(sun)),66)*2));}
+ if(k==35)a=a+solar*(li*.34*powf(sat(n.dot((sun-d).unit())),39)*ease(.32,.68,fb(g*.91,h*.64,4)));
  if(k==SHINGLE)a=a+solar*(li*.22*powf(sat(n.dot((sun-d).unit())),15));
  if(scene==1)a=a+V(.002,.052,.096)*expf(-abs(y-1)*.7);
  return fog(a,d,t);

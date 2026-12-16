@@ -21,7 +21,7 @@ void hall(V p,float w){
  if(j%2==0)lantern(a+Y*6+Z*2.5,.77);
  if(j==6)continue;
  V m=a+X*b*.0645-Z*1.8+Y*4;
- box(m,{b*.111f,5,.21},glow({.58,.24,.074}));
+ box(m,{b*.111f,5,.21},glow(V(.34,.166,.067)*(.45+.62*hash2(j,level))));
  for(int i=-4;i<=4;i++)box(m+X*i*b*.0136+Z*.14,{.126,5,.16},ebony);
  for(int i=-2;i<=2;i++)box(m+Y*i+Z*.14,{b*.115f,.13,.16},ebony);
  }
@@ -59,7 +59,7 @@ void citadel(){
  box(center-Y*(11-i*2.66),{w+2,.6,w*.57f+1.43f},gold);}
  for(int i=0;i<34;i++){
  V p(0,8.05+i*.343,-306-i*1.18);
- box(p,{39,.54,1.21},chalk);box(p+Y*.23,{6.45,.114,1.25},vermilion);
+ box(p,{39,.54,1.21},stone.scale(.5));box(p+Y*.23,{6.45,.114,1.25},vermilion);
  for(int j:{1,-1})box(p+Y*.319+X*j*3.23,{.16,.154,1.23},gold);}
  hall(center+Y*1.58,1.19);
  for(int j:{-1,1}){
@@ -93,7 +93,7 @@ void citadel(){
  twig(p,Y*4.8+X*R(-1,1),.43,5,i%2?0x902717:0xd17054);}
  }
  box({0,-1.78,-190},{43,3.55,139},chalk);
- box({0,-5,-286},{74,26,56},chalk);
+ box({0,-5.06,-286},{74,26,56},rock);court();
  for(int i=0;i<68;i++){
  float z=-124-i*2;
  for(int j=-5;j<=5;j++){
@@ -140,6 +140,7 @@ void fifth(float t){
  float h=R(0,TAU)+t*3.61;
  V c(19-fmodf(R(0,37)+t*1.79,37),8+fmodf(R(0,18)+72-.76*t,18),-R(249,337));
  V r=V(cosf(h),sinf(h),cosf(h*1.45))*.058f;
- tri(c+r,c-r,c+V(-r.y,r.x,.018),M(0xff8494,LEAF));}
+ V a=V(-r.y,r.x,.018)*.48;
+ quad(c+r,c+a,c-r,c-a+Y*.009,M(0xb96a55,LEAF));}
  dust(t,248,glow({4.28,1.59,.156}),18);
 }

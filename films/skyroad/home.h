@@ -1,3 +1,5 @@
+void roof(V,float,float,int,bool);
+#include "surfaces.h"
 void hut(V p,float w,float h){
  float ang=R(-.26,.26);Frame back=place(p,disk(ang),Y,disk(ang+PI/2));
  M mud=M(0x9f906d,CONCRETE).scale(R(.69,1.1));
@@ -12,6 +14,7 @@ void hut(V p,float w,float h){
  tri(q,q+Z*.069,q+X*j*R(.03,.25)-Y*R(.1,.34),M(0x916930));}
  for(int side=0;side<2;side++){
  V n=(side?X:Z)*j;Frame f=place(n*(side?w*.5:2.65),Y.cross(n),Y,n);
+ doorstep();
  box({0,1,0},{1.25,2,.06},ebony);
  for(int i=-3;i<=3;i++)box({i*.16f,1,.05},{.147,2,.04},old.scale(R(.54,.86)));
  for(float k:{-.39f,.39f}){
@@ -24,6 +27,7 @@ void hut(V p,float w,float h){
 }
 void home(){
  atmosphere({-.29,.39,-1},{3.47,2.85,2.04},{.381,.46,.51},{.78,.724,.62},{.127,.244,.369},.0034);
+ trackDust();
  ridge();exposure=.732;for(int j:{-1,1})for(int i=0;i<10;i++)willow({j*R(6.4,10.6),0,-R(0,154)},R(6,13),0x525d39);
  panel({0,0,-91},X*740,Z*630,M(0x78654d,28));
  for(int j:{-1,1}){
@@ -71,12 +75,12 @@ void home(){
  V p(j*R(7.2,27),-.34,-R(-6,165));
  twig(p,Y*R(2.1,4.32)+ball(),.26,4,i%4?0x606337:0xb3853c);}
  for(int k=0;k<13000;k++){
- V p(j*R(1.42,5.1),0,-R(-6,113));float l=R(.09,.73)*(.31+N(p.z,p.x));
+ V p(j*R(1.42,5.1),0,-R(-6,113));float l=R(.063,.49)*(.31+N(p.z,p.x));
  for(int n=0;n<5;n++){V u=disk(2.4*n+k);tri(p,p+X*.016,p+Y*l+u*l*.56,M(k%3?0x736944:0x505731,LEAF).scale(R(.49,1.38)));}
  }
  for(int i=0;i<23;i++){
  V p(j*R(2.12,3.75),0,-R(12,88));
- for(int k=0;k<12;k++)oval(p+ball()*.33,V(.31,.25,.42)*R(.34,1.12),rock,8,.26);}
+ for(int k=0;k<12;k++)oval(p+ball()*.33,V(.31,.18,.42)*R(.34,1.12),rock,8,.18);}
  }
  for(int i=0;i<4;i++)pipe({-2,.12f+i*.06f,-23.1f+i*.11f},{2,.08f+i*.064f,-23.18f+i*.11f},.113,old,12);
  for(float s:{51.15f,72.05f})for(int x=-5;x<5;x++)for(int j=0;j<(s>60?5:3);j++)box({x*.53f,.135f+j*.257f,-s+R(-.043,.043)},{.51,.25,.46},M(0x876951,ROCK).scale(R(.61,1.13)));
