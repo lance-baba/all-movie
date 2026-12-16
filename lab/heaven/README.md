@@ -1,5 +1,7 @@
 # 天阙 · 《一剑凌霄》云上段
 
+[第八轮 · 龙肩的连续网格、鳞片与鬃毛](ROUND8.md) · [研究资产与复拍方式](assets/river-dragon/README.md)
+
 **HOLD，研发分支。** [24 秒新版与旧版对照](https://lance-baba.github.io/all-movie/weightless/heaven-audio/)只有声音与高度示意。这里研究山门到内殿的一个连续段落。旧版全片未替换。原始照片和私人角色数据不参与本研究。第三轮改为主观飞行，全程不画第三人称角色。没有静帧签核、动态样片、可入库动作或发布母版。
 
 [天阙行旅图](https://lance-baba.github.io/all-movie/weightless/heaven-route/?v=flight3) 可在声音时间轴上查看本轮机位、俯仰、高度和朝向。[第二轮记录](ROUND2.md)列出摄影、地标与重复建筑同机位对照。
