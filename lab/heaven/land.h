@@ -57,6 +57,18 @@ void spur(V origin,float radius,float ht,int steps=48){
    float l=(.69+.38*g+.18*o+.19*fracture*fracture+.017*sin(b*52+g*5)+.094*(o-.51)*sin(b*59+g*7))*(1-.26*b);
    float top=1-ease(.88,1,b);
    V q=origin+n*(radius*l*sqrtf(top))-Y*ht*(1-b)+Y*(g-.5)*radius*top;
+   if(radius>32&&b>.17){
+    float v=fb(n.x*13+b*9+az,n.z*16+b*14,5);
+    q=q+(n+Y*.24)*radius*(v-.48)*.29;
+    // Ledges and tree lines cluster in the folds. Isolate this random stream
+    // so adding vegetation doesn't move all of the next mountains.
+    if(j>0&&i>0&&b<.98&&v>.49&&origin.z<-180&&abs(origin.x)<510){
+     unsigned prevSeed=seed;
+     seed=297743u*(j+1)+45007u*i+int(az*912.8f);
+     if(R()<(b>.79?.062:.016))pine(q-Y*2,R(4,16));
+     seed=prevSeed;
+    }
+   }
    if(i&&j){
     float moss=ease(.51,.84,g*.7+o*.3+.28*b);
     V base=mix(rgb(0x605551),rgb(0x43543a),moss)*(.57+.58*g+.25*o);

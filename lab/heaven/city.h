@@ -77,7 +77,29 @@ void tier(V p,float w,float h,int bays,bool close){
 }
 void palace(V p,float s,int count,bool detail){
  Frame f=place(p,X*s,Y*s,Z*s);
- for(int k=0;k<count;k++)tier(Y*13*k,38-4*k,10,13-k*2,detail);
+ for(int k=0;k<count;k++){
+  tier(Y*13*k,38-4*k,10,13-k*2,detail);
+  if(detail&&count>=3){
+   V a(0,13*k,(38-4*k)*.664);
+   // Deep entrance, red drum columns, layered cornice, carved circular screen.
+   box(a+Y*5.3,{13,9,.46},ebony);
+   for(int j:{-1,1}){
+    for(int i=0;i<3;i++){
+     V b=a+X*(j*(3.8+1.76*i))+Z*(1.6-i*.39);
+     pipe(b,b+Y*10,.49,vermilion,14);
+     for(float h:{1.03f,1.6f,8.34f,9.52f})pipe(b+Y*h,b+Y*(h+.22),.63,gold,14);
+    }
+    lantern(a+V(j*5.66,6.31,3.18),.56);
+   }
+   V medal=a+Y*5.66+Z*.43;
+   for(float r:{2.48f,2.67f,3.18f})ring(medal,X,Y,r,.061,gold,72);
+   for(int i=0;i<12;i++){
+    V v=dir(i*TAU/12);
+    for(int side:{-1,1})curve(medal,medal+v+v.cross(Z)*.82*side,medal+v*1.69,medal+v*2.51,.073,gold,9);
+   }
+   if(k==0)roof(a+Y*9+Z*1.68,10,3.26,4,true);
+  }
+ }
  F=f;
 }
 void bridge(float z,float y,float l,float r,bool detail){
@@ -166,7 +188,13 @@ void realm(){
   }
  }
  palace(center,3.36,4,true);
- for(int j:{-1,1})for(int i=0;i<6;i++){V a(j*(88+64*(i%3)),206+36*i,-805-62*i);spur(a,67,500,64);temple(a,6.83,6,true);} V upper(0,286,-989);spur(upper,170,524,112);palace(upper,3.6,4,true);
+ for(int j:{-1,1})for(int i=0;i<6;i++){
+  V a(j*(111+69*(i%3))+19*cos(i),206+36*i+18*j,-805-62*i+31*j);
+  spur(a,67,500,64);
+  if((i+j+1)%3==0)palace(a,1.42,2,false);
+  else temple(a,4.15+2.46*hash2(i,j+1),4+(i+2+j)%4,true);
+ }
+ V upper(0,286,-989);spur(upper,170,524,112);palace(upper,3.6,4,true);
  for(int j:{-1,1}){
   palace(center+V(j*111,0,61),.79,2,true);
   fall(center+V(j*76,-8,112),202,13);
@@ -211,7 +239,10 @@ void realm(){
  }
  for(int i=0;i<16;i++){
   V p((i%2?1:-1)*R(119,462),R(279,430),-980-R(28,289));
-  spur(p,69,543,72);palace(p,R(.8,1.72),3,false);
+  spur(p,69,543,72);
+  if(i%5==1)temple(p,R(3.8,6.1),4);
+  else if(i%3)palace(p,R(.61,1.36),1+i%3,false);
+  else cypress(p,104,0xb95a2d);
  }
  for(int i=0;i<24;i++){
   float phi=i*TAU/24;V n=disk(phi);
@@ -225,13 +256,14 @@ void realm(){
  // A sacred ginkgo towers behind the inner sanctuary. Five intertwined trunks
  // flow into unequal crowns. The upper fork remains visible inside the wheel.
  V root(-37,324,-1205);
+ spur(root,99,612,89);
  for(int k=0;k<5;k++){
   V a=root+disk(k*2.4)*18;
   V b=a+V(31*sin(k*2.4),130,12*cos(k*2.4));
   V c=b+V(-155+83*k,46+39*sin(k*.86),-9*k);
   curve(a,a+V(64,82,-16),b-X*19,b,23,old.scale(.56),27,.57);
   curve(b,b+Y*44,c-X*(k-2)*41,c,14,old.scale(.62),29,.42);
-  for(int j=0;j<6;j++){
+  for(int j=0;j<8;j++){
    bough(c,disk(j*2.4+k)*R(39,84)+Y*R(26,72),6,3,k%2?0xffb43a:0xe07514,false);
   }
  }
