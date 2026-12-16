@@ -104,6 +104,9 @@ V raycolor(V o,V d,int secondary=0){
  if(k==43){c=faceModel().skinTint(r.hit.primID,r.hit.u,r.hit.v,c);n=faceModel().smoothN(r.hit.primID,r.hit.u,r.hit.v);if(n.dot(d)>0)n=-n;k=38;}
 #endif
 #ifdef BREEZE
+#ifdef CHIFFON
+ bool textile=k==45&&c.z>c.x;
+#endif
  if(k==45){
  n=silkNormal(r.hit.primID,r.hit.u,r.hit.v,n,c);
  if(n.dot(d)>0)n=-n;k=33;}
@@ -179,6 +182,16 @@ V raycolor(V o,V d,int secondary=0){
 #ifdef BREEZE
  float soft=ease(-.48,.86,nl);
  V indigo=mix(dye,dye*V(.55,.78,.99),ease(.018,.09,c.z-c.x));
+#ifdef CHIFFON
+ if(textile){
+ float facing=sat(-n.dot(d)),edge=powf(1-facing,2);
+ V window=V(-.52,.83,-.18).unit();
+ float crest=powf(sat(n.dot((window-d).unit())),11);
+ float sky=sat(.48+.52*n.dot(window));
+ a=indigo*(ambient*.19+amb*(.29+.75*sky)+solar*(.009+.14*li))
+ +V(.073,.112,.139)*(.5+amb.y)*(.28*crest+.13*edge+.07*sky);
+ }else
+#endif
  a=indigo*(ambient*.49+amb*.51+V(.04)+solar*(.021+.072*soft+.112*li));
 #else
  a=dye*(ambient*.52+amb*.48+V(.05)+solar*(.022+.078*wrap+.16*li))

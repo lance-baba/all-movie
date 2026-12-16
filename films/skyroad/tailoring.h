@@ -31,8 +31,14 @@ void weave(int around,int rows,Point pt,Dye dye){
  if(i&&j)quad(old,last[i],p,prev,dye(u,v).scale(.9+.17*hash2(i,j)+.09*sin(u*13+v*2)));
  old=last[i];last[i]=prev=p;}}
 }
+#ifdef CHIFFON
+#include "chiffon.h"
+#endif
 void sleeve(V p,V elbow,V hand,int j,float open,M cloth,int grade){
  V a=(elbow-p).unit(),b=(hand-elbow).unit();
+#ifdef CHIFFON
+ chiffon::arm(p,elbow,hand,j,cloth);
+#else
  V edge=a.cross(b);if(edge.len()<.01)edge=ortho(a);
  edge=edge.unit();
  weave(48,64,[&](float u,float v){
@@ -73,6 +79,7 @@ void sleeve(V p,V elbow,V hand,int j,float open,M cloth,int grade){
 #endif
  return p+lift*v+(edge*cos(u)+edge.cross(a)*sin(u))*(width*sqrtf(sat(1-v*v)));
  },[&](float,float){return cloth;});
+#endif
 #ifdef SERENE
  if(T>=19.5){
  // Shape a relaxed palm and spread the fingertips along the forearm axis.
@@ -99,6 +106,10 @@ void sleeve(V p,V elbow,V hand,int j,float open,M cloth,int grade){
 void tailor(V waist,V sh,V head,float run,float spread,int grade,float lean,float phase){
  M cloth(grade==2?0xdfd6bf:grade?0x73908b:0x677378,33),trim(grade?0x233638:0x373332,33),red(0x852c21,33);
  float sway=.061*run*sin(phase);
+#ifdef CHIFFON
+ chiffon::Wrap coat{waist,sh,sway};
+ chiffon::jacket(coat,cloth);
+#else
  auto coat=[&](float a,float v){
  V o=mix(waist,sh,v);
  float r=.164+.051*ease(.04,.77,v)-.117*ease(.91,1.08,v);
@@ -121,6 +132,7 @@ void tailor(V waist,V sh,V head,float run,float spread,int grade,float lean,floa
  float u=.5*j;
  quad(seam(i,u),seam(i+1,u),seam(i+1,u+.5),seam(i,u+.5),M(j==-2?0x896844:0x243442,33));}}
  }
+#endif
 #endif
  for(int j:{-1,1}){
  float a=PI*.5+j*.42;

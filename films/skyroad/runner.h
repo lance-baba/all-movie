@@ -84,6 +84,9 @@ void traveller(V origin,float yaw,float phase,float run,float tuck,float crouch,
  sh=shoulders+disk(follow+.14*airborne)*(j*.157f)
  +Y*(-.044-.053*j*follow+.36*j*bank)-Z*(.061*a*run);
 #endif
+#ifdef CHIFFON
+ sh=sh+V(.006*j,.010,-.016)*chiffon::reach(T,j);
+#endif
  V e=sh+V(j*(.083+.203*spread),-.272+.198*spread+.086*abs(a)*run,.102+.251*a*run+.119*tuck);
 #ifdef JADE_WIND
  float sweep=ease(16.68,17.56,T);
