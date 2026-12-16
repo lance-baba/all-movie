@@ -3,10 +3,11 @@ import hashlib, json, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
-from review import check,measure,FRAMES
+from review import check_path_lock,check,measure,FRAMES
 
 def audit(folder):
     info=json.loads((folder/'report.json').read_text())
+    check(check_path_lock((folder/'track.csv').read_text())==info['camera'],'camera mismatch')
     path=measure((folder/'track.csv').read_text())
     check(info['path']==path,'mismatched path')
     results={}

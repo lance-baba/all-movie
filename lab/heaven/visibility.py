@@ -57,6 +57,7 @@ def build(tmp,rev):
             dst.write_bytes(sp.check_output(['git','show',rev+':'+name],cwd=ROOT))
     # Pin camera in both versions. No original production world is edited.
     s=(HERE/'main.cpp').read_text().split('int main(')[0]
+    if not (lab/"grove.h").exists():s=s.replace('#include "grove.h"','')
     (lab/'main.cpp').write_text(s.replace('#include "life.h"',TAGS+'\n#include "life.h"')+ANALYSE)
     found=set()
     for p in [*lab.glob('*.h'),tmp/'lab/sky-gate/palace.h']:

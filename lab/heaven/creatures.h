@@ -1,3 +1,23 @@
+// A swept section, transported along the guide. Roots are buried in the skin.
+// Taper the curved silhouettes, not just their pixel brightness.
+void lockOfHair(V a,V b,V c,V d,float w,M color,int count=11,float thin=.64){
+ auto loc=[&](float t){float v=1-t;return a*v*v*v+b*3*v*v*t+c*3*v*t*t+d*t*t*t;};
+ V start=loc(.018)-a,n=ortho(start.unit()),last[10];
+ int sides=thin>.9?9:5;
+ for(int k=0;k<=count;k++){
+  float t=k/(float)count;
+  V p=loc(t),dir=(loc(t+.003)-loc(t-.003)).unit();
+  V side=dir.cross(n).unit();n=side.cross(dir);
+  float r=w*powf(1.001-t,.73f)*(.78+.25*sin(3.5*t));
+  V prev,left;
+  for(int j=0;j<=sides;j++){
+   float ang=(j%sides)*TAU/sides;
+   V q=p+(n*cosf(ang)+side*thin*sinf(ang))*r;
+   if(j&&k)quad(prev,last[j],q,left,color.scale(.61+.65*t+.13*cosf(ang*2)));
+   prev=last[j];left=q;last[j]=q;
+  }
+ }
+}
 // The dragon follows a single travelling curve. Sections share vertices at joins.
 V spineAt(float t,float distance){
   float x=-32*(t-9.4);
@@ -12,28 +32,32 @@ void riverDragon(float t){
   float r=(3.83+.16*sin(s*.26))*powf(max(0.f,1-s/182),.74)*factor;
   return center(s)+(u*cos(theta)+w*sin(theta))*r;
  };
- const M ivory(0xe6d09d),jadeM(0x236269,METAL),whisker(0xdcad5c,METAL);
+ const M ivory(0xbfa978,53),jadeM(0x25575c,54),whisker(0xe7be73,55);
  for(int i=0;i<260;i++){
   float s=i*.7;
   for(int j=0;j<30;j++){
    float a=j*TAU/30,b=a+TAU/30;
    V l=point(s,a,1),m=point(s,b,1),r=point(s+.7,b,1),k=point(s+.7,a,1);
    bool belly=sin(a)<-.56;
-   M scale=(belly?ivory:jadeM).scale(.6+.69*hash2(i,j));
+   float bloom=N(i*.087,j*.28);
+   M scale=belly?ivory.scale(.69+.26*bloom):M(mix(rgb(0x123941),rgb(0x468482),sat(bloom+.18*cos(a*3))),54);
+   scale=scale.scale(.81+.43*hash2(i,j));
    quad(l,m,r,k,scale.scale(.56));
-   V u=point(s+.58,(a+b)*.5,1.064),tip=point(s+1,(a+b)*.5,1.027);
+   V u=point(s+.58,(a+b)*.5,1.039),tip=point(s+1,(a+b)*.5,1.027);
    tri(l,m,u,scale);tri(l,u,k,scale);tri(m,r,u,scale);
    tri(k,u,tip,scale.scale(1.58));tri(tip,u,r,scale);
    if(!belly&&j%4==0)pipe(k,tip,.026,whisker,4);
   }
   float power=1-s/182;
   if(i%2==0){
-   V q=point(s,PI*.5,.93);
-   curve(q,q+Y*power*3,q+Y*power*3+X*2,q+(Y*3.71+X*5)*power,.48*power,whisker,8);
-   for(int j:{1,-1})for(int k=0;k<5;k++){
-    V a=point(s,PI*.5+j*(.19+k*.085),.98);
-    float h=.79+.53*hash2(i,k);
-    curve(a,a+V(.86,2,j)*power,a+V(3,2.5,j*2)*power,a+V(6,2+sin(i*.17+t),j*2.5)*power*h,.32*power,M(0x8b4d23),6);
+   for(int j:{1,-1})for(int k=0;k<8;k++){
+    float g=hash2(i,3*k+j),phase=t*3-s*.34+1.16*g;
+    float sweep=1.37+.93*sin(.217*s+2*t)+.73*cos(.348*s-t);
+    V a=point(s,PI*.5+j*(.088+k*.048),.965);
+    V b=a+V(1.44+g,.37+.72*sweep+g,j)*power;
+    V c=a+V(4.21+g,1.1+sweep+.91*sin(phase),j*1.89)*power;
+    V e=a+V(7+6*g,sweep+1.85*sin(phase-.6)+g,j*(2+.6*cos(phase)))*power;
+    lockOfHair(a,b,c,e,(.16+.28*g)*power,M(k%3?0x315356:0x9f753f,55).scale(.55+.72*g),9);
    }
   }
   if(i==22||i==98)for(int j:{-1,1}){
@@ -49,8 +73,8 @@ void riverDragon(float t){
  auto muzzle=[&](int lower,float f,float a){
   float s=f*12.8f,g=ease(2,7,s),nose=pulse(10.84,1.47,s);
   float w=(4.08-.92*g+.33*nose+.24*pulse(4,1.63,s))*sqrtf(1-ease(10.86,12.81,s));
-  float line=-1.91+.62*nose-.22*pulse(6.7,1.51,s);
-  float h=lower?(.95+.36*(1-g)-.31*nose):(3.01-1.96*g+.38*nose);
+  float line=-1.91+.39*nose-.22*pulse(6.7,1.51,s);
+  float h=lower?(1.02+.32*(1-g)-.09*nose):(3.01-1.96*g+.38*nose);
   float y=lower?line-.18-h-gape*ease(3,12,s):line+h;
   float b=sin(a),x=cos(a);
   return V((lower?.88:1)*w*copysign(powf(abs(x),.87),x),
@@ -59,59 +83,92 @@ void riverDragon(float t){
  for(int lower:{0,1})for(int i=0;i<92;i++)for(int j=0;j<64;j++){
   float a=TAU*j/64,b=TAU*(j+1)/64,f=i/92.f,h=f+1/92.f;
   float lip=sin(a)*(lower?1:-1);
-  M m=lip>.81?M(0x562720):lower?ivory:lip>.32?M(0xb49b69):M(0x1d5257);
-  quad(muzzle(lower,f,a),muzzle(lower,h,a),muzzle(lower,h,b),muzzle(lower,f,b),m.scale(.82+.29*hash2(i/2,j/2)));
+  M m=lip>.81?M(0x562720):lower?ivory:lip>.32?M(0xb49b69):M(0x255355,54);
+  quad(muzzle(lower,f,a),muzzle(lower,h,a),muzzle(lower,h,b),muzzle(lower,f,b),m.scale(.88+.23*N(i*.19,j*.15)));
  }
  oval({0,-2.31,-5.1},{2.76,1.04,3.1},M(0x3d201a),28);
  for(int j:{-1,1}){
-  oval({j*1.87,1.07,-11.24},{.92,.39,.97},bronze,20);
-  oval({j*1.87,1.23,-11.44},{.63,.32,.62},ebony,20);
-  V eyeSide(j*3.94,.48,-4.23);
-  oval(eyeSide,{.69,.83,1.19},ebony,30);
-  oval(eyeSide+X*j*.33,{.57,.56,1.02},M(0xc37014),32);
-  oval(eyeSide+X*j*.5-Z*.19,{.43,.41,.47},glow({2.22,.89,.124}),24);
-  oval(eyeSide+X*j*.892-Z*.24,{.076,.38,.13},ebony,16);
-  for(int i=0;i<12;i++){
-   V a=muzzle(0,.457+.037*i,j==1?-.81:PI+.81);
-   float l=.51+.68*pulse(9,1.24,i);
-   curve(a,a-Y*l*.5,a-Y*l+Z*.1,a-Y*l+Z*.39,.21,ivory,9,.012);
+  V nose(j*1.87,.91,-11.14);
+  oval(nose,{1.02,.48,1.06},M(0x235255,54),24);
+  oval(nose+V(j*.17,.29,-.29),{.58,.22,.61},M(0x17161a),20);
+  for(int l=0;l<13;l++)for(int k=0;k<8;k++){
+   float a=.17*k-.61;
+   float f=.49+.032*l+.016*(k%2);
+   V p=muzzle(0,f,j==1?a:PI-a);
+   V q=p+V(j*.046,a*.071,.12),b=p+Z*.36+Y*.04;
+   M shade=M(0x386368,54).scale(.66+.58*hash2(k,l));
+   tri(p-Y*.139,q,b,shade.scale(.77));tri(p+Y*.139,b,q,shade);
   }
-  for(int k=0;k<13;k++){
-   V b(j*(3.1+.084*k),.62+.17*k,-6.18+.27*k);
-   curve(b,b+V(.85*j,.5,1),b+V(2*j,2.8,2),b+V(2.3*j,1+sin(.42*k),6),.36,k%3?whisker:bronze,16);
+  V eyeSide(j*3.91,.46,-4.37);
+  oval(eyeSide,{.62,.78,1.19},M(0x122328),30);
+  oval(eyeSide+X*j*.31,{.53,.56,.87},M(0x9d490d,54),32);
+  oval(eyeSide+X*j*.54-Z*.13,{.38,.426,.59},glow({1.32,.61,.069}),24);
+  oval(eyeSide+X*j*.91-Z*.22,{.079,.38,.16},M(0x120e09),20);
+  oval(eyeSide+V(j*.971,.17,-.31),V(.075),glow({4,3.7,2.5}),10);
+  for(int i:{-1,1}){
+   V base=eyeSide+V(j*.26,-.13,-1.43);
+   lockOfHair(base,eyeSide+V(.99*j,.76*i,-.55),eyeSide+V(.81*j,.84*i,1.1),eyeSide+V(j*.39,.63,2.35),
+       i>0?.33:.19,M(i>0?0x3d3628:0x43817d,53),22,.94);
   }
-  for(int i=0;i<8;i++){
-   float y=1.5+.23*i;
-   V p(2.4*j,y,-6);
-   curve(p,p+V(3*j,1,-1),{j*5.4,y+1,0},{j*(5.7+i*.53),y+3,5+i*.52},.53,whisker,13);
-   V a(3.63*j,1-i*.54,-2.2);
-   curve(a,a+V(2*j,0,1),a+V(5*j,-3,5),a+V(4*j,-2*sin(i+t),11+.61*i),.71,i%2?ivory:whisker,13);
-
+  for(int i=0;i<10;i++){
+   float m=hash2(i,j);
+   V a=muzzle(0,.487+.039*i,j==1?-.87:PI+.87);
+   float l=.31+.35*m+.81*pulse(7,.72,i);
+   lockOfHair(a,a-Y*l*.53,a-Y*l+Z*.16,a-Y*l+Z*.42,.13+.077*m,ivory,10,.97);
   }
-  V a(1.82*j,2.77,-1),b(4.68*j,8.96,10);
-  curve(a,a+Y*4,b-Y*2,b+Y*3,.84,whisker,21);
-  for(int i=0;i<4;i++){
-   V start=mix(a,b,.22+.19*i)+Y*1.1;
-   curve(start-Y,start+Y*2,start+Y*3+Z*1.1,start+Y*4+Z*2.22+X*j,.41,whisker,12);
+  // Tear-drop cheek scales and a dark line at the corner of the mouth.
+  for(int i=0;i<15;i++)for(int k=0;k<9;k++){
+   float s=.016+.024*i+.009*(k%2),theta=-.74+.14*k;
+   if(s>.217&&theta>-.4)continue;
+   V a=muzzle(0,s,j==1?theta:PI-theta);
+   V h=V(j,theta*.7,0).unit(),b=a+h*.119;
+   V end=b+Z*.42+Y*.13;
+   M m=M(k%4?0x27696b:0x5b8b7c,54).scale(.62+.62*hash2(i,k));
+   quad(a-Y*.22,a-Z*.18,a+Y*.22,b,m);
+   tri(a-Y*.22,b,end,m.scale(.81));tri(a+Y*.22,b,end,m.scale(1.12));
   }
-  for(int k=0;k<19;k++){
-   float v=k/19.f;
-   V p=muzzle(1,.695-.35*v,j==1?-.64:PI+.64);
-   curve(p,p+V(j,-2,1),p+V(j*2,-3,4),p+V(j*(1+.4*cos(k)),-2+sin(k*3+t),8+2*cos(k)),.17,k%4?ivory:whisker,12);
+  // Separate clumps at the ear and cheek have different axes of growth.
+  for(int i=0;i<132;i++){
+   float w=hash2(i,84),h=hash2(i,15),s=hash2(i,241),wind=sin(.91*i+4*t);
+   V p(j*(2.89+.76*w),-2.48+5.18*s,-3.08+2.91*h);
+   V b=p+V(j*(1.86+w),2.05*(s-.57),.66+h);
+   V e(j*(4.27+2.16*w),-2.3+7.94*s+1.53*wind,3+7.2*h+2.7*s);
+   V mid=p+V(j*(4.76+1.45*h),5.6*(s-.57)+.82*cos(i*8+t),3.6);
+   M tone=M(i%7==0?0xd2a761:s>.53?0x246063:0x91b7a5,55).scale(.5+.82*w);
+   lockOfHair(p,b,mid,e,.13+.37*h,tone,15,.48);
+   lockOfHair(p+Y*.14,b+Y*.16,mid+Y*.31,e+V(j*.33,wind,.66),.067,tone.scale(1.51),13);
   }
-  for(int k=0;k<7;k++){
-   V p(j*(.85+.41*k),1.76,-5.76+.41*k);
-   curve(p,p+V(j*.45,1,-2),p+V(j*2.1,2,1),p+V(j*2.86,2,2.4),.46,whisker,12);
+  for(int i=0;i<64;i++){
+   float f=hash2(i,8),g=hash2(i,42),w=sin(4*t+i*.3);
+   V p(j*(1.72+1.38*f),1.14+1.32*g,-6.29+g);
+   V end(j*(4.8+1.4*f),3.56+3.51*g+w,-.3+7.7*f);
+   lockOfHair(p,p+V(j*2.04,.6+g,-.21),p+V(j*2.8,2.39+g,4),end,
+              .123+.21*f,M(i%6?0xd79c4d:0x734121,55).scale(.66+.69*g),18);
+  }
+  V a(1.96*j,2.05,-2.8),b(3.81*j,6.81,-.85),c(4.52*j,6.84,7.3),e(5.32*j,12.11,10.8);
+  M bone(0xb59460,53);
+  lockOfHair(a,b,c,e,1.11,bone,42,1);
+  for(float h:{.23f,.61f,.77f}){
+   float f=1-h;
+   V start=a*f*f*f+b*3*f*f*h+c*3*f*h*h+e*h*h*h;
+   V end=start+V(j*(2.67-h*1.8),3.4+.68*sin(h*10),h*2.8-1.52);
+   lockOfHair(start,start+V(j,.6,.1),end-Y*1.4-Z*.6,end,.53-h*.29,bone,21,1);
+  }
+  for(int k=0;k<64;k++){
+   float v=hash2(k,5),r=hash2(k,29);
+   V p=muzzle(1,.766-.44*v,j==1?-.64:PI+.64);
+   lockOfHair(p,p+V(j,-1-r,1),p+V(j*2,-3-r,3),p+V(j*(1+.73*cos(k)),-1.52+1.13*sin(k*3+2*t),5+6*r),.08+.11*v,
+              M(k%5?0xe5d7a9:0xb38046,55).scale(.6+.6*r),15);
   }
   V mouth=muzzle(0,.79,j==1?-.236:PI+.236);
-  curve(mouth,mouth+V(11*j,-5,-7),{21*j,4*cos(t),1},{13*j,6*sin(t),22},.14,whisker,38);
+  lockOfHair(mouth,mouth+V(11*j,-5,-7),{21*j,4*cos(t),1},{13*j,6*sin(t),22},.17,whisker,48,1);
  }
  F=prev;
 }
 void crane(V p,float h,float phase,V d){
  d=d.unit();V a=Y.cross(d).unit();
  Frame backup=place(p,a*h,d.cross(a)*h,d*h);
- M feather(0xf5ecd8),tip(0x251e1b);
+ M feather(0xe7e4d6,56),tip(0x292b32,56);
  oval(V(0),{.135,.153,.52},feather,12);
  curve(-Z*.31,{0,.22,-.61},{0,.06,-.84},{0,.12,-1.03},.058,feather,7,.67);
  oval({0,.127,-1.05},{.071,.085,.14},tip,12);oval({0,.184,-1.09},V(.059),vermilion,10);
@@ -119,14 +176,19 @@ void crane(V p,float h,float phase,V d){
  for(int j:{-1,1}){
   pipe({j*.053,-.047,.36},{j*.074,-.18,1.16},.018,tip,4);
   auto node=[&](float u,float w){
-   float beta=.73*sin(phase-.76*u);
+   float beta=.61*sin(phase-.58*u)+.34*ease(.39,.91,u)*sin(phase-1.8);
    return V(j*(u*1.42*cos(beta)),1.46*u*sin(beta)+.19*sin(u*PI),
       -.23+.12*u+.67*powf(u,4)+w*(.63-.28*u));
   };
   for(int i=0;i<17;i++){
    float u=i/17.f,v=u+.061;
    quad(node(u,0),node(v,0),node(v,.94),node(u,.94),i>10?tip:feather);
-   tri(node(u,.73),node(v,.73),node(v+.024,1.29),i>8?tip:feather);
+   float reach=1.11+.41*ease(.56,.91,u)+.095*sin(11*i);
+   V a=node(u,.33),b=node(v,.33),end=node(v+.069*u,reach);
+   V mid=mix(a,end,.66)+Y*.021;
+   M ink=(i>8?tip:feather).scale(.7+.36*hash2(i,89));
+   quad(a,b,mid+(b-a)*.91,mid,ink);
+   tri(mid,mid+(b-a)*.91,end,ink.scale(1.12));
   }
  }
  F=backup;

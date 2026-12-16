@@ -11,7 +11,12 @@ OBJECTS=[
     ('moon-gate','moonGarden({},0,1.2)',8,77),
     ('terrace','lookout({},0,1)',-7,84),
     ('steps','pilgrimSteps({-37,0,0},{37,18,0},12)',-17,109),
-    ('town','hamlet({},0,15,1)',4,104)]
+    ('town','hamlet({},0,15,1)',4,104),
+    ('crane','crane({},1,.72,Z)',0,3),
+    ('lintel','coffers();sunDisk()',10.5,11),
+    ('ledge','buttress({},6,18,7)',-8,21),
+    ('fir','mountainPine({},12)',6,16),
+    ('dragon','F.o=-spineAt(9.2,0);riverDragon(9.2);F=Frame{}',0,44)]
 def inspect(out):
     out.mkdir(parents=True,exist_ok=False)
     with tempfile.TemporaryDirectory() as t:

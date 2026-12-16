@@ -1,6 +1,6 @@
 """Run with python -B lab/heaven/test_heaven.py. No build or network required."""
 import unittest
-from review import measure
+from review import check_path_lock,measure
 import contextlib
 import io,math
 
@@ -20,6 +20,9 @@ class TestPath(unittest.TestCase):
     def test_path(self):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(measure(fake())['path_m'],576)
+    def test_other_smooth_spline(self):
+        with self.assertRaisesRegex(ValueError,"camera or clearance drift"):
+            check_path_lock(fake())
     def test_missing_endpoint(self):
         with self.assertRaises(ValueError):measure(fake(samples=576))
     def test_missing_pov(self):

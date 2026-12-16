@@ -47,48 +47,102 @@ void spur(V origin,float radius,float ht,int steps=48){
  float az=R(0,10);
  if(origin.z>-165)steps=max(steps,118);
  else if(radius<20)steps=max(steps,45);
- vector<V> last(steps+1);
+ int nx=steps,ny=steps;
+ bool middle=origin.z<-164&&origin.z>-810&&abs(origin.x)<320;
+ if(middle&&radius>18){nx=max(nx,int(min(299.f,radius*3.07f)));ny=max(ny,124);}
+ if(radius>32&&!middle){nx=max(nx,97);ny=max(ny,65);}
+ // Spend most of the vertical resolution on the exposed upper half.
+ auto sample=[&](float a,float b){
+   V n=disk(a);
+   float y=(1-b)*ht;
+   float g=fb(n.x*2.1+az,n.z*2.1+b*.87,4);
+   float w=fb(n.z*4.5+b*2,n.x*4.5+az,5);
+   float cap=1-ease(.954-.044*g-.037*w,1,b);
+   float h=fb(n.x*13+az+b*3,n.z*13+b*7,4);
+   float u=fb(n.x*18+b*11+az,n.z*18+b*12,4);
+   float bedding=.5*sin(y*.98+g*4.3+az)+.5*sin(y*1.51+g*5.1);
+   float grooves=powf(sat(1-abs(h-.51)*3.6),2);
+   float l=(.64+.42*g+.25*w+.082*grooves+.108*u+.021*bedding)*(1-.255*b);
+   float edge=powf(cap,.29f);
+   float r=radius*l*edge;
+   float shelf=.39*fb(n.x*5*edge+az,n.z*5*edge+b*8,4)-.18;
+   float lip=ease(.72,.94,b)*ease(1,.945,b);
+   return origin+n*r-Y*(y+radius*(cap*(.125*(w-.51)+.04*(u-.51))+lip*shelf*.65))+
+      disk(az)*radius*(.064*sin(4*b+.41)*cap);
+ };
+ int begin=cliffNormals.size();
+ vector<V> field(nx*(ny+1));
+ auto at=[&](int x,int y){return y*nx+(x+nx)%nx;};
+ for(int j=0;j<=ny;j++)for(int i=0;i<nx;i++){
+   float b=1-powf(1-j/float(ny),1.53f);
+   field[at(i,j)]=sample(TAU*i/nx,b);
+ }
+ for(int j=0;j<=ny;j++)for(int i=0;i<nx;i++){
+   V dx=field[at(i+1,j)]-field[at(i-1,j)];
+   V dy=field[at(i,min(ny,j+1))]-field[at(i,max(0,j-1))];
+   cliffNormals.push_back(j==ny?Y:dy.cross(dx).unit());
+ }
+ if(cliffNormals.size()>=16777216)abort();
+ auto face=[&](int a,int b,int c){
+   tri(field[a],field[b],field[c],M(V(begin+a,begin+b,begin+c),50));
+ };
+ for(int j=0;j<ny;j++)for(int i=0;i<nx;i++){
+   int a=at(i,j),b=at(i+1,j),c=at(i+1,j+1),d=at(i,j+1);
+   face(a,b,c);if(j+1<ny)face(c,d,a);
+ }
+ // Keep anchor sampling independent of tessellation.
+
  for(int j=0;j<=steps;j++){
-  V left,oldleft;
+
   for(int i=0;i<=steps;i++){
    float a=(i%steps)*TAU/steps,b=j/float(steps);V n=disk(a);
-   float g=fb(n.x*4+az,n.z*4+b*2,5),o=fb(n.z*12+b*3,n.x*12+b*5+az,4);
-   float fracture=1-abs(2*g-1);
-   float l=(.69+.38*g+.18*o+.19*fracture*fracture+.017*sin(b*52+g*5)+.094*(o-.51)*sin(b*59+g*7))*(1-.26*b);
-   float top=1-ease(.88,1,b);
-   V q=origin+n*(radius*l*sqrtf(top))-Y*ht*(1-b)+Y*(g-.5)*radius*top;
+   V q=sample(a,b);
    if(radius>32&&b>.17){
     float v=fb(n.x*13+b*9+az,n.z*16+b*14,5);
-    q=q+(n+Y*.24)*radius*(v-.48)*.29;
+
     // Ledges and tree lines cluster in the folds. Isolate this random stream
     // so adding vegetation doesn't move all of the next mountains.
     if(j>0&&i>0&&b<.98&&v>.49&&origin.z<-180&&abs(origin.x)<510){
      unsigned prevSeed=seed;
      seed=297743u*(j+1)+45007u*i+int(az*912.8f);
-     if(R()<(b>.79?.062:.016))pine(q-Y*2,R(4,16));
+     if(R()<(b>.79?.062:.016))mountainPine(q-Y*2,R(4,16));
      seed=prevSeed;
     }
    }
    if(i&&j){
-    float moss=ease(.51,.84,g*.7+o*.3+.28*b);
-    V base=mix(rgb(0x605551),rgb(0x43543a),moss)*(.57+.58*g+.25*o);
-    quad(oldleft,last[i],q,left,M(base,ROCK));
-    if(b>.68&&b<.99&&R()<.013)pine(q-Y*.55,R(2,6));
+    if(b>.68&&b<.99&&R()<.013)mountainPine(q-Y*.55,R(2,6));
     if(origin.z>-165&&b>.6&&R()<.044){
       for(int k=0;k<7;k++){
        V a=q+n*.11+disk(k*2.4)*R(.02,.33);
        V d=(disk(k*2.4)*.42+Y*R(-.41,.52))*R(.51,1.23);
        V w=d.cross(Y)*.12;
-       quad(a,a+d*.62+w,a+d,a+d*.63-w,M(0x486032,LEAF).scale(R(.34,1.19)));
+       M shade=M(0x486032,LEAF).scale(R(.34,1.19));
+       for(int j=-2;j<=2;j++){
+        V leaf=d*(.81+.16*cos(i+j*3))+w*j*1.36;
+        quad(a,a+leaf*.42+w*.44,a+leaf,a+leaf*.61-w*.48,shade.scale(.82+.16*cos(j+2*k)));
+       }
       }
     }
    }
-   oldleft=last[i];left=q;last[i]=q;
+
   }
  }
 }
 void fall(V a,float length,float width){
+ if(a.z>-150)a=a+Z*(.49*width)-X*copysignf(width*.21,a.x);
  unsigned keep=seed;
+ // Rim boulders overlap the water at different depths, hiding the emitter.
+ for(int i=-12;i<=12;i++){
+  float u=i/24.f,h=R(.023,.091)*width;
+  if(abs(i)>8)h*=2.1;
+  V p=a+V(width*u,-h*.59-width*(.094*N(u*9,a.z)+.06*cos(19*u)),width*R(-.105,.061));
+  if(i%4!=1)buttress(p+Y*h*.83,h*1.24,h*4,51+i);
+  if(i%3)for(int k=0;k<12;k++){
+   V b=p+disk(k*2.4)*h*.72;
+   V d=disk(k*2.4)*h*.68+Y*h*hash2(i,k),w=d.cross(Y)*.12;
+   quad(b,b+d*.53+w,b+d,b+d*.43-w,M(0x44552b,LEAF));
+  }
+ }
  // Continuous sheet attached to a spillway, plus disrupted foam at the edges.
  V row[129];
  for(int j=0;j<=56;j++){
@@ -97,17 +151,19 @@ void fall(V a,float length,float width){
   for(int i=0;i<=128;i++){
    float x=i/128.f-.5f,n=fb(x*8+a.z*.024,v*2.84,4);
    V p=a+V(width*(x*(1+.28*v)+.114*v*v*(n+1)),
-    -v*v*length*(.98+.084*n),width*((1.25+n*.51)*v-.17+.096*n));
-   if(i&&j)quad(prev,row[i],p,l,M(0xcadce0,25).scale(.33+.45*n));
+    -v*v*length*(.98+.084*n)-width*(.094*N(x*9,a.z)+.06*cos(19*x)),width*((1.25+n*.51)*v-.17+.096*n));
+   float flow=fb(x*12+a.z,v*.62,3);
+   if(i&&j&&flow>.259+.12*v+.14*abs(x))quad(prev,row[i],p,l,M(0xcadce0,25).scale(.23+.41*n));
    prev=row[i];l=p;row[i]=p;
   }
  }
  for(int i=0;i<192;i++){
-  float x=R(-.48,.48)*width,z=R(-.13,.13),w=width*R(.002,.012),a0=R(.77,1.1),v0=R(1.22,1.81);
+  float x=R(-.49,.49)*width,z=R(-.13,.13),w=width*R(.002,.012),a0=R(.77,1.1),v0=R(1.22,1.81);
+  if(N(x*2.2,a.z)<.41)continue;
   auto track=[&](float u){return a+V(x*(1+.28*u)+u*R(-.11,.11)+width*.21*u*u,-length*u*u*a0,z+width*(u*v0-.12));};
-  V p=track(0);
+  V p=track(.05);
   for(int j=1;j<=28;j++){
-   V q=track(j/28.f);quad(p,p+X*w,q+X*w*R(.21,1.2),q,M(0xc6d9de,25).scale(R(.36,.85)));p=q;
+   V q=track(.05+.95*j/28.f);quad(p,p+X*w,q+X*w*R(.21,1.2),q,M(0xc6d9de,25).scale(R(.36,.85)));p=q;
   }
  }
  seed=keep;

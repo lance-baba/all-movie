@@ -11,6 +11,15 @@ def check(ok,reason):
         raise ValueError(reason)
 
 FRAMES=(15,96,124,156,214,281,312,350,429,489,556)
+# Exact text exported by the accepted camera at 24 Hz, including endpoint,
+# scene clearance probes and distances to moving references. No frame pixels.
+PATH_LOCK='743c1b015636fec4d43000a2ac608da159ad0c1abbaa7bc61cef9b9a99e46a13'
+def check_path_lock(log):
+    lines=[s for s in log.splitlines() if s.startswith(('path,','range,','pov,'))]
+    signature=hashlib.sha256(('\n'.join(lines)+'\n').encode()).hexdigest()
+    check(signature==PATH_LOCK,'camera or clearance drift from round 2')
+    return signature
+
 def measure(log):
     rows={}
     for line in log.splitlines():
@@ -68,6 +77,7 @@ def capture(out,frames):
                     print(key,'highlight fraction',round(float((a>=253).all(2).mean()),5),flush=True)
             check(result['rgb'][f'{frame:03}-air']!=result['rgb'][f'{frame:03}-clear'],'missing atmosphere')
         check(proc.stdout.read()==b'' and proc.wait()==0,'unexpected stream')
+    result['camera']=check_path_lock((out/'track.csv').read_text())
     result['path']=measure((out/'track.csv').read_text())
     (out/'report.json').write_text(json.dumps(result,indent=2)+'\n')
 

@@ -142,7 +142,7 @@ void realm(){
    float z=-i*16+11;
    V p(side*(R(27,40)+.08*i),R(18,79),z);
    spur(p,19,157,80);
-   for(int j=0;j<9;j++)pine(p+disk(j*2.4)*R(1,7)-Y*R(1,5),R(3,13));
+   for(int j=0;j<9;j++)mountainPine(p+disk(j*2.4)*R(1,7)-Y*R(1,5),R(3,13));
    if(i%3==1)cypress(p-Y*1.6,11,0xba5223);
   }
   for(int i=0;i<6;i++){
@@ -155,7 +155,7 @@ void realm(){
    float r=R(38,64);spur(p,r,325,56);
    if(i==6&&side==-1)hamlet(p,.43*side,10,1);
    else if(i==2&&side==1)moonGarden(p,-.6,1.11);
-   for(int k=0;k<24;k++)pine(p+disk(k*2.4)*r*.43-Y*3,R(5,22));
+   for(int k=0;k<24;k++)mountainPine(p+disk(k*2.4)*r*.43-Y*3,R(5,22));
   }
  }
  // Cliffs and red cedars frame the first great threshold, 160 m from the start.
@@ -172,12 +172,12 @@ void realm(){
  for(int i=0;i<7;i++){
   V a=ledge+V(-24,R(1,27),7-i*27);
   spur(a,54,267,102);
-  for(int k=0;k<18;k++)pine(a+disk(k*2.4)*29-Y*4,R(8,19));
+  for(int k=0;k<18;k++)mountainPine(a+disk(k*2.4)*29-Y*4,R(8,19));
  }
  for(int k=0;k<8;k++){
   V a(-59,25+7*sin(k*2.4),-288-k*16);
   spur(a,22,191,79);
-  for(int i=0;i<13;i++)pine(a+disk(i*2.37)*R(3,12)-Y*2,R(5,14));
+  for(int i=0;i<13;i++)mountainPine(a+disk(i*2.37)*R(3,12)-Y*2,R(5,14));
  }
  gallery(ledge+V(36,17,-26),-1.49,17,8,9,true);
  pilgrimSteps(ledge+V(54,-6,-76),ledge+V(42,17,10),5.8);
@@ -190,6 +190,24 @@ void realm(){
  for(int i=0;i<11;i++)cypress(garden+V(R(-36,36),-1,R(22,34)),R(17,34),0xb04821);
  V city(-112,97,-521);
  spur(city,73,362,141);moonGarden(city,1.03,1.72);
+ // Bedrock meets both terraces, with greenery rooted on the projecting rim.
+ for(int i=0;i<24;i++){
+  float t=i*2.4;
+  V a=garden+disk(t)*(39+14*hash2(i,28))-Y*(6+27*hash2(i,33));
+  buttress(a,7+10*hash2(i,9),84+44*hash2(i,21),i+130);
+  V b=city+disk(t)*(37+4*hash2(i,8))-Y*(2+hash2(i,36)*16);
+  buttress(b,10+5*hash2(i,521),97,i+6);
+ }
+ for(int i=0;i<10;i++){
+  float t=i*.159;
+  V a=city+disk(t)*(42+6*hash2(i,62));
+  buttress(a-Y*(.3+6*hash2(i,88)),9+5*hash2(i,56),79,104+i);
+  creepers(a,13+4*hash2(i,20),53+i);
+ }
+ for(int i=0;i<14;i++){
+  float t=.04+i*.214;
+  creepers(garden+disk(t)*44-Y*.64,4.6+10*hash2(i,24),i+5);
+ }
  highCity();
  for(int j:{1,-1}){
   seed=1719+j;
@@ -205,7 +223,7 @@ void realm(){
    V o(j*R(43,84),h,z);
    if(abs(z+320)<14||abs(z+437)<14)continue;
    spur(o,11,117,24);
-   for(int k=0;k<6;k++)pine(o+disk(k*2.4)*R(1,5)-Y,h*.56+2);
+   for(int k=0;k<6;k++)mountainPine(o+disk(k*2.4)*R(1,5)-Y,h*.56+2);
   }
  }
  // A sacred ginkgo towers behind the inner sanctuary. Five intertwined trunks

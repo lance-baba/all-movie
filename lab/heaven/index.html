@@ -10,7 +10,7 @@
 <audio id="sound" controls preload="metadata" src="ask-sky.mp3"></audio>
 <div id="error" role="status"></div>
 <article>
-<svg viewBox="0 0 480 104" role="img" aria-label="少年飞行高度曲线，后段爬升约四百米">
+<svg viewBox="0 0 480 104" role="img" aria-label="主观视角高度曲线，后段爬升约四百米">
 <defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#d8b878" stop-opacity=".35"/><stop offset="1" stop-color="#d8b878" stop-opacity="0"/></linearGradient></defs>
 <path d="M0 25H480 M0 57H480 M0 89H480" stroke="#dee7dc33" stroke-dasharray="3 5"/>
 <path id="fill" fill="url(#wash)"/><path id="trace" stroke="#daba83" stroke-width="2" fill="none"/>
@@ -25,20 +25,20 @@
 <button class="line" data-sec="16.2"><time>00:16.2</time><span><b>开云</b>弦乐与圆号接回开头那句</span>›</button>
 <button class="line" data-sec="21.3"><time>00:21.3</time><span><b>凌霄</b>全奏落定，余音随钟声散开</span>›</button>
 </section>
-<footer><a href="../heaven-route/?v=ask">看运镜示意 ↗</a><a id="direct" href="ask-sky.mp3">打开当前 MP3 ↗</a></footer>
+<footer><a href="../heaven-route/?v=flight3">看运镜示意 ↗</a><a id="direct" href="ask-sky.mp3">打开当前 MP3 ↗</a></footer>
 <p>《问天》原创数字管弦配乐 · 仅声音与示意图<br>管弦采样来自 <a href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 CE</a>，筝声和环境音由代码合成。</p>
 <a download href="ask-music.flac">下载纯配乐 FLAC · 24 位 / 48 kHz</a>
 </main>
 <script>
 const $=s=>document.querySelector(s),a=$('#sound'),tracks=[...document.querySelectorAll('nav button')],marks=[...document.querySelectorAll('[data-sec]')];
 const heights=HEIGHT_SERIES;
-const point=i=>[i*480/(heights.length-1),88-(heights[i]-17)*.16];
+const point=i=>[i*480/(heights.length-1),88-(heights[i]-heights[0])*.16];
 const path='M'+heights.map((_,i)=>point(i).join(',')).join(' L');
 $('#fill').setAttribute('d',path+'V104H0Z');$('#trace').setAttribute('d',path);
 function show(){
  const i=Math.min(heights.length-1,Math.round(a.currentTime*24)),[x,y]=point(i);
  $('#mark').setAttribute('cx',x);$('#mark').setAttribute('cy',y);
- const n=Math.round(heights[i]-17);
+ const n=Math.round(heights[i]-heights[0]);
  $('#height').textContent=n?'相对起点 '+(n>0?'+':'')+n+' 米':'起点';
  marks.forEach((b,k)=>b.classList.toggle('on',+b.dataset.sec<=a.currentTime&&(!marks[k+1]||+marks[k+1].dataset.sec>a.currentTime)));
 }

@@ -150,7 +150,7 @@ void hamlet(V p,float turn,int n,float s){
    beam(a+V(-w-1,h,k*(d+1)),a+V(w+1,h,k*(d+1)),.33,.4,vermilion);
    tri(a+V(k*w,h,-d),a+V(k*w,h,d),a+V(k*w,h+d*.75,0),old);
   }
-  if(i%3==0)pine(a+X*(w+.73)+Z*d,R(6,16));
+  if(i%3==0)mountainPine(a+X*(w+.73)+Z*d,R(6,16));
  }
  F=f;
 }
@@ -214,6 +214,6 @@ void moonGarden(V p,float turn,float size){
  }
  box({0,8.17,15},{51,.69,2.15},blacktile);
  box({0,4,-15},{48,8,.93},plaster);
- for(int i=0;i<11;i++)pine({(i%2?-1.f:1.f)*R(7,21),0,R(-12,9)},R(7,17));
+ for(int i=0;i<11;i++)mountainPine({(i%2?-1.f:1.f)*R(7,21),0,R(-12,9)},R(7,17));
  F=g;
 }

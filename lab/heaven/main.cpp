@@ -57,6 +57,7 @@ void draw(int W,int S){
  fwrite(buf.data(),1,buf.size(),stdout);
 }
 #include <string>
+#include "grove.h"
 #include "land.h"
 #include "city.h"
 V journey(float t);
@@ -71,7 +72,7 @@ Move dolly(float t){
  V p=journey(t),d=(journey(t+.25)-journey(t-.25)).unit();
  V h=V(d.x,0,d.z).unit(),right=h.cross(Y);
  float bank=.31*sin(t*.92)+.26*sin(t*.657)*pulse(11,5,t);
- // Overtake on the rider's right. No model or scene switch.
+ // Original second-round spline, now flown directly by the viewer.
  float pass=ease(1.4,6.8,t),cross=pulse(4.41,1.32,t);
  V cam=p+right*(1.85*(1-pass)+2.74*cross-1.49*pulse(2.26,.62,t))+h*mix(-9.7f,1.03f,pass)+Y*(2.59-.95*pass+1.09*cross);
  float yaw=-.058+.158*pulse(1.38,1.52,t)+.245*pulse(8.58,1.57,t)-.11*pulse(12.28,1.29,t)+.435*pulse(14.13,1.52,t)
@@ -128,7 +129,7 @@ int main(int argc,char**argv){
   T=f/24.f;auto m=dolly(T);flash=0;seed=716;
   swap(sets[0],sets[2]);sets[0].tri.clear();sets[0].mat.clear();
   beasts(T);
-  chase(m.p,atan2f(m.d.x,-m.d.z),m.bank,-asinf(m.d.y)*.31,2,.6);
+  // Subjective view throughout. The old rider spline remains a clearance probe only.
   swap(sets[0],sets[2]);motion();
   V save=eye;
   for(int a=0;a<(getenv("PROOF")?8:1);a++){

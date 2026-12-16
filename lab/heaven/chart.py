@@ -15,7 +15,7 @@ def telemetry(log):
             raise ValueError('incomplete path')
         pitch=math.degrees(math.asin(a[5]))
         yaw=math.degrees(math.atan2(a[4],-a[6]))
-        track.append([round(v,2) for v in [a[1],-a[3],a[2]-data['path'][0][2],yaw,pitch,b[3],-b[5]]])
+        track.append([round(v,2) for v in [a[1],-a[3],a[2]-data['path'][0][2],yaw,pitch]])
     return track
 if __name__=='__main__':
     values=telemetry(Path(sys.argv[1]).read_text())
