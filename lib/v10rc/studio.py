@@ -202,6 +202,8 @@ def clearance(root,rows,data,key,cfg):
         need(clip['cue'].strip() and type(clip['in'])==type(clip['out'])==int,'invalid cut')
         for f in range(clip['in'],clip['out']): used.add((ident,f))
         total+=clip['out']-clip['in']
+    import dispatch
+    dispatch.risk(rows,data["cuts"],used,window)
     need(total==rough['frames'] and edl['shots']==[
         {k:v for k,v in row.items() if k not in ('sound','first')} for row in rough['shots']],'edit mismatch')
 
@@ -240,6 +242,9 @@ def main():
     for opt in ('plan','cache','trials','output'):ap.add_argument('--'+opt,type=Path)
     ap.add_argument('--shot',type=int)
     args=ap.parse_args()
+    if args.command in ('screen','submit') and (args.study/'proof.json').exists() and not (args.study/'profile.json').exists():
+        import sky_screen
+        return sky_screen.run(args.study,args.command,args.output)
     if args.command=='audit-release':
         audit_release(args.study)
         return

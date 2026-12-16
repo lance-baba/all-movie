@@ -1,0 +1,24 @@
+#!/bin/bash
+# Single entry point for a fresh agent. No implicit approval or remote write.
+set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1
+dest="$(realpath -m "${1:?supply a new output directory}")"
+cd "$(dirname "$0")/../.."
+git rev-parse HEAD
+test ! -e "$dest" || { echo 'HOLD choose a fresh directory' >&2;exit 1; }
+mkdir -p "$dest"
+python lib/v10/movie.py doctor
+python lib/v10/movie.py demo "$dest/base"
+python lib/v10/movie.py verify
+python -m unittest discover -s lib/v10rc -p 'test_*.py'
+python lib/actions/archive.py list
+if [[ ${2-} == sky ]]; then
+ python lib/v10rc/sky.py capture "$dest/evidence" "$dest/base/preview"
+ python lib/v10rc/sky.py replay "$dest/evidence" "$dest/base/preview"
+ python lib/v10rc/studio.py screen "$dest/evidence"
+ echo "HOLD inspect every view in $dest/evidence. No motion adapter for this study."
+elif [[ -n ${2-} ]]; then
+ echo 'HOLD unsupported study' >&2;exit 1
+else
+ echo 'Calibration only. New studies require independent review.'
+fi
