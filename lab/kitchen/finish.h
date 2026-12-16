@@ -6,16 +6,26 @@ float grime(float x,float y){
  float a=.62+.24*fb(9*x,9*y)+.16*fb(56*x,36*y)+.10*N(560*x,520*y);
  float specks=N(x*244,y*203);
  a+=max(0.f,specks-.82f)*3;
- float edge=abs(y-1.245-.038*sin(7*x)-.012*sin(20*x))+.005*N(60*x,110*y);
- float tip=max(0.f,abs(x+.144f)-.177f);
- float stroke=sqrtf(edge*edge+tip*tip);
- float streak=N(y*700-sin(7*x)*26,x*9);
- float wipe=sat((.063-stroke+.006*streak)/.014)*(.91+.09*streak);
- if(x<-.28)wipe*=.72+.28*streak;
+ float v=y-1.245-.038*sin(7*x)-.012*sin(20*x);
+ float streak=N(v*775,x*6),grain=N(v*1700,x*11);
+ float ends=max(0.f,abs(x+.144f+.012f*sin(v*65))-.161f);
+ float edge=abs(v)+.09*ends+.007*N(47*x,91*y);
+ float width=.067+.012*sin(13*x)+.006*streak;
+ float wipe=sat((width-edge)/.012)*sat((.082-ends+.029*(streak-.5)+.012*grain)/.022);
+ wipe*=.81+.14*grain+.05*streak;
+ if(x<-.25)wipe*=.83+.17*streak;
+ a*=.79+.36*gauss((x+.135)*2.7);
  return state==2?0:sat(a*(.37+.42*gauss((y-.99)/.43))*(1-(state==1?wipe:0)));
 }
 void finishes(int &k,V &c,V &n,V p){
  float x=p.x,y=p.y,z=p.z;
+ if(k==ENAMEL){
+  V d=(eye-p).unit(),r=n*(2*d.dot(n))-d;
+  float strip=powf(sat(r.dot(V(-.91,.32,.26).unit())),21);
+  float rim=powf(1-sat(d.dot(n)),3);
+  c=c*(.75+.28*sat(n.y)+.22*N(y*405,x*382+z*211))+V(.68,.56,.42)*(strip+.31*rim);
+  k=PLAIN;return;
+ }
  if(k==TILE){
   float g=grime(x,y);
   c=c*mix(V(1,1,1),V(.68,.418,.17),g);

@@ -13,7 +13,7 @@ void camera(int i){
  case 2:eye={.56,1.38,.32};target={-.075,1.208,-1.94};fov=49;break;
  case 3:eye={-.124,1.27,-.89};target={-.12,1.24,-1.974};fov=50;break;
  case 4:eye={-.51,1.55,-.46};target={-2.24,1.103,.21};fov=61;break;
- case 5:eye={.65,1.42,-.34};target={1.43,1.03,-1.76};fov=48;break;
+ case 5:eye={.65,1.42,-.34};target={1.32,1.086,-1.74};fov=50;exposure=.736;break;
  case 8:eye={-.12,1.39,1.33};target={2.41,1.321,.39};fov=61;break;
  case 9:eye={.28,1.46,.52};target={-.19,1.16,-1.786};fov=54;break;
  case 6:eye={0,1.44,2.04};target={0,1.26,-1.94};fov=79;break;

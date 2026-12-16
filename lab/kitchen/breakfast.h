@@ -19,6 +19,15 @@ void breakfast(){
  box(p+Y*.341,{.353,.125,.374},redK);
  box(p+V(0,.339,.189),{.306,.088,.009},steel);
  for(int i:{-1,1})pipe(p+V(i*.104,.34,.191),p+V(i*.104,.34,.217),.024,ironK,32);
+ V gauge=p+V(0,.34,.197);
+ pipe(gauge,gauge+Z*.01,.038,brass,64);
+ pipe(gauge+Z*.01,gauge+Z*.012,.033,porcelain,64);
+ for(int i=-5;i<=5;i++){
+  V u=V(sin(.42*i),cos(.42*i),0);
+  pipe(gauge+Z*.013+u*.025,gauge+Z*.013+u*.03,.001,ironK);
+ }
+ pipe(gauge+Z*.014,gauge+V(-.016,.018,.014),.0015,redK);
+ for(int s:{-1,1})ring(p+V(.104*s,.34,.213),X,Y,.024,.002,brass);
  cylinder(p+V(0,.24,.086),.049,.05,steel);
  pipe(p+V(0,.257,.093),p+V(.145,.257,.221),.014,ebony);
  for(int i=-8;i<=8;i++)box(p+V(i*.018,.046,.085),{.009,.005,.18},steel);

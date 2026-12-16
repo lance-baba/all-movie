@@ -1,29 +1,29 @@
 {
   "kitchen": {
     "frames": {
-      "hero": "fe87b5bf2e94b59878520f226801fbc7f4c0a0179eb7c44033f500d861426916",
-      "side": "52282ecf33e2a0a6c56cdc96fe7039ad7a1967321d20ae298ec5b366c1be824d",
-      "on": "3606169af9423c621ea2262e9415076256bc6da4db19a593b333685f3fc381e5",
-      "reflection": "f028b995e6481c3c3d631c0d3b743435f10db10a48ed294ac0bdd68c9a6dd5f9",
-      "surface": "81e555b353ff3fc730f03f08a1a7c62c718a528d2a127e4956dbb40d775f9d25",
-      "occlusion": "eea3329b8677ae26045f14b6b9829bef7a3b3dbe5893ab9c409d9842a489ecec",
-      "bounce": "f1444f8ff6c33be273acb3da17dbbd62d13590dc9b9a0d2f9083cdd3860d7ea9"
+      "hero": "ab2930bf15cb026ed7d9fab60e943996e6d96f7fd0228020bc074a58ef370516",
+      "side": "89988d0bbb3720f7a8d2e3b54667c82d8bddedeb67fb83a4b28a15330604ef92",
+      "on": "72d945fa39040c0ed67f8b3f5f1f1853b5bfbd2c3666f1aa38f3c59b7b08a512",
+      "reflection": "be8756b9ffd383601d075827d99c651ca54f9ee6a71844e8b0d36e90c656eb30",
+      "surface": "b3913f9af001113ceec47bc493e87c0ab83143a3cc1cc9882cd0876e4aa8cd82",
+      "occlusion": "3d4e2d2d4f8a3382fa6f94e4fd4d79a8408a35d48b8a35b4a0b446cece03f8ec",
+      "bounce": "92dfa43d490dc591b274950b3eb2f05b4fbf4e1dde2a13f52d2ccf0b0ca60fa0"
     },
     "reflection": [
-      3.784740686416626,
-      0.18829375
+      3.782644748687744,
+      0.18946875
     ],
     "surface": [
-      2.001110315322876,
-      0.253459375
+      1.8887864351272583,
+      0.245515625
     ],
     "occlusion": [
-      7.559772968292236,
-      0.8734125
+      7.84541654586792,
+      0.876309375
     ],
     "bounce": [
-      52.64906311035156,
-      0.995075
+      53.18208694458008,
+      0.992553125
     ]
   }
 }

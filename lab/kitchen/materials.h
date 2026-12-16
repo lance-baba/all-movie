@@ -6,7 +6,7 @@ const M creamWall(0xf1dcca,PLASTER),jade(0x49706b,PLASTER),walnut(0x875034,WOOD)
 #include "shapes.h"
 #include "finish.h"
 void surfaces(int &k,V&c,V&n,V p){
- if(k>=21&&k<=24){finishes(k,c,n,p);return;}
+ if(k==ENAMEL||(k>=21&&k<=24)){finishes(k,c,n,p);return;}
  if(k>=32&&k<60){home::surface(k,c,n,p);return;}
  if(k==WOOL||k==SATIN){
   float grain=N(p.x*813+p.z*512,p.y*822);

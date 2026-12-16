@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{background:#faf6ee;color:#253f36;margin:auto;font:16px/1.65 system-ui,sans-serif;max-width:1240px;padding:28px 4vw 70px}header,figcaption{display:flex;align-items:center;justify-content:space-between}header,small{font-size:12px;letter-spacing:.15em}h1,h2{font:600 clamp(27px,5vw,51px)/1.3 serif;margin:24px 0 9px}h2{font-size:25px}p{color:#6d675e;margin:0 0 15px;font-size:14px}a{color:inherit;text-underline-offset:4px}img{display:block;width:100%;aspect-ratio:2;object-fit:cover;border-radius:6px}figure{margin:0}figcaption{font-size:14px;margin-top:5px}section{border-top:1px solid #c4c4ae;margin-top:26px}nav{display:flex;gap:6px;margin:12px 0}button{font:inherit;font-size:14px;background:transparent;border:1px solid #bfc6b9;color:#25483b;flex:1;border-radius:7px;padding:9px 0;cursor:pointer}button[aria-pressed=true]{color:white;background:#25483b}main{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px}b{color:#a44528}#wipe{position:relative;--x:50%}#after{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}#wipe:after{content:'';position:absolute;top:0;height:100%;left:var(--x);width:2px;background:white}input{width:100%;height:28px;accent-color:#25483b}@media(max-width:700px){main{grid-template-columns:1fr}body{padding-top:18px}}
 </style>
-<header><strong>先别费劲　/　场景库</strong><b>厨房 · 01</b></header>
+<header><strong>先别费劲　/　场景库</strong><b>厨房 · 02</b></header>
 <h1>晴窗厨房</h1><p>《就擦这一块》三维选景　·　点图看原尺寸</p>
 <a href="views/kitchen.jpg"><img src="views/kitchen.jpg" alt="晴窗厨房全景"></a>
 <section><h2>一擦，才知道墙有多白</h2><p>同一机位，切换墙面状态。清洁效果为剧情模拟。</p>
@@ -11,8 +11,9 @@
 <details><summary>拖动对照油膜和洗净后的墙面</summary>
 <div id=wipe><img src="views/grease.jpg" alt="油膜"><img id=after src="views/stove.jpg" alt="洗净"></div>
 <input type=range aria-label="洗净区域占比" oninput="document.querySelector('#wipe').style.setProperty('--x',this.value+'%')"></details></section>
-<section><h2>机位手册</h2><main></main></section>
+<section><h2>同机位对照</h2><p>按住下图查看第一版，松开回到精修版。</p><img id="compare" style="touch-action:pan-y;user-select:none;-webkit-touch-callout:none" src="views/kitchen.jpg" alt="第一版与精修版"></section><section><h2>机位手册</h2><main></main></section>
 <script>
+const pic=document.querySelector("#compare"),original=new Image();original.src="views/first.jpg";pic.onpointerdown=e=>{pic.setPointerCapture(e.pointerId);pic.src=original.src};pic.onlostpointercapture=()=>pic.src="views/kitchen.jpg";
 const names={full:'正面 · 灶台全貌',angle:'反侧 · 冰箱与转角',sink:'窗下 · 洗涤区',prep:'台面 · 备菜区',coffee:'侧墙 · 早餐角',detail:'近摄 · 釉面与擦痕'};
 for(const [id,title] of Object.entries(names))document.querySelector('main').insertAdjacentHTML('beforeend','<figure><a href="views/'+id+'.jpg"><img loading="lazy" alt="'+title+'" src="views/'+id+'.jpg"></a><figcaption>'+title+'</figcaption></figure>');
 const buttons=document.querySelectorAll('button');

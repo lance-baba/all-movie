@@ -24,6 +24,10 @@ void capture(int W,int S,const char*file,int cam){
   }
   float x=(i+.5f)/H-1,y=.5f-(j+.5f)/H;
   c=c*V(.85,.955,1.14)*(exposure*(1-.155*(x*x+y*y))/(S*S));
+  // Compress the window highlights in linear light. Keep the hue.
+  float peak=max(c.x,max(c.y,c.z));
+  if(peak>.42f)c=c*((.42f+(peak-.42f)/(1+.61f*(peak-.42f)))/peak);
+  c=c*1.064f;
   int q=(j*W+i)*3;
   for(float v:{c.x,c.y,c.z})pixels[q++]=clamp(int(255*powf(sat(film(v)),.4545f)+.5f),0,255);
  }

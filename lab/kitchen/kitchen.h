@@ -1,4 +1,4 @@
-const M sage(0x638778,KPAINT),kOak(0xb27545,OAK),kStone(0xf3ebd9,STONE),milk(0xfff6dd,PLASTER),ironK(0x2b3032),steel(0xb9c6c5,METAL),redK(0xc64122);
+const M sage(0x638778,KPAINT),kOak(0xb27545,OAK),kStone(0xf3ebd9,STONE),milk(0xfff6dd,PLASTER),ironK(0x2b3032),steel(0xb9c6c5,METAL),redK(0x982711,ENAMEL);
 void handle(V p,float r=.073){
  for(int s:{-1,1})pipe(p+X*(s*r),p+X*(s*r)+Z*.033,.007,gilt);
  pipe(p-X*(r+.014)+Z*.033,p+X*(r+.014)+Z*.033,.008,gilt);
@@ -11,7 +11,7 @@ void door(V p,float w,float h,M m){
 }
 void runK(float width,int units,bool sink){
  float w=width/units;
- box({0,.466,0},{width,.797,.55},ironK);
+ box({0,sink?.344:.466,0},{width,sink?.553:.797,.55},ironK);
  box({0,.05,-.045},{width,.1,.56},sage.scale(.51));
  for(int i=0;i<units;i++){
   float x=-width*.5+(i+.5)*w;
@@ -29,8 +29,12 @@ void runK(float width,int units,bool sink){
  if(!sink)box({0,.884,.031},{width,.048,.694},kStone);
  else{
   for(int j:{-1,1}){
-   box({j*(width+.66)*.25,.884,.03},{(width-.66)*.5,.048,.694},kStone);
-   box({0,.884,.03+j*.282},{.66,.048,.13},kStone);
+   box({j*(width+.66)*.25,.884,-.042},{(width-.66)*.5,.048,.84},kStone);
+   box({0,.884,j>0?.312:-.323},{.66,.048,j>0?.13:.272},kStone);
+  }
+  for(int j:{-1,1}){
+   box({.331*j,.91,.03},{.019,.006,.451},steel);
+   box({0,.91,.03+j*.218},{.65,.006,.018},steel);
   }
   box({0,.701,.03},{.67,.021,.45},steel);
   for(int j:{-1,1}){
@@ -38,13 +42,16 @@ void runK(float width,int units,bool sink){
    box({0,.8,.03+j*.217},{.66,.2,.012},steel);
   }
   cylinder({0,.711,.04},.053,.005,ironK);ring({0,.716,.04},X,Z,.05,.004,steel);
-  V q={0,.908,-.194};cylinder(q,.035,.026,ironK);cylinder(q,.017,.256,ironK);
+  V q={0,.908,-.239};cylinder(q,.035,.026,ironK);cylinder(q,.017,.256,ironK);
   for(int i=0;i<48;i++){
    auto arc=[&](int k){return q+Y*(.25+.118*sin(k*PI/48))+Z*(.118-.118*cos(k*PI/48));};
    pipe(arc(i),arc(i+1),.016,ironK);
   }
   cylinder(q+Z*.236+Y*.181,.022,.077,ironK);
   cylinder(q+X*.052,.012,.112,ironK);
+  cylinder(q+Y*.027,.018,.007,gilt);
+  cylinder(q+Z*.236+Y*.194,.023,.006,gilt);
+  pipe(q+X*.052+Y*.1,q+X*.052+Y*.1+Z*.055,.007,ironK);
  }
 }
 void backsplash(){
@@ -73,7 +80,7 @@ void hob(){
   for(int j:{-1,1})pipe({s*.119,.09,j*.038},{s*.167,.106,j*.038},.008,redK);
   pipe({s*.167,.106,-.04},{s*.167,.106,.04},.009,redK);
  }
- ring(Y*.126,X,Z,.13,.003,ironK,96);
+ ring(Y*.117,X,Z,.129,.002,redK,100);ring(Y*.126,X,Z,.13,.003,ironK,96);
  home::lathe({{.132,.129},{.128,.136},{.108,.14},{.08,.149},{.03,.155},{0,.155}},redK);
  for(float r:{.067,.086,.1})ring(Y*(.166-r*.215),X,Z,r,.002,redK,80);
  cylinder(Y*.155,.015,.014,steel,.026);cylinder(Y*.169,.027,.009,gilt);F=f;
@@ -96,11 +103,12 @@ void jars(V p,int n){
  }
 }
 #include "lived.h"
+#include "joinery.h"
 void dress(){
  for(int s:{-1,1}){
   float x=s*1.135;
   box({x,1.599,-1.812},{1.102,.047,.311},kOak);
-  box({x,1.57,-1.724},{1,.012,.021},M(V(5,3,1),LIGHT));
+  box({x,1.57,-1.724},{1,.012,.021},M(V(3.1,2.1,.99),LIGHT));
   box({x,2.317,-1.802},{1.11,.792,.356},kOak);
   for(int i=-1;i<=1;i++)door({x+i*.37f,2.316,-1.61},.37,.795,kOak);
   for(int j:{-1,1})box({x+.468*j,1.764,-1.806},{.026,.315,.307},kOak);
@@ -108,23 +116,16 @@ void dress(){
  jars({-.975,1.622,-1.776},3);jars({.75,1.622,-1.78},2);
  home::planter({1.35,1.622,-1.782});
  for(int i=0;i<6;i++)cylinder({-1.345,1.623+.014*i,-1.785},.091,.014,i==4?jade:porcelain,.107);
- for(int i=0;i<2;i++){
-  auto f=pose({.724+.204*i,.909,-1.903+.075*i},.07,-.13);
-  box(Y*.174,{.247,.348,.034},i?kOak:ashWood);
-  box(Y*.397,{.072,.118,.031},ashWood);pipe({0,.425,.016},{0,.425,.018},.013,ebony);F=f;
- }
+ board(0);board(1);
  for(int i=0;i<2;i++){
   V p(-.693-.105*i,.908,-1.818+.077*i);M m(i?0xae6824:0x495528,METAL);
   cylinder(p,.044,.178,m);cylinder(p+Y*.178,.044,.041,m,.017);cylinder(p+Y*.219,.017,.07,m);cylinder(p+Y*.284,.019,.039,gilt);
-  cylinder(p+Y*.048,.045,.087,porcelain);ring(p+Y*.092,X,Z,.045,.002,ebony,60);
+  cylinder(p+Y*.048,.045,.087,porcelain);
+  for(float h:{.055f,.128f,.293f,.309f})ring(p+Y*h,X,Z,h>.2?.019:.045,.0012,gilt,64);
+  V q=p+V(0,.099,.045);oval(q,{.015,.017,.001},i?redK:jade,24);
+  for(int j=0;j<3;j++)box(q+V(0,-.026-j*.004,.001),{.032-.006*j,.0014,.001},ebony);
  }
- V a(1.247,.908,-1.757);
- cylinder(a,.077,.163,porcelain,.081);
- for(int i=0;i<7;i++){
-  V u=turn(i*2.4);V q=a+Y*(.316+.037*sin(i*4))+u*.133;
-  pipe(a+u*.01+Y*.014,q,.009,kOak);
-  oval(q,{.033,.055,.011},i%3?ashWood:jade,32);
- }
+ utensils({1.247,.908,-1.757});
  home::fruitBowl({1.588,.909,-1.584});
  home::mug({-1.204,.909,-1.465},-.45);
  home::planter({-1.57,.909,-1.72});
@@ -149,7 +150,7 @@ void kitchen(){
  for(int i=0;i<10;i++){auto blade=pose({.35,2.519-.034*i,.122},0,.34);box({},{2.437,.006,.069},ashWood);F=blade;}
  for(int s:{-1,1})pipe({.35+s*.954,2.17,.133},{.35+s*.954,2.55,.133},.003,ivory);
  home::planter({-.68,1.095,.14});home::planter({-.38,1.095,.139});
- auto s=place({-.348,0,.443});runK(3.32,6,true);sinkLife();F=s;
+ auto s=place({-.348,0,.516});runK(3.32,6,true);sinkLife();F=s;
  jars({.884,.909,.405},2);home::mug({1.254,.909,.442},1.32);sprig({-1.021,.909,.433},.45,10,porcelain);
 #include "garden.h"
  F=left;
