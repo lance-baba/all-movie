@@ -1,0 +1,24 @@
+{
+  "commit": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+  "files": {
+    "LICENSE.ASSETS.md": "f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c",
+    "makehuman/data/3dobjs/base.obj": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+    "makehuman/data/targets/macrodetails/asian-male-young.target": "ed2e8c191cb6b87b4a2d97c80486acb2604fa549316c7aa2a738a5d5a14334dc",
+    "makehuman/data/targets/macrodetails/asian-male-old.target": "36dc5a3a135ded33885e814806b0e3668ca5bf44bddcebdee48ae75ae68bc3d3",
+    "makehuman/data/targets/expression/units/asian/eye-left-closure.target": "96d43015f95af63d1d5d64c2d234ac29571d7b05a21e900cf5ee15a246337ebf",
+    "makehuman/data/targets/expression/units/asian/eye-left-slit.target": "95fdd2d24f2a1b2a2d3c9fdaed6e64f5653bc829301b17749739771ca48edfc8",
+    "makehuman/data/targets/expression/units/asian/eye-left-opened-up.target": "c379cbc9106315180fc5646ff8fd063268f47d2f564598606559d82a589c1310",
+    "makehuman/data/targets/expression/units/asian/eye-right-closure.target": "772a8a1c62dac36fa2ed6b0808d167bda298ec1ece956af0561e7324a0c91a6b",
+    "makehuman/data/targets/expression/units/asian/eye-right-slit.target": "2fbcf811893a44cff66ef7139441d48ac0cfc5896c62e562083862be49c8bfc7",
+    "makehuman/data/targets/expression/units/asian/eye-right-opened-up.target": "1e342b3b0731d5cdbd5e223817303c0364782f0de52887cc3e414fdb451c184f",
+    "makehuman/data/targets/expression/units/asian/eyebrows-left-inner-up.target": "2fa94d522d54bb33078c72ac111da75005b5b2bf495d647c6e9fd5b41245b287",
+    "makehuman/data/targets/expression/units/asian/eyebrows-left-up.target": "4f770b7281ed9502c2e164850e41265310a445d0534bbc9a8faa949c05677775",
+    "makehuman/data/targets/expression/units/asian/eyebrows-left-down.target": "89999e77f486dda420fde6d67ca7e32e885d80e816111e776ff292efe41b209d",
+    "makehuman/data/targets/expression/units/asian/eyebrows-right-inner-up.target": "c97c24303a308d042f353e00038f35bc15b0d253cbdc9213dbe50fb01809893c",
+    "makehuman/data/targets/expression/units/asian/eyebrows-right-up.target": "496a446cb77aad463dfd952a8a648e758ee0954c64a96a4e4412f9a042391881",
+    "makehuman/data/targets/expression/units/asian/eyebrows-right-down.target": "86f0d1440944fa4754d24c128f7d105f6a93dbd6ce9204be972bcb2ad5be4cec",
+    "makehuman/data/targets/expression/units/asian/mouth-corner-puller.target": "75ec1f2356c381aa44065f2b812daafae85c5a918843b978d04cf6d8bc79dbe4",
+    "makehuman/data/targets/expression/units/asian/mouth-compression.target": "b7abd0826708d7e4344559583edd0fc80e098b08b91f3e6d67d83b1eed20ccbe",
+    "makehuman/data/targets/expression/units/asian/mouth-open.target": "2222072e34027f7bc05e53548878832b041cb9b749062e369468d6946e68a32b"
+  }
+}

@@ -1,5 +1,8 @@
 // Pattern coordinates follow the cloth so the dye does not swim when the figure turns.
 const M braid(0x292220,34),threadM(0xb0844f,33),band(0x302a26,33);
+#ifdef HM08
+#include "hm/actor.h"
+#endif
 #include "portrait.h"
 #include "locks.h"
 template<class Point,class Dye>
@@ -78,7 +81,11 @@ void tailor(V waist,V sh,V head,float run,float spread,int grade,float lean,floa
  V right=disk(g.yaw),back=right.cross(Y);
  Frame body=place(head,right,Y*cos(g.pitch)+back*sin(g.pitch),back*cos(g.pitch)-Y*sin(g.pitch));
  cranial=F;head=V(0);
+#ifdef HM08
+ meshHead();
+#else
  portrait(head,run,lean,grade);
+#endif
  V tie=head+V(.003,.116,.038);
  auto hair=[&](float a,float v){
  float h=sin(a),c=cos(a),fore=ease(-.43,-.91,h);

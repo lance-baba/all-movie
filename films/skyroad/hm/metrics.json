@@ -1,0 +1,19 @@
+{
+  "young": {
+    "frames": 72,
+    "distinct": 72,
+    "blink_peak_mm": 10.278,
+    "brow_peak_mm": 3.811,
+    "corner_peak_mm": 5.697,
+    "cheek_peak_mm": 3.0
+  },
+  "neutral_shape_rms_mm": 5.762,
+  "old": {
+    "frames": 72,
+    "distinct": 72,
+    "blink_peak_mm": 10.278,
+    "brow_peak_mm": 3.811,
+    "corner_peak_mm": 5.697,
+    "cheek_peak_mm": 3.0
+  }
+}

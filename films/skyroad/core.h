@@ -77,6 +77,9 @@ V fog(V c,V d,float t){
  return mix(c,mist*(.82+flash)+solar*(.18*powf(sat(sun.dot(d)),9)),f);
 }
 #include "skin.h"
+#ifdef HM08
+#include "hm/face.h"
+#endif
 V raycolor(V o,V d,int secondary=0){
  RTCRayHit r{};r.ray=ray(o,d);r.hit.geomID=RTC_INVALID_GEOMETRY_ID;
  rtcIntersect1(world,&r);rtcIntersect1(actors,&r);
@@ -84,6 +87,9 @@ V raycolor(V o,V d,int secondary=0){
  float t=r.ray.tfar;V p=o+d*t,n=V(r.hit.Ng_x,r.hit.Ng_y,r.hit.Ng_z).unit();
  if(n.dot(d)>0)n=-n;
  M m=sets[r.hit.geomID].mat[r.hit.primID];int k=m.k;V c=m.c;
+#ifdef HM08
+ if(k==43){c=faceModel().skinTint(r.hit.primID,r.hit.u,r.hit.v,c);n=faceModel().smoothN(r.hit.primID,r.hit.u,r.hit.v);if(n.dot(d)>0)n=-n;k=38;}
+#endif
  if(k==LIGHT)return fog(c,d,t*.28f);
  float x=p.x,y=p.y,z=p.z,g=x+n.x*z,h=z+(1-abs(n.y))*y;
  V q=p+n*max(.001f,t*.000024f);
