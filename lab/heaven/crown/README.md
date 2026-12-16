@@ -87,3 +87,17 @@ python -B lib/v10rc/studio.py pilot "$a" --cache "$work" --trials "$work/run" --
 python -B "$a/flock_check.py" "$work/run/track.csv"
 python -B lib/v10rc/studio.py check "$a" --cache "$work" --trials "$work/run" --shot 0
 ```
+
+## [《问天》配乐试拍](https://lance-baba.github.io/all-movie/crown-score/)
+
+保留已选 720 帧 H.264 码流，另存有声版。前段沿用《问天》24 秒版的峡谷主题、山门打击乐和右向左移动的龙吟。16.2 秒新增 5.4 秒上行过渡，21.6 秒起铜管与弦乐再现，27 秒落钟，筝音收尾。增写鹤翼与高空风声。48 kHz AAC 双声道。乐器来自 [VSCO 2 CE 单音与程序合成](../score/README.md)，无现场乐团录音。独听分轨分别调过响度，直接叠加不能还原总混。
+
+[声音检查](sound-review.json) · [音符与采样记录](notes.json) · [无声版](https://lance-baba.github.io/all-movie/crown-flight/)
+
+在前述试拍工作目录中重建。另需 SciPy。旧配乐入口默认仍导出八组分轨。
+
+```bash
+python -B lab/heaven/score/fetch.py "$work/bank"
+python -B "$a/score.py" "$work/bank" "$work/mix"
+python -B "$a/mix.py" "$work/run/crown.mp4" "$work/mix" "$work/scored"
+```

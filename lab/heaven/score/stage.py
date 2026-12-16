@@ -124,7 +124,7 @@ def room(x,send,span):
             a[int(sr*(d+rng.uniform(-.004,.004)))]+=v
         wet[:,i]=fftconvolve(x[:,i]*.63+x[:,1-i]*.37,a)[:len(x)]
     return x+wet*send
-def render():
+def render(*, stems=True):
     mix=np.zeros((len(T),2))
     for name,x in parts.items():
         level,hp,lp,send,span={
@@ -140,8 +140,8 @@ def render():
             x=.59*np.tanh(x/.59)
         if name=='effects':fx=x
         else:mix+=x
-        wavfile.write(out/(name+'.wav'),sr,x.astype('f'))
-    end=(sm(T,0,.007)*sm(T,24,22.8))[:,None]
+        if stems:wavfile.write(out/(name+'.wav'),sr,x.astype('f'))
+    end=(sm(T,0,.007)*sm(T,len(T)/sr,len(T)/sr-1.2))[:,None]
     for k,a in [('score',mix),('scene',mix+fx),('air',fx)]:
         a=a*end
         wavfile.write(out/(k+'-raw.wav'),sr,a.astype('f'))
