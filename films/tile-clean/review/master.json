@@ -1,0 +1,7 @@
+{
+  "audio_bytes_identical": true,
+  "frames": 528,
+  "render_s": 305.38938999999993,
+  "filter_and_map_s": 23.3691,
+  "encoded_crop_rmse_to_reference": 4.336821617167397
+}
