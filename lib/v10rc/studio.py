@@ -244,6 +244,8 @@ def main():
     args=ap.parse_args()
     if args.command in ('screen','submit') and (args.study/'proof.json').exists() and not (args.study/'profile.json').exists():
         import sky_screen
+        import veto_sky
+        veto_sky.enforce(args.study,args.command)
         return sky_screen.run(args.study,args.command,args.output)
     if args.command=='audit-release':
         audit_release(args.study)

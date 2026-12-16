@@ -38,6 +38,15 @@ class Guard(unittest.TestCase):
         deliver.match(self.f,path)
         path.write_bytes(b'changed')
         with self.assertRaisesRegex(ValueError,'unreviewed'):deliver.match(self.f,path)
+    def test_previous_visual_veto_follows_pixels(self):
+        import veto_sky
+        images=sky.read(sky.LAB/'qa/proof.json')['images']
+        self.assertEqual(len(veto_sky.rejected(images)),4)
+        item=images['2-hero.png']
+        self.assertEqual(veto_sky.rejected({'renamed.png':item}),['2-hero.png'])
+        (self.f/'proof.json').write_text(json.dumps({'images':images}))
+        with self.assertRaisesRegex(ValueError,'previously rejected RGB'):
+            veto_sky.enforce(self.f,'submit')
     def test_stale_render(self):
         (self.f/'proof.json').write_text('{"source":"yesterday"}')
         with self.assertRaisesRegex(ValueError,'source drift'):sky.check(self.f)
