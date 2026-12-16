@@ -10,19 +10,31 @@ nav{margin:24px 0}a{color:#e8cf9c;text-underline-offset:.35em}button{background:
 section{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}section button{text-align:left;font-size:14px}button small{display:block;color:#e0c68d}footer{margin-top:34px;padding-top:18px;border-top:1px solid #738d8450}
 @media(max-width:600px){section{grid-template-columns:repeat(2,1fr)}video{width:100vw;margin-left:-4vw}nav{font-size:14px}}
 </style>
-<main><header><b>ALL MOVIE</b><small>天阙　/　动作试拍</small></header>
+<main><header><b>ALL MOVIE</b><small>天阙　/　720P</small></header>
 <h1>一剑凌霄 <i>初御</i></h1>
 <video controls playsinline preload="metadata" poster="poster.jpg" src="leap.mp4"></video>
-<nav><a href="leap.mp4">直接播放 MP4 ↗</a><a href="leap.mp4" download="一剑凌霄-初御.mp4">下载试拍片 ↓</a></nav>
+<nav><a href="leap.mp4">直接播放 MP4 ↗</a><a href="leap.mp4" download="一剑凌霄-初御-720p.mp4">下载高清版 ↓</a></nav>
 <section aria-label="跳转到片段">
 <button data-s="0"><small>00:00</small>竹林起跑</button>
 <button data-s="4"><small>00:04</small>纵身离崖</button>
 <button data-s="6.2"><small>00:06</small>飞剑接身</button>
 <button data-s="15.6"><small>00:15.6</small>天阙回望</button>
 </section>
-<footer><span>一镜到底　·　20 秒　·　24 FPS　·　立体声</span><a href="https://github.com/lance-baba/all-movie/tree/research/heaven-longtake/lab/leap">制作记录 ↗</a></footer>
+<nav><button id="slow">半速看接剑</button><a href="../first-ascent/">对比上一版 ↗</a></nav>
+<footer><span>720p　·　一镜到底　·　20 秒　·　24 FPS　·　立体声</span><a href="https://github.com/lance-baba/all-movie/tree/research/heaven-longtake/lab/leap">制作记录 ↗</a></footer>
 </main>
 <script>
 const player=document.querySelector('video');
-document.querySelectorAll('button').forEach(b=>b.onclick=()=>{player.currentTime=+b.dataset.s;player.play().catch(()=>{})})
+const slow=document.querySelector('#slow')
+function speed(on){
+  player.playbackRate=on ? .5 : 1
+  slow.textContent=on ? '恢复原速' : '半速看接剑'
+}
+function start(t){player.currentTime=t;player.play().catch(()=>{})}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{speed(false);start(+b.dataset.s)})
+slow.onclick=()=>{
+  if(player.playbackRate===.5) speed(false)
+  else {speed(true);start(5.5)}
+}
+player.ontimeupdate=()=>{if(player.playbackRate===.5 && (player.currentTime>7.5 || player.currentTime<5.4))speed(false)}
 </script></html>
