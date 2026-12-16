@@ -1,0 +1,29 @@
+{
+  "sunroom": {
+    "frames": {
+      "hero": "e59e5054dd85b3b769f375603a5c6fb21967bd2bbf7c0b161064205f06414b62",
+      "side": "52e6b3b32c5d7f0868dbf0ad6878192536d1ae0ceb0e86fcb7b68a16b208cb7a",
+      "on": "3102edf9fbece6a2ac0278c16bf56375fe9c51c01fae0b3029999cbc2088d54a",
+      "reflection": "f69d252c1167c8bf5d03b474d71cfdf1303c823c3e0a22d07454abf23ee93591",
+      "surface": "e9572c692b67bb194cde3e90d3be80a0059dec15014bbb0bab2bed79f996e738",
+      "occlusion": "12ac6cd45d247dcf0d582c70a66dcbc0480d59542e01090235f43690a4ef3226",
+      "bounce": "ee8907a5a77f07fa5c2fc6656449d1ae799e06c1bbc9e8cb0886325d30c357e3"
+    },
+    "reflection": [
+      0.6128354072570801,
+      0.06825
+    ],
+    "surface": [
+      2.796595811843872,
+      0.350159375
+    ],
+    "occlusion": [
+      7.595998764038086,
+      0.88099375
+    ],
+    "bounce": [
+      88.05400085449219,
+      0.92115
+    ]
+  }
+}
