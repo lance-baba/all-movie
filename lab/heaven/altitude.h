@@ -45,8 +45,16 @@ void highCity(){
   }
   for(int side:{-1,1}){
    V b=a+V(side*(w-51),0,5);
-   if(j%3==0)gallery(b,0,9,10,8,false);
-   else hamlet(b,0,10,1.14);
+   if(j==2&&side==1)moonGarden(b,.04,1.4);
+   else if(j%4==1&&side==(j==1?-1:1))hamlet(b,0,10,1.14);
+   else if(j==0&&side==1)lookout(b,0,.9);
+   else {
+    V q=b+X*side*12;
+    pipe(q-Y,q+Y*3,12,rock,8);
+    for(int k=0;k<6;k++)pipe(q+disk(k*TAU/6)*8,q+disk(k*TAU/6)*8+Y*16,.57,old,9);
+    if((j+side)%3)roof(q+Y*15,15+j*.6,9+j,side>0?6:4);
+    else for(int k=0;k<6;k++)beam(q+disk(k*TAU/6)*8+Y*16,q+disk((k+1)*TAU/6)*8+Y*16,.73,.73,bronze);
+   }
    for(int k=0;k<18;k++)pine(a+V(side*R(42,61),0,R(-24,23)),R(7,24));
    for(int k=0;k<5;k++)pine(a+V(side*R(80,145),1,R(19,26)),R(15,34));
   }
@@ -60,14 +68,13 @@ void highCity(){
  for(int j:{-1,1}){
   V o=court+V(j*222,0,-128);
   spur(o,118,570,139);
-  gallery(o+Z*48,0,13,12,19,true);
-  palace(o,1.41,1,false);
+  if(j==-1)hamlet(o,.6,15,1.94);
+  else moonGarden(o,-.43,2.16);
   for(int i=0;i<7;i++){
    V p=court+V(j*(337+47*i),R(-123,99),R(-211,248));
    spur(p,91,580,94);
-   if(i==0&&j==1)temple(p,6.2,8,true);
-   else if(i%2)hamlet(p,.4*j,20,2);
-   else gallery(p,.47*j,10,9,13,false);
+   if(i==0&&j==-1)lookout(p,0,2);
+   else for(int k=0;k<34;k++)pine(p+disk(k*2.4)*R(2,35)-Y*4,R(11,33));
   }
  }
  V base(-174,258,-765);
@@ -80,21 +87,21 @@ void highCity(){
  }
  roof(base+Y*34,95,22,8,true);
  observatory(base+Y*146,72);
- gallery(base+V(36,0,66),.23,15,11,14,true);
+ pilgrimSteps(base+V(110,-48,83),base+V(36,4,66),12);
  V cliff(283,187,-720);
  spur(cliff,163,520,152);
- hamlet(cliff+Z*38,-.18,15,2.7);
+ lookout(cliff+Z*38,-.18,2);
  temple(cliff+V(55,22,-46),7.7,8,true);
  for(int j:{-1,1})for(int k=0;k<11;k++){
   V p(j*(247+R(12,253)),R(51,207),-490-41*k);
   spur(p,R(53,108),475,91);
-  if(k%3==1)hamlet(p,.17*j,10,1.38);
+  if(k==8&&j==1)hamlet(p,.17*j,10,1.38);
   for(int m=0;m<27;m++)pine(p+disk(2.4*m)*R(4,32)-Y*6,R(14,35));
  }
  // A base for the great stair, part of the mountain on either side.
  for(int j:{-1,1}){
   V p(j*135+42,181,-657);
-  spur(p,87,447,128);hamlet(p,0,15,1.53);
+  spur(p,87,447,128);if(j<0)moonGarden(p,.1,1.77);
   for(int i=0;i<14;i++)pine(p+disk(i*2.4)*R(24,42)-Y*4,R(13,27));
   fall(p+V(0,-12,61),159,11);
  }
@@ -109,7 +116,7 @@ void highCity(){
   for(int k=0;k<28;k++)pine(b+disk(k*2.4)*R(7,25)-Y*3,R(8,27));
   if(i%4==0)cypress(b-Y,42,0xae3d15);
  }
- gallery(V(49,188,-627),0,16,16,12,true);
+ pilgrimSteps({53,169,-610},{60,206,-688},22);
  // Cliffs envelop the lower retaining walls and carry the intake channel.
  for(int i=0;i<24;i++){
   V p(-188+i*18,151+19*cos(i*1.32),-615+18*sin(i));
@@ -131,7 +138,7 @@ void highCity(){
   spur(p,R(38,67),445,87);
   for(int k=0;k<33;k++)pine(p+disk(k*2.4)*R(3,24)-Y*R(1,6),R(8,28));
   if(i%2==0)cypress(p-Y*5,R(28,56),i%4?0x8b3417:0x43572f);
-  if(i%3==1){
+  if(i==4&&j==-1){
    V b=p+Y*3;
    pipe(b-Y*12,b,23,basalt,10);
    tier(b,18,8,7,false);

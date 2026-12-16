@@ -153,8 +153,8 @@ void realm(){
   for(int i=0;i<18;i++){
    V p(side*R(112,298),R(32,148),-209-29*i);
    float r=R(38,64);spur(p,r,325,56);
-   if(i%5==1)hamlet(p,.43*side,10,1);
-   else if(i%5==2)gallery(p,.58*side,8,7,6,true);
+   if(i==6&&side==-1)hamlet(p,.43*side,10,1);
+   else if(i==2&&side==1)moonGarden(p,-.6,1.11);
    for(int k=0;k<24;k++)pine(p+disk(k*2.4)*r*.43-Y*3,R(5,22));
   }
  }
@@ -162,7 +162,7 @@ void realm(){
  arch({0,1,-160},4.36,true);
  for(int j:{-1,1}){
   V a(j*55,10,-160);
-  spur(a,37,135,92);palace(a+X*j*39,1.1,2,true);
+  spur(a,37,135,92);if(j==1)lookout(a,0,.9);else moonGarden(a,.36,1.1);
   for(int i=0;i<7;i++)cypress(a+V(j*R(-24,21),0,R(2,18)),R(11,24),i%2?0xaf3421:0x414e26);
  }
  seed=41277;
@@ -180,14 +180,16 @@ void realm(){
   for(int i=0;i<13;i++)pine(a+disk(i*2.37)*R(3,12)-Y*2,R(5,14));
  }
  gallery(ledge+V(36,17,-26),-1.49,17,8,9,true);
- gallery(ledge+V(45,2,-41),-1.49,13,8,7,true);
+ pilgrimSteps(ledge+V(54,-6,-76),ledge+V(42,17,10),5.8);
  bridge(-320,34,-180,180,true);
  V garden(125,78,-487);
  spur(garden,76,300,111);
- palace(garden,1.52,1,true);
+ lookout(garden,0,1.62);
+ for(int i=0;i<6;i++)pipe(garden+disk(i*TAU/6)*19,garden+disk(i*TAU/6)*19+Y*23,.92,vermilion,12);
+ roof(garden+Y*22,31,23,6,true);
  for(int i=0;i<11;i++)cypress(garden+V(R(-36,36),-1,R(22,34)),R(17,34),0xb04821);
  V city(-112,97,-521);
- spur(city,73,362,141);hamlet(city,1.03,15,1.59);
+ spur(city,73,362,141);moonGarden(city,1.03,1.72);
  highCity();
  for(int j:{1,-1}){
   seed=1719+j;

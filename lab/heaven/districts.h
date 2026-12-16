@@ -154,3 +154,66 @@ void hamlet(V p,float turn,int n,float s){
  }
  F=f;
 }
+// An open lookout has a crane-shaped plan and a parapet. No roof or posts.
+void lookout(V p,float angle,float scale){
+ V u=disk(angle);
+ Frame g=place(p,u*scale,Y*scale,u.cross(Y)*scale);
+ for(int i=0;i<5;i++){
+  float r=27-i*3.1;
+  pipe(-Y*(i*4.2+5),-Y*(i*4.2),r-3,basalt,32,r);
+  pipe(-Y*(i*4.2+.7),-Y*(i*4.2),r+.46,stone,32);
+ }
+ for(int k=0;k<48;k++){
+  if(k>32&&k<40)continue;
+  V a=disk(k*TAU/48)*26,b=disk((k+1)*TAU/48)*26;
+  pipe(a,a+Y*2.19,.26,stone,8);
+  beam(a+Y*1.6,b+Y*1.6,.24,.28,stone);
+  beam(a+Y*.7,b+Y*.7,.19,1.27,basalt);
+  if(k%4==0)oval(a+Y*2.21,V(.39),gold,10);
+ }
+ for(int k=0;k<3;k++)ring(Y*.1,X,Z,5.f+k*5,.11,bronze,80);
+ F=g;
+}
+// A single rising stone stair with newel posts and a landing at the top.
+void pilgrimSteps(V start,V end,float w){
+ V v=end-start,h=V(v.x,0,v.z),forward=h.unit(),across=Y.cross(forward);
+ int n=max(8,int(max(abs(v.y)/.29f,h.len()/.73f)));
+ for(int i=0;i<n;i++){
+  V a=start+v*(float(i)/n);
+  box3(a-Y*.48,across*w,Y*.99,h*(1.06/n),i%4?basalt:rock);
+  if(i%5)continue;
+  box3(a-Y*4,across*(w+.52),Y*5.9,h*(5.2/n),basalt);
+  for(int j:{-1,1}){
+   V b=a+across*(w*.49*j);
+   pipe(b-Y*1.12,b+Y*1.65,.24,chalk,8);
+   beam(b+Y*1.4,b+v*(5.f/n)+Y*1.4,.26,.26,stone);
+   if(i%25==0)oval(b+Y*1.83,V(.39),bronze,10);
+  }
+  if(i%25==0)box3(a-Y*43,across*w*.74,Y*82,forward*3.5,basalt);
+ }
+}
+// Courtyard enclosed by lime plaster. Circular gate cut directly into the wall.
+void moonGarden(V p,float turn,float size){
+ V u=disk(turn);
+ Frame g=place(p,u*size,Y*size,u.cross(Y)*size);
+ box(-Y*7,{51,14,33},rock);
+ box(Y*.08,{50,.25,32},stone);
+ V center(0,4,15);
+ for(int j:{-1,1}){
+  box({j*24.f,4,0},{.84,8,31},plaster);
+  box({j*14.15f,4,15},{20.31,8,.87},plaster);
+  if(j==1)for(int k=0;k<32;k++){
+   auto pt=[&](int n){return center+V(j*4*cos(n*PI/32),4*sin(n*PI/32),0);};
+   V a=pt(k),b=pt(k+1);
+   quad(a,b,V(b.x,8,15),V(a.x,8,15),plaster);
+   V c={a.x,8-a.y,15},d={b.x,8-b.y,15};
+   quad(c,d,V(d.x,0,15),V(c.x,0,15),plaster);beam(c,d,.48,1.2,blacktile);
+   beam(a,b,.48,1.2,blacktile);
+  }
+  pipe({j*21.f,0,-10},{j*21.f,9,-10},.56,vermilion,10);
+ }
+ box({0,8.17,15},{51,.69,2.15},blacktile);
+ box({0,4,-15},{48,8,.93},plaster);
+ for(int i=0;i<11;i++)pine({(i%2?-1.f:1.f)*R(7,21),0,R(-12,9)},R(7,17));
+ F=g;
+}
