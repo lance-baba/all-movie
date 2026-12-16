@@ -331,15 +331,20 @@ void riverDragon(float t){
    float v=hash2(k,5),r=hash2(k,29);
    V p=muzzle(1,.766-.44*v,j==1?-.64:PI+.64);
    float group=hash2(int(v*8),j+31),bend=sin(4*group+2.1*t);
-   float sweep=1.65+6*group+1.8*r,drop=1.3+2.25*group+.51*r;
-   V b=p+V(j*.38,-drop*.47,.57),mid=p+V(j*(.51+group),-drop,.62*sweep);
-   V tip=p+V(j*(.8+group+.5*bend),-drop*(.4+.38*r)+.7*bend,sweep);
+   float wisp=hash2(k,319),sweep=1.15+5*group+2.8*r,drop=.83+2.9*group+1.29*wisp;
+   V b=p+V(j*(.21+.77*r),-drop*(.32+.4*wisp),.19+.93*r);
+   V mid=p+V(j*(.24+group+1.6*bend),-drop*(.58+.84*wisp),(.43+.31*r)*sweep);
+   V tip=p+V(j*(.8+group+.5*bend),-drop*(.13+.84*r)+1.14*bend,sweep);
    M color=M(k%5?0xcbbd8d:0x7b6647,55).scale(.46+.51*r);
    lockOfHair(p,b,mid,tip,.087+.124*v,color,16,.62);
    lockOfHair(p,b+Y*.12,mid-X*j*.14,tip+V(j*.18,.45*r,.78),.041,color.scale(1.41),16);
   }
   V mouth=muzzle(0,.79,j==1?-.236:PI+.236);
-  lockOfHair(mouth,mouth+V(11*j,-5,-7),{21*j,4*cos(t),1},{13*j,6*sin(t),22},.17,whisker,48,1);
+  float gust=sin(t*1.9+.64*j);
+  V root=mouth+V(5.1*j,2.9+1.16*gust,4.7);
+  V bow=V(14*j,1.8*cos(t+.42*j)-.24,9.4);
+  V end=V(9*j,4.7*sin(t+.86*j),22+2*gust);
+  lockOfHair(mouth,root,bow,end,.105,whisker,48,1);
  }
  F=prev;
 }

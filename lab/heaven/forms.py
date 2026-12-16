@@ -19,7 +19,7 @@ OBJECTS=[
     ('dragon','F.o=-spineAt(9.2,0);riverDragon(9.2);F=Frame{}',0,44)]
 # Head-sized inspections from the side, oblique and above. The model moves,
 # the verification camera does not alter the locked production path.
-for name,t,yaw in [('relaxed',8.27,0),('open',9.43,.54),('turn',9.81,-.42)]:
+for name,t in [('relaxed',8.27),('open',9.43),('turn',9.81)]:
     code=(f'V a=spineAt({t},0);V axis=(spineAt({t},.14)-spineAt({t},-.14)).unit();'
           'V side=Y.cross(axis).unit(),up=axis.cross(side);'
           'auto rotate=[&](V v){return V(v.dot(axis),v.dot(up),-v.dot(side));};'
