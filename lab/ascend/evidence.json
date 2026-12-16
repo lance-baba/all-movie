@@ -1,0 +1,88 @@
+{
+  "rgb": {
+    "001-hero": "3814e04d37b76f9efc8d7c673196ec2c44ff4a52f7771242e1ce466a39f9991c",
+    "001-clay": "d67b34a3d455435452b99291de348ae39b8b3a94622f3358aa2fa47ce5685af0",
+    "001-clay-left": "d1cd9460261cf878679e8fc6038aee0e0c643b7efa90c5892560a5e58d49f468",
+    "001-clay-right": "ed3d8133751f2c30c769b080a27569854422943f8bd4f5ac6f2a87841ca4ca58",
+    "001-clear": "07185a3e0fd88a5af6ddb14648e792ad06ab206fdbefd4edd0914f93fe7a8a3b",
+    "001-air": "8e3c28692011b48b06b7ff1ce47336ed5f9665ff83014cf34b98318a956e364b",
+    "001-side": "23df92a41770536d90dd70f7ffc1486e308133b74c80c7a20feeea74ce3ecd66",
+    "001-mobile": "72fa97b5bab97f779eb37e718d01d5cd910e4d3998c0025dbf14136b4ed32915",
+    "002-hero": "f9713f150cb7c03ecb9ca77a3c606749dcf2a3231b0be246b9b30b572893c893",
+    "002-clay": "0d7f71d5d622ece5fbb7c17c6f9ca3b5a33c82b4a34df45f74daa42a92ebd76b",
+    "002-clay-left": "0057fb0496d244f6bcd5f22a720965b7a2ee9e9e624770be067ab15b6452eef2",
+    "002-clay-right": "ed8dab220cc7f6dead2e726c58b4526e38a82950aea3046ccd5ac44a82299183",
+    "002-clear": "5ba0567896f849f23d56d5ded3bbbf6cbd9c29392462bbdb753bee01553e42e5",
+    "002-air": "37741501a74649543dd0b8272b66e829ebd20de3cee313ac50e83e5e84c8839e",
+    "002-side": "6afe9b2f168065021416b5d3c50724b786dd75ec8bb780c83d4be6ac210ff56d",
+    "002-mobile": "0240e4d8405942df2cba8e26075bb170fb4a40e6fbdf0b714b9e9823f0433595",
+    "003-hero": "55a2921d3234614ad3ac5d47015661869b3d958b3618e8bfe2b0ca68e0dcb1e9",
+    "003-clay": "2147a7dd6eb63c796ca8780076c32702d2b7593907e00b51073733dc67164bcc",
+    "003-clay-left": "58811ecd79e76fd1243dea76fca96c415e56f6d565d7a0cf24ee2ffe3972f7e6",
+    "003-clay-right": "483c25b4e378266196f2cd0e57a53989b2b3c28db37ac9f1194747b61ffa6ff4",
+    "003-clear": "f150c88ed6446e392c9f4d7e2eb2ea9041306acdfd8d0c34422d83ab02fa36a9",
+    "003-air": "f644121c1f4d6307a20043e03dad922ccc02ba75a6bc23a2eacafbc2c1bdd2bc",
+    "003-side": "2174b3ce024ba9d24d6a5cbbb94fe568f8f79717f69a09cb527cc9cfe6656dd2",
+    "003-mobile": "c0909aa9a1de54f581c0530244979f0692910c7189c4fa93c1182c1b7ded305c",
+    "004-hero": "5e9477f4f0681dfaf0604b0c3bd8c9aa63a45e208a2987c7bca921a27040ccf6",
+    "004-clay": "e355a7a0913f9ca5b8488f55c1e3cb0652c072baf393467baf9928e941a37378",
+    "004-clay-left": "b62feefa2bc228b1a78b621c85d7883b1768a55146233e5d9e171afe830ddd3d",
+    "004-clay-right": "1c977a167a25aec045e5b30409fb0e7299d4d2b17c23f2ebeb988516b011f204",
+    "004-clear": "da01896380baea9ea665af2e466eb792f0da18dfd02d0e6dd4662ea36ae6b995",
+    "004-air": "15b24c668d2d8ca3c8734b79ce40fa33a3d0e18e3207dea58100b8d57cf83554",
+    "004-side": "4003d5fcb5108470c7a62e17eaad9afa41dedba54ae04723986039559f1d7466",
+    "004-mobile": "0847d693a1032d8c5fd56846ef32c490e301d6c8fd0b9719e6fcc35d6c8e1185"
+  },
+  "metrics": {
+    "1": {
+      "air": 31.83455,
+      "parallax": 19.651,
+      "detail": 2.67206,
+      "phone": 3.37798,
+      "left": 19.01731,
+      "right": 18.59389,
+      "clip": 0.0,
+      "sigma": 48.85887
+    },
+    "2": {
+      "air": 36.03836,
+      "parallax": 18.36542,
+      "detail": 1.60891,
+      "phone": 2.78811,
+      "left": 20.66844,
+      "right": 20.72188,
+      "clip": 0.0,
+      "sigma": 34.93959
+    },
+    "3": {
+      "air": 49.80847,
+      "parallax": 5.01021,
+      "detail": 2.34227,
+      "phone": 2.40698,
+      "left": 3.91731,
+      "right": 4.07231,
+      "clip": 0.0029,
+      "sigma": 57.70679
+    },
+    "4": {
+      "air": 38.8392,
+      "parallax": 9.00451,
+      "detail": 1.19858,
+      "phone": 2.08044,
+      "left": 9.82059,
+      "right": 9.75613,
+      "clip": 0.0,
+      "sigma": 37.13003
+    }
+  },
+  "source": "3e9bb2326337c1f91196e963ae756e583425f7bceba5bbbcb5349427c5f886e4",
+  "calibration": "3fc7b42d9cdc43d0ad61bb40278f514301a4e4d7a30b450c2638c26233a3dc17",
+  "forms": {
+    "cottage": "cae0c3aae606bac4cb014a070e716d85aa02820e234fa0931e8f299fe4467d9b",
+    "bamboo": "ebba6a47f92362463ea53681fd48706896d23de3df7064b4e73f1c26d7c05c35",
+    "jade": "bce332fa3e7f59299a5ae47e729fb31500d9078da524287fb0ecbd3afcc49cb2",
+    "crane": "533e46f0cdd5883fdeba679e26be258ecd3d255aa1ea2518f9f61eabef395642",
+    "hall": "491e95ce35483cf560e535942ce95155187772270b9b040e3a35fe041e2b059b"
+  },
+  "policy": "8e7639c4ac80d964326afd5ae600bb0f5b05cbbac2cbfd0b5338a9b9ab6758ce"
+}
