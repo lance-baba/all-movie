@@ -21,7 +21,12 @@ void arm(V p,V e,V h,int j,M dye){
  int k=m.id(i,row);
  m.rest[k]=V(v*.576+flute+.034*bell*sin(4*u),r*sin(u)-fall,r*cos(u)+.027*bell*sin(8*u));
  m.goal[k]=c+(back*cos(u)+up*sin(u))*r+V(.02*j,-.91,.414)*fall+axis*flute;
+#ifdef RIDGE
+ // Spread the wrist attachment over a band instead of a rigid pin line.
+ m.inv[k]=row<2?0:1;
+#else
  m.inv[k]=(row<2||(sin(u)>.925f&&row>17))?0:1;
+#endif
  }
  m.evolve(j,p,e,h);
  silkGrid(96,80,true,[&](float x,float s){

@@ -78,6 +78,28 @@ int main(int argc,char**argv){
  lens=.662;roll=.028*(1-u);shot=6;
  }
 #endif
+#ifdef RIDGE
+ // Leave the hands and the direction of flight in frame. The two airborne
+ // performance beats share one orbit; no cut back to a frontal close-up.
+ if(i<16){
+ float u=i/16.f,yaw=1.24-.24*u;
+ target=leapOrigin+V(.03,1.21,-.29);
+ cam=target+V(sin(yaw),-.042,-cos(yaw))*(2.47+.18*u);
+ lens=.517;roll=.012*sin(PI*u);
+ }else if(i>=41&&i<60){
+ float u=(i-41)/19.f,yaw=1.26-.38*u;
+ target=leapOrigin+V(.05,1.17,-.24);
+ cam=target+V(sin(yaw),-.22+.15*u,-cos(yaw))*(2.68+.66*u);
+ lens=.542;roll=-.045*sin(PI*u);
+ }else if(i>=116&&i<222){
+ float u=(i-116)/106.f;
+ float yaw=.67-.32*sin(PI*min(1.f,u*1.63f))+1.42*ease(.35,1,u);
+ float wide=ease(.36,1,u),dist=2.67+.28*cos(2*PI*u)+1.80*wide;
+ target=leapOrigin+V(.045*(1-wide),1.255-.375*wide,.015-.255*wide);
+ cam=target+V(sin(yaw),.09*cos(PI*u)+.33*ease(.52,1,u),-cos(yaw))*dist;
+ lens=.555+.107*wide;roll=.032*sin(2*PI*u);shot=i>=156?5:4;
+ }
+#endif
  camera(cam,target,roll,lens);
  focusLimit=(cam-face).len()+1.6;
  auto project=[&](float x,float y){

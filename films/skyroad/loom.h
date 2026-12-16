@@ -69,18 +69,34 @@ struct Cloth {
  if(d.len()<r)p=p+d.unit()*(r-d.len());};
  repel(root,elbow,.049);repel(elbow,wrist,.040);
  V d=p-mix(last[k],goal[k],f);float limit=.097+.282*float(k/cols)/rows;
+#ifdef RIDGE
+ float cuff=ease(.62,.91,float(k/cols)/rows)*ease(.44,.96,sin(TAU*(k%cols)/cols));
+ p=p-d*(.075*cuff);
+ d=p-mix(last[k],goal[k],f);
+#endif
  if(d.len()>limit)p=p-d.unit()*(d.len()-limit);
  }else p.z=max(p.z,root.z-.024f);
  }}
  // Correct local tensile outliers near the moving pins before carrying velocity forward.
+#ifdef RIDGE
+ int rounds=it==count?60:5;
+ if(tube)for(int round=0;round<rounds;round++){
+#else
  if(tube)for(int round=0;round<5;round++){
+#endif
  for(int i=0;i<(int)edges.size();i++){
  auto &l=edges[round%2?edges.size()-1-i:i];
  if(l.alpha>.15)continue;
  float w=inv[l.a]+inv[l.b];if(!w)continue;
  V d=x[l.b]-x[l.a];float len=d.len();
+#ifdef RIDGE
+ float target=clamp(len,.95f*l.rest,1.042f*l.rest);
+ if(len!=target&&len>1e-7){
+ V fix=d*((len-target)/(len*w));
+#else
  if(len>l.rest*1.075f){
  V fix=d*((len-l.rest*1.075f)/(len*w));
+#endif
  x[l.a]=x[l.a]+fix*inv[l.a];x[l.b]=x[l.b]-fix*inv[l.b];}
  }}
  }
