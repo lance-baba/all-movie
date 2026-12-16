@@ -1,0 +1,50 @@
+{
+  "terrain": {
+    "land.h": "c12aa304b1d0d48b59c0050e9ee9dca7cba2f74e2108de3f90e49c667a62959b",
+    "grove.h": "b04e68e5b7de7911d991ba8c5237f39e2363d0cdc921e5c77baac02315f74791",
+    "stone.h": "896d6e213998a1f8870b4dfe3f7a2984ea6f5df336b3e2a22b36ff0d3d38d84f",
+    "cascade.h": "02bd2578b89bcf53e31cd5e69b2786bb015e0cd066327b935a69027602832658",
+    "air.h": "4355a38381a84e1725812b788cf37e0ab4e7dca37e4f358a5d34cdd51b909f11",
+    "sunrise.h": "457a28cae8b54d4fd26fb51d2e953e281cedb8989749cc462b9ce267cb942cec",
+    "bounce.h": "173cbdca38b52c2445118df87ff340617bbfbc96ef77dd34441e0e66422eb811"
+  },
+  "architecture": {
+    "city.h": "2820b538edd5c9a66c4436c4479d8d69c974e46d9e0bb2f8bbfdb86eaf744e7f",
+    "districts.h": "fd0f292a744e120b54c3173456bf20868d0d3a9f17eff5d5cdc707a4c8ec0541",
+    "altitude.h": "fbe63e474806c009a1c801ea4aa8ebc35807f8f60e31f5b3a2e38f71af51fa3b",
+    "coffer.h": "df50f937da6973cce616950f46f755c94740d23d5d4640a7d7ef9b8cdf86a92d",
+    "crown/world.in": "fa6cae1aa45124d6da1be8268bc8268b0f10794cac7107fb85a8ad12cac4e66f"
+  },
+  "creatures": {
+    "creatures.h": "2e0dfb0b9034c1f988676d2122f37382eedf022b240822c1c46663ab351280af",
+    "keratin.h": "5b6f55bb5f1aa5f6a35fa88a8ee96d5b3ad3d3fdc6f208d97587aabce5b81f59",
+    "crown/life.in": "0091e8c6d1aa006d1238d40d5b96688160b8f0f68229daab2d68ef87a1a9980b",
+    "crown/route.cpp.in": "3b18c7a7117741775e8a0684aec0e5ebe4d6c4cb51a5057ca59c79d1f77a5d24"
+  },
+  "camera": {
+    "crown/camera.in": "5b7c16cb105d3614315b53c8d48baca7c2bd15b1adcb2eb6e3652d94a137d8cf",
+    "crown/pathcheck.py": "ee38c6379036510115a9dde3d36b0739bc242d39a5911a4d8f6f2ca6ab35c085",
+    "crown/capture.py": "6ec374a117263dd080d612f65790fd00d8ec2c0414b840ab8c511a580655648d",
+    "main.cpp": "1078576f9054dba91eaba315a7d3fdeef3332f306aaa9ccd1c8e7b2287727852",
+    "build": "fef0da3fabf344c1e4639b4a977d2be8ad28adce46fde78e77423f2404a140d6"
+  },
+  "sound": {
+    "score/stage.py": "08760191edf1ac0f3162322c06dbd1eb67300212e0461aa9273529d3a1e7d25d",
+    "score/air.py": "b8521024fd768efbee7698ba78c05528d0a3a1a1cf71f25d9f72f72aa9bb8931",
+    "score/bank.json": "04d39ba6846b245b63861c142a1791daff7803cf92acefcd8b129a45e12690c3",
+    "score/fetch.py": "efefb064371a7f2bca105615ae985aad2a77d859cc074c667815ce38cb8f7101",
+    "crown/score.py": "7f572708b405abe9d149b92f341ca6b7abb859ccfcfd320c856b9853dd73077c",
+    "crown/mix.py": "1cc81c0155edd18af4e8150ad077880e3ecb7d8f7aa6342a9941368601744337",
+    "crown/sound-review.json": "8c01d2783065ddccfc757fe1e7e3dbd5fcf04bf09b50ed5f924fb42033c88ee7"
+  },
+  "quality": {
+    "crown/inspect_pass.py": "f2c82c19952a392c89388d9554334340682605a0c70378ffd3ea03adaef66327",
+    "crown/shape.py": "9595c6f8fc4a8953cc283d0f58ccc7c0a20f298ba53aa2a22469be437b2e0d93",
+    "crown/pilot.py": "ff515768ce4257011584f7a40f46af389a54107b1c898d07569ecb1fa45dd3c7",
+    "crown/audit_trial.py": "a22b64619b707a1934ab958c3c485eaedfa4d0d562029e36d7eda8830fb78794",
+    "crown/metrics.json": "14271755a5096748080ca0a6b7df67cb3da02b5e426d6b17b6d1ed3b3751137c",
+    "crown/trial.json": "159945c52c57d65b50971af4cf31e97987e9624395a096ee9157d86f22baa8b9",
+    "crown/evidence.json": "8f906621ed4b8c6421c56fe57f7be1ad51d7bfaeb0023e3b741f5636fb755e5f",
+    "crown/internal.json": "47cef91e71e512e487d6939e08f615b7e7631e5f93a0280cc831b72572499e7f"
+  }
+}
