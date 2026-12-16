@@ -28,6 +28,7 @@ void crossing(){
  for(int j=0;j<3;j++){
   V l(-3,ground+.11,.36*j+27.18);pipe(l,l+X*6+Y*(.22+j*.08),.115,old,13);}
  for(int i=-100;i<100;i+=40){
+   box({float(i),-126,-187},{6,198,8},rock);
    box({float(i),-46,-426},{6,170,8},rock);
    box({float(i),-68,-642},{6,301,8},rock);
  }
@@ -95,8 +96,8 @@ void frame(float t){
   for(int n=0;n<103;n++){
     float u=hash2(n,4),r=hash2(7,n);
     V d=disk(n*2.4);
-    V start=flight(6.27)+d*(.1+a*(1+r*3.5))-Z*(r*2.4+a*10)+Y*(a*(-8+u*5)-a*a*4.9);
-    pipe(start,start+d*.09+Y*.04,.013*ease(.95,.2,a),ice.scale(u*.7),4,.002);
+    V start=flight(6.27)+d*(.08+a*(3+r*4.7))+Z*(.54-r*.98-a*6)+Y*(a*(-18+u*5)-a*a*4.9);
+    pipe(start,start+d*.09+Y*.04,.013*ease(.95,.2,a),ice.scale(u*.43),4,.002);
   }
  }
  for(int i=0;i<28;i++){
