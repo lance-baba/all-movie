@@ -37,6 +37,15 @@ V cel(V p,V n,V d,V c,V amb,float li,int k){
  +V(.025,.029,.051)*sheen*(.24+.76*abs(n.dot(cranial.z)))
  +solar*((.017+glint)*(.027f+.021f*visible))
  +(ambient*.082+solar*(.046*visible+.018))*edge;}
+#ifdef JADE_PROFILE
+ // Diffuse lower-face bounce, keeping eye and fringe shadows intact.
+ if(refineProfile){
+ float jaw=ease(-31,-68,m.y)*ease(-115,-96,m.y)*ease(-40,-72,m.z);
+ visible=mix(visible,.56f,jaw*.88f);
+ li=mix(li,.56f*sat(l),jaw*.88f);
+ bounce=mix(bounce,ambient*.87f,jaw*.75f);
+ }
+#endif
  float cheek=pulse(42,24,abs(m.x))*pulse(-21,19,m.y);
  float shade=1-.28*ease(18,62,m.y)*ease(-48,-86,m.z)-.11*pulse(31,20,abs(m.x))*pulse(5,11,m.y);
  c=c*shade;

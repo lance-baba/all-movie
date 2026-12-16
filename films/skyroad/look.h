@@ -1,3 +1,6 @@
+#ifdef JADE_PROFILE
+bool refineProfile=true;
+#endif
 // Single subject, head-local coordinates. Positive yaw looks toward +X.
 struct Look {float yaw,pitch,aim,up,blink;};
 bool screenTest=false;

@@ -1,7 +1,17 @@
 // Head-local measurements in millimetres. The front points down -Z.
 // Control sections from the chin to the skull, with shared contours for lids and lips.
 float contour(float y,int col){
- static const float S[][4]={{-105,.1,84,83},{-103,8,91,64},{-94,19,95,29},{-78,38,94,-18},{-55,56,95,-49},{-28,71,96,-74},{-9,76,96,-88},{14,75,98,-94},{40,74,99,-92},{66,69,92,-83},{88,56,74,-66},{106,36,48,-42},{116,1,5,4}};
+ static const float original[][4]={{-105,.1,84,83},{-103,8,91,64},{-94,19,95,29},{-78,38,94,-18},{-55,56,95,-49},{-28,71,96,-74},{-9,76,96,-88},{14,75,98,-94},{40,74,99,-92},{66,69,92,-83},{88,56,74,-66},{106,36,48,-42},{116,1,5,4}};
+#ifdef JADE_PROFILE
+ // Keep eye spacing and forehead. Round the tip while tapering below the cheek.
+ static const float revised[][4]={
+ {-105,.1,72,71},{-103,7,79,54},{-94,16,84,21},{-78,32,83.5,-17},
+ {-55,49,86.5,-45},{-28,66.5,90,-71},{-9,74,93,-88},{14,75,96,-94},
+ {40,74,99,-92},{66,69,92,-83},{88,56,74,-66},{106,36,48,-42},{116,1,5,4}};
+ const auto& S=refineProfile?revised:original;
+#else
+ const auto& S=original;
+#endif
  int i=0;while(i<11&&y>S[i+1][0])i++;
  float d=S[i+1][0]-S[i][0],u=sat((y-S[i][0])/d);
  int a=max(0,i-1),b=min(12,i+2);

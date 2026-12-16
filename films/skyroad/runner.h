@@ -47,6 +47,9 @@ void traveller(V origin,float yaw,float phase,float run,float tuck,float crouch,
  shoulders=shoulders+V(.73*bank,shiftY,-.093*riding-.42*wind::load(T));
 #endif
  V head=shoulders+Y*.195-Z*.048;
+#ifdef JADE_PROFILE
+ if(refineProfile)head=head+Z*.014+Y*.004;
+#endif
  for(int j:{-1,1}){
  float a=j*w,sw=max(0.f,-q*j),stance=max(0.f,q*j);
  V hip=waist+X*j*.101;

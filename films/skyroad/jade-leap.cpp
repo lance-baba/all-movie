@@ -31,7 +31,14 @@ int main(int argc,char**argv){
  swap(sets[0],sets[2]);sets[0].tri.clear();sets[0].mat.clear();
  seed=716;flash=0;first(T);
 #ifdef LOOM
- swap(sets[0],sets[2]);if(i%step)continue;motion();
+ swap(sets[0],sets[2]);
+#ifdef PROFILE_STILLS
+ if(i>144)break;
+ if(i!=6&&i!=48&&i!=144)continue;
+#else
+ if(i%step)continue;
+#endif
+ motion();
 #else
  swap(sets[0],sets[2]);motion();
 #endif
