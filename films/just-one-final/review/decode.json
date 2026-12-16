@@ -1,0 +1,28 @@
+{
+  "film.mp4": {
+    "frames": 506,
+    "fps": 24,
+    "size": [
+      1080,
+      1920
+    ],
+    "seconds": 21.083333,
+    "audio": 21.083,
+    "faststart": true,
+    "bytes": 19938790,
+    "sha256": "45f3296b87448865b1d98152938855a3a18afa55877b1e0fc666e14eacc699d9"
+  },
+  "phone.mp4": {
+    "frames": 506,
+    "fps": 24,
+    "size": [
+      540,
+      960
+    ],
+    "seconds": 21.083333,
+    "audio": 21.083,
+    "faststart": true,
+    "bytes": 3868407,
+    "sha256": "fbdde7874ae94b372377d79366513447090a226b27726da54b0c0cdf09d8ef4d"
+  }
+}

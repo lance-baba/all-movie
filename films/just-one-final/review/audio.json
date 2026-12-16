@@ -1,0 +1,12 @@
+{
+  "film.mp4": {
+    "LUFS": -18.6,
+    "dBTP": -2.0,
+    "approved_aac": "SHA256=d6f26a3336b06a2db954e945eb95cc47c972d9ba575296162a176285bb115909"
+  },
+  "phone.mp4": {
+    "LUFS": -18.6,
+    "dBTP": -2.0,
+    "approved_aac": "SHA256=d6f26a3336b06a2db954e945eb95cc47c972d9ba575296162a176285bb115909"
+  }
+}
