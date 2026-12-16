@@ -113,6 +113,7 @@ int main(int argc,char**argv){
  if(!referencePass){
    sets[0].tri.reserve(41000000);sets[0].mat.reserve(41000000);
    cliffNormals.reserve(5500000);
+   cliffPoints.reserve(5500000);
  }
  double startTime=omp_get_wtime(),mainSeconds=0;
  std::unique_ptr<unsigned char[]> front;
@@ -136,6 +137,7 @@ int main(int argc,char**argv){
    fprintf(stderr,"range,%d,%.4f,%.4f,%.4f,%.4f,%.4f\n",f,bird,dragon,m.p.x,m.p.y,m.p.z);
    fprintf(stderr,"path,%d,%.4f,%.4f,%.4f,%.5f,%.5f,%.5f,%d,%d\n",f,eye.x,eye.y,eye.z,dirV.x,dirV.y,dirV.z,r.tfar<0,near);
  }
+ if(!referencePass)beginLight();
  double ready=omp_get_wtime();
  for(int arg=3;arg<argc;arg++){
   int f=atoi(argv[arg]);if(f<0||f>576)return 2;
@@ -149,6 +151,7 @@ int main(int argc,char**argv){
     clayOnly=a==1||a==2||a==3;clearAir=a==4;
     eye=save+rightV*(a==2?-1.4:a==3||a==6?1.4:0);
     double tick=omp_get_wtime();
+    if(referencePass&&!clayOnly)beginLight();
     // 0,5,7 have the same eye, orientation, lens, time and static occluders.
     // 1..4 do not write the atmosphere, 6 needs a separate solve.
     if(referencePass){if(!clayOnly&&!clearAir)atmospherePass();}
@@ -161,4 +164,5 @@ int main(int argc,char**argv){
   fprintf(stderr,"done %d\n",f);
  }
  fprintf(stderr,"cost,%d,%.6f,%.6f,%.6f\n",int(referencePass),ready-startTime,mainSeconds,omp_get_wtime()-startTime);
+ unsigned long long solved=0;for(auto &x:countsRock)solved+=x.n;fprintf(stderr,"rock,%llu\n",solved);
 }

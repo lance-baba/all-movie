@@ -100,6 +100,7 @@ void spur(V origin,float radius,float ht,int steps=48){
  for(int j=0;j<=ny;j++)for(int i=0;i<nx;i++){
    V dx=field[at(i+1,j)]-field[at(i-1,j)];
    V dy=field[at(i,min(ny,j+1))]-field[at(i,max(0,j-1))];
+   cliffPoints.push_back(F.pt(field[at(i,j)]));
    cliffNormals.push_back(j==ny?Y:dy.cross(dx).unit());
  }
  if(cliffNormals.size()>=16777216)abort();

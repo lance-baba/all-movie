@@ -77,6 +77,7 @@ void buttress(V base,float r,float height,int salt){
  for(int j=0;j<=rows;j++)for(int i=0;i<slices;i++){
   int r=(i+1)%slices,l=(i+slices-1)%slices;
   V dx=grid[j][r]-grid[j][l],dy=grid[min(j+1,rows)][i]-grid[max(j-1,0)][i];
+  cliffPoints.push_back(F.pt(grid[j][i]));
   cliffNormals.push_back(j==rows?Y:dy.cross(dx).unit());
   if(!j)continue;
   int x=start+j*slices+i,y=start+j*slices+r;

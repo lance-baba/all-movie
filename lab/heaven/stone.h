@@ -1,6 +1,7 @@
 // Material 50 carries three indices into this immutable field instead of a flat colour.
 // For every rock, interpolate tangent normals across the cylinder seam and at the cap.
 vector<V> cliffNormals;
+#include "bounce.h"
 V cliffSurface(V p,V face,V d,V& normal,V indices,float u,float v,float t){
  V a=cliffNormals[(int)indices.x],b=cliffNormals[(int)indices.y],c=cliffNormals[(int)indices.z];
  V n=(a*(1-u-v)+b*u+c*v).unit();
@@ -48,4 +49,15 @@ V spill(V p,V c,float t){
  float foam=ease(.23,.75,lace+.22*air-.09);
  float froth=ease(.52,.89,fb(x*12.6,y*3.43,3));
  return mix(c*V(.37,.56,.67),V(.68,.81,.85),.65*foam)*(.12+.42*air+.41*f+.47*froth)*(.39+.56*width);
+}
+
+// Per-corner normals and colour in the moving head's own coordinates.
+struct Hide {V n,c;};
+vector<Hide> hideCorners;
+V livingSkin(V ids,float u,float v,V d,V &normal){
+ auto a=hideCorners[int(ids.x)],b=hideCorners[int(ids.y)],c=hideCorners[int(ids.z)];
+ V n=(a.n*(1-u-v)+b.n*u+c.n*v).unit();
+ if(n.dot(d)>0)n=-n;
+ normal=mix(normal,n,.94f).unit();
+ return a.c*(1-u-v)+b.c*u+c.c*v;
 }
