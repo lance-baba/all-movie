@@ -44,6 +44,13 @@ V cel(V p,V n,V d,V c,V amb,float li,int k){
  float blush=cheek*ease(-58,-81,m.z);
  V fill=bounce*(.25+.42*skyWrap)+base*(.27+.27*skyWrap+.06*n.y)+V(.047,.013,.006)*blush;
  V direct=solar*(.022+.19*li+.11*key*visible);
+#ifdef BREEZE
+ // Compress highlights only on skin; preserve the eyes and sky.
+ V skin=c*V(.87,.708,.59)*(fill+direct*.69);
+ skin=skin/(1+.48*skin.x);
+ return skin+solar*(visible*.023*powf(sat(h.dot(n)),26))+
+ (V(.046,.024,.015)+solar*(.052*ease(-.42,.15,l)+.066*key*visible))*rim;
+#endif
  return c*(fill+direct)+solar*(visible*.085*powf(sat(h.dot(n)),26))
  +(V(.085,.046,.032)+solar*(.105*ease(-.42,.15,l))+solar*(.18*key*visible+.016))*rim;
 }

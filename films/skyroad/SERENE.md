@@ -1,5 +1,7 @@
 # 踏风 · 负手乘风
 
+[迎风试拍第二版](BREEZE.md)
+
 [在线预览](https://lance-baba.github.io/all-movie/weightless/serene/) · [MP4](https://lance-baba.github.io/all-movie/weightless/serene/take.mp4)
 
 按要求发布的 12 秒动作过程稿。原版《踏风》和正式资产库保持不变。沿用 WIND 的前 96 帧和原配乐的 15.5–27.5 秒。其余 192 帧在原山谷内重新计算。800 × 400，24 fps，4 采样，H.264 与 AAC 双声道。

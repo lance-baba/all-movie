@@ -19,6 +19,10 @@ Guide simulate(float time,float run,float spread,float lean,int id){
  for(int i=1;i<=16;i++){
  float f=i/16.f;
  V wind=V(3.9*sin(5*t-3*f+id*.22)+3*lean,-9.81+1.4*cos(6*t+seedAngle),gust*(1+.15*sin(t*6+seedAngle)));
+#ifdef BREEZE
+ float flick=sin(7.3*t-5*f+.09*id)+.44*sin(4.1*t-3*f);
+ wind=wind+V(9*cos(5*t-5*f+.24*id),19*flick,6*flick)*f;
+#endif
  V q=p[i];
  p[i]=q+(q-prev[i])*.938+wind/(96*96);
  prev[i]=q;}
@@ -59,10 +63,21 @@ void pony(V tie,float run,float spread,float lean){
  int i=min(15,int(t));float u=t-i,v=t/16;
  V a=path[max(0,i-1)],b=path[i],c=path[i+1],d=path[min(16,i+2)];
  V guide=mix(b,c,smooth(u))+((c-a)*(1-u)-(d-b)*u)*(.5*u*(1-u));
+#ifdef BREEZE
+ guide=guide+V(.066*sin(5.7*T-4*v+.087*j),.081*sin(7.1*T-5*v+.093*j),.105)*v*v;
+#endif
+#ifdef BREEZE
+ return tie+guide+off*(.61+.37*v)+V(.009*sin(9*v+id),.011*sin(4*v+id),.017*cos(v*6+id))*v*v;};
+#else
  return tie+guide+off*(.61+v)+V(.022*sin(9*v+id),.025*sin(4*v+id),.024*cos(v*6+id))*v*v;};
+#endif
  M color=braid.scale(.49+hash2(id,23));
  for(int i=0;i<16;i++){
+#ifdef BREEZE
+ float r=(k<3?.007:.0017)*(1-i*.041);
+#else
  float r=(k<3?.0035:.00127)*(1-i*.047);
+#endif
  int samples=i<6?3:1;
  for(int s=0;s<samples;s++)
  pipe(point(i+s/float(samples)),point(i+(s+1.f)/samples),r,color,4,i==15?.00017:r*.95,false);}

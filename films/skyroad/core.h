@@ -77,6 +77,9 @@ V fog(V c,V d,float t){
  return mix(c,mist*(.82+flash)+solar*(.18*powf(sat(sun.dot(d)),9)),f);
 }
 #include "skin.h"
+#ifdef BREEZE
+#include "silk.h"
+#endif
 #ifdef JADE
 #include "cel.h"
 #endif
@@ -99,6 +102,11 @@ V raycolor(V o,V d,int secondary=0){
  M m=sets[r.hit.geomID].mat[r.hit.primID];int k=m.k;V c=m.c;
 #ifdef HM08
  if(k==43){c=faceModel().skinTint(r.hit.primID,r.hit.u,r.hit.v,c);n=faceModel().smoothN(r.hit.primID,r.hit.u,r.hit.v);if(n.dot(d)>0)n=-n;k=38;}
+#endif
+#ifdef BREEZE
+ if(k==45){
+ n=silkNormal(r.hit.primID,r.hit.u,r.hit.v,n,c);
+ if(n.dot(d)>0)n=-n;k=33;}
 #endif
  if(k==LIGHT)return fog(c,d,t*.28f);
  float x=p.x,y=p.y,z=p.z,g=x+n.x*z,h=z+(1-abs(n.y))*y;
@@ -168,8 +176,14 @@ V raycolor(V o,V d,int secondary=0){
  if(character&&k==33){
  float wrap=ease(-.41,.82,nl);
  V dye=mix(c,c*V(.68,.84,1.12),ease(.02,.10,c.z-c.x));
+#ifdef BREEZE
+ float soft=ease(-.48,.86,nl);
+ V indigo=mix(dye,dye*V(.55,.78,.99),ease(.018,.09,c.z-c.x));
+ a=indigo*(ambient*.49+amb*.51+V(.04)+solar*(.021+.072*soft+.112*li));
+#else
  a=dye*(ambient*.52+amb*.48+V(.05)+solar*(.022+.078*wrap+.16*li))
    +V(.033,.043,.057)*powf(1-sat(-n.dot(d)),3);
+#endif
  }
  if(character&&(k==38||k==39||k==41||k==42||k==44))a=cel(p,n,d,c,amb,li,k);
 #endif

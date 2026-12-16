@@ -102,6 +102,12 @@ void fringe(){
  for(int i=0;i<=30;i++){
  float t=i/30.f,s=1-t;
  V p=a*s*s*s+b*3*s*s*t+c*3*s*t*t+e*t*t*t;
+#ifdef BREEZE
+ float freedom=ease(75,-67,e.y);
+ float gust=sin(7.4*T-4*t+a.x*.043)+.5*sin(4.3*T-3*t);
+ float sway=t*t*freedom;
+ p=p+V((a.x<0?-1:1)*(9+6*gust),7*gust,29+17*gust)*sway;
+#endif
  V axis=((b-a)*s*s+(c-b)*2*s*t+(e-c)*t*t).unit();
  V right=axis.cross(Z).unit(),out=axis.cross(right);
  float w=radius*(.8+.45*sin(PI*t))*powf(s,.78);

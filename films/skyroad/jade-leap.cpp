@@ -14,7 +14,11 @@ int main(int argc,char**argv){
  scene=0;seed=5439;home();commit();dev=rtcNewDevice("threads=2");
  fprintf(stderr,"frame,shot,face_px,chin_px,visible,scene_time\n");
 #ifdef SERENE
+#ifdef BREEZE
+ for(int i=0;i<288;i+=step){
+#else
  for(int i=96;i<288;i+=step){
+#endif
 #else
  for(int i=0;i<144;i+=step){
 #endif

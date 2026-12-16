@@ -18,6 +18,11 @@ const M braid(0x292220,34),threadM(0xb0844f,33),band(0x302a26,33);
 #endif
 template<class Point,class Dye>
 void weave(int around,int rows,Point pt,Dye dye){
+#ifdef BREEZE
+ if(dye(0,0).k==33){
+ silkGrid(around,rows,true,[&](float u,float v){return pt(u*TAU,v);},
+ [&](float u,float v){return dye(u*TAU,v);});return;}
+#endif
  vector<V> last(around+1);
  for(int j=0;j<=rows;j++){
  float v=j/float(rows);V prev,old;
@@ -43,7 +48,17 @@ void sleeve(V p,V elbow,V hand,int j,float open,M cloth,int grade){
  // Carry the fabric to the wrist and lift the cuff when the palm opens.
  float release=ease(19.45,19.85,T)*ease(.55,1,v);
  c=c+b*(.022*release);
+#ifdef BREEZE
+ // Extra volume hangs from the underside, with a travelling crease toward the cuff.
+ V ring=edge*cos(u)+up*sin(u);
+ float slack=ease(.16,.7,v)*ease(1,.91,v)*ease(19.35,20.6,T);
+ float draft=sin(7*T-7*v+j);
+ float drape=slack*(.23+.075*draft)*ease(.18,-.9,ring.y);
+ return c+ring*(r+.025*slack*sin(6*u+3*v+draft))+
+ V(j*.031*sin(6*T-4*v),-1,.49+.38*cos(6*T-4*v))*drape-Y*(.014+.066*open)*v*(1-.9*release);
+#else
  return c+(edge*cos(u)+up*sin(u))*r-Y*(.014+.066*open)*v*(1-.9*release);
+#endif
 #else
  return c+(edge*cos(u)+up*sin(u))*r-Y*(.014+.066*open)*v;
 #endif
@@ -144,6 +159,29 @@ void tailor(V waist,V sh,V head,float run,float spread,int grade,float lean,floa
  r-=(.017+.033*run)*ease(.5,0,v)*ease(-.52,-.92,sin(a));
 #endif
  return sh+disk(a)*r+Y*(.003+v*.105+.017*cos(a*2+v)+.007*sin(3*a));},[&](float,float){return red;});
+#ifdef BREEZE
+ // Tie the two strips to a common solid knot, not to points behind the collar.
+ V knot=sh+V(-.032,.064,.091);
+ oval(knot,{.057,.05,.055},red,24);
+ for(int j:{-1,1}){
+ V path[65];path[0]=knot+X*(.012*j);
+ for(int i=1;i<=64;i++){
+ float u=i/64.f,s=T-.46*u;
+ float wave=7.6*s-4*u+.96*j;
+ V dir(-.19+.15*j+.31*sin(wave*.72)*u,
+       -.19+.45*sin(wave)+.18*sin(4.3*s+j)+.09*spread,1);
+ path[i]=path[i-1]+dir.unit()*((1.05+.18*j)/64);}
+ silkGrid(14,64,false,[&](float k,float u){
+ int i=roundf(u*64);float w=2*k-1;
+ float roll=.62*sin(6*T-7*u+j)*u+.22*j;
+ V forward=(path[min(64,i+1)]-path[max(0,i-1)]).unit();
+ V across=forward.cross(X*cos(roll)+Y*sin(roll)).unit();
+ float halfWidth=.027+.022*sin(PI*u)+.009*ease(.75,1,u);
+ return path[i]+across*(w*halfWidth)+forward.cross(across)*(.005*sin(w*5+7*u-4*T))
+ -forward*(.06*w*w*powf(u,9));},
+ [&](float k,float u){return red.scale(k<.08||k>.92?1.45:1.08);});
+ }
+#else
  for(int j:{-1,1}){
  auto scarf=[&](float v,float w){
  float h=v*9-5*T+j;
@@ -151,6 +189,7 @@ void tailor(V waist,V sh,V head,float run,float spread,int grade,float lean,floa
  for(int i=0;i<44;i++)for(int k=0;k<9;k++){
  float v=i/44.f,b=v+1/44.f,w=k/4.5f-1,u=w+1/4.5f;
  quad(scarf(v,w),scarf(v,u),scarf(b,u),scarf(b,w),red.scale(k==0?2:1.3));}}
+#endif
  Look g=focus(T);
  V right=disk(g.yaw),back=right.cross(Y);
  Frame body=place(head,right,Y*cos(g.pitch)+back*sin(g.pitch),back*cos(g.pitch)-Y*sin(g.pitch));
