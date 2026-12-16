@@ -1,6 +1,6 @@
 # 天阙 · 云桥掠龙
 
-原镜头第 7.21 至 12.58 秒，按时间抽取 10 张原图。只评中远景，等用户确认构图后再试拍。
+原镜头第 7.21 至 12.58 秒，按时间抽取 10 张原图。只评中远景，用户已确认本批构图并同意进入试拍。
 
 ### 7.21 秒 · 檐下初见
 
@@ -50,7 +50,7 @@
 
 [技术记录](evidence.json) · [逐帧内审](internal.json) · [飞行路径](route.cpp.in)
 
-两次独立编译各出 10 组、每组 8 张，逐像素吻合。这里仅发布主机位。当前入口仅接受静帧，未签发动态或入库许可。
+两次独立编译各出 10 组、每组 8 张，逐像素吻合。这里仅发布主机位。现仅增加这一段试拍，未开放批量或正式入库。
 
 ### 同环境复核
 
@@ -69,4 +69,15 @@ git archive HEAD lab/heaven lab/sky-gate lab/daylight films/skyroad lib/v10/vend
 (cd "$work/clean" && python -B lab/heaven/flight/capture.py "$work/replay" replay)
 python -B lib/v10rc/studio.py screen lab/heaven/flight --cache "$work"
 python -B lib/v10rc/studio.py submit lab/heaven/flight --cache "$work" --output "$work/out"
+```
+
+## [观看 24 fps 无声试拍](https://lance-baba.github.io/all-movie/cloud-bridge/)
+
+第 165–325 帧，1600×900，每像素 9 次采样。161 帧连续重绘，含编译和编码约 837 秒。已复核 [原始帧摘要](trial.json) 和 [完整解码与帧差](metrics.json)。十个主机位压缩前完全匹配，解码后各锚点每通道平均绝对误差 1.81–2.34（按 255 计）。帧差无法证明发丝无闪烁。
+
+试拍观察：3 秒左右颌须与暗廊对比偏低，放大仍可读。4.25–5.33 秒下颌沿顶部退出偏慢。后续仅考虑加快抬升末段，路径变动后须重验。未确认粗剪，未正式收片。以下沿用前文证据目录，需另选全新试拍目录。
+
+```bash
+python -B lib/v10rc/studio.py pilot lab/heaven/flight --cache "$work" --trials "$work/trial" --shot 0
+python -B lib/v10rc/studio.py check lab/heaven/flight --cache "$work" --trials "$work/trial" --shot 0
 ```
