@@ -32,6 +32,11 @@ void player(int id){
  float yaw=.23*sin(t*5)-.27*ramp(19.48,19.86),pitch=.36*look+.1*nod;
  float blink=beat(4.42,.085)+beat(18.87,.11)+beat(20.43,.086);
  float open=(1-blink)*(1-.34*smile+.22*puzzled),hug=0;
+ if(frame>=188&&frame<200){
+  float fall=ramp(7.83,8.16);
+  open=.08+.36*ramp(8.15,8.34);pitch=.16+.21*fall;nod=fall;tilt=-.08;
+  speech=.48*beat(8.06,.18);
+ }
  Frame save=pose({-.099*sin(tilt),1.659+.003*sin(t*3)-.016*nod-.021*look,.045+pitch*.087},yaw,pitch,tilt);
  vector<float> widths={.005,.043,.061,.074,.081,.085,.086,.081,.065,.042,.001};
  grid([&](float a,float b){

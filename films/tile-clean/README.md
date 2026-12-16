@@ -1,9 +1,11 @@
-# 就擦这一块 · 光影及握姿修订
-[观看](https://lance-baba.github.io/all-movie/tile-clean/) · [ZIP](https://lance-baba.github.io/all-movie/tile-clean/tile-clean.zip) · [原尺寸比较](compare.jpg) · [发布文案](PUBLISH.md) · [上一版](../tile-motion-720/)
+# 就擦这一块 · 手擦疲劳和跟拍修订
+[观看](https://lance-baba.github.io/all-movie/tile-action/) · [ZIP](https://lance-baba.github.io/all-movie/tile-action/tile-clean.zip) · [原尺寸比较](compare.jpg) · [发布文案](PUBLISH.md) · [上一版](https://lance-baba.github.io/all-movie/tile-clean/)
 
-720×1280，24 帧，22 秒。沿用第二版定稿对白、镜头时长及厨房。握把直径从 72 毫米改为 48 毫米，四指绕握把、拇指位于对侧。前臂从腕部引出，抬高以避开灶面。局部调整刷子机位以露出握点。手随柄移动，刷盘独立旋转。
+720×1280，24 帧，22 秒。沿用第二版定稿对白、总时长及厨房。握把直径从 72 毫米改为 48 毫米，四指绕握把、拇指位于对侧。前臂从腕部引出，抬高以避开灶面。局部调整刷子机位以露出握点。手随柄移动，刷盘独立旋转。
 
-## 选档依据
+手擦减速，离墙后甩腕两次，切到低头喘气。刷洗和收泡沫时相机跟随接触区，缩短前臂在画面里的跨度。
+
+## 上版光照选档依据（对比图取自上版机位）
 
 4 个 CPU 线程，帧 317–321，各档完整渲染连续五帧各一次。每像素一条主射线，分别用 8、16、32 和 128 个方向估计太阳可见性。深度和法线引导的 7×7 邻域只平滑直射光可见性与环境遮蔽，保留物体颜色。停用旧版整帧 hqdn3d。128 档为同一方法的高采样参考，仍含滤波。以上均为光照采样数，不代表整像素路径追踪次数。
 

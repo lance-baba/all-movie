@@ -3,11 +3,14 @@ const M sleeve(0x295062,WOOL),cuff(0x163244,WOOL),rag(0x1caca9,LINEN),rubber(0x2
 V path(float u,int tool){
  if(tool==4)return V(.465+.012*sin(u*8),1.445-.29*smooth(sat((u-20.52)/1.35)),wall);
  if(tool==0)return V(-.33+.462*smooth(sat((u-.4)/1.39)),1.219+.005*sin((u-.65)*4),wall);
- if(tool==1)return V(.162+.113*sin((u-6.08)*15),1.337+.054*sin((u-6)*3.5),wall);
+ if(tool==1){
+  float q=sat((u-6.08)/1.06);
+  return V(.104+(.105-.073*q)*sin(PI*(8*q-2.5*q*q)),1.39-.102*q+.018*sin(q*9),wall);
+ }
  float f=sat((u-(tool==2?10.06:14.78))/(tool==2?4.35:1.75))*3;
  int lane=min(2,int(f));float a=f-lane;
  float x=.292*(lane%2?1:-1)*cos(PI*sat(a/.85));
- float y=1.443-.147*(lane+smooth(sat((a-.81)/.19)))-.013*cos(6.28*a);
+ float y=1.443-.147*(lane+(lane<2?smooth(sat((a-.81)/.19)):0.f))-.013*cos(6.28*a);
  return {x,y,wall};
 }
 struct Mark{float hand,foam,dry;};
@@ -47,7 +50,7 @@ void surfaces(int &k,V&c,V&n,V p){
 void flatHand(V p,bool other=false){
  auto a=pose(p,0,0,other?.12:-.19);
  V wrist(.086,-.057,.061);
- form({V(1.41,-.19,1.38),V(.47,-.079,.46),V(.233,-.058,.195),wrist},{.14,.071,.058,.039},other?ivory:sleeve,Y,.96,28,22,.002);
+ form({V(.72,.18,.56),V(.37,-.088,.26),V(.244,-.099,.171),wrist},{.14,.071,.058,.039},other?ivory:sleeve,Y,.96,28,22,.002);
  pipe(wrist,wrist+V(.041,-.019,.036),.043,other?biscuit:cuff,30,.048);
  oval({.036,-.022,.03},{.064,.045,.025},skin,28);
  for(int i=0;i<4;i++){
@@ -58,7 +61,8 @@ void flatHand(V p,bool other=false){
  F=a;
 }
 void cloth(V p,bool wide=false,bool other=false){
- auto a=place(p);float h=wide?.092:.061;
+ float shake=(frame>=171&&frame<188)?ramp(7.14,7.37)*(.31+.32*sin((t-7.37)*30)):0;
+ auto a=pose(p+V(.081*(1-cos(shake))-.073*sin(shake),-.073*(1-cos(shake))-.081*sin(shake),0),0,0,shake);float h=wide?.092:.061;
  cushion({0,0,.014},{.11,h,.014},other?sunflower:rag);
  for(int s:{-1,1})for(float j:{.008f,.015f})pipe({s*(.108-j),-h*.88,.025},{s*(.108-j),h*.88,.025},.0019,ivory,9);
  flatHand({0,0,.019},other);F=a;
@@ -77,7 +81,7 @@ void brush(V p){
   V r=V(cos(angle+i*TAU/5),sin(angle+i*TAU/5),0);
   pipe(r*.046+Z*.085,r*.078+Z*.061,.005,rubber,10);
  }
- V ax(.72,-.52,.46);ax=ax.unit();
+ V ax(.72,-.52+.33*(1-smooth(sat((p.y-1.16)/.14))),.46);ax=ax.unit();
  V o=Z*.091;
  oval(o,{.05,.052,.041},porcelain,40);
  pipe(o,o+ax*.298,.023,porcelain,40,.021);
@@ -103,14 +107,17 @@ void brush(V p){
  }
  form({point(.013,-.008,.045),point(-.009,-.025,.039),point(-.033,-.034,.023),point(-.051,-.032,.001),point(-.053,-.025,-.019),point(-.053,-.012,-.026)},
  {.023,.019,.014,.012,.01,.002},skin,ax,.9,30,36);
- form({w,w+arm*.032,w+arm*.15,w+arm*.38,w+arm*1.5},{.033,.041,.051,.064,.092},sleeve,up,1,36,36);
+ form({w,w+arm*.032,w+arm*.15,w+V(.237,-.045,.168),w+V(.57,.19,.415)},{.033,.041,.051,.064,.092},sleeve,up,1,36,36);
  pipe(w+arm*.016,w+arm*.048,.039,cuff,44,.043);
  F=a;
 }
 void stage(){
- trail(0,.4,1.8);trail(1,6.08,7.83);trail(2,10.06,14.41);trail(3,14.78,16.53);
+ trail(0,.4,1.8);trail(1,6.08,7.14);trail(2,10.06,14.41);trail(3,14.78,16.53);
  if(frame<(2*34))cloth(path(t,0)+V(-.117*(1-ramp(0,.4))+.238*ramp(1.8,2.43),-.13*ramp(1.8,2.5),.168*(1-ramp(0,.4))+.18*ramp(1.8,2.5)));
- if(frame>=(2*70)&&frame<(2*100))cloth(path(min(t,7.83f),1)+Z*(.157*(1-ramp(5.83,6.08))+.19*ramp(7.83,8.3))-Y*(.12*ramp(7.83,8.3)));
+ if(frame>=(2*70)&&frame<188){
+  float drop=ramp(7.14,7.43),shake=drop*sin((t-7.37)*30);
+  cloth(path(min(t,7.14f),1)+V(.035*drop,.028*shake-.087*drop,.157*(1-ramp(5.83,6.08))+.115*drop));
+ }
  if(frame>=(2*100)&&frame<(2*177))brush(path(t,2)+V(.246*(1-ramp(8.48,10.06))+.224*ramp(14.41,14.75),-.129*(1-ramp(8.38,9.4)),.38*(1-ramp(9.4,10.06))+.178*ramp(14.41,14.75)));
  if(frame>=(2*177)&&frame<(2*204))cloth(path(t,3)+V(.42,-.22,.12)*ramp(16.51,16.97)+Z*(.086*(1-ramp(14.74,14.78))+.143*ramp(16.53,16.67)),true);
  if(frame>=(2*119)&&frame<(2*200)){
@@ -126,7 +133,7 @@ void stage(){
   trail(4,20.52,22);
   brush(path(t,4)+V(.1,-.13,.24)*(1-ramp(20.16,20.52)));
  }
- if((frame>=(2*49)&&frame<(2*70))||(frame>=(2*218)&&frame<(2*242))){
+ if((frame>=188&&frame<200)||(frame>=(2*49)&&frame<(2*70))||(frame>=(2*218)&&frame<(2*242))){
   auto back=pose({-.31,0,-.881},2.53,0);
   player(0);
   pipe(Y*1.43,Y*1.64,.057,flesh,36);
