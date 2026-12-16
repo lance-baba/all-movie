@@ -34,7 +34,7 @@ for moment in [10.02,10.34]:
 wavfile.write('bed.wav',R,(bed*32767).astype('int16'))
 mix=bed.copy()
 v=np.zeros(15*R)
-for name,s in [('keys',.08),('ping',2.42),('check',7.38),('no',9.12)]:
+for name,s in [('keys',.08),('ping',2.42),('check',7.38),('deny',9.12),('worth',13.38)]:
  rate,x=wavfile.read('audio/'+name+'.wav')
  x=signal.resample_poly(x.astype(float),R,rate)
  x=signal.sosfilt(signal.butter(2,93,fs=R,btype='highpass',output='sos'),x)

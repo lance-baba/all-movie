@@ -27,6 +27,7 @@ void player(int id){
  bool dad=id==1,mom=id==2;
  bool son=id==0;
  float look=mom?.76*span(7.77,8.18,8.47,8.97):.7+.26*sin(4*t)-.9*ramp(12.7,13.66);
+ if(!mom)look+=.85*beat(13.76,.26);
  float smile=mom?.47+.51*ramp(13,14.51):.45*ramp(14.12,14.72);
  float puzzled=mom?.35:.92-.8*ramp(10.6,12.5);
  if(!mom)look=mix(look,-.16f,span(8.7,9.08,9.86,10.38));

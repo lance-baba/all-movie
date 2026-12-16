@@ -70,6 +70,7 @@ void person(bool girl,float amp){
   float up=rise(),reach=ramp(10.61,11.38);
   float seek=span(10.65,11.16,11.18,11.41);
   V grip(.216-.114*reach+.063*span(5.31,5.62,7.62,8.15)*sin(7*(t-5.61))+.036*up,.895+.141*reach+.045*beat(6.69,.32)+.398*up+.125*seek,.222-.048*reach+.16*up+.038*seek);
+  grip=grip+Y*(.045*span(13.32,13.74,14.18,14.69));
   V wrist=grip+V(.105,.041,-.031);
   form({{.17,1.427,0},{.225,1.366,0},{.284+.080*up,1.142+.105*up,.061},wrist},{.052,.068,.06,.041},cloth,X,.93,35,50,.003);
   // Grip the split ring between the index finger and thumb.

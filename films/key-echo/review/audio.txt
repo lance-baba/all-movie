@@ -1,22 +1,22 @@
-    I:         -16.8 LUFS
-    Threshold: -27.6 LUFS
+    I:         -15.9 LUFS
+    Threshold: -26.7 LUFS
 
   Loudness range:
-    LRA:        10.1 LU
-    Threshold: -38.1 LUFS
-    LRA low:   -25.5 LUFS
-    LRA high:  -15.4 LUFS
+    LRA:         6.2 LU
+    Threshold: -37.4 LUFS
+    LRA low:   -21.5 LUFS
+    LRA high:  -15.3 LUFS
 
   True peak:
-    Peak:       -2.9 dBFS
-    I:         -19.8 LUFS
-    Threshold: -30.5 LUFS
+    Peak:       -2.7 dBFS
+    I:         -18.9 LUFS
+    Threshold: -29.7 LUFS
 
   Loudness range:
-    LRA:        10.1 LU
-    Threshold: -41.1 LUFS
-    LRA low:   -28.5 LUFS
-    LRA high:  -18.4 LUFS
+    LRA:         6.2 LU
+    Threshold: -40.5 LUFS
+    LRA low:   -24.6 LUFS
+    LRA high:  -18.3 LUFS
 
   True peak:
-    Peak:       -2.9 dBFS
+    Peak:       -2.7 dBFS

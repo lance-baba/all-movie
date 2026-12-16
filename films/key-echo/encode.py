@@ -4,7 +4,7 @@ import os,subprocess as sp
 d=Path(os.environ['D'])
 font=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',16,index=2)
 small=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',13,index=2)
-subs=[(0,11,'我钥匙呢？'),(12,25,'刚还在这儿啊。'),(30,41,'别翻了'),(42,58,'我让它响一下。'),(91,108,'会不会在兜里？'),(109,117,'不可能！'),(118,128,'我摸过了。')]
+subs=[(0,11,'我钥匙呢？'),(12,25,'刚还在这儿啊。'),(30,41,'别翻了'),(42,58,'我让它响一下。'),(91,108,'会不会在兜里？'),(109,129,'不可能，兜里没有。'),(161,179,'这东西没白买。')]
 for i in range(180):
  im=Image.open(d/f'frames/{i:03d}.ppm')
  assert im.size==(270,480)

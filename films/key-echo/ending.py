@@ -12,7 +12,7 @@ son='年轻男生，普通话，自然生活对话，语速稍快，'
 mom='四十多岁的妈妈，普通话，语气温暖自然，语速轻快，'
 torch.manual_seed(2414)
 girl='年轻女生，普通话，生活化的口语，'
-xs,sr=model.generate_custom_voice(text=['会不会在兜里？','不可能，我摸过了。'],speaker=['Serena','Dylan'],language=['Chinese']*2,instruct=[girl+'试探地问，句尾微微上扬。',son+'第一句斩钉截铁，第二句语气笃定，脱口而出。'],max_new_tokens=70,temperature=.72,subtalker_temperature=.8)
-for x,name in zip(xs,['check','no']):
+xs,sr=model.generate_custom_voice(text=["不可能，兜里没有。","这东西没白买。"],speaker=["Dylan","Dylan"],language=["Chinese"]*2,instruct=[son+"第一句斩钉截铁，第二句语气笃定，脱口而出。",son+"有点尴尬地笑着，小声夸一句，轻松自然，给自己找台阶。"],max_new_tokens=70,temperature=.72,subtalker_temperature=.8)
+for x,name in zip(xs,['deny','worth']):
  sf.write('audio/'+name+'.wav',x,sr)
  print(name,len(x)/sr)
