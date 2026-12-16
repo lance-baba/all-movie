@@ -150,17 +150,17 @@ void riverDragon(float t){
   shape(221/24.f);
   vector<int> bins(65536,-1);
   auto key=[](int x,int y,int z){return (x*1187+y*8513+z*3571)&65535;};
-  for(int pass=0;pass<13;pass++)for(int f=0;f<int(cells.size());f++){
-   auto q=cells[f];if(q.c==q.d)continue;
-   float u=hash2(f+83,pass+657),w=hash2(f+93,pass+111);
+  // Pin the layout to material coordinates. Stagger adjacent lanes by
+  // half a pitch, then admit smaller irregular scales only near the hinges.
+  int panel[259][38];
+  for(auto& row:panel)fill(row,row+38,-1);
+  for(int f=0;f<int(cells.size());f++){
+   auto q=cells[f];if(!q.branch)panel[q.row][q.col]=f;
+  }
+  auto plant=[&](int f,float u,float w,float gap){
+   if(f<0)return;
+   auto q=cells[f];
    V r=mix(mix(skin[q.a],skin[q.b],u),mix(skin[q.d],skin[q.c],u),w);
-   float gap;
-   if(q.branch)gap=.145+.195*ease(11,0,q.row+w)+.062*pulse(14,6,q.row+w);
-   else{
-    float shoulder=max(pulse(22,11,q.row+w),pulse(98,11,q.row+w));
-    gap=(.427-.091*shoulder)*(.43+.57*ease(259,90,q.row));
-   }
-   gap*=.91+.18*hash2(f,pass+3);
    int x=floor(r.x*2),y=floor(r.y*2),z=floor(r.z*2);
    bool clear=true;
    for(int a=x-1;a<=x+1&&clear;a++)for(int b=y-1;b<=y+1&&clear;b++)
@@ -171,6 +171,29 @@ void riverDragon(float t){
       if(delta.dot(delta)<test*test){clear=false;break;}
      }
    if(clear){int &slot=bins[key(x,y,z)];roots.push_back({f,u,w,gap,r,slot});slot=roots.size()-1;}
+  };
+  constexpr int lanes=48;
+  for(int lane=0;lane<lanes;lane++){
+   float angle=TAU*lane/lanes;
+   for(int k=0;k<360;k++){
+    float row=.88f*(k+.5f*(lane&1))+.045*(hash2(lane,k)-.5)+.12*sin(3*angle+k*.072);
+    if(row<0||row>=259)continue;
+    float shoulder=max(pulse(22,11,row),pulse(98,11,row));
+    float drift=.15*sin(.085*row+2*angle)+.54*shoulder*cos(angle)*pulse(-.26,.55,sin(angle));
+    float col=around*(lane+.5f)/lanes+drift+.042*(hash2(k,lane)-.5);
+    if(col<0)col+=around;
+    if(col>=around)col-=around;
+    float gap=.405f*(1-.18*shoulder)*(.39+.61*ease(259,70,row));
+    plant(panel[int(row)][int(col)],col-int(col),row-int(row),gap);
+   }
+  }
+  for(int pass=0;pass<11;pass++)for(int f=0;f<int(cells.size());f++){
+   auto q=cells[f];if(q.c==q.d)continue;
+   float u=hash2(f+83,pass+657),w=hash2(f+93,pass+111);
+   float shoulder=max(pulse(22,8,q.row+w),pulse(98,8,q.row+w));
+   if(!q.branch && (shoulder<.18 || abs(sinf(TAU*(q.col+u)/around)+.32)>.57))continue;
+   float gap=q.branch?.145+.195*ease(11,0,q.row+w)+.062*pulse(14,6,q.row+w):.38;
+   plant(f,u,w,gap*(.95+.1*hash2(f,pass+3)));
   }
  }
  shape(t);
@@ -221,25 +244,42 @@ void riverDragon(float t){
    belly=ease(-.57,-.93,sinf(theta)+.11*(seedA-.5));
   }else flow=flow+du.unit()*.45*(.51*sin(j*.44+i*.26+q.branch));
   V tangent=(flow-n*n.dot(flow)).unit(),across=tangent.cross(n);
-  float len=root.gap*(.93+.29*seedA),width=root.gap*(.73+.14*seedB);
-  if(!q.branch && i>222)width*=max(.13f,ease(260,224,i));
-  float lift=min(width,len)*(.14+.09*seedB);
-  float band=fb((i+w)*.142+q.branch*4,(j+u)*.24,4);
-  V tone=mix(rgb(0x102d36),rgb(0x45887a),sat(1.38*band-.24+.17*seedB));
-  tone=mix(tone,mix(rgb(0x485a4b),rgb(0xbba674),band),belly);
-  tone=tone*(.75+.44*seedA);
+  // A thin plate following local curvature, raised only at the free edge.
+  // Trunk pitch is measured in deformed material coordinates, not world X.
+  float along=q.branch?1.24f*root.gap:.88f*ds.len();
+  float cross=q.branch?1.12f*root.gap:du.len()*(38.f/48);
+  along=min(along,root.gap*3.f);
+  cross=min(cross,root.gap*2.3f);
+  float len=along*(.75+.055*seedA),width=cross*(.65+.09*seedB+.055*belly);
+  float lift=min(width,len)*(.159+.027*seedB);
+  float band=fb((i+w)*.095+q.branch*4,cosf(TAU*(j+u)/around)*2.1+1.3*sinf(TAU*(j+u)/around),4);
+  V tone=mix(rgb(0x153746),rgb(0x43867a),sat(1.28*band-.12+.10*seedB));
+  tone=mix(tone,mix(rgb(0x536255),rgb(0xb39d70),band),belly);
+  tone=tone*(.88+.23*seedA);
+  V dn=mix(normals[q.b]-normals[q.a],normals[q.c]-normals[q.d],w);
+  float curve=clamp(dn.dot(du.unit()),0.f,.42f);
   int first=hideCorners.size();
-  hideCorners.push_back({F.vec(n),tone*1.15});
-  V rim[10],top=p+n*lift;
-  for(int k=0;k<10;k++){
-   float h=k*TAU/10,x=cosf(h),y=sinf(h)*(1-.37*x);
-   rim[k]=p+tangent*(x*len)+across*(y*width)+n*(lift*(.24+.45*x));
-   V normal=(n+tangent*(.25*x)+across*(.43*y)).unit();
-   hideCorners.push_back({F.vec(normal),tone*(.49+.22*x+.17*hash2(i+k,j))});
+  V samples[5][3];
+  const float Xs[]={-.71f,-.12f,.54f,.91f,1.f};
+  const float Ws[]={.54f,1.f,.92f,.52f,.14f};
+  for(int r=0;r<5;r++)for(int z=0;z<3;z++){
+   float x=Xs[r],y=(z-1)*Ws[r];
+   float keel=(z==1?.18f:0.f)*(1-.59f*belly);
+   float height=lift*(.39+.62*x+keel-.15*y*y-(r==4?.14:0))
+                 -.5f*curve*y*y*width*width/max(.01f,du.len());
+   V v=p+tangent*(len*x)+across*(width*y)+n*height;
+   samples[r][z]=v;
+   float stria=.022*(hash2(number+z,r)-.5);
+   V normal=(n+across*(y*(.098+.6*curve)+stria)+tangent*(r==4?.24:-.05)).unit();
+   float luma=(.68+.34*ease(-.7,.56,x))*(1+.065*keel-.07*y*y+stria);
+   V color=tone*luma;
+   if(r==4)color=mix(color,rgb(0x86a993),.085+.075*seedB);
+   hideCorners.push_back({F.vec(normal),color});
   }
-  for(int k=0;k<10;k++){
-   int l=(k+1)%10;
-   tri(top,rim[k],rim[l],M(V(first,first+1+k,first+1+l),57));
+  for(int r=0;r<4;r++)for(int z=0;z<2;z++){
+   int k=first+r*3+z;
+   V a=samples[r][z],b=samples[r][z+1],c=samples[r+1][z+1],d=samples[r+1][z];
+   tri(a,b,c,M(V(k,k+1,k+4),57));tri(c,d,a,M(V(k+4,k+3,k),57));
   }
  }
  for(int i=0;i<260;i++){
@@ -262,11 +302,11 @@ void riverDragon(float t){
     V split=side*((g-.5)*1.3)+Y*(.65*sin(9*g+wave));
     b=b+split*(.42*power);c=c-split*power;
     e=e+(split+axis(s)*(2.4*g-1.2))*power;
-    lockOfHair(a,b,c,e,(.052+.14*g)*power,tone,16,.62);
+    lockOfHair(a,b,c,e,(.046+.097*g)*power,tone,15,.74);
     float fly=hash2(i+23,k+j*31);
     V drift=(side*(fly-.5)+Y*(.52-g))*power;
-    lockOfHair(a,b+drift*.36,c+drift*.9,e+drift*2.6,.039*power,tone.scale(.78+fly),15,.75);
-    if(k%3==1)lockOfHair(a,b+Y*.11,c+side*.19,e+axis(s)*power*(1+g)+Y*(g-.5),.061*power,tone.scale(1.61),12);
+    lockOfHair(a,b+drift*.36,c+drift*.9,e+drift*3.6,.032*power,tone.scale(.78+fly),15,.75);
+    if(k%3==1)lockOfHair(a,b+Y*.19,c+side*(.6-g)+drift,e+axis(s)*power*(1+2*g)+Y*(g-.5)*2,.044*power,tone.scale(1.31),12);
    }
   }
   if(i==22||i==98)for(int j:{-1,1}){
@@ -463,8 +503,9 @@ void riverDragon(float t){
    V e(j*(4.27+2.16*w),-2.3+7.94*s+1.53*wind,2+6.1*h+2.7*s+3.7*hash2(int(s*8),j)+2*wind);
    V mid=p+V(j*(4.76+1.45*h),5.6*(s-.57)+1.14*cos(int(s*8)*2+t)+.47*cos(i*8+t),3.6);
    M tone=M(i%7==0?0xd2a761:s>.53?0x246063:0x91b7a5,55).scale(.5+.82*w);
-   lockOfHair(p,b,mid,e,.07+.26*h,tone,19,.43);
-   lockOfHair(p+Y*.14,b+Y*.16,mid+Y*.31,e+V(j*.33,wind,.66),.042,tone.scale(1.13),17);
+   V flick=V(j*(w-.5),wind*.75,hash2(i,j)-.5);
+   lockOfHair(p,b+flick*.26,mid-flick*.65,e+flick,.051+.162*h,tone,18,.62);
+   lockOfHair(p+Y*.08,b+Y*.16,mid+flick*.8,e+V(j*.33,wind,.66)-flick,.035,tone.scale(.91),17);
   }
   for(int i=0;i<64;i++){
    float f=hash2(i,8),g=hash2(i,42),w=sin(4*t+i*.3);
