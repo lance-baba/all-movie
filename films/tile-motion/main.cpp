@@ -19,7 +19,7 @@ int main(int argc,char**argv){
  scene=3;seed=1731;stepSize=.116;home::begin();state=0;
  auto read=[](const char*path,void*d,size_t n){auto f=fopen(path,"rb");if(!f||fread(d,1,n,f)!=n)exit(4);fclose(f);};
  read("../letters",textMap,sizeof textMap);read("volume.bin",probes,sizeof probes);
- float voices[252];read("../mouth",voices,sizeof voices);
+ float voices[264];read("../mouth",voices,sizeof voices);
  kitchen();
  // Clear the lidded pot off the cold cooktop.
  auto &s=sets[0];size_t keep=0;

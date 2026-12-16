@@ -27,10 +27,10 @@ void player(int id){
  bool dad=id==1,mom=id==2;
  bool son=id==0;
  float look=.55-.35*ramp(4,4.6)-.42*ramp(19.36,19.75);
- float smile=.05+.83*beat(17.04,.82),puzzled=.92-smile;
- float nod=.43*beat(17.19,.19),tilt=.102*sin(t*4);
- float yaw=.23*sin(t*5)-.41*ramp(19.48,19.86),pitch=.36*look+.1*nod;
- float blink=beat(4.42,.085)+beat(17.06,.11)+beat(20.43,.086);
+ float smile=.05+.73*ramp(17.8,18.55),puzzled=.92-smile;
+ float nod=.43*beat(18.61,.19),tilt=.102*sin(t*4);
+ float yaw=.23*sin(t*5)-.27*ramp(19.48,19.86),pitch=.36*look+.1*nod;
+ float blink=beat(4.42,.085)+beat(18.87,.11)+beat(20.43,.086);
  float open=(1-blink)*(1-.34*smile+.22*puzzled),hug=0;
  Frame save=pose({-.099*sin(tilt),1.659+.003*sin(t*3)-.016*nod-.021*look,.045+pitch*.087},yaw,pitch,tilt);
  vector<float> widths={.005,.043,.061,.074,.081,.085,.086,.081,.065,.042,.001};
