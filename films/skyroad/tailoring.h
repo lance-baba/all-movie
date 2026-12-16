@@ -77,6 +77,10 @@ void tailor(V waist,V sh,V head,float run,float spread,int grade,float lean,floa
  curve(a,a+Z*.11-Y*.12,a+X*.19+Z*.17-Y*.23,waist+V(.113,.038,.12),.004,grade?threadM:hideM,22,.97);}
  weave(72,30,[&](float a,float v){
  float r=.115-.023*v+.006*sin(16*v+sin(a*3))+.003*sin(8*a);
+#ifdef JADE
+ // Tuck the bottom of the scarf beneath the front seam.
+ r-=.017*ease(.43,0,v)*ease(-.52,-.92,sin(a));
+#endif
  return sh+disk(a)*r+Y*(.003+v*.105+.017*cos(a*2+v)+.007*sin(3*a));},[&](float,float){return red;});
  for(int j:{-1,1}){
  auto scarf=[&](float v,float w){

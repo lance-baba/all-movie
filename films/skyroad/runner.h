@@ -31,6 +31,12 @@ void traveller(V origin,float yaw,float phase,float run,float tuck,float crouch,
  float w=cosf(phase),q=sinf(phase);
  V waist(.026*run*q,.949-.09*run-.044*run*cosf(phase*2)-crouch-.093*tuck,0);
  V shoulders=waist+V(-lean*.18,.493-.034*run-.056*crouch,-.129*run-.084*tuck-.39*crouch);
+#ifdef JADE_PERFORMANCE
+ // Shoulder girdle follows the head after four frames. Feet and target stay fixed.
+ float follow=.31f*focus(T-4.f/24).yaw;
+ float breath=sin(2.36*T-.7);
+ shoulders=shoulders+V(.035*follow,.005*breath,-.004*breath);
+#endif
  V head=shoulders+Y*.195-Z*.048;
  for(int j:{-1,1}){
  float a=j*w,sw=max(0.f,-q*j),stance=max(0.f,q*j);
@@ -52,6 +58,9 @@ void traveller(V origin,float yaw,float phase,float run,float tuck,float crouch,
  oval({0,-.083,-.055},{.081,.022,.161},ink,12);
  oval(V(0),{.067,.085,.079},hideM,10);F=ff;
  V sh=shoulders+V(j*.183,-.032,-.061*a*run);
+#ifdef JADE_PERFORMANCE
+ sh=shoulders+disk(follow)*(j*.183f)+Y*(-.032-.044*j*follow)-Z*(.061*a*run);
+#endif
  V e=sh+V(j*(.083+.203*spread),-.272+.198*spread+.086*abs(a)*run,.102+.251*a*run+.119*tuck);
  // Preserve fixed bone lengths even during an exaggerated swing.
  e=sh+(e-sh).unit()*.302;

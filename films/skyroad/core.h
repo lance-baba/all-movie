@@ -83,9 +83,15 @@ V fog(V c,V d,float t){
 #ifdef HM08
 #include "hm/face.h"
 #endif
+#ifdef FOREST_FOCUS
+thread_local bool distant;
+#endif
 V raycolor(V o,V d,int secondary=0){
  RTCRayHit r{};r.ray=ray(o,d);r.hit.geomID=RTC_INVALID_GEOMETRY_ID;
  rtcIntersect1(world,&r);rtcIntersect1(actors,&r);
+#ifdef FOREST_FOCUS
+ if(!secondary)distant=r.hit.geomID==RTC_INVALID_GEOMETRY_ID||r.ray.tfar>2.6;
+#endif
  if(r.hit.geomID==RTC_INVALID_GEOMETRY_ID)return sky2(d);
  float t=r.ray.tfar;V p=o+d*t,n=V(r.hit.Ng_x,r.hit.Ng_y,r.hit.Ng_z).unit();
  if(n.dot(d)>0)n=-n;
@@ -135,6 +141,9 @@ V raycolor(V o,V d,int secondary=0){
  }
  amb=amb*(1-oc);}
  V a=c*(amb+solar*li+V(.6,.88,1.32)*flash);
+ #ifdef JADE
+ if(!character)
+#endif
  if(k==38||k==39||k==41)a=portraitLight(p,n,d,c,amb,li,k,t);
  if(k==37)a=c*(ambient*(.82+.13*n.y)+solar*(.082+.27*li))*(.39+.88*fb(x*.21+z*.18,y*.48,5)+.23*N(x*3+y,z*5));
  if(k==42){
@@ -154,7 +163,7 @@ V raycolor(V o,V d,int secondary=0){
  a=c*(amb*.61+solar*li*.55)+solar*li*lobe*.113+ambient*band*.066+
  V(.037,.028,.019)*rim*(.29+.71*li); }}
 #ifdef JADE
- if(character&&(k==38||k==39||k==41||k==42||k==44))a=cel(p,n,d,c,li,k);
+ if(character&&(k==38||k==39||k==41||k==42||k==44))a=cel(p,n,d,c,amb,li,k);
 #endif
  if(scene==3&&r.hit.geomID==2&&t<12)a=a+c*V(.28,.35,.41);if(k==28){float wet=ease(.39,.66,N(g*1.32,h*.55));a=a+solar*(li*wet*.75*powf(sat(n.dot((sun-d).unit())),84));}
  if(k==METAL){

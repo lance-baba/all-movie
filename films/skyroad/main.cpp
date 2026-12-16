@@ -4,8 +4,15 @@
 #include "details.h"
 #include "home.h"
 #include "realm.h"
+#ifdef FOREST_FOCUS
+#include "forest-focus.h"
+#endif
 void draw(int W,int S){
  int H=W/2;
+#ifdef FOREST_FOCUS
+ vector<V> farColor(W*H);
+ vector<float> coverage(W*H);
+#endif
  vector<V> pix(W*H),bloom(W*H/16),tmp(bloom.size());
  #pragma omp parallel for schedule(dynamic,4)
  for(int j=0;j<H;j++)for(int i=0;i<W;i++){
@@ -15,9 +22,16 @@ void draw(int W,int S){
  if(S==4){h=.25*((k&1)*2-1);g=.25*((k/2)*2-1);}
  float u=(2*(i+h+.5f)-W)/W,v=(H-2*(j+g+.5f))/W;
  V rayD=(dirV+(rightV*u+upV*v)*fov).unit();
- V a=raycolor(eye,rayD);c=c+V(min(a.x,15.f),min(a.y,15.f),min(a.z,15.f));}
+ V a=raycolor(eye,rayD);a=V(min(a.x,15.f),min(a.y,15.f),min(a.z,15.f));c=c+a;
+#ifdef FOREST_FOCUS
+ if(distant){farColor[j*W+i]=farColor[j*W+i]+a/S;coverage[j*W+i]+=1.f/S;}
+#endif
+ }
  pix[j*W+i]=c/S;
  }
+#ifdef FOREST_FOCUS
+ distantFocus(W,H,pix,farColor,coverage);
+#endif
  int w=W/4,h=H/4;
  for(int j=0;j<H;j++)for(int i=0;i<W;i++){
  V c=pix[j*W+i];int p=j/4*w+i/4;

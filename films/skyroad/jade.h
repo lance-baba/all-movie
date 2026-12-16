@@ -14,8 +14,8 @@ float mouthLine(float x){return -57+.018*x+(.93+3.6*joy())*powf(sat(abs(x)/20),2
 float relief(float x,float y){
  float u=abs(x),m=y-mouthLine(x);
  return -1.5*pulse(32,20,u)*pulse(0,13,y)+3*pulse(32,25,u)*pulse(18,11,y)
- +5*pulse(41,26,u)*pulse(-22,24,y)+2*pulse(0,20,u)*pulse(-84,12,y)
- +9*pulse(0,8,u)*pulse(-15,26,y)+10*pulse(0,8,u)*pulse(-31,7,y)
+ +(5+2.1*joy())*pulse(41,26,u)*pulse(-22+3*joy(),24,y)+2*pulse(0,20,u)*pulse(-84,12,y)
+ +9*pulse(0,8,u)*pulse(-15,26,y)+7.6*pulse(0,8.7,u)*pulse(-31,8.4,y)
  +2*pulse(8,6,u)*pulse(-34,5,y)+2*pulse(0,22,u)*pulse(-54,17,y)
  +pulse(0,16,u)*(1.7*pulse(3,3,m)+2*pulse(-4,3,m));}
 float front(float x,float y){
@@ -56,11 +56,11 @@ void portrait(V head,float run,float lean,int grade){
  pipe(helix(k*.171),helix((k+1)*.171),.0023,flesh,7);}
  auto lid=[&](float u,float v){
  float x=31+u*18,arch=powf(sat(1-u*u),.74);
- float y=1+u*2.45+arch*(v*15.3*(1-blink)*(1-.1*joy())-6.7+blink*3.6+1.4*joy());
+ float y=1+u*2.45+arch*(v*15.3*(1-blink)*(1-.1*joy())-6.7+blink*3.6+2.1*joy());
  return atFace(sign*x,y,.51+arch*(1.5+1.6*sin(PI*v)*(1-blink)));};
  auto brow=[&](float u,float offset){
  float arch=powf(sat(1-u*u),.58);
- float y=19+4.2*u+3*sin(2.8*(u+1)*.5)+4*focus(T).up+joy()*(1.5-1.8*u);
+ float y=19+3.55*u+3*sin(2.8*(u+1)*.5)+13*focus(T).up+joy()*(1.5-1.8*u);
  return atFace(sign*(33+22*u),y+offset*arch*(2.32-.68*u),.72);};
  for(int i=0;i<64;i++){
  float u=i/32.f-1,t=u+1/32.f;
@@ -89,6 +89,11 @@ void portrait(V head,float run,float lean,int grade){
 // Curved locks in head space. Each cross section is a flattened ellipse.
 void fringe(){
  auto lock=[](V a,V b,V c,V e,float radius,int hue){
+ // Delay the tips behind a change of gaze. Roots stay attached.
+ float inertia=focus(T-.115).yaw-focus(T).yaw;
+ float wind=sin(T*2.83+a.x*.052)+.36*sin(T*5.12+a.z*.041);
+ float drift=(2.3*wind+22*inertia)*ease(55,-75,e.y);
+ e=e+X*drift-Z*(1.8*wind);c=c+X*(drift*.44);
  V last[15];
  for(int i=0;i<=30;i++){
  float t=i/30.f,s=1-t;
@@ -100,7 +105,8 @@ void fringe(){
  for(int j=0;j<=14;j++){
  float u=TAU*j/14;
  V q=(p+(right*cos(u)+out*(.55*sin(u)))*w)*.001;
- if(i&&j)quad(old,last[j],q,prev,M(hue,44));
+ float ribbon=.82+.22*cos(3*u+.5*t)+.085*sin(7*u);
+ if(i&&j)quad(old,last[j],q,prev,M(hue,44).scale(ribbon));
  old=last[j];last[j]=prev=q;}}};
  for(int side:{-1,1}){
  float s=side;
@@ -114,6 +120,14 @@ void fringe(){
  float a=.33+i*.206;
  float x=cos(a),z=sin(a);
  lock({65*x,47,82*z},{90*x,20,99*z},{69*x,-40,94*z},{54*x,-65-15*z,72*z},13,0x161621);}
+ // Soft broken crescent framing the part, with a few flyaways.
+ lock({-19,97,-69},{-51,102,-99},{-68,65,-89},{-70,1,-62},13,0x1d1f34);
+ lock({-18,96,-68},{23,115,-97},{62,74,-90},{62,23,-73},16,0x20243a);
+ for(int side:{-1,1}){
+ float u=side;
+ lock({u*47,79,-67},{u*87,61,-89},{u*54,-16,-93},{u*62,-83,-73},3,0x202135);
+ lock({u*39,90,-61},{u*79,76,-92},{u*93,8,-54},{u*95,-48,-41},1.2,0x252334);
+ lock({u*47,92,-63},{u*89,71,-90},{u*71,-50,-92},{u*94,-111,-63},1.6,0x1b1c2a);}
  lock({-21,104,-54},{-29,89,-124},{12,62,-111},{1,15+2*sin(T*4),-107},12,0x24263c);
  lock({-23,104,-54},{-48,84,-110},{-21,59,-114},{-46,12,-96},9,0x1e2133);
  lock({-20,99,-68},{-15,76,-122},{33,64,-111},{40,20,-99},7,0x202337);
