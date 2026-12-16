@@ -243,15 +243,16 @@ def main():
     ap.add_argument('--shot',type=int)
     args=ap.parse_args()
     # One scoped pilot. No flight batch or release.
-    if args.study.resolve()==(ROOT/'lab/heaven/flight').resolve():
+    if args.study.resolve() in [(ROOT/'lab/heaven'/n).resolve() for n in ('flight','rush')]:
         if args.command in ('pilot','check'):
+            need(args.study.resolve().name=='flight','rush stills only')
             need(args.cache and args.trials and args.shot==0,'flight pilot requires --cache --trials --shot 0')
             driver='pilot.py' if args.command=='pilot' else 'audit_trial.py'
             sp.run([sys.executable,'-B',str(ROOT/'lab/heaven/flight'/driver),
                     str(args.cache.resolve()),str(args.trials.resolve())],check=True)
             return
         need(args.command in ('screen','submit') and args.cache,'flight stills require --cache')
-        sp.run([sys.executable,'-B',str(ROOT/'lab/heaven/flight/inspect_pass.py'),args.command,
+        sp.run([sys.executable,'-B',str(args.study.resolve()/'inspect_pass.py'),args.command,
                 str(args.cache.resolve()),*([str(args.output.resolve())] if args.output else [])],check=True)
         return
     if args.command in ('screen','submit') and (args.study/'proof.json').exists() and not (args.study/'profile.json').exists():

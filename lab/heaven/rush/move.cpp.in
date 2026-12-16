@@ -1,0 +1,7 @@
+ float drop=ease(10.09,11.25,t)*ease(13.17,11.48,t);
+ V duck=V(12,-13,0)*drop;
+ cam=cam+duck;p=p+duck;
+ float lock=ease(7,8.86,t)*ease(12.93,11.38,t);
+ float roll=bank*.36-.076*pulse(18.2,1.6,t)-.53*pulse(10.84,.89,t)+.16*pulse(12.08,.77,t);
+ gaze=mix(gaze,V(.048-.28*pulse(10.82,.69,t),.13+.41*pulse(10.85,.72,t),-1),lock);
+ camera(cam,cam+gaze,roll,.838+.087*pass-.163*ease(20,24,t));
