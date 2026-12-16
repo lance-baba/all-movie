@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include <cstring>
 #include <memory>
 const bool referencePass=std::getenv("HEAVEN_REFERENCE")!=nullptr;
