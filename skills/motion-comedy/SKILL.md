@@ -3,9 +3,13 @@ name: motion-comedy
 description: 为《先别费劲》及用代码制作的生活工具反转短剧做商业选题、编排、V08/V09 写实布景、竖屏接触特写与动作验收。用自然比例的人物、动物和真实空间关系表现轻喜剧。
 ---
 
-# 先别费劲 · 小场景版 0.5
+# 先别费劲 · 小场景版 0.6
 
 目标是关掉对白也看得懂谁想省事、工具怎样介入、为什么又得用一次。先看[换脸后的动态试片](../../films/hug-cinema/)和[婚房与粘毛滚筒试景](../../lab/embrace/)。本版缩减布景数量和镜头范围，保留[三维制作](../cinematic/SKILL.md)的成像和审片要求。复用[系列编剧标准](https://github.com/lance-baba/all-movie/blob/film/quick-fix/skills/comedy-prep/SKILL.md)与[混合剪辑](../hybrid-edit/SKILL.md)。本技能是开发分支试用版。
+
+## 常驻场景先查物件
+
+搭景或精修先查[家庭物件库](../../lib/home/)，按[物件近景复核](ASSETS.md)检查材质、接触和生活痕迹。在拍摄单附同机位证据，明确哪些只可作背景。参考[晴窗客厅对照](../../lab/sunroom-detail/)。
 
 ## 未定稿默认用极速版
 

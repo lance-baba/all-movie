@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晴窗客厅 · 物件近看</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f7f5ef;color:#223931;font:16px/1.55 system-ui,sans-serif;max-width:1120px;padding:0 4vw 50px}
+header,section,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:24px 0 18px;border-bottom:1px solid #d2d6c9;font-size:13px;letter-spacing:2px}
+h1,h2,p{margin:0}h1{font:600 clamp(26px,4vw,42px) serif;letter-spacing:.05em}h2{font:600 21px serif}
+section{padding:22px 0 16px}a{color:#266256;text-underline-offset:4px;letter-spacing:0}
+button{cursor:pointer;font:inherit;background:none;color:inherit;border:0;padding:9px 14px;border-radius:22px;white-space:nowrap}
+button[aria-pressed=true]{background:#22463d;color:white}button:hover{box-shadow:inset 0 0 0 1px #669386}
+nav{justify-content:start;overflow:auto;padding-bottom:14px;font-size:14px}
+figure{margin:0;position:relative;overflow:hidden;border-radius:12px;background:#e5ddce;aspect-ratio:2}
+figure a{display:block;height:100%}figure img{width:100%;display:block}#base{position:absolute;inset:0;pointer-events:none}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+#bar{position:absolute;top:0;height:100%;width:2px;background:white;pointer-events:none}
+#bar:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:white;color:#194436;border-radius:50%;width:34px;text-align:center;line-height:34px}
+input:focus-visible~#bar{background:orange}
+#tools{padding:11px 0;font-size:14px}#tools div{display:flex;border-radius:26px;background:#e9e7de}
+p{color:#52635b;font-size:15px;min-height:3.3em;margin:8px 0 14px}
+#rail{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+#rail button{border-radius:9px;padding:4px;font-size:14px;text-align:left}
+#rail img{width:100%;display:block;aspect-ratio:2;object-fit:cover;border-radius:6px}
+#rail span{display:block;padding:5px 7px}footer{margin-top:24px;padding-top:20px;border-top:1px solid #ced4ca;font-size:13px}
+small{font-variant-numeric:tabular-nums;color:#576e60} [hidden]{display:none!important}
+@media(max-width:640px){#rail{grid-template-columns:1fr 1fr;gap:7px}nav{gap:2px}button{padding:9px 11px}header{padding-top:16px}section{padding:16px 0}figure{margin:0 -3vw}#tools button{padding:9px 13px}p{font-size:14px}footer{flex-wrap:wrap}}
+</style>
+<header><b>ALL MOVIE &nbsp; / &nbsp; 晴窗</b><a href="../sunroom/">原客厅环视 ↗</a></header>
+<section><h1>客厅里的生活痕迹</h1><small id="num"></small></section>
+<nav id="tabs"></nav>
+<figure><a id="full"><img id="photo" alt=""></a><img id="base" hidden alt="原版"><input id="slide" type="range" min="0" max="100" value="50" aria-label="左侧原版占比" hidden><div id="bar" hidden></div></figure>
+<section id="tools"><div><button>精修</button><button>原版</button><button>拖动对比</button></div><a id="zoom">查看大图 ↗</a></section>
+<h2 id="title"></h2><p id="note"></p>
+<div id="rail"></div>
+<footer><span>三维静帧 · 同机位复拍</span><a href="https://github.com/lance-baba/all-movie/tree/film/quick-fix-motion/lib/home">查看资产与用法 ↗</a></footer>
+<script>
+const shots=[
+[5,'午后的茶几','有人刚翻过书，顺手剥了个橘子。看杯垫的落影、桌面木纹和翻开的书页。'],
+[11,'咖啡还没喝完','杯口露出浅色内釉，咖啡沿杯壁微微抬高。杯足压在盘绕的杯垫上。'],
+[12,'果盘里的橘子','近看果皮的凹点和果蒂，再看果盘的深浅与细边。'],
+[13,'停在这一页','书页在装订处下陷，书签从下沿垂出。内页是示意排版。'],
+[17,'伸手够得着','遥控器留在书旁，按键、接缝和方向环都单独成形。'],
+[14,'常坐的位置','坐垫深浅有别。抱枕的条纹沿着鼓起的布面转向，包边绕过四角。'],
+[18,'扶手上的毯子','看条纹怎样顺着褶子翻过扶手。毯子是固定造型。'],
+[4,'刚进家门','帆布袋挂在换鞋凳上方，穿过的一双拖鞋留在凳子前。'],
+[15,'换鞋凳','挂袋的口袋、鞋底和鞋面分开制作，墙边加了进门能摸到的开关。'],
+[16,'钥匙放这儿','浅盘放在镜子下面，钥匙圈上挂着两把钥匙和皮牌。'],
+[19,'同一只杯子，换个角落','复用茶几上的杯子，改成陶红釉、空杯，转动杯把放上小边桌。这里没有原版对照。'],
+[0,'从入口看全屋','拉回原来的广角，看茶几、沙发和窗边单椅在同一束光里的关系。']]
+const $=id=>document.getElementById(id),src=i=>'views/'+(i?'new'+i:'sunroom')+'.jpg'
+let current=0,mode=0
+const nav=[0,5,7,10,11],controls=[...document.querySelectorAll('#tools button')]
+function split(){$('base').style.clipPath='inset(0 '+(100-$('slide').value)+'% 0 0)';$('bar').style.left=$('slide').value+'%'}
+function show(i,m=mode){
+ current=i
+ const [id,name,text]=shots[i],old='views/old'+id+'.jpg'
+ mode=id===19?0:m
+ $('photo').src=$('full').href=$('zoom').href=mode===1?old:src(id)
+ $('photo').alt=name
+ if(mode===2)$('base').src=old
+ for(let k of ['base','bar','slide'])$(k).hidden=mode!==2
+ $('title').textContent=name
+ $('num').textContent=String(i+1).padStart(2,'0')+' / '+shots.length
+ $('note').textContent=mode===2?'左侧原版，右侧精修。拖动分界线查看。':text
+ controls.forEach((b,j)=>{b.hidden=id===19&&j>0;b.setAttribute('aria-pressed',mode===j)})
+ for(let k of ['tabs','rail'])[...$(k).children].forEach((b,j)=>b.setAttribute('aria-pressed',k==='rail'?j===i:i>=nav[j]&&i<(nav[j+1]??99)))
+ split()
+}
+controls.forEach((b,i)=>b.onclick=()=>show(current,i))
+$('slide').oninput=split
+function link(k,i,html){
+ let b=document.createElement('button');b.innerHTML=html
+ b.onclick=()=>{show(i);if(k==='rail')$('tabs').scrollIntoView({block:'start'})}
+ $(k).append(b)
+}
+nav.forEach((i,j)=>link('tabs',i,['茶几','软装','玄关','复用','全景'][j]))
+shots.forEach(([id,name],i)=>link('rail',i,'<img loading="lazy" alt="" src="'+src(id).replace('views','thumb')+'"><span>'+name+'</span>'))
+show(0)
+</script></html>

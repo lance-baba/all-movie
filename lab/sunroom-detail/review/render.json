@@ -1,0 +1,18 @@
+{
+  "tracer": "3aeb3abab0bd1fb19ec32e6b31e5672414dd35d6216a4297ef069e0eba8b262b",
+  "letters": "7a840c268e6faca8fffe19f0d842e8103dd1ce056d8a81d2ba8cb2197f3ad41b",
+  "sets": {
+    "sunroom": {
+      "volume.bin": "cc7cc77cfc039729172cceab7239cbc59b5dbbda3ce973f37624db13e7c99859",
+      "mesh.bin": "b63569e25248be985c80261af5eef0dffb4402ca46f6f720c7dd4d8651d3a512",
+      "volume.cfg": "761d34530c725704afbcba060d0e5f216617d2ba500d3b231bc99bdbb1efdb95",
+      "hero": "8e2f6fde7f6b1d55832be2e5a4afbf671ebfb46bc94e34b6938cc00757e93396",
+      "side": "079232deeccd537b2b28e313c49bf9dd5a49378f3c5d689ee2dc027e00595b8b",
+      "on": "4fa253687eb657cea4cade908be5f4fad234fe5e41a08f53611ce41b184b9b63",
+      "reflection": "86b189cc4c4ce834c9a29231cd8d9d6f674d4ed6c9ef0e0d92c97fde7813080e",
+      "surface": "b7f3f2c545e3a1d5bf529e247819adb147a4a3408675b414cdc029113ac488a5",
+      "occlusion": "8f5e43cf8555ed46143c94b1ea586664bb1ea4f5326eb919c7ed45a11c519618",
+      "bounce": "bd1d9adaf0538afa1800f604e9c680d7555c65d95dc26719fbf38f4e81301709"
+    }
+  }
+}

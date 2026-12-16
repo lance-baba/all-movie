@@ -1,0 +1,28 @@
+{
+  "engine": "cinema-08-09",
+  "core": "126090caf69f94beccb07cadd84b497aac55ccaf123f5b102e32b21364cdb05e",
+  "files": {
+    "../../lib/home/entry.h": "822082106de55da1b39793251acf185b0e8d09a2772c3699784f36c9f2c07da4",
+    "../../lib/home/linen.h": "82035776b27c7d7bdba5b66a722d9dbfc21fef8ae205873548567bc05248ef32",
+    "../../lib/home/objects.h": "3de96a5b9688a3d5ef4c8ef07198010d316b0f3c196b41e24319461c019bb2ff",
+    "../../lib/home/paper.h": "721be34670c7f20ddb93a90ef362cce8d4594ae9f070bed7f39e993bf9466208",
+    "../../lib/home/surface.h": "7abb0cf1011c0a17209deea56469845119b93f65504598b577fd2dc1d8119126",
+    "../../lib/home/tabletop.h": "fbb565496635b907b29088b174f89ebd1e13aef74d107ceb8216663e97e6ed3e",
+    "WORKSHEET.md": "65f7475fd127ad1ad74d0c04412fd57b7cfdca919c755f0888e008ff5f7425da",
+    "birthday.h": "2c716321113ce29c330f424338aa95d71a16c6d8dddd23d214ff196668fe490e",
+    "furniture.h": "64e1dbc2be65a6cb0f484d2810648c21bcd71d5c3913d2ea8d86cecec45272e5",
+    "garden.h": "7fb61e82f488289081fa4ee40b98f00c411d23200065a6fd0ce80d15acb33847",
+    "letters.py": "6f06d49004849a695435f5e4036af31e7c67090ec2684a600c20387de79651c0",
+    "lock.py": "25f237c8f2be2d30b5ea3534ad9b82dc7ca3390f49f7572eddee37a65a3a115a",
+    "main.cpp": "d8f655724f7ad0983046695b99bf30f4d8224d0ad7b16c8e60e06e51a685444d",
+    "materials.h": "ca7482082858a79a28e0cf98582a54e65f1328545ed23dd28a69b635f29a08b6",
+    "pack.py": "df37b10bb0aef61cffbc4a9c4c9e47be9445e3c6f65d3af1b334358934254e55",
+    "pairs.py": "b41d7f42d5f57ded33aa6e371902900e4871f15c2d6c892090180e67b287d927",
+    "profile.json": "af39770a6e5b88b99bd0e6f1708c3bfd6dc89304d7c0ecde4a4a00e5236a2a21",
+    "room.h": "d7081e4276e0e1b342ea30ba95de901afca56ce6018e7b5f997a3e374c56dd17",
+    "shapes.h": "7b8aee3a791702138f830698e5a30920476a3642f145ecdbf58ee517ef992225",
+    "shoot.py": "ae5f488fd05d90d13f9bc0a9ce9a5c8ebfec4efe4aac26ac548369e06f23f663",
+    "test.sh": "0fe7592d9ef947aec389cc4fe3dc03dd804af3f809e0ef2fb83b92408c26d9f0",
+    "walls.h": "2f0b04334c479e0a631b1c460ed5de3e6dfe202fc4b1fcffaa5568cc19e0a85c"
+  }
+}
