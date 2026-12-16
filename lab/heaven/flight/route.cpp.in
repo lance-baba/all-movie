@@ -2,8 +2,9 @@
 Frame passage(float t){
  float angle=.42f+.38f*ease(9.55f,12.8f,t);
  V x(cosf(angle),0,sinf(angle)), z(-x.z,0,x.x);
- float lift=78*ease(9.65f,13.4f,t);
- return {V(0,-3+lift,-294-27*ease(9.5f,13.8f,t))+z*256,x,Y,z};
+ float lift=78*ease(9.65f,13.4f,t)+38*ease(8.55f,6.85f,t)+7.4f*pulse(9.98f,1.05f,t);
+ float glide=15*ease(8.95f,10.7f,t);
+ return {V(glide,-3+lift,-294-27*ease(9.5f,13.8f,t))+z*256,x,Y,z};
 }
 void probePass(int f,float t){
  Frame g=passage(t);

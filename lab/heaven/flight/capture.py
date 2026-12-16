@@ -8,7 +8,7 @@ ROOT=LAB.parents[1]
 sys.path.insert(0,str(LAB))
 import review,lighting
 from review import check
-FRAMES=(235,214,244,190,225,254,267,283,302)
+FRAMES=(235,214,244,190,225,254,267,283,302,173)
 LABELS=('hero','clay','clay-left','clay-right','clear','air','side','mobile')
 def signature():
     lighting.verify()
