@@ -37,6 +37,12 @@ void traveller(V origin,float yaw,float phase,float run,float tuck,float crouch,
  float breath=sin(2.36*T-.7);
  shoulders=shoulders+V(.035*follow,.005*breath,-.004*breath);
 #endif
+#ifdef JADE_WIND
+ float airborne=wind::air(T),riding=wind::ride(T),bank=wind::bank(T);
+ float shiftY=mix(waist.y,.89f+.029f*ease(17.54,18.97,T)-wind::load(T),airborne)-waist.y;
+ waist=waist+V(.22*bank,shiftY,-.03*riding);
+ shoulders=shoulders+V(.73*bank,shiftY,-.093*riding-.42*wind::load(T));
+#endif
  V head=shoulders+Y*.195-Z*.048;
  for(int j:{-1,1}){
  float a=j*w,sw=max(0.f,-q*j),stance=max(0.f,q*j);
@@ -44,6 +50,10 @@ void traveller(V origin,float yaw,float phase,float run,float tuck,float crouch,
  V lower=V(j*.071,.097,j*.261);
  V sprint=V(j*.113,.097+.51*sw*sw+.044*powf(a,6),-.476*a+.124*sw);
  V foot=mix(lower,sprint,run)+V(j*tuck*.05,tuck*(j>0?.12:.4),j*tuck*.11);
+#ifdef JADE_WIND
+ hip=waist+X*j*.087;
+ foot=mix(foot,wind::ankle(T,j),airborne);
+#endif
  V delta=foot-hip;
  V toward=V(j*.18,0,-1);V bend=(toward-delta.unit()*toward.dot(delta.unit())).unit();
  V knee=(hip+foot)*.5+bend*sqrtf(max(.003f,.451f*.451f-delta.dot(delta)*.25f));
@@ -52,20 +62,40 @@ void traveller(V origin,float yaw,float phase,float run,float tuck,float crouch,
  loopBody(knee,foot,.081,.053,hideM);
  for(int l=1;l<7;l++)pipe(mix(knee,foot,l*.117f),mix(knee,foot,l*.117f+.033f),.089-.0037*l,band.scale(1.33),9);
  float tilt=sw*run*.98+.29*tuck;
+#ifdef JADE_WIND
+ tilt=mix(tilt,wind::pitch(T,j),airborne);
+#endif
  V toe=V(0,-sin(tilt),-cos(tilt)),up=X.cross(toe);
  Frame ff=place(foot,X,up,-toe);
  oval({0,-.031,-.049},{.074,.06,.155},hideM,12);
+#ifdef WIND_TEST
+ soleStart[(j+1)/2]=sets[0].tri.size();
+#endif
  oval({0,-.083,-.055},{.081,.022,.161},ink,12);
  oval(V(0),{.067,.085,.079},hideM,10);F=ff;
  V sh=shoulders+V(j*.183,-.032,-.061*a*run);
 #ifdef JADE_PERFORMANCE
  sh=shoulders+disk(follow)*(j*.183f)+Y*(-.032-.044*j*follow)-Z*(.061*a*run);
 #endif
+#ifdef JADE_WIND
+ sh=shoulders+disk(follow+.14*airborne)*(j*.157f)
+ +Y*(-.044-.053*j*follow+.36*j*bank)-Z*(.061*a*run);
+#endif
  V e=sh+V(j*(.083+.203*spread),-.272+.198*spread+.086*abs(a)*run,.102+.251*a*run+.119*tuck);
+#ifdef JADE_WIND
+ float sweep=ease(16.68,17.56,T);
+ float reach=.19*pulse(18.14,.51,T)+.126*pulse(19.11,.28,T);
+ V arm(j*(.11+reach+.052*riding),-.238+reach*.52-.045*j,.09+.149*j+.071*riding);
+ e=mix(e,sh+arm,sweep);
+#endif
  // Preserve fixed bone lengths even during an exaggerated swing.
  e=sh+(e-sh).unit()*.302;
  V hand=e+V(j*(.013+.228*spread),-.239+.198*run+.168*spread-.174*a*run,-.204*run+.159*a*run+.109*spread);
  hand=e+(hand-e+V(0,.039*j*spread,-.039*spread)).unit()*.269;
+#ifdef JADE_WIND
+ V wrist(j*(.177+reach),-.076+.105*reach-.064*j,.155*j+.084*riding);
+ hand=e+mix(hand-e,wrist,sweep).unit()*.269;
+#endif
  sleeve(sh,e,hand,j,spread,silk,grade);
  }
 #ifdef JADE

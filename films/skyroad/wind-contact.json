@@ -1,0 +1,24 @@
+{
+  "old": [
+    {
+      "max_gap_mm": 5.1128,
+      "max_drift_mm": 0.015
+    },
+    {
+      "max_gap_mm": 5.965,
+      "max_drift_mm": 0.008
+    }
+  ],
+  "wind": [
+    {
+      "max_gap_mm": 0.0005,
+      "max_drift_mm": 0.015,
+      "first_contact_in_window": 84
+    },
+    {
+      "max_gap_mm": 0.0003,
+      "max_drift_mm": 0.0,
+      "first_contact_in_window": 87
+    }
+  ]
+}

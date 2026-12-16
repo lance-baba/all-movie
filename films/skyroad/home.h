@@ -117,6 +117,9 @@ void first(float t){
  traveller(p,-.07f*cos(.91*t)*run,phase,run,tuck,crouch,ease(17.32,19.38,t)*.72,0);
  if(t>17.53){
  float u=1-ease(17.58,19,t);
+#ifdef WIND_TEST
+ deckStart=sets[0].tri.size();
+#endif
  mount(p+V(12*u,-4.2*u+.027,5.6*u),.8*u,0);}
  for(int i=0;i<103;i++){
  float z=fmodf(i*.015+.87*t,1.53);

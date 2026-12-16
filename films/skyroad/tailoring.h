@@ -13,6 +13,9 @@ const M braid(0x292220,34),threadM(0xb0844f,33),band(0x302a26,33);
 #include "portrait.h"
 #endif
 #include "locks.h"
+#ifdef JADE_WIND
+#include "wind.h"
+#endif
 template<class Point,class Dye>
 void weave(int around,int rows,Point pt,Dye dye){
  vector<V> last(around+1);
@@ -31,6 +34,10 @@ void sleeve(V p,V elbow,V hand,int j,float open,M cloth,int grade){
  V axis=mix(a,b,ease(.32,.68,v)).unit(),up=edge.cross(axis);
  V c=v<.5?mix(p,elbow,v*2):mix(elbow,hand,(v-.5)*1.78);
  float width=.079+.008*cos(v*6)+.008*pulse(.2,.16,v)-.031*ease(.73,1,v)+open*.078*ease(.57,.93,v);
+#ifdef JADE_WIND
+ width=.062+.005*cos(v*6)+.006*pulse(.2,.16,v)-.021*ease(.73,1,v)
+ +(.029+.012*sin(6*T-3*v+j))*open*ease(.45,.94,v);
+#endif
  float r=width+.007*sin(9*u+3*v)+.003*sin(15*u-7*v)+.005*sinf(42*v+3*sin(2*u+v))*pulse(.53,.187,v);
  return c+(edge*cos(u)+up*sin(u))*r-Y*(.014+.066*open)*v;
  },[&](float u,float v){return v>.93?band:grade&&v>.91?threadM:cloth;});
@@ -38,6 +45,10 @@ void sleeve(V p,V elbow,V hand,int j,float open,M cloth,int grade){
  weave(48,12,[&](float u,float v){
  V lift=-X*j*.082+Y*.062;
  float width=(.087+.008*pulse(.2,.16,0)+.007*sin(9*u)+.003*sin(15*u)+.005*sinf(3*sin(2*u))*pulse(.53,.187,0));
+#ifdef JADE_WIND
+ width-=.020+.002*pulse(.2,.16,0);
+ lift=-X*j*.067+Y*.048;
+#endif
  return p+lift*v+(edge*cos(u)+edge.cross(a)*sin(u))*(width*sqrtf(sat(1-v*v)));
  },[&](float,float){return cloth;});
  oval(hand,V(.039,.05,.042),skin,16);
@@ -52,6 +63,9 @@ void tailor(V waist,V sh,V head,float run,float spread,int grade,float lean,floa
  auto coat=[&](float a,float v){
  V o=mix(waist,sh,v);
  float r=.164+.051*ease(.04,.77,v)-.117*ease(.91,1.08,v);
+#ifdef JADE_WIND
+ r=.145+.044*ease(.04,.77,v)-.094*ease(.86,1.04,v);
+#endif
  float f=(.009*sin(12*a+3*v)+.005*sin(21*a-6*v)+.009*sin(38*v+4*sin(a*2+v))*pulse(.24,.22,v))*(1-.56*v);
  return o+V((r+f)*cos(a),.04*v-.054*powf(abs(cos(a)),4)*v*v,(.113+.028*sin(v*PI)+f)*sin(a)-sway*v*cos(a));};
  weave(96,62,coat,[&](float a,float v){return v>.965?trim:cloth;});
@@ -75,15 +89,25 @@ void tailor(V waist,V sh,V head,float run,float spread,int grade,float lean,floa
  float v=i/36.f,b=v+1/36.f;
  pipe(coat(a,v),coat(a,b),.0024,trim,4,-1,false);}
  }
+#ifdef JADE_WIND
+ wind::panels(waist,cloth,trim);
+#endif
  weave(104,54,[&](float a,float v){
  float x=cos(a),z=sin(a),back=ease(-.68,.92,z);
  float f=(.013+.023*v)*sin(13*a+.67*sin(7*v-5*T)*v)+.009*sin(23*a-2*v);
  float r=.175+.095*v+f;
  float l=(grade?.685:.382)*(.73+.27*back)+.033*cos(a*3);
+#ifdef JADE_WIND
+ r=.158+.067*v+f*.65;
+ l=(.225+.207*back)+.021*cos(a*3);
+#endif
  return waist+V(r*x+v*v*(.059*sin(T*5+a)+.11*lean),-.014-l*v+v*v*(.05*sin(4*a+4*T)+.07*run),r*z+v*v*(.095+.39*spread+.115*run+.055*sin(5*T+a))+sway*v*x);
  },[&](float a,float v){return v>.952?trim:grade&&(v>.94||abs(a-1.57)<.04)?threadM:cloth;});
  weave(80,18,[&](float a,float v){
  float r=.188+.006*sin(v*16+sin(a*3)*2);
+#ifdef JADE_WIND
+ r-=.019;
+#endif
  return waist+V(cos(a)*r,v*.114-.045+.018*cos(a),sin(a)*r*.802);
  },[&](float a,float v){return grade&&(v<.09||v>.94)?threadM:band;});
  for(int i=0;i<3;i++){
