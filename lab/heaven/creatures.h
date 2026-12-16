@@ -221,6 +221,7 @@ void riverDragon(float t){
   }
   for(size_t k=0;k<field.size();k++)flowField[k]=field[k].unit();
  }
+ Keratin::reset(hideCorners.size());
  int number=0;
  for(auto root:roots){
   const auto &q=cells[root.panel];
@@ -263,6 +264,7 @@ void riverDragon(float t){
   V dn=mix(normals[q.b]-normals[q.a],normals[q.c]-normals[q.d],w);
   float curve=clamp(dn.dot(du.unit()),0.f,.42f);
   int first=hideCorners.size();
+  Keratin::bind(F.vec(tangent),TAU*(j+u)/around,i+w+q.branch*31,belly,number);
   V samples[5][3];
   const float Xs[]={-.71f,-.12f,.54f,.91f,1.f};
   const float Ws[]={.54f,1.f,.92f,.52f,.14f};

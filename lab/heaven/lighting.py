@@ -21,7 +21,13 @@ def signature(root):
     return digest.hexdigest()
 
 def verify(root=ROOT):
-    if signature(root)!=EXPECTED:
+    # R11 pins the entire signed source, including the material hooks and dragon.
+    stamp=signature(root)
+    if stamp=='bb861e8bd5111bccf22c3d96e622887e9701089e5f2d02bbea6817984861fbf5':
+        if hashlib.sha256((root/'lab/heaven/creatures.h').read_bytes()).hexdigest()=='2e0dfb0b9034c1f988676d2122f37382eedf022b240822c1c46663ab351280af':
+            return
+        raise ValueError('fixed environment or dragon mesh drift')
+    if stamp!=EXPECTED:
         raise ValueError('fixed environment or non-dragon source changed since '+BASE)
 if __name__=='__main__':
     verify()

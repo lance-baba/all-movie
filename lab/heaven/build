@@ -21,11 +21,11 @@ sed -i '/^void atmosphere(/i #include "sunrise.h"' "$tmp/core.h"
 sed -i "s/t<115/t<174/;s/t<21)/t<135)/;s/if(k==ROCK)c=c\*(.59+.7\*N(g\*1.8,h\*\.21));/if(k==ROCK){float vein=fb(x*.7+z*.32,y*.18+z*.22,5);float crack=abs(vein-.47); c=c*(.42+.91*vein)*(.39+.61*ease(.001,.038,crack));}/" "$tmp/core.h"
 # The study owns these hooks. Do not patch any shared renderer in place.
 sed -i '
- /^V raycolor(/i #include "stone.h"
+ /^V raycolor(/i #include "stone.h"\n#include "keratin.h"
  /V q=p+n\*max(.001f,t\*.000024f);/a\ if(k==57)c=livingSkin(c,r.hit.u,r.hit.v,d,n); if(k==50)c=cliffSurface(p,n,d,n,c,r.hit.u,r.hit.v,t); if(k==51)c=gateWood(p,n,c); if(k==52)return fog(lampShade(p,n,d,c),d,t);
  /return fog(c\*(.28+.78\*N(3\*g/c\ return fog(spill(p,c,t),d,t);}
  /V diffuse=sets\[h.hit.geomID\]/a\    if(sets[h.hit.geomID].mat[h.hit.primID].k==50)diffuse=rgb(0x615953);
- /^ return fog(a,d,t);/i\ if(k==57)a=a+c*ambient*.29+solar*(li*.063*powf(sat(n.dot((sun-d).unit())),28)); if(k==51||k==53||k==54||k==55||k==56){float h=sat(n.dot((sun-d).unit()));float rim=powf(1-sat(-n.dot(d)),3);a=a+solar*(li*powf(h,k==54?46:19)*(k==54?.31:.093))+c*(rim*(k==55?.63:.23));}
+ /^ return fog(a,d,t);/i\ if(k==57)a=Keratin::plate(a,c,m.c,r.hit.u,r.hit.v,q,n,d,li,t); if(k==55)a=Keratin::fiber(a,c,n,d,q,li,sets[r.hit.geomID].tri[r.hit.primID]); if(k==51||k==53||k==54||k==56){float h=sat(n.dot((sun-d).unit()));float rim=powf(1-sat(-n.dot(d)),3);a=a+solar*(li*powf(h,k==54?46:19)*(k==54?.31:.093))+c*(rim*(k==55?.63:.23));}
 ' "$tmp/core.h"
 sed -i 's/glow({.82,.226,.045})/M(V(.86,.192,.038),52)/;s/for(float h:{10.7f,12.36f})/if(fancy)coffers();for(float h:{10.7f,12.36f})/;/^void arch(/i #include "coffer.h"' "$tmp/palace.h"
 sed -i 's/ring({0,11.63,1.13}/if(fancy)sunDisk();else ring({0,11.63,1.13}/;s/ring({0,11.63,1.145}/if(!fancy)ring({0,11.63,1.145}/' "$tmp/palace.h"
