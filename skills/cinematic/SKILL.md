@@ -1,19 +1,34 @@
 ---
 name: cinematic
-description: 使用 All Movie 仓库制作纯代码写实三维短片。用于新布景、动态摄影、跨 Agent 复拍、逐镜验收。Cinematic V10 RC1 带三景可执行校准，保留 V9.5.1 正式收片和 1.7 双轨标准。
+description: 使用 All Movie 仓库制作纯代码写实三维短片。用于新布景、动态摄影、跨 Agent 复拍、逐镜验收。Cinematic V10 RC1 带三景可执行校准，保留 V9.5.1 正式收片和 1.7 双轨标准。跨 Agent 复拍使用 guard 入口。
 ---
 
 # All Movie 纯代码制作 · V10 RC1
+
+## 换 Agent 的第一条命令
+
+使用本仓库完整的 `cinematic-v10-guard` 分支或含这套门禁的主线。只复拍历史基准才使用旧 RC1 标签。先执行以下命令，保留输出目录和提交号。
+
+```bash
+run=$(mktemp -d)
+bash lib/v10rc/start "$run/base-check"
+```
+
+这会重建三景、比对解码摘要并跑制作和收片回归。新题材必须单独验证。要复现[踏风四景静帧实验](../../lab/sky-gate/)时可改为 `bash lib/v10rc/start "$run/sky" sky`。不得用已有片、草图或角色签核补齐新场景的证据。
+
+- 原 studio 的正式动态只接受适配过的流程。粗剪必须包含每一镜的风险帧。投稿前审核原尺寸、灰模、侧视、开关和手机图。每个场景单独写明失败位置。有一项不合格即内部返修。
+- 新影片出片统一用 `python lib/v10rc/deliver.py films/片名 已审母版.mp4 新路径.mp4`。它调用 archive release，检查包清单、批次签核、文件内容、尺寸、帧率、总帧及解码。只有其导出的本地母版可以进入发布流程。发布仍需用户授权。未知引擎、缺证或运行错误一律报告 HOLD，禁止直接把 ffmpeg 输出上传。
+- 此入口不会发送文件，也不能拦截绕开项目工具的手动 git push。旧片专用路径和既有签核不可移用。汇报时分别列出环境校准、逐景静帧、原速试拍、正式收片，未完成的写明未通过。
 
 ## 先证明拿到的是同一套工具
 
 此技能依赖完整 Git 工程，包括链接文件、光照程序、模型、参照与检查器。任何 Agent 换环境或换版先执行下面的校准。复拍旧片时直接遵循该片锁定版本。
 
-1. 在项目根运行 `git rev-parse HEAD`，查看 `lib/v10/lock.json`。旧分支也有同名技能。如果只有本文、目录不全或找不到 10-rc1，在新的空路径检出这个版本，原工程不动。
-2. 按[环境和版本](../../lib/v10/README.md)检查依赖。不要假设有上次的编译产物。以下命令使用 Bash，每次选择新的目录。
+1. 在项目根运行 `git rev-parse HEAD`，查看 `lib/v10/lock.json`。旧分支也有同名技能。如果只有本文、缺 lib/v10rc/start、目录不全或找不到 10-rc1，在新的空路径检出这个版本，原工程不动。
+2. 上方启动命令已完成时无需重复校准。分步排错时按[环境和版本](../../lib/v10/README.md)检查依赖。不要假设有上次的编译产物。以下命令使用 Bash，每次选择新的目录。
 
 ```bash
-git clone --depth 1 --branch cinematic-v10-rc1 https://github.com/lance-baba/all-movie.git all-movie-v10
+git clone --depth 1 --branch cinematic-v10-guard https://github.com/lance-baba/all-movie.git all-movie-v10
 cd all-movie-v10
 git rev-parse HEAD
 python lib/v10/movie.py doctor

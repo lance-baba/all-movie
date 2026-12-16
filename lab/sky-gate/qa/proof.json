@@ -1,0 +1,358 @@
+{
+  "source": "542fde850c2cf9521f7375eecf3bb69f9e020cf399f88e2ff3f6a4017a7cccf1",
+  "calibration": "8446e22050e8e7003ac8a9f9cbe3f3b5687dc396c08aebf655504cefc5d4ab34",
+  "images": {
+    "1-clay.png": [
+      [
+        1,
+        512,
+        4,
+        168,
+        0
+      ],
+      "SKY_CLAY",
+      "ac0c791ba0b65755a883e7b60fca361a84fba8478e0288442e3a5c38ef209834"
+    ],
+    "1-left.png": [
+      [
+        1,
+        512,
+        4,
+        168,
+        -1
+      ],
+      "SKY_CLAY",
+      "3c783f8bc4b4dd9a574fa9232c122d35bcd52ae211d6cdc10d2de015801d86a8"
+    ],
+    "1-right.png": [
+      [
+        1,
+        512,
+        4,
+        168,
+        1
+      ],
+      "SKY_CLAY",
+      "6f24326d73c4354422b303b5056fce2e983b8942cc62e21d6cb47d2832729205"
+    ],
+    "1-side.png": [
+      [
+        1,
+        640,
+        4,
+        168,
+        1
+      ],
+      "",
+      "aceef74df809d968560d8094e17bf66773b5410b83460b1f002f3fb8c4283f95"
+    ],
+    "1-clear.png": [
+      [
+        1,
+        640,
+        4,
+        168,
+        0
+      ],
+      "SKY_CLEAR",
+      "e24380621959d829abeb133a0c48f9adbb4e15e8c93e006d791a4d12e599b006"
+    ],
+    "1-on.png": [
+      [
+        1,
+        640,
+        4,
+        168,
+        0
+      ],
+      "",
+      "d9cbedc1c9c73bd6528b034429551e9cb9331d1002488e4e6cadd086c479464b"
+    ],
+    "1-hero.png": [
+      [
+        1,
+        1600,
+        9,
+        168,
+        0
+      ],
+      "",
+      "94a302f1ccc7c36f74b9cd6af755248373f59c6c7a6b13c17df306479432d88a"
+    ],
+    "1-phone.png": [
+      [
+        1,
+        1600,
+        9,
+        168,
+        0
+      ],
+      "",
+      "5f84a0d8dcfd86b176668a13add47e583b9528f0978d033bcf8cbaa91f745645"
+    ],
+    "2-clay.png": [
+      [
+        2,
+        512,
+        4,
+        207,
+        0
+      ],
+      "SKY_CLAY",
+      "45259358f9dc0ddaf18ba4475e0926b06482180bc931e58aa33495d55c0ddacb"
+    ],
+    "2-left.png": [
+      [
+        2,
+        512,
+        4,
+        207,
+        -1
+      ],
+      "SKY_CLAY",
+      "a1568e58ef7649dab85fbed03d110e568093289d685676aa3a8ba0e8e3cba509"
+    ],
+    "2-right.png": [
+      [
+        2,
+        512,
+        4,
+        207,
+        1
+      ],
+      "SKY_CLAY",
+      "4da7a468c2e967e9ced7da616d85aadcc52a8ce2d1463c557be8fb3160291c63"
+    ],
+    "2-side.png": [
+      [
+        2,
+        640,
+        4,
+        207,
+        1
+      ],
+      "",
+      "cdf68d77e56601156d25ec82ecb0aa04e0cfcab334defb73dab5d3901486e6f9"
+    ],
+    "2-clear.png": [
+      [
+        2,
+        640,
+        4,
+        207,
+        0
+      ],
+      "SKY_CLEAR",
+      "10f4039127638efdcf52aa709aa64444092efb86ad1b7bbfe98f97d33e70bcd9"
+    ],
+    "2-on.png": [
+      [
+        2,
+        640,
+        4,
+        207,
+        0
+      ],
+      "",
+      "83fb66016dc39f2145b09296c3133cdf4d8a277f2d2b992db395b958082c0f9b"
+    ],
+    "2-hero.png": [
+      [
+        2,
+        1600,
+        9,
+        207,
+        0
+      ],
+      "",
+      "50f605e5aa4f48ff45a6b1e65b43adaabeefa1f0a8cf6ffbca09f738de297428"
+    ],
+    "2-phone.png": [
+      [
+        2,
+        1600,
+        9,
+        207,
+        0
+      ],
+      "",
+      "b9e22209464ca9ad3811a350543252fa4af8ea97f739042db52514162b810302"
+    ],
+    "3-clay.png": [
+      [
+        3,
+        512,
+        4,
+        153,
+        0
+      ],
+      "SKY_CLAY",
+      "4fea3bd198645b5fe8c90ec1f4455cf4b94cda38cecb5ed85e3496ed4d080fd4"
+    ],
+    "3-left.png": [
+      [
+        3,
+        512,
+        4,
+        153,
+        -1
+      ],
+      "SKY_CLAY",
+      "ee05f0fdbfc17cbe80271a8b8bc7b1c06007dc50642df8d115aa22301e999c89"
+    ],
+    "3-right.png": [
+      [
+        3,
+        512,
+        4,
+        153,
+        1
+      ],
+      "SKY_CLAY",
+      "3696ccd7f127bfbf49e43ff2333db2e0f344fefddfcffac0bf418add9b062524"
+    ],
+    "3-side.png": [
+      [
+        3,
+        640,
+        4,
+        153,
+        1
+      ],
+      "",
+      "4e5f26f20affb1385e7d643735e4c91368d8d95026ec0e48cb717c3473365faa"
+    ],
+    "3-clear.png": [
+      [
+        3,
+        640,
+        4,
+        153,
+        0
+      ],
+      "SKY_CLEAR",
+      "848713be8726d3a6f0b457cdeeb06811d1fff1a9a946627d09ea3a374481a221"
+    ],
+    "3-on.png": [
+      [
+        3,
+        640,
+        4,
+        153,
+        0
+      ],
+      "",
+      "baf2a09ebb0936824c47f13e0b4327cac3076424ae2be2ad546bc35d0260326c"
+    ],
+    "3-hero.png": [
+      [
+        3,
+        1600,
+        9,
+        153,
+        0
+      ],
+      "",
+      "9dbb4f87d2a6f57d7084b9f8ea69edee3f3c14d7aca4b9ed0d2548c75dc891a8"
+    ],
+    "3-phone.png": [
+      [
+        3,
+        1600,
+        9,
+        153,
+        0
+      ],
+      "",
+      "2a0e39ff4d933d9af67d27a4a60d64d4bcc7a86f1939ca572abd8a03dfae8995"
+    ],
+    "4-clay.png": [
+      [
+        4,
+        512,
+        4,
+        398,
+        0
+      ],
+      "SKY_CLAY",
+      "c9770a375aaa88f883e31307d720141fc2bbbd8025f123b20bd79ca355355361"
+    ],
+    "4-left.png": [
+      [
+        4,
+        512,
+        4,
+        398,
+        -1
+      ],
+      "SKY_CLAY",
+      "a8fdeb1ca029e24c8758b800a71df2295dc0eb646c8904bef1f107a81f60b5f7"
+    ],
+    "4-right.png": [
+      [
+        4,
+        512,
+        4,
+        398,
+        1
+      ],
+      "SKY_CLAY",
+      "2240a9df609436e4b08f3ef3d72064bbb3f8912caf6cc7f154e1f8718a02b788"
+    ],
+    "4-side.png": [
+      [
+        4,
+        640,
+        4,
+        398,
+        1
+      ],
+      "",
+      "1bc1232d42f4aedbcdddab8feb455700d903e669bde69a237b3eb3e239763458"
+    ],
+    "4-clear.png": [
+      [
+        4,
+        640,
+        4,
+        398,
+        0
+      ],
+      "SKY_CLEAR",
+      "ef0714c1ad2ff09a1830201ac649409de5a38f5096908072021bfccc93536791"
+    ],
+    "4-on.png": [
+      [
+        4,
+        640,
+        4,
+        398,
+        0
+      ],
+      "",
+      "e920531c63f16c57af6bae73b9c43e01ba1141a45ddabcaf61b070a23fd675bc"
+    ],
+    "4-hero.png": [
+      [
+        4,
+        1600,
+        9,
+        398,
+        0
+      ],
+      "",
+      "c5182e80513861946b2c3becaaef5e3d3ab27b9929d69378583e991403f2d5f2"
+    ],
+    "4-phone.png": [
+      [
+        4,
+        1600,
+        9,
+        398,
+        0
+      ],
+      "",
+      "6afb922332cb501f056bf2418873fc3ca8a7447ece7f54c4e352215a3ea93115"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "batch": "b07c7374d0af349a62acac230fb0e70f9665c50187f5f89dbce4f4f3b53cc516",
+  "metrics": {
+    "1": {
+      "air": 47.1231,
+      "parallax": 23.2118,
+      "resolution": 2.0088,
+      "clip": 0.0,
+      "sigma": 41.7583
+    },
+    "2": {
+      "air": 43.3273,
+      "parallax": 6.3267,
+      "resolution": 0.7849,
+      "clip": 0.0,
+      "sigma": 35.8672
+    },
+    "3": {
+      "air": 40.5169,
+      "parallax": 6.8126,
+      "resolution": 0.7471,
+      "clip": 0.0,
+      "sigma": 26.7566
+    },
+    "4": {
+      "air": 19.0741,
+      "parallax": 16.6995,
+      "resolution": 2.4242,
+      "clip": 0.0,
+      "sigma": 39.4838
+    }
+  },
+  "policy": "823babd2935d9a6a72ac5c367fda9c8c4a0a2582a524cad20b148ab6863cf071"
+}

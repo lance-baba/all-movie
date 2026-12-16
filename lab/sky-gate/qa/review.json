@@ -1,0 +1,129 @@
+{
+  "screen": "44721a19771395e3e222d791185d0d4014c0874f5356bee73f305df73c21571f",
+  "scenes": {
+    "1": {
+      "reviewer": "制作方内部视觉复核",
+      "geometry": {
+        "passed": false,
+        "note": "花瓣弧面已改善，门洞背后岩块仍过直。"
+      },
+      "material": {
+        "passed": false,
+        "note": "水面倒影可读，近处花瓣未见明显叶脉。"
+      },
+      "lighting": {
+        "passed": false,
+        "note": "月门后有光束，花蕊像固定亮点。"
+      },
+      "scale": {
+        "passed": false,
+        "note": "远近花朵尺寸分布相近。"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "侧视机位仍能识别月门。"
+      },
+      "phone": {
+        "passed": true,
+        "note": "红花和人物轮廓可见。"
+      },
+      "model_look_absent": {
+        "passed": false,
+        "note": "左岸平直剪影和重复花朵仍显人工。"
+      }
+    },
+    "2": {
+      "reviewer": "制作方内部视觉复核",
+      "geometry": {
+        "passed": false,
+        "note": "左下崖体露出大三角切面。"
+      },
+      "material": {
+        "passed": false,
+        "note": "岩面和树干接合生硬。"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "相较清空雾效果，远峰有层次。"
+      },
+      "scale": {
+        "passed": false,
+        "note": "近处树与岛的比例仍不协调。"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "侧视能看到相同浮岛。"
+      },
+      "phone": {
+        "passed": true,
+        "note": "远处人物可辨。"
+      },
+      "model_look_absent": {
+        "passed": false,
+        "note": "左下仍像拼装模型。"
+      }
+    },
+    "3": {
+      "reviewer": "制作方内部视觉复核",
+      "geometry": {
+        "passed": false,
+        "note": "远处巨剑的轮廓相似。"
+      },
+      "material": {
+        "passed": false,
+        "note": "剑柄、护手过于规整。"
+      },
+      "lighting": {
+        "passed": false,
+        "note": "闪电亮起时背景整体变亮，局部照明不足。"
+      },
+      "scale": {
+        "passed": true,
+        "note": "远近巨剑可辨。"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "侧视看得见腾空人物。"
+      },
+      "phone": {
+        "passed": true,
+        "note": "落脚目标清楚。"
+      },
+      "model_look_absent": {
+        "passed": false,
+        "note": "重复剑体和雨线仍像游戏。"
+      }
+    },
+    "4": {
+      "reviewer": "制作方内部视觉复核",
+      "geometry": {
+        "passed": true,
+        "note": "台阶和廊门层次可读。"
+      },
+      "material": {
+        "passed": false,
+        "note": "近处石面有变化，远殿窗格和灯笼重复。"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "屋檐暗部和前后层次有改善。"
+      },
+      "scale": {
+        "passed": true,
+        "note": "人物和台阶比例可读。"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "侧图保留建筑和中轴。"
+      },
+      "phone": {
+        "passed": true,
+        "note": "主体与台阶可辨。"
+      },
+      "model_look_absent": {
+        "passed": false,
+        "note": "远殿的重复像复制的模块。"
+      }
+    }
+  }
+}

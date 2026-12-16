@@ -11,6 +11,7 @@ python lib/v10/movie.py doctor
 python lib/v10/movie.py demo "$dest/base"
 python lib/v10/movie.py verify
 python -m unittest discover -s lib/v10rc -p 'test_*.py'
+python -m unittest discover -s lib/actions
 python lib/actions/archive.py list
 if [[ ${2-} == sky ]]; then
  python lib/v10rc/sky.py capture "$dest/evidence" "$dest/base/preview"
