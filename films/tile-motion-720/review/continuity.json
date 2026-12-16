@@ -1,0 +1,8 @@
+{
+  "preview_frames": 264,
+  "corresponding_hd_frames": "0, 2, ... 526",
+  "luma_mae_255": 4.078335762023926,
+  "max_frame_mae": 7.54830265045166,
+  "worst_frame": 12,
+  "audio_correlation": 0.999220630930891
+}
