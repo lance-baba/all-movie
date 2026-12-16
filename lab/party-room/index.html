@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#191b19">
+<title>就吹一个 · 三组客厅试景</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#191b19;color:#f6f1e5;font:15px/1.5 system-ui,"PingFang SC",sans-serif}
+main{margin:auto;max-width:1150px;padding:24px 22px 36px}
+header,nav,footer,figcaption,.strip{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-size:clamp(21px,3vw,30px);letter-spacing:.04em;margin:0}small,footer,aside{font-size:13px;color:#b9bdb6}
+header a{color:#fcd691;font-size:14px;text-decoration:none}
+nav{margin:18px 0 14px;border-bottom:1px solid #414740;justify-content:flex-start;gap:22px}
+button{cursor:pointer;background:none;color:#c0c6c0;font:inherit;border:none;padding:8px 2px;border-bottom:2px solid transparent}
+button[aria-pressed=true]{color:#ffdb99;border-color:#ffcb70}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;max-width:min(100%, calc(168.75svh - 480px));margin:auto;min-width:min(100%,640px)}
+figure{margin:0}img{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;border-radius:7px;background:#30342f}
+figcaption{margin-bottom:9px;font-size:14px}b{color:#ffd68d}aside{margin:16px auto 0;max-width:800px;text-align:center}
+footer{margin-top:16px;padding-top:12px;border-top:1px solid #414740}
+.strip{display:none}a{color:inherit}
+@media(max-width:720px){
+main{padding:12px 12px 24px}nav{margin:6px 0;justify-content:space-between;gap:0;font-size:14px}
+.strip{display:flex;background:#282d29;border-radius:8px;margin:9px 0;gap:0}
+.strip button{font-size:13px;flex:1;border:0;padding:7px 0}
+.strip button[aria-pressed=true]{background:#ffda95;color:#272113;border-radius:7px;font-weight:bold}
+section{display:block;min-width:0;width:min(100%,max(223px,calc(56.25svh - 126px)))}
+figure:not(.shown),figcaption{display:none}
+aside{font-size:13px;margin:9px auto}footer{font-size:12px;flex-wrap:wrap}
+}
+</style>
+<main>
+<header><h1>就吹一个 <small> / 客厅试景</small></h1><a href="../just-one-final/">原片播放 ↗</a></header>
+<nav aria-label="选择镜头"></nav>
+<div class="strip" aria-label="选择布景"></div>
+<section aria-label="同机位布景对照"></section>
+<aside aria-live="polite"></aside>
+<footer><span id="time"></span><span>点击图片查看原图 · 1080 × 1920</span></footer>
+</main>
+<script>
+const shots=[[56,'推回泵','先看手和泵，再看人物头部轮廓与墙面是否分开。'],[175,'吹气球','注意窗花、窗框和窗外树叶，哪一版最容易看清表情？'],[300,'按气嘴','看气球口、手指和蓝泵，上方的陈设会不会分散注意力？'],[420,'看成果','比较拱门、蛋糕和周围的布置，哪一间更像准备过生日的家？']]
+const sets=[['A','原片','原客厅 · 原景深'],['B','旧景轻改','去婚庆装饰 · 减弱虚化'],['C','新客厅','现代生日客厅 · 减弱虚化']]
+const q=s=>document.querySelector(s)
+let frame=0,active=2
+function draw(){
+ const [n,label,note]=shots[frame]
+ q('aside').textContent=note
+ q('#time').textContent='00:'+String(Math.floor(n/24)).padStart(2,'0')+'.'+String(Math.round(n%24/24*100)).padStart(2,'0')+' · 帧 '+n+'（从 0 计）'
+ for(const [i,fig] of [...q('section').children].entries()){
+  const src='shots/'+sets[i][0]+n+'.jpg'
+  fig.classList.toggle('shown',i===active)
+  fig.querySelector('a').href=src
+  const image=fig.querySelector('img')
+  if(image.getAttribute('src')!==src)image.src=src
+  image.alt=label+' · '+sets[i][2]
+ }
+ for(const [parent,index] of [['nav',frame],['.strip',active]])[...q(parent).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
+}
+function button(parent,text,act){const el=document.createElement('button');el.textContent=text;el.onclick=()=>{act();draw()};q(parent).append(el)}
+shots.forEach((s,i)=>button('nav',s[1],()=>frame=i))
+sets.forEach(([letter,name,desc],i)=>{
+ button('.strip',letter+' '+name,()=>active=i)
+ q('section').insertAdjacentHTML('beforeend','<figure><figcaption><b>'+letter+'</b>'+desc+'</figcaption><a><img alt=""></a></figure>')
+})
+draw()
+</script>
+</html>
