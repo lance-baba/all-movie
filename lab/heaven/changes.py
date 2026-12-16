@@ -9,7 +9,7 @@ from review import FRAMES, root, check
 from screen import audit
 from check_research import verify_source
 
-from lighting import BASE
+BASE='5df89618de828491c2d3b8a7cfa7ad92753fa5e9'
 # Original 1600x900 sensor coordinates. The first two frames protect the falls.
 REGIONS = {
     15: ('water', (860, 540, 1200, 900)),

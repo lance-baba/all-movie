@@ -1,0 +1,34 @@
+#define DRAGON_CAGE
+template<class Panels>
+void saveCage(const vector<V>& vertices,const Panels& panels){
+ FILE* out=fopen("net.bin","wb");if(!out)abort();
+ int sizes[]={int(vertices.size()),int(panels.size())};
+ fwrite(sizes,4,2,out);fwrite(vertices.data(),sizeof(V),vertices.size(),out);
+ for(auto q:panels){int face[]={q.a,q.b,q.c,q.d,q.branch};fwrite(face,4,5,out);}
+ if(fclose(out))abort();
+}
+#include "creatures.h"
+V journey(float){abort();} // cranes are outside this single-asset export
+int main(int argc,char** argv){
+ if(argc!=3)return 1;
+ float t=atoi(argv[1])/24.f;
+ F.o=-spineAt(t,0);riverDragon(t);
+ if(atoi(argv[2])){
+  FILE* file=fopen("mesh.bin","wb");if(!file)abort();
+  auto& s=sets[0];
+  for(size_t i=0;i<s.tri.size();i++){
+   auto face=s.tri[i];auto mat=s.mat[i];V color=mat.c;
+   V n=(face.b-face.a).cross(face.c-face.a).unit();
+   if(n.dot(n)<.1)continue;
+   for(V p:{face.a,face.b,face.c}){
+    V normal=n,c=color;
+    if(mat.k==57){
+     Hide h=hideCorners.at(int(color.x));normal=h.n;c=h.c;
+     color=V(color.y,color.z,color.x);
+    }
+    V fields[]={p,normal,c};fwrite(fields,sizeof(V),3,file);
+   }
+  }
+  if(fclose(file))abort();
+ }
+}

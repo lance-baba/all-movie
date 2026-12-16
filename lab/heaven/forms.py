@@ -27,6 +27,9 @@ for name,t in [('relaxed',8.27),('open',9.43),('turn',9.81)]:
           f'riverDragon({t});F=Frame{{}}')
     OBJECTS.append((name,code,-1,21))
 
+for frame in (214,235):
+    OBJECTS.append((f"scapula-{frame}", f"F.o=-spineAt({frame}/24.f,15.4);riverDragon({frame}/24.f);F=Frame{{}}",-2,19))
+
 def inspect(out):
     import lighting
     lighting.verify()
