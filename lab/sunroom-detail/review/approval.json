@@ -1,0 +1,15 @@
+{
+  "proof": "07f2b899281bedab6cca07e23aca80070c192315812d87e91fafad79813db618",
+  "sets": {
+    "sunroom": {
+      "reviewer": "Codex · 本次新场景选用复核（模型视觉检查，非真人签字）",
+      "feedback": "本次明确选用新客厅。复看入口全景、沙发正侧、杯子、茶几和玄关，桌脚与地毯、杯与桌面的支撑关系清楚，软包和木纹方向可辨。窗边斜阳高光偏亮，演员避开最亮区域。宽景能建立沙发与窗的空间关系，近景能辨认靠枕与座缝。作为室内生活短剧背景通过；人物、手部接触另试拍。",
+      "passed": true,
+      "scale": true,
+      "surface": true,
+      "lighting": true,
+      "composition": true,
+      "realism": true
+    }
+  }
+}

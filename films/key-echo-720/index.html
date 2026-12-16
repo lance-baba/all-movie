@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17110f">
+<title>找到了 · 先别费劲</title>
+<meta name="description" content="我妈说找到了，我顺手把打气泵推了回去。">
+<meta property="og:image" content="https://lance-baba.github.io/all-movie/key-echo-720/cover.jpg">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--cream:#fff1db;--orange:#ffbc6b;--top:max(14px,env(safe-area-inset-top));--bottom:max(14px,env(safe-area-inset-bottom))}
+body{margin:0;color:var(--cream);background:#17110f;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+body::before{content:'';position:fixed;inset:-10%;background:linear-gradient(160deg,#190f0bd4,#120d0af2),url(cover.jpg) center/cover;filter:blur(55px);z-index:-1}
+main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;padding:var(--top) 16px var(--bottom)}
+video{background:#120f0d;border-radius:16px;box-shadow:0 12px 44px #0a030662;display:block;object-fit:contain;aspect-ratio:9/16;width:min(100%,540px,calc((100vh - 168px)*.5625));width:min(100%,540px,calc((100dvh - var(--top) - var(--bottom) - 146px)*.5625))}
+footer{width:min(100%,440px)}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:7px;color:var(--orange);font-size:13px;font-weight:650;letter-spacing:.13em}
+h1{font:700 clamp(22px,5vw,27px)/1.3 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.04em;margin:5px 0 11px}
+small{color:#decaba;font-size:12px}
+a,button{color:inherit;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;line-height:1;cursor:pointer;font:600 14px system-ui,sans-serif;text-decoration:none;background:#ffffff0e;border:1px solid #ffeed03d;border-radius:25px}
+a:focus-visible,button:focus-visible{outline:2px solid white;outline-offset:3px}
+button{flex:1}a[download]{flex:1.3;background:var(--orange);border-color:transparent;color:#2e1607}
+#fallback{color:var(--orange);margin-top:8px;font-size:13px}
+[hidden]{display:none}
+@media(orientation:landscape) and (max-height:640px){main{flex-direction:row;gap:24px}video{width:calc((100dvh - var(--top) - var(--bottom))*.5625)}footer{max-width:330px;min-width:0}nav{flex-wrap:wrap}}
+@media(max-width:350px){button,a{font-size:13px;padding:0 9px}}
+</style>
+</head>
+<body>
+<main>
+<video controls playsinline webkit-playsinline preload="metadata" poster="cover.jpg" src="film.mp4" aria-label="找到了，普通话，含字幕"><a href="film.mp4">直接播放高清版</a></video>
+<footer>
+<header>
+<div class="brand"><svg aria-hidden="true" width="20" height="22" viewBox="0 0 24 26" fill="none"><circle cx="12" cy="6" r="4" stroke="#ffc04b" stroke-width="3"/><circle cx="12" cy="16" r="8" stroke="#ffc04b" stroke-width="3"/><circle cx="12" cy="16" r="2" fill="#70dacc"/></svg>先别费劲</div>
+<small>普通话 · 15 秒 · <span id="res">720p</span></small>
+</header>
+<h1>找到了</h1>
+<nav>
+<button id="switch" type="button">切换省流版</button>
+<a href="film.mp4" download="找到了.mp4"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载高清 MP4</a>
+</nav>
+<div id="fallback" hidden>加载失败，<a href="phone.mp4">直接打开省流版</a></div>
+</footer>
+</main>
+<script>
+const v=document.querySelector("video"),swap=document.querySelector("#switch"),res=document.querySelector("#res"),fallback=document.querySelector("#fallback");
+let lite=false;
+swap.onclick=()=>{
+  const from=v.ended?0:v.currentTime, resume=!v.paused;
+  lite=!lite;
+  swap.disabled=true;
+  fallback.hidden=true;
+  res.textContent=lite?'540p':'720p';
+  swap.textContent=lite?'切换高清版':'切换省流版';
+  v.onloadedmetadata=()=>{
+    if(from>0)v.currentTime=Math.min(from,v.duration);
+    swap.disabled=false;
+  };
+  v.src=lite?'phone.mp4':'film.mp4';
+  v.load();
+  if(resume)v.play().catch(()=>{});
+};
+v.onerror=()=>{swap.disabled=false;fallback.hidden=false};
+</script>
+</body>
+</html>
