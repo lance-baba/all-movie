@@ -35,6 +35,7 @@ void player(int id){
  float tilt=mom?-.062:.09*sin(t*4),pitch=.39*look+.1*nod;
  float yaw=mom?-.31+.08*look-.33*ramp(13,14):.47*sin(t*4.4)*(1-ramp(8.2,9))+.86*ramp(12.75,13.48);
  if(!mom)yaw+=(.56+.27*sin(16*(t-9.08)))*span(8.72,9.09,9.78,10.2)-.36*beat(10.31,.18)+.34*beat(10.79,.15);
+ if(!mom&&t<7.59){yaw=.32-.69*ramp(6.12,6.67)+.54*ramp(7.16,7.58);tilt=.038*beat(6.51,.19);pitch=.17+.24*beat(6.48,.27);}
  float blink=beat(6.14,.12)+beat(8.63,.12)+beat(9.84,.1)+beat(13.7,.11)+beat(14.65,.095);
  float open=(1-blink)*(1-.34*smile+.22*puzzled),hug=0;
  Frame save=pose({-.099*sin(tilt),1.659+.003*sin(t*3)-.016*nod-.021*look,.045+pitch*.087},yaw,pitch,tilt);

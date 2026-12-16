@@ -1,10 +1,12 @@
 # 先别费劲 · 找到了
 
-[手机播放页](https://lance-baba.github.io/all-movie/key-echo-720/) · [高清 MP4](https://lance-baba.github.io/all-movie/key-echo-720/film.mp4) · [省流 MP4](https://lance-baba.github.io/all-movie/key-echo-720/phone.mp4) · [剧本与发布文案](PUBLISH.md) · [技术与画面复核](REVIEW.md)
+[手机播放页](https://lance-baba.github.io/all-movie/key-echo-action/) · [高清 MP4](https://lance-baba.github.io/all-movie/key-echo-action/film.mp4) · [省流 MP4](https://lance-baba.github.io/all-movie/key-echo-action/phone.mp4) · [剧本与发布文案](PUBLISH.md) · [技术与画面复核](REVIEW.md)
 
 ![封面](cover.jpg)
 
 ## 版本
+
+本次修订保留[原晴窗版](https://lance-baba.github.io/all-movie/key-echo-720/)。手从坐垫前边伸入，靠枕抬起后再扫过坐垫。横移时先移一脚再跟另一脚，站定听铃。取出钥匙时用肩腕位置反推肘部，手腕翻转，挂件独立下垂。
 
 保留[上版](../key-echo-final/)的 15 秒对白、拟音与七镜节奏，换到[晴窗客厅](../../lab/sunroom-detail/)。掀起沙发上的黄色靠枕，女主改穿米色绞花针织衫，男主夹克的斜插袋随手腕进出张合。口袋和手指采用程序化遮挡，未做完整布料动力学模拟。
 

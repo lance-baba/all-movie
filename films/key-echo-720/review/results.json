@@ -7,8 +7,8 @@
     "playback": "review/playback.json"
   },
   "technical_pass": true,
-  "digest": "f731b1540fce8d68ff0c438eb7c14342604b2207512462dcbdb35a4a43fe443e",
-  "lock": "36e19a6c20a4db45d5e785f67ed32b63610abd40f61a17339facf2bf87716eb8",
+  "digest": "ac88e77ff0d3ea2b8462c0b282edd59da9c47c7ffdf0d81391c65f61ebf07ab5",
+  "lock": "1ee7da3dff45e558a12888c713d285397d8e00757eda463035baa567ed68b78f",
   "normal_speed_review": {
     "passed": true,
     "record": "review/normal_speed_review.md"
