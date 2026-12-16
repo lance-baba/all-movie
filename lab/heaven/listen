@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+mkdir -p "$1"
+python -B music.py "$1"
+for a in sky music foley; do
+  ffmpeg -nostdin -v error -y -i "$1/$a.wav" -b:a 224k "$1/$a.mp3"
+done
