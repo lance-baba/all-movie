@@ -17,7 +17,11 @@ V ankle(float t,int j){
  float z=j*(.245+.101*pulse(17.57,.47,t))+.09*pulse(17.49,.44,t);
  return V(j*.083,.105+board(z-.055)+lift(t,j),z);
 }
-float bank(float t){return .067*sin((t-19)*3)*ride(t)+.058*pulse(17.64,.45,t);}
+float bank(float t){
+#ifdef SERENE
+ return .067*sin((t-19)*3)*ride(t)*ease(23.64,21.52,t)+.058*pulse(17.64,.45,t);
+#endif
+ return .067*sin((t-19)*3)*ride(t)+.058*pulse(17.64,.45,t);}
 float load(float t){return .157*pulse(19.15,.168,t)+.021*pulse(19.72,.29,t);}
 float gust(float t){
  return .54+.26*ease(16.7,17.4,t)-.23*pulse(18.7,.37,t)+.38*ease(19,20.5,t);

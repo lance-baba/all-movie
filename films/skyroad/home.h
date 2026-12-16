@@ -103,6 +103,9 @@ void first(float t){
  tuck+=ease(16.68,17.21,t)*(1-ease(18.47,19,t));
  crouch+=.22*pulse(16.65,.16,t)+.246*pulse(19.105,.209,t);
  float phase=t*TAU*1.82;
+#ifdef SERENE
+ h+=33*ease(21.5,28.3,t);
+#endif
  V p(.21*sinf(.91*t),h,-s);
 #ifdef JADE_LEAP
  leapOrigin=p;

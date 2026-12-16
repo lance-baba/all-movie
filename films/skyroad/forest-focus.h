@@ -2,6 +2,9 @@
 // Filter distant radiance only. Keep the subpixel coverage of fine hair.
 void distantFocus(int W,int H,vector<V>&pix,vector<V>&farColor,vector<float>&coverage){
  int r=max(2,W/132);
+#ifdef SERENE
+ r=max(1,int(r*(1-.79*ease(22.7,25.1,T))+.5));
+#endif
  vector<V> row(W*H);
  vector<float> weight(W*H);
  #pragma omp parallel for

@@ -1,4 +1,4 @@
-// Six seconds on the original village timeline. Internal review, no new assets.
+// Village timeline and optional extended performance.
 #define JADE
 #define JADE_PERFORMANCE
 #define JADE_LEAP
@@ -13,7 +13,11 @@ int main(int argc,char**argv){
  if(w<32||w%8||samples<1||step<1)return 2;
  scene=0;seed=5439;home();commit();dev=rtcNewDevice("threads=2");
  fprintf(stderr,"frame,shot,face_px,chin_px,visible,scene_time\n");
+#ifdef SERENE
+ for(int i=96;i<288;i+=step){
+#else
  for(int i=0;i<144;i+=step){
+#endif
  T=(372+i)/24.f;
  swap(sets[0],sets[2]);sets[0].tri.clear();sets[0].mat.clear();
  seed=716;flash=0;first(T);
@@ -41,6 +45,25 @@ int main(int argc,char**argv){
  cam=target+V(sin(yaw),.32-.29*u,-cos(yaw))*(4.3+.19*sin(u*PI));
  lens=.69;roll=.093-.22*u;
  }
+#ifdef SERENE
+ if(i>=116&&i<156){
+ float u=(i-116)/40.f,yaw=.48-.55*u;
+ float dist=1.32+.64*ease(.28,1,u);
+ target=face+V(.062,-.032-.12*u,0);
+ cam=face+V(sin(yaw),.065-.14*u,-cos(yaw))*dist;
+ lens=.426+.113*u;roll=.024*sin(PI*u);
+ }else if(i>=156&&i<222){
+ float u=(i-156)/66.f,yaw=.46+1.74*smooth(u);
+ target=leapOrigin+V(0,1.31-.035*u,0);
+ cam=target+V(sin(yaw),.046+.094*u,-cos(yaw))*(2.21+.84*u);
+ lens=.592;roll=.046*sin(PI*u);shot=5;
+ }else if(i>=222){
+ float u=(i-222)/66.f,yaw=2.09+.78*smooth(u);
+ target=leapOrigin+V(0,.88,-.24-.92*u);
+ cam=target+V(sin(yaw),.24-.253*u,-cos(yaw))*(4.75+5.7*u*u);
+ lens=.662;roll=.028*(1-u);shot=6;
+ }
+#endif
  camera(cam,target,roll,lens);
  focusLimit=(cam-face).len()+1.6;
  auto project=[&](float x,float y){

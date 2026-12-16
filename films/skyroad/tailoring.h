@@ -39,7 +39,14 @@ void sleeve(V p,V elbow,V hand,int j,float open,M cloth,int grade){
  +(.029+.012*sin(6*T-3*v+j))*open*ease(.45,.94,v);
 #endif
  float r=width+.007*sin(9*u+3*v)+.003*sin(15*u-7*v)+.005*sinf(42*v+3*sin(2*u+v))*pulse(.53,.187,v);
+#ifdef SERENE
+ // Carry the fabric to the wrist and lift the cuff when the palm opens.
+ float release=ease(19.45,19.85,T)*ease(.55,1,v);
+ c=c+b*(.022*release);
+ return c+(edge*cos(u)+up*sin(u))*r-Y*(.014+.066*open)*v*(1-.9*release);
+#else
  return c+(edge*cos(u)+up*sin(u))*r-Y*(.014+.066*open)*v;
+#endif
  },[&](float u,float v){return v>.93?band:grade&&v>.91?threadM:cloth;});
  // Close the top of the sleeve with a sloped shoulder seam.
  weave(48,12,[&](float u,float v){
@@ -51,6 +58,23 @@ void sleeve(V p,V elbow,V hand,int j,float open,M cloth,int grade){
 #endif
  return p+lift*v+(edge*cos(u)+edge.cross(a)*sin(u))*(width*sqrtf(sat(1-v*v)));
  },[&](float,float){return cloth;});
+#ifdef SERENE
+ if(T>=19.5){
+ // Shape a relaxed palm and spread the fingertips along the forearm axis.
+ float fold=ease(22.08+.058*j,23.74+.058*j,T);
+ V forward=(b-Y*(.18+.26*fold)).unit();
+ V across=forward.cross(Y).unit()*j,normal=across.cross(forward).unit();
+ Frame saved=place(hand,across,normal,forward);
+ M peach(0xe4ab8c,38);
+ oval({0,0,.012},{.037,.018,.047},peach,16);
+ for(int i=0;i<4;i++){
+ float k=i-1.5,x=k*.016,l=.066-.008*abs(k)-.006*(i==3);
+ V base(x,0,.042),tip(x*(1.44-.37*fold),-.009-.032*fold,.042+l-.016*fold);
+ curve(base,base+Z*.031,tip+Y*(.009+.02*fold)-Z*.018,tip,.009,peach,7,.65);
+ oval(tip,V(.006),peach,8);}
+ curve({-.025,0,0},{-.044,.002,.018},{-.055,-.009,.04},{-.053,-.014,.055},.014,peach,7,.54);
+ F=saved;return;}
+#endif
  oval(hand,V(.039,.05,.042),skin,16);
  for(int i=0;i<4;i++){
  V o=hand+V(j*.006,-.012,(i-1.5)*.017);

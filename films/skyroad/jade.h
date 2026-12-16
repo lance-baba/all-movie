@@ -9,7 +9,11 @@ float contour(float y,int col){
  float n=d*(S[b][col]-S[i][col])/(S[b][0]-S[i][0]);
  return mix(S[i][col],S[i+1][col],smooth(u))+u*(1-u)*(m*(1-u)-n*u);
 }
-float joy(){return screenTest?ease(1.72,2.45,T):pulse(21.15,1.41,T);}
+float joy(){
+#ifdef SERENE
+ return 1.36*ease(19.55,20.63,T)*ease(23.58,21.72,T)+.18*ease(22.51,23.58,T);
+#endif
+ return screenTest?ease(1.72,2.45,T):pulse(21.15,1.41,T);}
 float mouthLine(float x){return -57+.018*x+(.93+3.6*joy())*powf(sat(abs(x)/20),2);}
 float relief(float x,float y){
  float u=abs(x),m=y-mouthLine(x);

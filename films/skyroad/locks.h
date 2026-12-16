@@ -11,6 +11,9 @@ Guide simulate(float time,float run,float spread,float lean,int id){
  Look g=focus(t);
  float yaw=g.yaw;
  float gust=1.65+5.3*run+6*spread;
+#ifdef SERENE
+ gust+=15*ease(19.6,23.5,t);
+#endif
  V fixed=V(-.053*sin(yaw),.016*run*cos(22.87*t),.053*(cos(yaw)-1));
  p[0]=fixed+V(root.x*cos(yaw)-root.z*sin(yaw),root.y,root.z*cos(yaw)+root.x*sin(yaw));
  for(int i=1;i<=16;i++){

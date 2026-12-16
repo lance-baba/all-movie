@@ -25,6 +25,9 @@ void mount(V p,float angle,int level){
  F=f;
 }
 #include "tailoring.h"
+#ifdef SERENE
+#include "serene.h"
+#endif
 void traveller(V origin,float yaw,float phase,float run,float tuck,float crouch,float spread,int grade,float lean=0){
  Frame oldf=place(origin,disk(yaw),Y,disk(yaw+PI/2));
  M silk(grade==2?0xdfd6bf:grade?0x73908b:0x677378,33);
@@ -95,6 +98,9 @@ void traveller(V origin,float yaw,float phase,float run,float tuck,float crouch,
 #ifdef JADE_WIND
  V wrist(j*(.177+reach),-.076+.105*reach-.064*j,.155*j+.084*riding);
  hand=e+mix(hand-e,wrist,sweep).unit()*.269;
+#endif
+#ifdef SERENE
+ settle(waist,sh,j,e,hand);
 #endif
  sleeve(sh,e,hand,j,spread,silk,grade);
  }
