@@ -1,0 +1,398 @@
+{
+  "screen": "88a61dd643e294cc9eec00b50514eaeca3faf1d508152d048f4afdfa9a9447e2",
+  "forms": {
+    "belfry": {
+      "passed": true,
+      "note": "钟楼重檐轮廓辨明，保持原位"
+    },
+    "citadel": {
+      "passed": true,
+      "note": "四重檐阶次分开，限远景"
+    },
+    "cloister": {
+      "passed": true,
+      "note": "支柱与廊顶衔接，作高低廊道"
+    },
+    "crane": {
+      "passed": true,
+      "note": "羽翼伸展完整，远处散群"
+    },
+    "crossing": {
+      "passed": true,
+      "note": "石拱弧线沿柱展开，桥端藏入两岸"
+    },
+    "dragon": {
+      "passed": true,
+      "note": "头颈指向来向，背部弯折连续"
+    },
+    "fir": {
+      "passed": true,
+      "note": "树冠轮廓有层次，限崖侧"
+    },
+    "gatehouse": {
+      "passed": true,
+      "note": "两层屋面可读，桥头用"
+    },
+    "instrument": {
+      "passed": true,
+      "note": "保留高处铜环"
+    },
+    "ledge": {
+      "passed": true,
+      "note": "岩壁断面仍保留"
+    },
+    "lintel": {
+      "passed": true,
+      "note": "保留初入檐角"
+    },
+    "moon-gate": {
+      "passed": true,
+      "note": "远景圆门仍可辨"
+    },
+    "open": {
+      "passed": true,
+      "note": "嘴张开时牙列与舌分离，限快速掠过"
+    },
+    "relaxed": {
+      "passed": true,
+      "note": "闭口时吻部有厚度"
+    },
+    "scapula-214": {
+      "passed": true,
+      "note": "肩根衔接连续"
+    },
+    "scapula-235": {
+      "passed": true,
+      "note": "肢体转折可辨"
+    },
+    "steps": {
+      "passed": true,
+      "note": "坡道细节清楚，限远处"
+    },
+    "terrace": {
+      "passed": true,
+      "note": "圆台多层承托"
+    },
+    "town": {
+      "passed": true,
+      "note": "楼群保留山顶位置"
+    },
+    "turn": {
+      "passed": true,
+      "note": "颌部回收与须角分开"
+    }
+  },
+  "scenes": {
+    "189": {
+      "reviewer": "Codex · 制作方镜头构图内审",
+      "geometry": {
+        "passed": true,
+        "note": "头部在桥拱上方，龙须可见"
+      },
+      "material": {
+        "passed": true,
+        "note": "檐面与墙体可区分"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "逆光勾勒金角"
+      },
+      "scale": {
+        "passed": true,
+        "note": "龙首介于主楼和钟楼间"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "先见小龙和群鸟"
+      },
+      "phone": {
+        "passed": true,
+        "note": "雾中只需辨出角与口鼻"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "远景轮廓含雾，与楼阁同景"
+      }
+    },
+    "222": {
+      "reviewer": "Codex · 制作方镜头构图内审",
+      "geometry": {
+        "passed": true,
+        "note": "四肢与桥亭分开"
+      },
+      "material": {
+        "passed": true,
+        "note": "角鬃与面甲分色"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "额面有侧光"
+      },
+      "scale": {
+        "passed": true,
+        "note": "桥面仍完整可认"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "对准观者，颈背上弯"
+      },
+      "phone": {
+        "passed": true,
+        "note": "面部轮廓在雾前可辨"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "桥拱与立柱交叠自然"
+      }
+    },
+    "240": {
+      "reviewer": "Codex · 制作方镜头构图内审",
+      "geometry": {
+        "passed": true,
+        "note": "张口时上下颌分明"
+      },
+      "material": {
+        "passed": true,
+        "note": "牙齿和舌面色阶拉开"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "颌内较暗但未全黑"
+      },
+      "scale": {
+        "passed": true,
+        "note": "龙头增大，廊桥仍压在下方"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "初次右倾，鹤群已分散"
+      },
+      "phone": {
+        "passed": true,
+        "note": "张口方向可辨"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "头部保持立体，限迎面运动"
+      }
+    },
+    "247": {
+      "reviewer": "Codex · 制作方镜头构图内审",
+      "geometry": {
+        "passed": true,
+        "note": "下颌逼近下沿，眼睛在内"
+      },
+      "material": {
+        "passed": true,
+        "note": "吻端光滑，近看细纹偏弱"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "暗颌衬亮天"
+      },
+      "scale": {
+        "passed": true,
+        "note": "龙头占据画面大部"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "视线开始上移"
+      },
+      "phone": {
+        "passed": true,
+        "note": "侧面牙列和角可读"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "以此为快速避让瞬间，不用作停留特写"
+      }
+    },
+    "253": {
+      "reviewer": "Codex · 制作方镜头构图内审",
+      "geometry": {
+        "passed": true,
+        "note": "左缘裁切为越过视点"
+      },
+      "material": {
+        "passed": true,
+        "note": "颊鬃呈束，保留金色下须"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "背光暗面仍分得开"
+      },
+      "scale": {
+        "passed": true,
+        "note": "侧脸占左半，右楼很小"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "下潜时露出前爪"
+      },
+      "phone": {
+        "passed": true,
+        "note": "眼与爪同时入画"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "快速掠过可读，停格时束状感仍在"
+      }
+    },
+    "258": {
+      "reviewer": "Codex · 制作方镜头构图内审",
+      "geometry": {
+        "passed": true,
+        "note": "下颌出框，腿有连续肩根"
+      },
+      "material": {
+        "passed": true,
+        "note": "腹鳞转入阴影"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "天光勾出须尾"
+      },
+      "scale": {
+        "passed": true,
+        "note": "近爪压过楼阁"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "头已出画，开始看腹部"
+      },
+      "phone": {
+        "passed": true,
+        "note": "能辨出双爪"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "腹部弯曲连续"
+      }
+    },
+    "264": {
+      "reviewer": "Codex · 制作方镜头构图内审",
+      "geometry": {
+        "passed": true,
+        "note": "两侧爪趾与躯干可分"
+      },
+      "material": {
+        "passed": true,
+        "note": "腹鳞依曲面缩小"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "暗部轮廓清楚"
+      },
+      "scale": {
+        "passed": true,
+        "note": "龙腹斜过上方"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "尾部已露出"
+      },
+      "phone": {
+        "passed": true,
+        "note": "爪与白天对比强"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "曲线无明显硬折"
+      }
+    },
+    "275": {
+      "reviewer": "Codex · 制作方镜头构图内审",
+      "geometry": {
+        "passed": true,
+        "note": "后肢出框方向延续"
+      },
+      "material": {
+        "passed": true,
+        "note": "后腿暗鳞有层次"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "塔檐受光"
+      },
+      "scale": {
+        "passed": true,
+        "note": "后躯仍横跨楼顶"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "进入回正阶段"
+      },
+      "phone": {
+        "passed": true,
+        "note": "下方楼阁重新出现"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "山谷与肢体分层"
+      }
+    },
+    "305": {
+      "reviewer": "Codex · 制作方镜头构图内审",
+      "geometry": {
+        "passed": true,
+        "note": "桥面与廊柱分开"
+      },
+      "material": {
+        "passed": true,
+        "note": "瓦面反光细密"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "檐口侧光可辨"
+      },
+      "scale": {
+        "passed": true,
+        "note": "近屋顶遮挡后桥下部"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "下看桥谷"
+      },
+      "phone": {
+        "passed": true,
+        "note": "三层景物可分"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "桥墩深入雾中，未见悬空端"
+      }
+    },
+    "324": {
+      "reviewer": "Codex · 制作方镜头构图内审",
+      "geometry": {
+        "passed": true,
+        "note": "两层拱跨与右侧殿阁都可读"
+      },
+      "material": {
+        "passed": true,
+        "note": "护栏与瓦檐分色"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "谷底明亮，暗柱有层次"
+      },
+      "scale": {
+        "passed": true,
+        "note": "远桥明显更小"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "继续下穿视线"
+      },
+      "phone": {
+        "passed": true,
+        "note": "桥拱可辨"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "檐影压住岩台，限当前景别"
+      }
+    }
+  },
+  "scope": "仅静帧构图送审，未授权动态与正式入库"
+}
