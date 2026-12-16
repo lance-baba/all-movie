@@ -55,7 +55,7 @@ V flight(float t){
  static Path track={{5.9,{0,134.29,2.3}},{6.4,{0,126.797,-.95}},{6.78,{0,123,-4.1}},{7.38,{.3,123.6,-12}},{8.6,{2,128,-45}},{9.9,{-8,122,-101}},{11.3,{8,110,-182}},{12.6,{-5,123,-254}},{14,{0,164,-333}},{15.65,{1,222,-421}},{17,{0,269,-479}},{19.99,{0,299,-565}},{21,{0,304,-589}}};
  return path(track,t);
 }
-void frame(float t){
+void frame(float t,bool warm=false){
  T=t+12.69;seed=875;
  V p=flight(t);
  float view=ease(7.2,9.3,t),back=ease(15.6,18.32,t),far=ease(17.5,20.35,t);
@@ -78,7 +78,8 @@ void frame(float t){
  camera(o,o+look,bank+.039*sin(t*1.8)*(1-back),.789+.09*lift+.075*view-.124*back+.155*far);
  swap(sets[0],sets[2]);sets[0].tri.clear();sets[0].mat.clear();
  Frame store=place(p,x,Y,z);
- if(view-back<.9999)traveller({},0,phase,run,jump*.69,.081*pulse(1.48,.12,t)+.103*pulse(2.57,.13,t)+.136*pulse(3.92,.13,t),.32*jump,1);
+ traveller({},0,phase,run,jump*.69,.081*pulse(1.48,.12,t)+.103*pulse(2.57,.13,t)+.136*pulse(3.92,.13,t),.32*jump,1);
+ if(warm){F=store;swap(sets[0],sets[2]);return;}
  if(t>5.12){
   float gap=1-ease(5.24,6.30,t);
   Frame b=place(V(4*gap,-.03-6.4*gap,.95+gap*1.1),X*2.05,Y,Z*3.43);
@@ -113,8 +114,13 @@ int main(int argc,char**argv){
  scene=2;flash=0;exposure=1.075;
  atmosphere({-.335,.33,-1},{4.8,3.77,2.32},{.33,.411,.53},{.74,.81,.85},{.085,.246,.44},.003);
  crossing();commit();dev=rtcNewDevice("threads=3");beginLight();
+ int previous=-1;
  for(int j=3;j<argc;j++){
-  int i=atoi(argv[j]);double start=omp_get_wtime();frame(i/24.f);
+  int i=atoi(argv[j]);if(i<=previous||i>=480)return 2;
+  // Never sample a stateful garment by jumping directly to the requested pose.
+  for(int k=previous+1;k<i;k++)frame(k/24.f,true);
+  previous=i;
+  double start=omp_get_wtime();frame(i/24.f);
   int hits=0;
   for(int k=0;k<44;k++){
    V u=disk(k*2.4)+Y*sin(k*2.13);
