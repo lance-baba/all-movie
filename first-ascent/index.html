@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一剑凌霄 · 初御 | ALL MOVIE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#203c3a,transparent 65%),#091415;color:#eee9d8;font:16px/1.7 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:5svh 4vw}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}small,footer{font:12px/1.6 ui-monospace,monospace;color:#adc8bf;letter-spacing:.09em}
+header{border-bottom:1px solid #738d8450;padding-bottom:16px}header b{font:14px Georgia;letter-spacing:.28em;color:#e9c785}
+h1{font:500 clamp(33px,6vw,62px)/1.4 "Songti SC",STSong,serif;letter-spacing:.11em;margin:4vh 0 2vh}i{font-size:.5em;font-style:normal;color:#e9c785}video{width:100%;display:block;aspect-ratio:16/9;background:#050a0b;box-shadow:0 14px 42px #0005}
+nav{margin:24px 0}a{color:#e8cf9c;text-underline-offset:.35em}button{background:#1c3331;border:1px solid #89b1a860;color:#e1eee6;border-radius:4px;padding:.68em .93em;font:inherit;cursor:pointer}
+section{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}section button{text-align:left;font-size:14px}button small{display:block;color:#e0c68d}footer{margin-top:34px;padding-top:18px;border-top:1px solid #738d8450}
+@media(max-width:600px){section{grid-template-columns:repeat(2,1fr)}video{width:100vw;margin-left:-4vw}nav{font-size:14px}}
+</style>
+<main><header><b>ALL MOVIE</b><small>天阙　/　动作试拍</small></header>
+<h1>一剑凌霄 <i>初御</i></h1>
+<video controls playsinline preload="metadata" poster="poster.jpg" src="leap.mp4"></video>
+<nav><a href="leap.mp4">直接播放 MP4 ↗</a><a href="leap.mp4" download="一剑凌霄-初御.mp4">下载试拍片 ↓</a></nav>
+<section aria-label="跳转到片段">
+<button data-s="0"><small>00:00</small>竹林起跑</button>
+<button data-s="4"><small>00:04</small>纵身离崖</button>
+<button data-s="6.2"><small>00:06</small>飞剑接身</button>
+<button data-s="15.6"><small>00:15.6</small>天阙回望</button>
+</section>
+<footer><span>一镜到底　·　20 秒　·　24 FPS　·　立体声</span><a href="https://github.com/lance-baba/all-movie/tree/research/heaven-longtake/lab/leap">制作记录 ↗</a></footer>
+</main>
+<script>
+const player=document.querySelector('video');
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{player.currentTime=+b.dataset.s;player.play().catch(()=>{})})
+</script></html>
