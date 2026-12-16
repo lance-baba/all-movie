@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>天阙 · 长阶金阙 | 动态试拍</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1314;color:#f6ecd8;font:16px/1.65 system-ui,sans-serif}main{max-width:1080px;margin:6vh auto;padding:0 5vw}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}small,footer{font:12px/1.8 monospace;color:#a3b8b6;letter-spacing:.08em}header{border-top:1px solid #35504b;padding:18px 0}h1{font:normal clamp(28px,6vw,48px) serif;letter-spacing:.15em;margin:.5em 0}video{width:100%;aspect-ratio:16/9;background:black;display:block}nav{justify-content:flex-start;gap:.5rem;margin:18px 0 32px}button,a{background:transparent;font:inherit;color:inherit;border:1px solid #42615b;padding:.55em .75em;text-decoration:none;border-radius:4px;cursor:pointer}button:hover,a:hover{background:#223f3b}footer{border-top:1px solid #35504b;padding-top:1.5em}a{color:#ebc790;font-size:14px}
+@media(max-width:600px){video{width:100vw;margin-left:-5vw}button{font-size:14px}}
+</style>
+<main><header><small>ALL MOVIE　 /　 天阙</small><small>一镜到底　/　试拍</small></header>
+<h1>长阶金阙</h1>
+<video controls playsinline preload="metadata" poster="poster.jpg" src="crown.mp4"></video>
+<nav><button data-f="0">从头播放</button><button data-f="112">山门</button><button data-f="178">青龙</button><button data-f="320">爬升</button><button data-f="492">鹤群</button><button data-f="603">金阙</button></nav>
+<footer>1600×900　·　24 FPS　·　30 秒　·　静音
+<a href="crown.mp4">直接播放 MP4</a><a href="crown.mp4" download>下载试拍</a></footer></main>
+<script>
+const v=document.querySelector('video')
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{v.currentTime=Number(b.dataset.f)/24;v.play().catch(()=>{})})
+</script></html>
