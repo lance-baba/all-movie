@@ -44,5 +44,8 @@ V spill(V p,V c,float t){
  float x=p.x+.047*p.z+.23*fb(p.x*.94,p.y*.21,3),y=p.y+T*11;
  float air=fb(x*2.51,y*.21,4),f=N(x*21,y*1.22);
  float width=fb(x*.78,p.z*.67+y*.067,3);
- return c*(.11+.49*air+.36*f)*(.47+.76*width);
+ float lace=fb(x*4.3+air*1.2,y*1.87,4);
+ float foam=ease(.23,.75,lace+.22*air-.09);
+ float froth=ease(.52,.89,fb(x*12.6,y*3.43,3));
+ return mix(c*V(.37,.56,.67),V(.68,.81,.85),.65*foam)*(.12+.42*air+.41*f+.47*froth)*(.39+.56*width);
 }

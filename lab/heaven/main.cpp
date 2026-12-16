@@ -1,3 +1,6 @@
+#include <cstring>
+#include <memory>
+const bool referencePass=std::getenv("HEAVEN_REFERENCE")!=nullptr;
 #include "core.h"
 #include "life.h"
 #include "runner.h"
@@ -105,6 +108,14 @@ int main(int argc,char**argv){
   }
   return 0;
  }
+ // Reserve once instead of copying 33 million faces at the next growth boundary.
+ if(!referencePass){
+   sets[0].tri.reserve(41000000);sets[0].mat.reserve(41000000);
+   cliffNormals.reserve(5500000);
+ }
+ double startTime=omp_get_wtime(),mainSeconds=0;
+ std::unique_ptr<unsigned char[]> front;
+ if(!referencePass&&getenv("PROOF"))front.reset(new unsigned char[sizeof air]);
  realm();commit();dev=rtcNewDevice("threads=3");
  for(int f=0;f<=576;f++){
    T=f/24.f;auto m=dolly(T);
@@ -124,6 +135,7 @@ int main(int argc,char**argv){
    fprintf(stderr,"range,%d,%.4f,%.4f,%.4f,%.4f,%.4f\n",f,bird,dragon,m.p.x,m.p.y,m.p.z);
    fprintf(stderr,"path,%d,%.4f,%.4f,%.4f,%.5f,%.5f,%.5f,%d,%d\n",f,eye.x,eye.y,eye.z,dirV.x,dirV.y,dirV.z,r.tfar<0,near);
  }
+ double ready=omp_get_wtime();
  for(int arg=3;arg<argc;arg++){
   int f=atoi(argv[arg]);if(f<0||f>576)return 2;
   T=f/24.f;auto m=dolly(T);flash=0;seed=716;
@@ -135,9 +147,17 @@ int main(int argc,char**argv){
   for(int a=0;a<(getenv("PROOF")?8:1);a++){
     clayOnly=a==1||a==2||a==3;clearAir=a==4;
     eye=save+rightV*(a==2?-1.4:a==3||a==6?1.4:0);
-    if(!clayOnly&&!clearAir)atmospherePass();
+    double tick=omp_get_wtime();
+    // 0,5,7 have the same eye, orientation, lens, time and static occluders.
+    // 1..4 do not write the atmosphere, 6 needs a separate solve.
+    if(referencePass){if(!clayOnly&&!clearAir)atmospherePass();}
+    else if(a==0)atmospherePass();
+    else if(a==6){std::memcpy(front.get(),air,sizeof air);atmospherePass();}
+    else if(a==7)std::memcpy(air,front.get(),sizeof air);
     draw(!a?W:a==7?384:512,!a?S:4);
+    if(!a)mainSeconds+=omp_get_wtime()-tick;
   }
   fprintf(stderr,"done %d\n",f);
  }
+ fprintf(stderr,"cost,%d,%.6f,%.6f,%.6f\n",int(referencePass),ready-startTime,mainSeconds,omp_get_wtime()-startTime);
 }

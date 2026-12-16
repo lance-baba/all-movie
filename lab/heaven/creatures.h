@@ -68,12 +68,32 @@ void riverDragon(float t){
    V b=a+v*(i==22?3.73:-2.64)-up*(3.27+.53*curl)+side*2.66;
    V c=b+v*(i==22?-3.68:3.27)-up*(2.63+.66*curl)+side*1.53;
    auto joint=[&](V a,V b,float w,float r,M tone){
-    V n=(b-a).unit(),x=ortho(n),y=n.cross(x);
+    V n=(b-a).unit(),x=n.cross(side).unit(),y=n.cross(x);
+    auto radius=[&](float f){return mix(w,r,f)*(1+.16*sin(PI*f*1.32));};
+    auto skin=[&](float f,float phi,float lift){
+      V radial=x*cosf(phi)+y*sinf(phi);
+      return mix(a,b,f)+side*(.42*sin(PI*f))+radial*(radius(f)*lift);
+    };
+    // Overlapping, staggered scutes follow the moving shoulder and elbow.
+    if(w>.5){
+     int cols=w>1?17:12,rows=w>1?12:10;
+     for(int row=0;row<rows;row++)for(int col=0;col<cols;col++){
+      float f=(row+.13*hash2(col,row))/rows,phi=(col+.5*(row%2))*TAU/cols;
+      float step=1.f/rows,da=TAU/cols;
+      V crest=skin(f+.58*step,phi,1.122);
+      M hue=M(mix(rgb(0x1a4549),rgb(0x699483),.19+.58*hash2(col,row)),54);
+      auto rim=[&](float theta){
+       float h=cosf(theta);
+       return skin(f+step*(.57+.64*h),phi+.61*da*sinf(theta)*(1-.26*h),.973+.089*ease(-.55,.85,h));
+      };
+      for(int q=0;q<10;q++)tri(crest,rim(q*TAU/10),rim((q+1)*TAU/10),hue.scale(.81+.34*cosf(q*TAU/10)));
+     }
+    }
     V last[21];
     for(int k=0;k<=16;k++){
      float f=k/16.f;
      V p=mix(a,b,f)+side*(.42*sin(PI*f));
-     float size=mix(w,r,f)*(1+.16*sin(PI*f*1.32));
+     float size=radius(f);
      V prev,left;
      for(int m=0;m<=20;m++){
       float phi=m*TAU/20;
@@ -85,6 +105,14 @@ void riverDragon(float t){
    };
    joint(a,b,1.53,.85,jadeM);
    oval(b,V(.88),jadeM,21);
+   for(int k=0;k<28;k++){
+    float f=k/27.f;
+    V p=a+(v*(f-.4)*2.8+side*.93+up*.36);
+    float lean=sin(6*f+.79*t);
+    lockOfHair(p,p+side*1.18+up*(.31*lean),p+side*2.31+v*1.54-up*(1.18+.64*f),
+        p+side*2.92+v*(1.62+f*1.96)-up*(1.13+1.21*f+.43*lean),.16+.12*hash2(k,j),
+        M(k%7?0x326264:0xb9975b,55).scale(.6+.67*hash2(k,84)),12,.55);
+   }
    joint(b,c,.86,.51,M(0x426264,54));
    for(int l=0;l<14;l++){
     V p=b+side*.58;

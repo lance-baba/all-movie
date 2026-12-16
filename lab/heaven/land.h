@@ -67,7 +67,20 @@ void spur(V origin,float radius,float ht,int steps=48){
    float r=radius*l*edge;
    float shelf=.39*fb(n.x*5*edge+az,n.z*5*edge+b*8,4)-.18;
    float lip=ease(.72,.94,b)*ease(1,.945,b);
-   return origin+n*r-Y*(y+radius*(cap*(.125*(w-.51)+.04*(u-.51))+lip*shelf*.65))+
+   // Break the radial symmetry near the summit without moving the foundation.
+   V offset;
+   if(radius>32&&origin.z<-170){
+    float u=n.x*edge,v=n.z*edge;
+    float high=ease(.67,.99,b),wild=ease(165,370,abs(origin.x));
+    float strata=fb(az+u*4.7+.82*b,v*4.7+.43*az,6);
+    float band=fb(az+u*1.9,v*2.3,4);
+    float fin=powf(sat(1-abs(strata-.48)*3.4),3);
+    float crown=ease(.09,.54,edge);
+    offset=Y*(radius*high*crown*(.07+.31*wild)*(1.45*(band-.47)+.69*(strata-.44)+.42*fin))
+       +disk(az*3)*radius*(.07+.24*wild)*high*edge*(band+.05);
+    r*=1+.31*high*(strata-.47);
+   }
+   return origin+offset+n*r-Y*(y+radius*(cap*(.125*(w-.51)+.04*(u-.51))+lip*shelf*.65))+
       disk(az)*radius*(.064*sin(4*b+.41)*cap);
  };
  int begin=cliffNormals.size();
@@ -97,6 +110,13 @@ void spur(V origin,float radius,float ht,int steps=48){
   for(int i=0;i<=steps;i++){
    float a=(i%steps)*TAU/steps,b=j/float(steps);V n=disk(a);
    V q=sample(a,b);
+   if(radius>32&&abs(origin.x)>185&&origin.z<-170&&b>.888&&b<.998&&i&&
+      hash2(i*109,j*79)<.032&&fb(q.x*.036,q.z*.047,3)>.44){
+     unsigned saved=seed;
+     seed=120779*i+16879*j;
+     mountainPine(q-Y*2.9,R(5,14));
+     seed=saved;
+   }
    if(radius>32&&b>.17){
     float v=fb(n.x*13+b*9+az,n.z*16+b*14,5);
 
@@ -150,12 +170,13 @@ void fall(V a,float length,float width){
   float flux=N(start*7.6,a.z)+R(-.14,.14);
   if(flux<.28)continue;
   float depth=width*R(-.13,.02),rate=R(.61,1.32);
-  float edge=width*(.012+.062*flux);
+  float edge=width*(.018+.077*flux);
   float phase=R(-16,16),speed=R(.72,1.14),spin=R(-.13,.13);
   auto flow=[&](float t){
    float y=length*t*t;
    float v=sin(y*1.58+phase)*.019+sin(y*.41+phase)*.084;
    float air=ease(.18,4.1,y);
+   v+=.21*sin(.67*y+phase)+.086*sin(y*2.7+phase*3);
    return a+V(width*(start+spin*t+.29*start*t)+air*v,
      -y*speed-width*(.07*N(start*11,a.z)+.043*cos(17*start)),
      depth+width*(rate*t-.131)+air*.057*cos(y*1.68+phase));
@@ -167,12 +188,12 @@ void fall(V a,float length,float width){
    int count=width<7?127:87;
    for(int i=0;i<=count;i++){
     float u=i/float(count),h=u*u*length;
-    float foam=ease(.36,11,h);
+    float foam=ease(.13,6,h);
     float rough=N(phase+offset*6,h*2.54);
-    V p=flow(u)+V(offset*edge*(.64+foam)+foam*(rough-.5)*.16,0,edge*(r+u*r*3));
+    V p=flow(u)+V(offset*edge*(.64+foam)+foam*(rough-.5)*.31,0,edge*(r+u*r*3));
     V q=p+side*w*(.35+rough+foam*.52);
-    if(i&&rough>.025+.35*foam*abs(offset)){
-     M m=M(0xb1cdd4,25).scale(.21+.28*r+.42*rough);
+    if(i&&rough>.076+.46*foam*abs(offset)){
+     M m=M(0x9fc5cf,25).scale(.29+.23*r+.34*rough);
      quad(b,c,q,p,m);
     }
     if(i>6&&i<73&&R()<.52){
