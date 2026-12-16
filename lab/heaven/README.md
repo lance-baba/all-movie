@@ -2,6 +2,8 @@
 
 **HOLD，研发分支。** [24 秒三轨试听](https://lance-baba.github.io/all-movie/weightless/heaven-audio/)只有声音与高度示意。这里研究山门到内殿的一个连续段落。旧版全片未替换。原始照片和私人角色数据不参与本研究。少年沿用库内公开的远景程序角色。没有静帧签核、动态样片、可入库动作或发布母版。
 
+[天阙行旅图](https://lance-baba.github.io/all-movie/weightless/heaven-route/) 可在声音时间轴上查看本轮机位、俯仰、高度和朝向。[第二轮记录](ROUND2.md)列出摄影、地标与重复建筑同机位对照。
+
 ## 调度
 
 同一个世界，一条三维曲线。角色和相机由同一个时间变量驱动。没有按时间替换场景，近处的树、山门和飞檐会真实遮挡远处物体。t=24 是曲线末端检查点，若将来做 24 fps 动态，对应帧号为 0 至 575。
@@ -9,35 +11,42 @@
 |时间|画面意图|听觉线索|
 |---|---|---|
 |0–6 秒|贴近峡壁树冠，鹤群在头顶横切，远处只能看见山门|水、风、拨弦与竹笛的短句|
-|6–8 秒|少年约 7.27 秒穿门，相机稍后跟出|先抽空声音，7.18 秒响钟|
-|8–13 秒|青龙先从右侧横过，身体延伸至塔后。镜头倾斜绕向桥头|龙吟在左右声道间移动，留出尾声|
+|6–8 秒|镜头在 5.79 秒左右超越少年，约 7.21 秒先穿山门，少年随后穿过|先抽空声音，7.18 秒响钟|
+|8–13 秒|青龙先从右侧横过，从钟楼方向经过云桥上方。镜头倾斜绕向桥头|龙吟在左右声道间移动，留出尾声|
 |13–20 秒|侧掠长桥，约 14.55 秒开始陡升，露出主殿上层|弦乐、鼓点和风声逐层增加|
-|20–24 秒|越过屋脊，看见比大殿还高的金叶神树|高音拨弦与第二次钟声|
+|20–24 秒|看清观星台、阶梯山城和主殿上方的金叶神树|高音拨弦与第二次钟声|
 
 ## 从干净目录复核
 
-在包含 58896a2 的完整研发分支运行。校准基线 c769425。使用 Linux x86-64、GCC 14、Embree 4、OpenMP、Python 3、NumPy、Pillow、SciPy、FFmpeg。注意 -march=native，跨处理器不承诺二进制或像素相同。原版源文件保留，build 在临时目录装配已有天空、材质和远景角色。换基础库要重新检查文本补丁和所有样张。
+在包含 34ef435 和本目录检查工具的完整研发分支运行。环境校准从 69e60a0 开始。使用 Linux x86-64、GCC 14、Embree 4、OpenMP、Python 3、NumPy、Pillow、SciPy、FFmpeg。注意 -march=native，跨处理器不承诺二进制或像素相同。原版源文件保留，build 在临时目录装配已有天空、材质和远景角色。换基础库要重新检查文本补丁和所有样张。
 
 ```bash
 work=$(mktemp -d)
 bash lib/v10rc/start "$work/base-check"
 python -B lab/heaven/test_heaven.py
+python -B lab/heaven/forms.py "$work/objects"
 git worktree add --detach "$work/replay" HEAD
-# 以下三步预期均返回 3 表示仍须内审。其他非零退出都应停下来查原因。
+# 以下四步预期均返回 3 表示仍须内审。其他非零退出都应停下来查原因。
 python -B lab/heaven/review.py "$work/A"
 (cd "$work/replay" && python -B lab/heaven/review.py "$work/B")
 python -B lab/heaven/screen.py "$work/A" "$work/B"
+python -B lab/heaven/check_research.py "$work/A" "$work/B"
 # 只生成本地音频和试听页
-bash lab/heaven/listen "$work/audio"
-python lab/heaven/page.py "$work/A/track.csv" > "$work/audio/index.html"
+mkdir -p "$work/heaven-route"
+bash lab/heaven/listen "$work/heaven-audio"
+python lab/heaven/page.py "$work/A/track.csv" > "$work/heaven-audio/index.html"
+python lab/heaven/chart.py "$work/A/track.csv" > "$work/heaven-route/index.html"
+# 另需旧提交的完整历史
+python lab/heaven/visibility.py "$work/visibility.json"
+cmp "$work/visibility.json" lab/heaven/visibility.json
 ```
 
-- 两个目录各渲染六个离散位置。每处含 1600×900 九采样主图、三个灰模角度、无体积雾、有雾、侧机位和手机尺寸，共 48 份。screen 重读 RGB 并比较两次结果，检查雾、视差、亮部和尺寸漂移。输出的通关信息仅供技术诊断。严禁改用旧版签核。
+- 两个目录各渲染十一个离散位置。每处含 1600×900 九采样主图、三个灰模角度、无体积雾、有雾、侧机位和手机尺寸，每套 88 份。screen 重读 RGB 并比较两次结果，检查雾、视差、亮部和尺寸漂移。输出的通关信息仅供技术诊断。严禁改用旧版签核。
 - 577 处采样检查相机方向与位移、相机到头部的静态遮挡及周围 20 个方向的短射线。近处六群鹤用鸟身中心，龙用每半米的脊线，比对相机和少年头部。没有检测每一根羽毛、龙须、衣摆、远方鸟群、动物与建筑之间的穿插或帧间连续碰撞。
 - 编曲、环境音和混音均在本地合成。事件依据上表手工定时，尚未按每条路径自动重算。试听页只用飞行高度数据。分轨独听保留各自动态，简单相加与经过软限幅的混音有差别。
 - 研发动作清单含御剑侧倾、掠门、龙身波动、群鹤振翅、越桥爬升。尚缺原速、接触和换道具验证。转入正式流程时按仓库 AGENTS.md 另建批次，完成新场景造型与保护清单、studio 适配、独立内审、用户艺术确认，再试拍。禁止用此目录导出影片。
 
-## 制作方否决记录
+## 第一轮制作方否决记录（69e60a0）
 
 |帧号|判断|
 |---|---|

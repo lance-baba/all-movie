@@ -1,0 +1,101 @@
+{
+  "69e60a0": {
+    "samples": 96,
+    "instance_appearances": {
+      "palace": 392,
+      "temple": 502,
+      "arch": 32,
+      "bridge": 113,
+      "gallery": 0,
+      "belfry": 0,
+      "observatory": 0,
+      "hamlet": 0,
+      "tier": 0,
+      "lookout": 0,
+      "pilgrimSteps": 0,
+      "moonGarden": 0
+    },
+    "multiple_visible": {
+      "palace": 92,
+      "temple": 75,
+      "arch": 0,
+      "bridge": 54,
+      "gallery": 0,
+      "belfry": 0,
+      "observatory": 0,
+      "hamlet": 0,
+      "tier": 0,
+      "lookout": 0,
+      "pilgrimSteps": 0,
+      "moonGarden": 0
+    },
+    "any_building": 96,
+    "repeated_family": 96
+  },
+  "a9249d7": {
+    "samples": 96,
+    "instance_appearances": {
+      "palace": 141,
+      "temple": 75,
+      "arch": 75,
+      "bridge": 54,
+      "gallery": 417,
+      "belfry": 43,
+      "observatory": 53,
+      "hamlet": 324,
+      "tier": 17,
+      "lookout": 0,
+      "pilgrimSteps": 0,
+      "moonGarden": 0
+    },
+    "multiple_visible": {
+      "palace": 40,
+      "temple": 27,
+      "arch": 16,
+      "bridge": 0,
+      "gallery": 94,
+      "belfry": 0,
+      "observatory": 0,
+      "hamlet": 59,
+      "tier": 6,
+      "lookout": 0,
+      "pilgrimSteps": 0,
+      "moonGarden": 0
+    },
+    "any_building": 96,
+    "repeated_family": 94
+  },
+  "34ef435": {
+    "samples": 96,
+    "instance_appearances": {
+      "palace": 66,
+      "temple": 39,
+      "arch": 76,
+      "bridge": 54,
+      "gallery": 59,
+      "belfry": 43,
+      "observatory": 53,
+      "hamlet": 47,
+      "tier": 0,
+      "lookout": 78,
+      "pilgrimSteps": 72,
+      "moonGarden": 137
+    },
+    "multiple_visible": {
+      "palace": 0,
+      "temple": 0,
+      "arch": 16,
+      "bridge": 0,
+      "gallery": 0,
+      "belfry": 0,
+      "observatory": 0,
+      "hamlet": 19,
+      "tier": 0,
+      "lookout": 18,
+      "pilgrimSteps": 0,
+      "moonGarden": 50
+    },
+    "any_building": 96,
+    "repeated_family": 61
+  }
+}
