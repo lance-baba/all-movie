@@ -1,0 +1,40 @@
+{
+  "engine": "cinema-08-09",
+  "study": "../../lab/embrace",
+  "sets": {
+    "suite": 3,
+    "wool": 5
+  },
+  "media": "motion",
+  "fps": 12,
+  "width": 270,
+  "source_in": 0,
+  "frames": 156,
+  "cuts": [
+    [
+      0,
+      17
+    ],
+    [
+      18,
+      39
+    ],
+    [
+      40,
+      71
+    ],
+    [
+      72,
+      95
+    ],
+    [
+      96,
+      137
+    ],
+    [
+      138,
+      155
+    ]
+  ],
+  "features": {}
+}

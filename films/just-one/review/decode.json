@@ -1,0 +1,14 @@
+{
+  "draft.mp4": {
+    "frames": 156,
+    "size": [
+      270,
+      480
+    ],
+    "seconds": 13.0,
+    "audio": 13.0,
+    "faststart": true,
+    "bytes": 932720,
+    "sha256": "5feb35cf1fc6fc2692f942a9cb985da811d993bfce8465e18ee9b6edc96545aa"
+  }
+}
