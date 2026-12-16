@@ -26,7 +26,7 @@ pack 支持 201 至 244 帧。检查连续性时把新姿态代入 sweep，再�
 
 ```
 2b44ebb2d7fc36f6fa3f73a53c69a0f82bf54937922d1785f6285ad84cc9d2a8  river-dragon-235.obj
-2c4defb7a11d8a414131aaf56f3439d5260cad27c89cb7c326aa7b79aa2f36a7  river-dragon-235.glb
+b7242ddd286c7b1c52e15c0cf145bec2eca1baca7a5b2e06e4531a3fbdc2aea4  river-dragon-235.glb
 ```
 
 ## 第十轮复查
