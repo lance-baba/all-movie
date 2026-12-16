@@ -17,6 +17,12 @@ def build(out):
             (top/name).symlink_to(ROOT/name)
         for src in [LAB/'build',*LAB.glob('*.h')]:
             shutil.copy(src,lab/src.name)
+        # Observe actual root bindings in the isolated exporter only.
+        header=lab/'creatures.h'
+        hook='saveCage(skin,cells);'
+        code=header.read_text()
+        if code.count(hook)!=1:raise ValueError('cage export hook changed')
+        header.write_text(code.replace(hook,hook+' saveRoots(roots);'))
         prefix=(LAB/'main.cpp').read_text().split('#include "creatures.h"')[0]
         (lab/'main.cpp').write_text(prefix+(HERE/'export.cpp.in').read_text())
         subprocess.run(['bash',lab/'build',top],check=True)

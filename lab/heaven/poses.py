@@ -6,7 +6,7 @@ from review import check,check_path_lock
 from check_research import verify_source
 from lighting import verify
 
-FRAMES=(201,209,214,220,226,235,244)
+FRAMES=(201,209,214,220,226,235,242,244)
 def inspect(folder,out):
     verify()
     receipt=json.loads((folder/'report.json').read_text())

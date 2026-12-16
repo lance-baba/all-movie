@@ -7,6 +7,14 @@ void saveCage(const vector<V>& vertices,const Panels& panels){
  for(auto q:panels){int face[]={q.a,q.b,q.c,q.d,q.branch};fwrite(face,4,5,out);}
  if(fclose(out))abort();
 }
+template<class Roots> void saveRoots(const Roots& roots){
+ FILE* out=fopen("bindings.bin","wb");if(!out)abort();
+ for(auto r:roots){
+  float values[]={float(r.panel),r.u,r.w,r.gap};
+  fwrite(values,4,4,out);
+ }
+ if(fclose(out))abort();
+}
 #include "creatures.h"
 V journey(float){abort();} // cranes are outside this single-asset export
 int main(int argc,char** argv){
