@@ -1,24 +1,24 @@
 {'head_min_m': 0.9056609740957149, 'pass_frame': 139, 'camera_step_m': np.float64(2.6003947950263275), 'rider_step_m': np.float64(2.600386652019277), 'max_turn_deg': 0.8293354947755963, 'near_flock_m': np.float64(4.9576), 'dragon_spine_m': np.float64(24.8224), 'climb_m': np.float64(410.4262), 'path_m': np.float64(770.1069564945714)}
 {'head_min_m': 0.9056609740957149, 'pass_frame': 139, 'camera_step_m': np.float64(2.6003947950263275), 'rider_step_m': np.float64(2.600386652019277), 'max_turn_deg': 0.8293354947755963, 'near_flock_m': np.float64(4.9576), 'dragon_spine_m': np.float64(24.8224), 'climb_m': np.float64(410.4262), 'path_m': np.float64(770.1069564945714)}
 {
-  "source": "4b459b7066a4d439848bfc03f00fa2a8c00cc8f8d7f7d36ecb2f93bfaa106b1c",
+  "source": "44aad9dedc25346b68e27bbdffe94a7fa9fde37744561965f5d44eb61b77528e",
   "identical_rgb": 88,
   "reference_seconds": {
-    "setup": 16.157344,
-    "main_views": 52.022176,
-    "all_views_after_setup": 76.217393,
-    "whole_run": 92.374737
+    "setup": 33.062258,
+    "main_views": 51.932746,
+    "all_views_after_setup": 76.289545,
+    "whole_run": 109.351803
   },
   "optimized_seconds": {
-    "setup": 13.166468,
-    "main_views": 50.399498,
-    "all_views_after_setup": 68.601267,
-    "whole_run": 81.767735
+    "setup": 13.235283,
+    "main_views": 56.313125,
+    "all_views_after_setup": 76.67677900000001,
+    "whole_run": 89.912062
   },
   "seconds_saved_percent": {
-    "setup": 18.51,
-    "main_views": 3.12,
-    "all_views_after_setup": 9.99,
-    "whole_run": 11.48
+    "setup": 59.97,
+    "main_views": -8.43,
+    "all_views_after_setup": -0.51,
+    "whole_run": 17.78
   }
 }
