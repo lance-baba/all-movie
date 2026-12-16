@@ -29,10 +29,12 @@ for s in [11.65,11.92,12.23,12.65,13.64]:
  for k in range(6):
   note(s+.023*k,.13,rng.uniform(2970,5280),.036)
   rub(s+.023*k,.044,8400,.016)
+for moment in [10.02,10.34]:
+ note(moment,.107,136,.107,-.32);rub(moment-.028,.116,1480,.033,-.32)
 wavfile.write('bed.wav',R,(bed*32767).astype('int16'))
 mix=bed.copy()
 v=np.zeros(15*R)
-for name,s in [('keys',.08),('ping',2.42),('follow',7.88),('pocket',9.74),('found',13.57)]:
+for name,s in [('keys',.08),('ping',2.42),('check',7.38),('no',9.12)]:
  rate,x=wavfile.read('audio/'+name+'.wav')
  x=signal.resample_poly(x.astype(float),R,rate)
  x=signal.sosfilt(signal.butter(2,93,fs=R,btype='highpass',output='sos'),x)

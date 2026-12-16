@@ -7,6 +7,6 @@
     "audio": "review/audio.txt"
   },
   "technical_pass": true,
-  "digest": "e4c73dd67605b12df66a3681c5de6bc791199f0a51876e83681f798be5eaebb5",
-  "lock": "fdb8f46b80fb02f6d291b228907718eb1fea398bebe4d482656b3a13a8cfbedf"
+  "digest": "bfa4ca790b3c4d9f311026750ef0aed059a976d1edf33fc32b34584b1506116f",
+  "lock": "058d13cde083973ebc76aee451557ebaf7b8336e3ceb7c95fbde0dc4582199d2"
 }

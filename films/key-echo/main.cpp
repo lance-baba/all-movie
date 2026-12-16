@@ -27,8 +27,8 @@ int main(int argc,char**argv){
   for(int k=0;k<3;k++){sets[k].tri.resize(count[k]);sets[k].mat.resize(count[k]);}
   sofa();
   if(i>=30&&i<63)phone();
-  if(i>=63)person(false,i<115||i>=158?voice[i]:0);
-  if(i>=115&&i<130||i>=158)person(true,i<130?voice[i]:0);
+  if(i>=63)person(false,i>=109&&i<130?voice[i]:0);
+  if(i>=91&&i<109||i>=158)person(true,i<109?voice[i]:0);
   camera();commit();resolve(i,270);rtcReleaseScene(world);
  }
 }

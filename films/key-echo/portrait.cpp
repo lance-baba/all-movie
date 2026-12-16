@@ -26,12 +26,14 @@ float lean(float time){return -.24*smooth(sat((time-9.12)/.53))+.24*smooth(sat((
 void player(int id){
  bool dad=id==1,mom=id==2;
  bool son=id==0;
- float look=mom?.8*span(8.8,9.32,9.69,10.22):.7+.26*sin(4*t)-.9*ramp(12.7,13.66);
- float smile=mom?.47+.51*ramp(13,14.51):.72*ramp(13.41,14.7);
+ float look=mom?.76*span(7.77,8.18,8.47,8.97):.7+.26*sin(4*t)-.9*ramp(12.7,13.66);
+ float smile=mom?.47+.51*ramp(13,14.51):.45*ramp(14.12,14.72);
  float puzzled=mom?.35:.92-.8*ramp(10.6,12.5);
- float nod=beat(10,.18)+beat(14.46,.16);
+ if(!mom)look=mix(look,-.16f,span(8.7,9.08,9.86,10.38));
+ float nod=.45*beat(10.13,.13)+.65*beat(14.57,.19);
  float tilt=mom?-.11:.09*sin(t*4),pitch=.39*look+.1*nod;
  float yaw=mom?-.48+.17*look-.24*ramp(13,14):.47*sin(t*4.4)*(1-ramp(8.2,9))+.86*ramp(12.75,13.48);
+ if(!mom)yaw+=(.56+.27*sin(16*(t-9.08)))*span(8.72,9.09,9.78,10.2)-.36*beat(10.31,.18)+.34*beat(10.79,.15);
  float blink=beat(6.14,.12)+beat(8.63,.12)+beat(9.84,.1)+beat(13.7,.11)+beat(14.65,.095);
  float open=(1-blink)*(1-.34*smile+.22*puzzled),hug=0;
  Frame save=pose({-.099*sin(tilt),1.659+.003*sin(t*3)-.016*nod-.021*look,.045+pitch*.087},yaw,pitch,tilt);
