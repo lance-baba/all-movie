@@ -59,7 +59,11 @@ void traveller(V origin,float yaw,float phase,float run,float tuck,float crouch,
  hand=e+(hand-e+V(0,.039*j*spread,-.039*spread)).unit()*.269;
  sleeve(sh,e,hand,j,spread,silk,grade);
  }
+#ifdef JADE
+ pipe(shoulders,head,.049,M(0xdb997c,38),44,.042);
+#else
  pipe(shoulders,head,.055,M(0xb27c5d,38),44,.047);
+#endif
  tailor(waist,shoulders,head,run,spread,grade,lean,phase);
  F=oldf;
 }

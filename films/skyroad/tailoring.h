@@ -1,9 +1,17 @@
 // Pattern coordinates follow the cloth so the dye does not swim when the figure turns.
+#ifdef JADE
+const M braid(0x191925,44),threadM(0xb0844f,33),band(0x302a26,33);
+#else
 const M braid(0x292220,34),threadM(0xb0844f,33),band(0x302a26,33);
+#endif
 #ifdef HM08
 #include "hm/actor.h"
 #endif
+#ifdef JADE
+#include "jade.h"
+#else
 #include "portrait.h"
+#endif
 #include "locks.h"
 template<class Point,class Dye>
 void weave(int around,int rows,Point pt,Dye dye){
@@ -102,6 +110,9 @@ void tailor(V waist,V sh,V head,float run,float spread,int grade,float lean,floa
  for(int j=1;j<=23;j++){
  float v=j/23.f;V p=hair(a+.043*sin(4*v+i*.1)*v,v)+disk(a)*(.001+.002*hash2(i,22)+.002*sin(13*a+v))*sinf(v*PI);
  pipe(b,p,.00066,shade,4,-1,false);b=p;}}
+#ifdef JADE
+ fringe();
+#else
  for(int i=0;i<87;i++){
  float a=.29+hash2(i,1)*2.6;
  V root=hair(a,.43),end=hair(a,0)-Y*(.021+.052*hash2(i,2));
@@ -119,6 +130,7 @@ void tailor(V waist,V sh,V head,float run,float spread,int grade,float lean,floa
  float f=hash2(i,6),u=hash2(i,5);
  V a=hair(4.71239+j*(.89+.22*f),.28);
  curve(a,head+V(.085*j,.024,-.067),head+V(.08*j,-.082,-.066+.037*f),head+V(j*(.086+.017*f),-.076-.171*u,-.022+.105*run+.042*sin(T*6+3*u)),.00089,braid.scale(.46+f),22);}
+ #endif
  oval(tie+Y*.035,{.036,.033,.033},braid,38);
  for(int i=0;i<72;i++){
  V u=disk(i*2.4);

@@ -77,6 +77,9 @@ V fog(V c,V d,float t){
  return mix(c,mist*(.82+flash)+solar*(.18*powf(sat(sun.dot(d)),9)),f);
 }
 #include "skin.h"
+#ifdef JADE
+#include "cel.h"
+#endif
 #ifdef HM08
 #include "hm/face.h"
 #endif
@@ -150,6 +153,9 @@ V raycolor(V o,V d,int secondary=0){
  float band=powf(sat(n.dot((V(-.42,.78,-.47).unit()-d).unit())),9);
  a=c*(amb*.61+solar*li*.55)+solar*li*lobe*.113+ambient*band*.066+
  V(.037,.028,.019)*rim*(.29+.71*li); }}
+#ifdef JADE
+ if(character&&(k==38||k==39||k==41||k==42||k==44))a=cel(p,n,d,c,li,k);
+#endif
  if(scene==3&&r.hit.geomID==2&&t<12)a=a+c*V(.28,.35,.41);if(k==28){float wet=ease(.39,.66,N(g*1.32,h*.55));a=a+solar*(li*wet*.75*powf(sat(n.dot((sun-d).unit())),84));}
  if(k==METAL){
  V b=d-n*(2*d.dot(n));
