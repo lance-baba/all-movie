@@ -30,23 +30,29 @@ class Protocol(unittest.TestCase):
             return sp.check_output(['git','-C',self.tmp,*args],text=True).strip()
         git('init','-q')
         git('-c','user.email=test@example.org','-c','user.name=Test','commit','-qm','fixture','--allow-empty')
-        for target,w,h,fps,audio in [(self.src,1280,720,24,True),(r/'rough_audio.mp4',320,180,12,True),(r/'pilot.mp4',640,360,24,True)]:
+        archive=self._testMethodName=='test_archive_integration'
+        width,height=(1600,800) if archive else (1280,720)
+        spp=49 if archive else 4
+        for target,w,h,fps,audio in [(self.src,width,height,24,True),(r/'rough_audio.mp4',320,180,12,True),(r/'pilot.mp4',640,360,24,True)]:
             sp.run(['ffmpeg','-v','error','-f','lavfi','-i',f'testsrc2=s={w}x{h}:r={fps}',
                 '-f','lavfi','-i','sine=sample_rate=48000','-t','0.5','-c:v','libx264','-threads','1',target],check=True)
         sp.run(['ffmpeg','-v','error','-i',r/'rough_audio.mp4','-an','-c:v','copy',r/'rough_muted.mp4'],check=True)
-        self.cfg=cfg=dict(engine='sky-v10',workflow='V10',media='motion',width=1280,height=720,frames=12,fps=24)
+        self.cfg=cfg=dict(engine='sky-v10',workflow='V10',media='motion',width=width,height=height,frames=12,fps=24)
+        if archive:cfg.update(engine='cinema-08-09',workflow='V9.5',shots=[{'peak':4}],strata=7)
         write(self.f/'profile.json',cfg)
         movie=g.sha(self.src)
         write(self.f/'scope.json',dict(scope='production',probes='screen'))
-        write(self.f/'metrics.json',dict(cfg,sha256=movie,dimensions=[1280,720],screen='screen'))
+        write(self.f/'metrics.json',dict(cfg,sha256=movie,dimensions=[width,height],screen='screen'))
         git('add','.')
         git('-c','user.email=test@example.org','-c','user.name=Test','commit','-qm','inputs')
-        plan=dict(cfg,scopeHash=g.sha(self.f/'scope.json'),adapter='web-release',scope='production',project='lab/demo',source=git('rev-parse','HEAD'),
-          profile=g.sha(self.f/'profile.json'),limits=dict(preview=5,production=2),spp=4,risks=[4],
+        plan=dict(cfg,scopeHash=g.sha(self.f/'scope.json'),adapter='audit-release' if archive else 'web-release',scope='production',project='lab/demo',source=git('rev-parse','HEAD'),
+          profile=g.sha(self.f/'profile.json'),limits=dict(preview=5,production=2),spp=spp,risks=[4],
           rough=dict(width=320,height=180,frames=6,fps=12),pilot=dict(width=640,height=360,frames=12,fps=24))
         write(r/'plan.json',plan)
         self.plan=plan
         self.log=dict(preview=[dict(spp=1,errors={'4':2})],production=[dict(spp=4,errors={'4':1})])
+        if archive:
+            self.log['production']=[dict(spp=t,errors={'4':3 if t<49 else 1}) for t in [4,9,16,25,36,49]]
         previous=g.sha(r/'plan.json')
         for stage,fields in g.STAGES.items():
             files={}
@@ -57,7 +63,7 @@ class Protocol(unittest.TestCase):
                 record={'sampling':self.log,'risk_review':[4]}.get(field,['fixture'])
                 p=r/(field+'.json')
                 write(p,dict(plan=g.sha(r/'plan.json'),stage=field,passed=True,records=record,movie=movie,
-                      speed=1,frames=12,spp=4,screen='screen'))
+                      speed=1,frames=12,spp=spp,screen='screen'))
                 files[field]=g.sha(p)
             p=r/(stage+'.json')
             write(p,dict(stage=stage,previous=previous,files=files,decision='approve',movie=movie,name=self.src.name))
@@ -112,6 +118,14 @@ class Protocol(unittest.TestCase):
     def test_wrong_phase(self):
         (self.root/'release.json.sig').write_bytes((self.root/'stills.json.sig').read_bytes())
         self.blocked()
+    def test_archive_integration(self):
+        # A valid detached approval does not replace the original action archive.
+        self.assertEqual(deliver.route(self.f),'audit-release')
+        self.assertEqual(g.verify(self.f,self.src,'audit-release',self.cfg),g.sha(self.src))
+        g.technical(self.src,self.cfg)
+        with self.assertRaises(sp.CalledProcessError) as error:self.run_gate()
+        self.assertIn('archive.py',str(error.exception.cmd))
+        self.assertFalse(self.out.exists())
     def test_ratio(self):
         for w,h in [(1280,640),(1280,720)]:
             write(self.f/'profile.json',dict(self.cfg,width=w,height=h))
