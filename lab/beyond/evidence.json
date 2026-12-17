@@ -1,0 +1,130 @@
+{
+  "source": {
+    "build.py": "b5520458a65845f7ef572fb8b56baf8e48b13312d67656e588642b58747227c9",
+    "capture.py": "4b3f0fa7770cc719abad24db51487248e1059e6c697d69b70d2dc7ee85f404ed",
+    "world.in": "db22aa9c703c21eeac7a87a51a72fc5cff4cd7f2bae8207413f7d0c863218340",
+    "skin.in": "fbaad6488cdc89e53adbb128fff176a8fa863d4231af8f70de636bdc8f38d15c"
+  },
+  "calibration": "a665635cff76943744e837c10376ac6cc3d8b08ce7f8cbbc8f4bcca5f5d120a9",
+  "forms": "757109e06ed5e0c06a96aaf550b4a08e316236e46845c2b02f08e816d3a60319",
+  "rgb": {
+    "48-hero.png": "266dacf93f6017cb4f05368cda609f1f2c369fd4bfb914ffbcf2c9e7d6593b47",
+    "48-clay.png": "a03d8eab4ebeb0d9546fb2c4b8798a574aa63b6d15c91b0ccbb366ff43346e00",
+    "48-clayLeft.png": "8975cbb1682684beae28c08d3cf04c3cc55f70ff65743558f4b39568538819e3",
+    "48-side.png": "25a460d82187b1ef72efdb2cd9d12c5f9ea16f5b1a27865b63537b76cde25a4a",
+    "48-clear.png": "bceaa82f292c76ec6a5e0a63e5af2f14f27cffeeb11309e6cf385a7fed8a95a6",
+    "48-mobile.png": "7dbd9e5e3564fabb9cc7578c89080c648cccee574f7e6e1e116db0795e674c08",
+    "87-hero.png": "edf8a2706f03426f0649ede1fa3b538dc512908c64e02caabe245ff0d4dfa007",
+    "87-clay.png": "91bcc28c27292defd561c4fcd46c0999c10b310dba456f80c5da876a1b43ac8d",
+    "87-clayLeft.png": "cd5faacf5a3e130fb53c97c61d2a3caf1416be0fed9b871812305365ada51d43",
+    "87-side.png": "e50b4315d145e7c7a19e362dd5a2e71f7724a75221277d74a283cd450f75f07c",
+    "87-clear.png": "844f79e5c3dc345f117689eccd7b7528cd573d80b468e696844bf7247493adef",
+    "87-mobile.png": "706ac9a86d4d3924a2491f7406d3cc1a1405d8f6df4b897707e85be06481c9a1",
+    "194-hero.png": "72d9c712109fd4295857d889c91bc3fe04ec616e2c6d4693d581fe2911e04573",
+    "194-clay.png": "2f594dadd7ca8275ad84e2c52dbf40547f34d0f38913b921cb73452e47da5ba1",
+    "194-clayLeft.png": "601e856218f580d26405fc3e9184f21e76644e183f5c56891f302dcdcdcd4d1b",
+    "194-side.png": "52188a4b2de0d38f523291fe16bb036f22e33d774bfe4a318c3c6d0a9c2f8f7f",
+    "194-clear.png": "96fd3def137fc59480df7f9feb34a57333322440b01eb94562ce549042a997d9",
+    "194-mobile.png": "8571f1b794abdd17665df8711818e5c73dec60a09749754a305deaf2d613465e",
+    "231-hero.png": "69212de5046350a465775d317d377fec22ff442fc28a930a5b6117286576650c",
+    "231-clay.png": "fd04ada42e7fc7bb05848241c018ac692fd02869fadad73b3b415e7a14096d68",
+    "231-clayLeft.png": "64eeb39837b5098aa1c4b75104c84089cd8c407ef9a5002b93d32e6eca2dc515",
+    "231-side.png": "b1be526a35942212c317e15b785526e5ab0618cb46cda1b5979a9b17692b53b6",
+    "231-clear.png": "ec515b6f948556452188b1d94e233fe79600ce854d2edd674259fd275823d812",
+    "231-mobile.png": "23cceca45e7429f62e9e7a5d7535565fba86aa31757e5e432f2294286516ddf9",
+    "473-hero.png": "55ba7ccbdb4fdce6b96cf65988bebc67ef18b782715dc9a8ece03de0e5ceffa9",
+    "473-clay.png": "7a9071fde5ad5ce7ff3356fb46376e86428c3448bf4594f86e0ac127d648874d",
+    "473-clayLeft.png": "718e562a7c09c60102d3d0bc6399f27d61a925e253e0f02cbe85af6493eff2ed",
+    "473-side.png": "de1086d6294db0116ddeeb13ab35432bb68c2e685022dacd36d0c0f2a09ad5a7",
+    "473-clear.png": "3aa374a56e87dd704a98b4d10049853c070dc7ef77427cf47998a445b91006b2",
+    "473-mobile.png": "b977dd34141aa60eb1abf73a0b9411d3c774a47aef23e47b4a136c85ee3e93b3",
+    "553-hero.png": "b4468e6bf6d7b2c5192461b3f192a712a833c7ce66922a8094ff639a6c7d3a3c",
+    "553-clay.png": "8da718c388443c0fe84c6d70be6fdcfcf2a4db9ef8726cd795d8d31c69bdb4cb",
+    "553-clayLeft.png": "f2d3b26cf7e06ba58d4545e8b6872177a979e484da0ec7e7403ee134828ed9c9",
+    "553-side.png": "818a06ab330731743a0c4175efbcfaa8389a1c05d7f26fe09a9e6250b75ace97",
+    "553-clear.png": "5032aeffab0411996b3f0e4a25a366396a814529fb1548d0c6c39c6fe7bdb391",
+    "553-mobile.png": "92448b6afe3993a4f04eabb10bff2b32af6d116b61d1e02140b05e8987770183",
+    "865-hero.png": "31aee359e8abd3a66c72d9ba4df79e7dcdc9bb40732e0785dec4b30d98bbee24",
+    "865-clay.png": "c28c7c09c83fa62afbb4737678d87f998bea922432e7f26d2b7977faddd8fd2a",
+    "865-clayLeft.png": "d1afb710c0260d17f84e4425067ef44ca5f7d90db8fc29aed4b9f3c91c4634e7",
+    "865-side.png": "4b13e04b61e35905c77443ff19a49eb623e7be98f5cbbcdf0761b59eaec084b3",
+    "865-clear.png": "7fa98047acfce40fdc00f5795efec29b15ab6e8938b9203159bebf2ab73d5938",
+    "865-mobile.png": "f1a792885d362d508f5e574ccef26b8b988a937ac639911ae78f88ba97c6ce8f",
+    "888-hero.png": "6d538c8d6bb4f1be6da6f9292615d3bdacc1b74cbffcf7420bf848e500aaa463",
+    "888-clay.png": "23852069222768323bfb341a621450a3b3ffc8f728e64151d536074587e5c881",
+    "888-clayLeft.png": "fd874de8a37e88643fab0b852fd3b1ae962e249867eeb1c6b80f31a3276ef948",
+    "888-side.png": "5eb582e7a1521c607a785ec227faefad0b21db5d83180bf1fa4071e449989e82",
+    "888-clear.png": "3c80f3ee34b7fef54c6993c8d5748481db5f4273f7540f6f79b3ba9740339be1",
+    "888-mobile.png": "4d0d19c8860191e1e7ef7cb0ddef97de71334f46cff3d9eb21d760a6877d4459"
+  },
+  "metrics": {
+    "48": {
+      "air": 23.01957,
+      "side": 8.87044,
+      "clay": 12.47128,
+      "phone": 6.08663,
+      "sigma": 74.62882,
+      "clip": 0.0
+    },
+    "87": {
+      "air": 43.89877,
+      "side": 10.66,
+      "clay": 13.32476,
+      "phone": 7.51922,
+      "sigma": 68.84909,
+      "clip": 0.0
+    },
+    "194": {
+      "air": 23.17321,
+      "side": 8.17684,
+      "clay": 10.32073,
+      "phone": 4.32541,
+      "sigma": 56.01971,
+      "clip": 0.0
+    },
+    "231": {
+      "air": 21.07334,
+      "side": 9.08227,
+      "clay": 10.49082,
+      "phone": 4.25712,
+      "sigma": 59.02943,
+      "clip": 0.0
+    },
+    "473": {
+      "air": 30.61723,
+      "side": 2.34149,
+      "clay": 1.08182,
+      "phone": 0.95791,
+      "sigma": 56.5595,
+      "clip": 0.0
+    },
+    "553": {
+      "air": 6.00245,
+      "side": 7.82238,
+      "clay": 2.57106,
+      "phone": 1.48541,
+      "sigma": 39.73188,
+      "clip": 5e-05
+    },
+    "865": {
+      "air": 61.51174,
+      "side": 1.93347,
+      "clay": 2.21785,
+      "phone": 1.7976,
+      "sigma": 39.33597,
+      "clip": 0.0
+    },
+    "888": {
+      "air": 63.38696,
+      "side": 1.77648,
+      "clay": 2.10837,
+      "phone": 1.62524,
+      "sigma": 36.39933,
+      "clip": 0.0
+    }
+  },
+  "path": "caf0cb353712dc1937bea7ebe43268a67cda9b21f2e995246d4d4542866cb3a5",
+  "angle": 1.36304,
+  "step": 2.64159,
+  "policy": "a37629b4a711ea47ec540e7594bda0c77e053b30359c808eba0f61abdcac9172"
+}

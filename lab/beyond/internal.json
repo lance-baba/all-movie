@@ -1,0 +1,136 @@
+{
+  "selected": [
+    "87",
+    "194",
+    "553",
+    "888"
+  ],
+  "forms": "三视图核对鲸背、城体、鳍根与尾翼间的关系。仅审静态姿态。",
+  "screen": "815eee06003543385b3aab7d86d785db2c389fe114c909398dda1f2b00bad3ef",
+  "scenes": {
+    "87": {
+      "reviewer": "Codex · 静帧内审",
+      "geometry": {
+        "passed": true,
+        "note": "门环位于双柱间，鹤群穿过"
+      },
+      "material": {
+        "passed": true,
+        "note": "金纹与柱身明暗分层"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "暖色散射保留人物轮廓"
+      },
+      "scale": {
+        "passed": true,
+        "note": "剑尖和人对照大门"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "门后已看见水道"
+      },
+      "phone": {
+        "passed": true,
+        "note": "红带蓝衣和金环分离"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "前后景遮挡自然，边缘细光线动态需查"
+      }
+    },
+    "194": {
+      "reviewer": "Codex · 静帧内审",
+      "geometry": {
+        "passed": true,
+        "note": "倒悬宫顶和下方远山方向相反"
+      },
+      "material": {
+        "passed": true,
+        "note": "水丝和悬岩粗糙面有区分，水柱仍偏直"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "侧逆光透过飞沫"
+      },
+      "scale": {
+        "passed": true,
+        "note": "人物夹在水道间，留出天隙"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "延续门内的瀑布"
+      },
+      "phone": {
+        "passed": true,
+        "note": "天际仍能看清人影"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "碎岩打散两侧对称轮廓，需动态确认水向"
+      }
+    },
+    "553": {
+      "reviewer": "Codex · 静帧内审",
+      "geometry": {
+        "passed": true,
+        "note": "眉弓环绕眼球，左侧人物未遮瞳"
+      },
+      "material": {
+        "passed": true,
+        "note": "角膜环境反射与放射状虹膜可分辨"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "亮斑没有遮住金圈"
+      },
+      "scale": {
+        "passed": true,
+        "note": "瞳孔接近人高"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "金圈呼应门阵"
+      },
+      "phone": {
+        "passed": true,
+        "note": "瞳孔与金圈清楚"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "眼周有起伏与皮纹，正圆虹膜刻意风格化，动态还需查眼睑"
+      }
+    },
+    "888": {
+      "reviewer": "Codex · 静帧内审",
+      "geometry": {
+        "passed": true,
+        "note": "尾尖已在画内，鳍和城池均可辨"
+      },
+      "material": {
+        "passed": true,
+        "note": "岩层与鲲皮分开"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "雾中背城和金环仍可读"
+      },
+      "scale": {
+        "passed": true,
+        "note": "人物、楼阁、鲸体三级参照"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "眼睛、门阵和倒悬水道同框"
+      },
+      "phone": {
+        "passed": true,
+        "note": "横屏缩图仍能看出鲸背驮城"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "鳍根过渡连续，远景通过，腹部和尾鳍动态待验证"
+      }
+    }
+  }
+}
