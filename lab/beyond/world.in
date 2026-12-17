@@ -1,0 +1,293 @@
+const M kunHide(0x26515e,55),finMat(0x253c50,56);
+const V seal(0,265,-172);
+float spanAt(float z){
+ float u=(z+520)/820;
+ return 104*sqrtf(sat(1-powf(1-u,14)))*(.075+.925*ease(1,.24,u));
+}
+float axisY(float z){return 141+115*ease(37,316,z)+32*sin(z*.011)*ease(-90,190,z);}
+V hideAt(float z,float a){
+ float width=spanAt(z);
+ float radius=width*(1+.008*sin(13*a+.08*z)+.013*(fb(z*.127,8*sin(a)+5*cosf(a),4)-.48));
+ return V(0,axisY(z),z)+V(sin(a),.735*cos(a),0)*radius;
+}
+void leviathan(){
+ V last[384];
+ for(int i=0;i<=1200;i++){
+  float z=-520+820*powf(i/1200.f,1.39);
+  V prev,left;
+  for(int j=0;j<=320;j++){
+   V b=hideAt(z,TAU*j/320);
+   if(i&&j)quad(prev,last[j],b,left,kunHide);
+   prev=last[j];last[j]=b;left=b;
+  }
+ }
+ for(int sign:{-1,1}){
+  // Mouth corner drifts upward into the cheek.
+  V a;
+  for(int j=0;j<=200;j++){
+   float f=j*.005,z=-520+149*f;
+   float angle=1.73+.082*sin(PI*f)+.035*f;
+   V b=hideAt(z,angle*sign);b.x*=1.001;
+   if(j)pipe(a,b,.09+1.10*sin(PI*f),M(0x0a1821),9,-1,false);
+   a=b;
+  }
+  for(int layer=0;layer<2;layer++){
+   for(int i=0;i<=156;i++){
+    float u=i/156.f;V previous,left;
+    for(int j=0;j<=52;j++){
+     float th=j*TAU/52;
+     float r=sqrtf(1.001-u);
+     V b=layer?V(sign*(80+197*u),128-38*sin(PI*u)-30*u*u,-306+146*u+58*r*cos(th)+57*u*u):
+         V(sign*(1+126*u),axisY(300)+19*sin(PI*u)+74*u,294+72*u+33*r*cos(th)+22*sin(PI*u));
+     b.y+=(layer?14:7)*r*sin(th)+.62*sin(th*21+2*u)*r;
+     if(i&&j)quad(previous,last[j],b,left,finMat);
+     previous=last[j];last[j]=b;left=b;
+    }
+   }
+  }
+  for(int i=0;i<1280;i++){
+   float z=R(-502,-232),a=R(.39,1.78)*sign;
+   if(abs(z+395)<23&&abs(a)<1.83&&abs(a)>1.24)continue;
+   V b=hideAt(z,a);float w=R(.05,.53);
+   oval(b,{w*.64,w,w*1.63},i%5?kunHide:M(0x4b5450,ROCK),8,.28);
+  }
+ }
+ // Raised ocular ridges around a convex cornea.
+ V border[361];
+ for(int i=0;i<=100;i++){
+  float u=i*.01;V a,left;
+  for(int j=0;j<=360;j++){
+   float t=j*TAU/360,st=sin(t),ct=cos(t);
+   float dy=(5.75+29*u)*st*(.53+.47*abs(st)),dz=(12.4+44*u)*ct;
+   dy+=.047*dz+u*1.7*sin(t*4+u*6)+.5*st;
+   float z=-395+dz;
+   float depth=spanAt(z)*sqrtf(sat(1-powf((dy+2)/76,2)));
+   float h=fb(dy*.27,dz*.26,4);
+   float fold=sin(44*u+3*sin(3*t)+2*h+4*u*sin(7*t));
+   float ridge=7.5*expf(-4*u)+5.9*pulse(.19,.12,u)*max(0.f,st)+.9*fold*(1-u)+2.1*(h-.56)-3*u;
+   V b(depth+ridge,143+dy,z);
+   if(j&&i)quad(a,border[j],b,left,i<4?M(0x10171e):kunHide);
+   a=border[j];border[j]=b;left=b;
+  }
+ }
+ Frame save=place({105,143,-395},X*4.4,Y*8.9,Z*15);
+ V rows[145];
+ for(int i=0;i<=72;i++){
+  float y=PI*i/72;V left,prev;
+  for(int j=0;j<=144;j++){
+   V b=disk(j*TAU/144)*sin(y)+Y*cos(y);
+   if(i&&j)quad(prev,rows[j],b,left,M(0xffffff,57));
+   prev=rows[j];rows[j]=b;left=b;
+  }
+ }
+ F=save;
+}
+void terraces(){
+ seed=4829;
+ // Continuous weathered saddle below the districts.
+ auto saddle=[](float x,float z){
+   float base=fb(x*.036,z*.021,6),crag=fb(z*.056,x*.076,6);
+   float h=225+(base-.43)*56+crag*8;
+   float lip=abs(x)+13*crag+12*base;
+   float m=ease(124,64,lip)*ease(-402,-308,z)*ease(48,5,z);
+   x*=1-.32*ease(-97,66,z);return V(x,165+(h-165)*m,z);
+ };
+ V line[441];
+ for(int j=0;j<=780;j++){
+   V a,b;
+   for(int i=0;i<=440;i++){
+    V p=saddle(i*.44-96.8,j*.58-387);
+    if(i&&j)quad(a,line[i],p,b,M(p.y<192?0x404347:0x3d462e,ROCK));
+    a=line[i];line[i]=p;b=p;
+   }
+ }
+ for(int i=0;i<590;i++){
+  float x=R(47,91)*(i%2?1:-1),z=R(-347,46);V a=saddle(x,z);
+  if(a.y>180)pine(a,R(4,17));
+ }
+
+ for(int k=0;k<8;k++)for(int j:{-1,1}){
+  float z=13-k*47, x=j*(48+11*sin(k*2+j));
+  V p(x,221+R(2,26),z);if(k==1||k==5)p.y+=14;
+  spur(p,24,74,59);
+  if(k%3==0)palace(p,.91,2,true);else if(k%3==1)lookout(p,.3*j,.75);else belfry(p);
+  for(int i=0;i<12;i++)cypress(p+disk(i*2.4)*R(14,19),R(5,15),i%2?0xb64d1d:0x6a792c);
+  if(k%2==0)fall(p+V(j*18,-3,5),47,6);
+ }
+ for(int i=0;i<140;i++){
+  float z=R(-324,22);
+  float x=R(64,83)*(i%2?-1:1);
+  V p=saddle(x,z);
+  if(p.y>183){
+   oval(p,V(R(3,8),R(4,12),R(4,12)),M(0x424438,ROCK),14,.36);
+   mountainPine(p,R(9,25));
+  }
+ }
+ for(int k=0;k<5;k++){
+  V v(0,226,-66*k+10);
+  spur(v,39,38,55);
+  gallery(v,0,7,8,8,true);
+ }
+ for(int j:{-1,1}){
+  V v=seal+X*31*j;
+  pipe(v-Y*62,v+Y*29,3,vermilion,16);
+  for(int i=-5;i<6;i++)pipe(v+Y*(i*6),v+Y*(i*6+.87),3.36,gold,20);
+  palace(v+Y*27,.9,3,true);
+ }
+ V g=seal+Y*29;
+ box(g,{76,3.9,9},ebony);roof(g+Y*3,32,8,6,true);
+ for(float r:{23.4f,24.f,26.f,27.f})ring(seal,X,Y,r,r==26?1.51:.38,r==26?bronze:gold,180);
+ for(int i=0;i<96;i++){
+  V n=dir(i*TAU/96);
+  pipe(seal+n*23+Z*1.38,seal+n*(i%4?24:26)+Z*1.38,.135,gold,6);
+ }
+ // Inverted mountain growing down from its own upper forest.
+ for(int j:{-1,1}){
+  Frame save=place(V(92*j,394+19*j,-438),X,-Y,-Z);
+  spur({},49,62,80);palace({},.92,3,true);
+  for(int k=0;k<20;k++)cypress(disk(k*2.4)*36,R(9,17),0x685832);
+  F=save;
+ }
+ // Lifted fragments and their own little groves echo the upside-down peaks.
+ for(int j:{-1,1})for(int k=0;k<39;k++){
+  V a(j*R(32,131),R(295,415),R(-488,-375));
+  float r=R(.65,5.1);
+  oval(a,{r,r*1.57,r},rock,12,.42);
+  if(k%4==0)pine(a+Y*r,r*1.7);
+  for(int u=0;u<16;u++)oval(a+ball()*r*R(1,3),V(.68,1.49,.98)*R(.13,.61),rock,6,.26);
+ }
+ for(int i=0;i<4;i++)ridgeBand(330,-928-i*205,2200,195+87*i,95);
+}
+void tides(float t){
+ seed=80;
+ for(int j:{-1,1}){
+  for(int k=0;k<173;k++){
+   float offset=R(-12,12),phase=R(0,TAU),f=R(.028,.82);
+   V a;for(int i=0;i<=132;i++){
+    float u=i/132.f,ang=u*PI*.86;
+    V b(j*(61-31*sin(ang)+offset*(.71+.25*cos(ang*2))+1.3*sin(phase+ang*3)),218+(176+19*j)*u,-310-122*u*u+11*sin(ang*2)+R(-.15,.15)+.76*offset+6*sin(phase));
+    b.x+=.38*sin(u*34-t*4+phase);
+    if(i)pipe(a,b,f*(.74+.26*sin(u*37-t*5+phase)),M(0x65a4aa,58),4,-1,false);
+    a=b;
+   }
+  }
+  for(int k=0;k<3950;k++){
+   float u=fmodf(R()+t*.128f,1.f),a=u*PI*.86;
+   V b(j*(61-31*sin(a)+R(-18,18)),218+(176+19*j)*u,-310-122*u*u+11*sin(2*a)+R(-19,19));
+   pipe(b,b+Y*R(.14,1.5)-X*(j*.57*cos(a)),R(.03,.16),k%5?M(0x9abfc6,58):ice.scale(.42),4,.014,false);
+  }
+ }
+}
+void spell(float t){
+ float open=ease(.2,3.7,t)*ease(9,6,t);
+ M fire=glow(V(6.1,2.39,.32)*(.06+open));
+ for(int i=0;i<6;i++){
+  float r=(22-i*.58)*(.15+.85*ease(0,2.6,t));ring(seal+Z*1.9,X,Y,r,.047+(i%2)*.062,fire,192);
+ }
+ for(int i=0;i<64;i++){
+  float a=i*TAU/64+.22*t;
+  V n=dir(a),w=dir(a+PI*.5),c=seal+Z*2.1;
+  for(int j=0;j<3;j++){
+   V p=c+n*(17.1+j*.53);
+   for(int k:{-1,1})pipe(p+w*(k*((i>>j)&1?.17:.0)),p+w*(k*.67),.074,fire,5);
+  }
+  if(i%8==0)ring(c+n*20.62,X,Y,.81,.072,fire);
+  if(i%4==0)pipe(c+n*18.9,c+n*22.99,.061,fire,6);
+ }
+ seed=715;
+ for(int i=0;i<96;i++){
+  float u=fmodf(t*.25+R(),1.f),angle=i*2.4+u*3;
+  float r=R(9,24)*(.87+.23*u);
+  V n=dir(angle),a=seal+Z*(78-79*u)+n*r,v=(-Z+dir(angle+1.57)*.69).unit();
+  float h=R(1.5,4);
+  pipe(a,a+v*h,.096,fire,5,.001,false);
+  pipe(a,a-v*R(2,8),.058,fire.scale(.43),4,.001,false);
+  pipe(a-n*.47,a+n*.47,.071,gold,6);
+ }
+}
+Path course={{0,{-5,255,-32}},{3,{4,260,-93}},{5.8,{0,265,-172}},{8,{-5,268,-228}},{10,{1,288,-267}},{12.5,{0,292,-326}},{15,{23,254,-411}},{18,{115,214,-502}},{21,{151,151,-446}},{23,{154,142,-403}},{25,{179,147,-364}},{28,{319,171,-349}},{33,{608,250,-282}},{37,{822,325,-255}}};
+Path aimTrack={{0,{0,268,-172}},{4,{0,264,-172}},{5.8,{0,275,-263}},{8,{0,328,-405}},{10,{0,348,-415}},{12.5,{5,324,-440}},{15,{63,221,-490}},{18,{129,145,-499}},{20,{111,136,-436}},{22,{105,143,-395}},{25,{98,152,-388}},{28,{36,177,-278}},{33,{0,181,-159}},{37,{0,174,-116}}};
+void animate(float t,bool warm){
+ T=26+t;seed=117;
+ V cam=path(course,t);
+ float roll=.045*sin(t*1.43)+.22*pulse(8,1,t)-.34*pulse(14,1.65,t)+.26*pulse(18,1.96,t);
+ V look=(path(aimTrack,t)-cam).unit();
+ float q=ease(14,21.95,t),ang=-1.92*q;
+ look=mix(look,V(sin(ang),-.21-.28*sin(q*PI),-cos(ang)),ease(13,16,t)*ease(22.85,20.5,t));
+ camera(cam,cam+look,roll,.785+.13*pulse(11,2,t)-.14*pulse(23,2,t)-.1*ease(29,37,t));
+ if(getenv("ROUTE")){
+   fprintf(stderr,"cam %.6f %.6f %.6f %.6f %.6f %.6f %.6f\n",t,eye.x,eye.y,eye.z,dirV.x,dirV.y,dirV.z);
+ }
+ swap(sets[0],sets[2]);sets[0].tri.clear();sets[0].mat.clear();
+ float dist=7.4+9*ease(5,10,t)+4*ease(14,18,t)-9*ease(19,22,t)+6*ease(25,33,t);
+ V pos=eye+dirV*dist-Y*1.00+upV*(-.104*dist)+rightV*(dist*(-.235+.19*pulse(10,4,t)));
+ V z=V(-dirV.x,0,-dirV.z).unit(),x=Y.cross(z);
+ if(getenv("ROUTE")){
+   for(V center:{eye,pos}){
+    for(int i=0;i<52;i++){
+     V d=(disk(i*2.4)+Y*sin(i*1.63)).unit();
+     auto r=ray(center,d,1.6);rtcOccluded1(world,&r);
+     if(r.tfar<0){fprintf(stderr,"hit %.3f\n",t);break;}
+    }
+   }
+   swap(sets[0],sets[2]);return;
+ }
+ Frame init=place(pos,x,Y,z);
+ traveller({},0,0,0,0,0,0,1);
+ if(!warm){
+  Frame save=place(V(0,-.021,.95),X*2.05,Y,Z*3.43);
+  blade(.75);F=save;
+  for(int j:{-1,1})curve({j*.14,-.022,.89},{j*.12,-.04,1.49},{j*.25,.11,2.42},{j*.23,-.19,3.86},.017,ice.scale(.48));
+ }
+ F=init;
+ if(warm){swap(sets[0],sets[2]);return;}
+ if(t<11)spell(t);
+ tides(t);
+ // The seal seen from the side. The city has a second meridian.
+ if(t>14){
+ for(float r:{44.f,46.f,49.f}){
+  ring({0,301,-172},Z,Y,r,.61,glow(V(11,4.33,.52)*ease(14,18,t)),160);
+ }
+ for(int i=0;i<48;i++){
+   V d=Z*cosf(TAU*i/48)+Y*sinf(TAU*i/48);
+   V p(0,301,-172);
+   pipe(p+d*44,p+d*(i%4?46:51),.44,ember,6);
+ }
+ }
+ for(int i=0;i<75;i++){
+   float u=i*2.4+t*.12;
+   V a(103+67*cos(u),176+19*sin(i*4.37),-312+203*sin(u));
+   crane(a,2.17,3*t+i,{-sin(u),.12,cos(u)});
+ }
+ for(int i=0;i<78;i++){
+  int k=i%26-13,g=i/26;float u=t-5-g*11;
+  crane(V(14*u+3.2*k,273+sin(i*1.63)*6+u*2-37*g,-187-93*g+abs(k)*4-5*u),1.43,3.9*t+i,X);
+ }
+ swap(sets[0],sets[2]);motion();
+ fprintf(stderr,"track %f %f %f %f %f %f %f %f %f %f\n",t,eye.x,eye.y,eye.z,dirV.x,dirV.y,dirV.z,pos.x,pos.y,pos.z);
+}
+int main(int argc,char**argv){
+ int w=atoi(argv[1]),s=atoi(argv[2]);scene=2;flash=0;exposure=1.08;
+ atmosphere({-.36,.38,-.89},{4.18,3.15,2.19},{.33,.44,.57},{.69,.79,.87},{.08,.23,.44},.003);
+ leviathan();terraces();commit();dev=rtcNewDevice("threads=3");beginLight();
+ if(getenv("ROUTE")){for(int i=0;i<=888;i++)animate(i/24.f,false);return 0;}
+ if(getenv("FORMS")){
+  motion();clayOnly=true;
+  for(V v:{V(800,70,0),V(85,860,60),V(740,201,-535)}){
+    V c(0,192,-91);camera(c+v,c,0,1.11);draw(640,1);
+  }
+  return 0;
+ }
+ int prev=-1;
+ for(int i=3;i<argc;i++){
+  int f=atoi(argv[i]);if(f<=prev||f>888)return 1;
+  for(int j=prev+1;j<f;j++)animate(j/24.f,true);
+  prev=f;animate(f/24.f,false);
+  V e=eye;for(int j=0;j<(getenv("CHECKS")?6:1);j++){
+    eye=e+rightV*(j==2?-.4:j==3?.4:0);clayOnly=j==1||j==2;clearAir=j==4;
+    if(!clayOnly&&!clearAir)atmospherePass();
+    draw(j?384:w,j?1:s);
+  }
+  fprintf(stderr,"done %d\n",f);
+ }
+}
