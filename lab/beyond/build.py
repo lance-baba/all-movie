@@ -30,7 +30,7 @@ sed -i 's/airborne=0,riding=0,bank=0/airborne=wind::air(T),riding=wind::ride(T),
     float altar=(p-V(0,265,-172)).len();
     if(altar<50 && T<36){
       float f=expf(-.004*(altar-21)*(altar-21)-.003*(p.z+172)*(p.z+172));
-      a.c=a.c+V(.016,.006,.001)*f*(a.tr*step*ease(26,29,T)*ease(36,32,T));
+      a.c=a.c+V(.004,.00065,.0001)*f*(a.tr*step*ease(26,29,T)*ease(36,32,T));
     }
     float sunlit=1;""")
     air=air.replace('float h=min(float(AZ)',"""if(t>900 && eye.x>180){

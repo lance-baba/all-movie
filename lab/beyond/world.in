@@ -138,11 +138,6 @@ void terraces(){
  }
  V g=seal+Y*29;
  box(g,{76,3.9,9},ebony);roof(g+Y*3,32,8,6,true);
- for(float r:{23.4f,24.f,26.f,27.f})ring(seal,X,Y,r,r==26?1.51:.38,r==26?bronze:gold,180);
- for(int i=0;i<96;i++){
-  V n=dir(i*TAU/96);
-  pipe(seal+n*23+Z*1.38,seal+n*(i%4?24:26)+Z*1.38,.135,gold,6);
- }
  // Inverted mountain growing down from its own upper forest.
  for(int j:{-1,1}){
   Frame save=place(V(92*j,394+19*j,-438),X,-Y,-Z);
@@ -175,6 +170,87 @@ void terraces(){
    }
  }
 }
+// Processional causeways follow a catenary between shrine peaks.
+void passage(V a,V b,float sag){
+ V oldV;
+ V side=(b-a).cross(Y).unit();
+ for(int i=0;i<=80;i++){
+   float u=i/80.f;
+   V v=mix(a,b,u)-Y*(sag*4*u*(1-u));
+   if(i){
+    beam(oldV,v,4.4,.7,old);
+    for(int j:{-1,1}){
+      V h=side*(2.12*j);
+      pipe(oldV+h+Y*1.7,v+h+Y*1.7,.16,gold,5);
+      pipe(oldV+h,v+h,.33,vermilion,6);
+      if(i%2==0)pipe(v+h,v+h+Y*2,.15,old,5);
+      if(i%8==0)lantern(v+h-Y*1.76,.77);
+    }
+   }
+   oldV=v;
+ }
+}
+void archipelago(){
+ seed=997;
+ auto isle=[](V a,float r,float ht,int floors){
+   spur(a,r,ht,45);
+   for(int i=0;i<32;i++){
+    V b=a+disk(i*2.4)*R(.65,.9)*r;
+    if(i%3)pine(b,R(.16,.54)*r);
+    else cypress(b,R(.23,.46)*r,i%2?0xaf350f:0xe89535);
+   }
+   float s=r*.023;
+   if(!floors)lookout(a,.39,s);
+   else for(int i=0;i<floors;i++){
+     float m=1-.076*i;
+     tier(a+Y*(i*11*s),r*.69*m,s*9,max(4,int(s*8)),false);
+   }
+ };
+ V last;
+ for(int i=-3;i<=3;i++){
+   float x=i*108;
+   V a(x,315+57*cos(i*2.4)+i*8,-672+78*sin(i*1.3));
+   isle(a,i?R(32,55):76,i?235:385,i?2+i%2:5);
+   if(i>-3)passage(last,a,21);
+   last=a;
+ }
+ for(int j:{-1,1}){
+   V p(80*j,292+13*j,-406);
+   isle(p,22,61,2);
+   passage(p,V(92*j,394+19*j,-438),9);
+   for(int i=0;i<5;i++){
+     V b(135*j+R(-26,26),R(186,251),-303+108*i);
+     if(j<0&&i<3)isle(b,R(14,25),R(41,90),i%2);
+   }
+ }
+ passage({-80,279,-406},{80,305,-406},19);
+ for(int i=0;i<11;i++){
+   V a(-R(270,470),R(245,465),-544+i*98);
+   isle(a,R(33,87),R(310,510),i%5);
+   if(i)passage(last,a,25);
+   last=a;
+ }
+ for(int j:{-1,1})for(int i=0;i<4;i++){
+   V a(342+39*i,164+34*i+27*j,-163+j*(364-24*i));
+   isle(a,34-3*i,238-i*17,3-i);
+   if(i)passage(last,a,19);
+   last=a;
+ }
+}
+void procession(float t){
+ seed=550;
+ for(int j:{-1,1})for(int k=0;k<176;k++){
+  float f=R(),a=f*TAU+t*.087;
+  V p(j*(18+113*f+R(-15,15)),239+128*f+R(-24,23)+4*sin(a),-282-97*f+R(-25,25));
+  float r=R(.22,.94);
+  lantern(p,r);
+ }
+ for(int k=0;k<127;k++){
+  float u=R(),a=u*TAU+t*.12;
+  V p(316+R(-73,74),115+52*cos(a)+R(-12,12),-498+690*u);
+  crane(p,R(2,5),t*3+k,V(.08,sin(a)*.31,-1));
+ }
+}
 void tides(float t){
  seed=80;
  for(int j:{-1,1}){
@@ -195,31 +271,79 @@ void tides(float t){
   }
  }
 }
+// Sword plumes are ruled surfaces with a hot spine and dark overlapping vanes.
 void spell(float t){
- float open=ease(.2,3.7,t)*ease(9,6,t);
- M fire=glow(V(6.1,2.39,.32)*(.06+open));
- for(int i=0;i<6;i++){
-  float r=(22-i*.58)*(.15+.85*ease(0,2.6,t));ring(seal+Z*1.9,X,Y,r,.047+(i%2)*.062,fire,192);
+ seed=714;
+ float rise=ease(4,8,t),burst=ease(.4,3.5,t);
+ float size=(.06+.94*burst)*(.99+.41*rise)*ease(12,9,t);
+ if(size<=.001)return;
+ V heart(2+9*sin(rise*4),263+rise*52+ease(8,12,t)*114,-168-163*rise-80*ease(8,12,t));
+ Frame prev=place(heart,X*size,Y*size,Z*size);
+ M white=glow({5.8,2.1,.45}),hot=glow({3.5,.55,.03}),red=glow({2,.098,.012});
+ auto plume=[&](V a,V b,V c,V d,float w,float shade){
+   V p,q,g;
+   for(int k=0;k<=24;k++){
+    float s=k/24.f,l=1-s;
+    V v=a*(l*l*l)+b*(3*s*l*l)+c*(3*s*s*l)+d*(s*s*s);
+    V tan=(b-a)*(l*l)+(c-b)*(2*l*s)+(d-c)*(s*s);
+    V n=V(-tan.y,tan.x,.11*tan.x).unit();
+    float r=w*(.015+powf(sinf(PI*s*.9999),.78f))*(1-.52*s);
+    V h=v+n*r,e=v-n*r*.67;
+    if(k){
+     quad(p,h,v,g,glow(V(1.54,.18,.03)*((.26+1.1*l)*shade)));
+     quad(g,v,e,q,glow(V(.82,.035,.006)*shade));
+     pipe(g+Z*.04,v+Z*.04,(.024+.052*w)*(.25+l),shade>.64?white:hot,4,-1,false);
+    }
+    p=h;q=e;g=v;
+   }
+ };
+ float beat=.35+sin(t*2.1);
+ for(int j:{-1,1}){
+   for(int row=0;row<3;row++)for(int i=0;i<24-row*5;i++){
+    float u=i/(23.f-row*5),ext=(1-.22*row)*R(.94,1.06);
+    V a(j*(.15+u*4),u*1.34,row*.59);
+    V b(j*(3+u*7),3+u*3+beat,1+row*.64);
+    V c(j*(9+u*6)*ext,(-6+14*u+beat)*ext,1+row*.63);
+    V d(j*(7+19*u)*ext,(-10+23*u+3*beat+2*sin(u*TAU))*ext,4*u-5+row*.68);
+    plume(a,b,c,d,R(.43,1.12),R(.16,.89)+.16*row);
+   }
+   for(int k=0;k<16;k++){
+    float y=R(-6,9),x=R(16,28);
+    curve({0,0,0},{j*9,7,0},{j*x*.68,y-5,0},{j*x,y+6*beat,2},R(.017,.056),k%2?red:hot,32,.025);
+   }
  }
- for(int i=0;i<64;i++){
-  float a=i*TAU/64+.22*t;
-  V n=dir(a),w=dir(a+PI*.5),c=seal+Z*2.1;
-  for(int j=0;j<3;j++){
-   V p=c+n*(17.1+j*.53);
-   for(int k:{-1,1})pipe(p+w*(k*((i>>j)&1?.17:.0)),p+w*(k*.67),.074,fire,5);
-  }
-  if(i%8==0)ring(c+n*20.62,X,Y,.81,.072,fire);
-  if(i%4==0)pipe(c+n*18.9,c+n*22.99,.061,fire,6);
+ for(int i=-9;i<=9;i++){
+   float x=i*.94;
+   plume({0,0,0},{-5+x*.78,-6,3},{5+x,-9,6},{-2+x*1.68,-22+abs(x)*1.35+sin(i),8+2*sin(t+i)},R(.18,.71),R(.26,.98));
  }
- seed=715;
- for(int i=0;i<96;i++){
-  float u=fmodf(t*.25+R(),1.f),angle=i*2.4+u*3;
-  float r=R(9,24)*(.87+.23*u);
-  V n=dir(angle),a=seal+Z*(78-79*u)+n*r,v=(-Z+dir(angle+1.57)*.69).unit();
-  float h=R(1.5,4);
-  pipe(a,a+v*h,.096,fire,5,.001,false);
-  pipe(a,a-v*R(2,8),.058,fire.scale(.43),4,.001,false);
-  pipe(a-n*.47,a+n*.47,.071,gold,6);
+ for(int i=-10;i<=10;i++){
+   float u=i*.1;
+   plume({0,-3.8,3},{u*2.86,-1,3.41},{u*2.13,1.5,3.42},{-.65,2.78,3},.43,.3+.38*(1-abs(u)));
+ }
+ for(int i=-6;i<=6;i++)
+   plume({0,0,2},{-2+i*.19,3,2},{-2+i*.36,5,2},{1+i*.07,6,2},.47,.84);
+ oval({1,6,2},{1.26,.89,.82},hot,18);
+ oval({1.5,6.2,2.78},V(.22),M(0x591900),12);
+ pipe({1.68,6,2},{3.7,5.46,2},.52,white,9,.01,false);
+ for(int i=0;i<9;i++)
+  plume({1,6,1.8},{-1,8,1.8},{-3,6+R(0,3),1},{-R(4,8),R(8,13),1},.26,R(.4,1));
+ F=prev;
+ seed=150;
+ for(int i=0;i<220;i++){
+  float u=fmodf(t*.32+R(),1.f),a=i*2.4+u*1.36;
+  V n=dir(a),v=dir(a+1.57);
+  float r=R(10,27)*(1.21-.59*u);
+  V b=heart+Z*(88-88*u)+n*r;
+  V d=(-Z+v*.32-n*.22).unit();
+  float h=R(.72,3.66);
+  pipe(b,b+d*h,.088,i%4?white:hot,5,.001,false);
+  pipe(b,b-d*R(2,11),.048,hot,4,.001,false);
+  pipe(b-n*.35,b+n*.35,.061,gold,5);
+ }
+ for(int i=0;i<1820;i++){
+   float a=i*2.4,r=R(2,30),u=fmodf(R()+t*.46f,1.f);
+   V b=heart+dir(a)*r*size+Z*R(-8,25)*size+Y*(u*6);
+   pipe(b,b+dir(a)*R(.05,.6)*size,R(.014,.079),i%3?hot:white,3,.001,false);
  }
 }
 Path course={{0,{-5,255,-32}},{3,{4,260,-93}},{5.8,{0,265,-172}},{8,{-5,268,-228}},{10,{1,288,-267}},{12.5,{0,292,-326}},{15,{23,254,-411}},{18,{115,214,-502}},{21,{151,151,-446}},{23,{149,143,-403}},{25,{179,147,-364}},{28,{319,171,-349}},{33,{608,250,-282}},{37,{822,325,-255}}};
@@ -259,18 +383,7 @@ void animate(float t,bool warm){
  F=init;
  if(warm){swap(sets[0],sets[2]);return;}
  if(t<11)spell(t);
- tides(t);
- // The seal seen from the side. The city has a second meridian.
- if(t>14){
- for(float r:{44.f,46.f,49.f}){
-  ring({0,301,-172},Z,Y,r,.61,glow(V(11,4.33,.52)*ease(14,18,t)),160);
- }
- for(int i=0;i<48;i++){
-   V d=Z*cosf(TAU*i/48)+Y*sinf(TAU*i/48);
-   V p(0,301,-172);
-   pipe(p+d*44,p+d*(i%4?46:51),.44,ember,6);
- }
- }
+ tides(t);procession(t);
  for(int i=0;i<75;i++){
    float u=i*2.4+t*.12;
    V a(103+67*cos(u),176+19*sin(i*4.37),-312+203*sin(u));
@@ -286,7 +399,7 @@ void animate(float t,bool warm){
 int main(int argc,char**argv){
  int w=atoi(argv[1]),s=atoi(argv[2]);scene=2;flash=0;exposure=1.08;
  atmosphere({-.36,.38,-.89},{4.18,3.15,2.19},{.33,.44,.57},{.53,.68,.81},{.08,.23,.44},.003);
- leviathan();terraces();commit();dev=rtcNewDevice("threads=3");beginLight();
+ leviathan();terraces();archipelago();commit();dev=rtcNewDevice("threads=3");beginLight();
  if(getenv("ROUTE")){for(int i=0;i<=888;i++)animate(i/24.f,false);return 0;}
  if(getenv("FORMS")){
   motion();clayOnly=true;
