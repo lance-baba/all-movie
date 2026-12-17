@@ -5,9 +5,13 @@ description: 使用 All Movie 仓库制作纯代码写实三维短片。用于�
 
 # All Movie 纯代码制作 · V10 RC1
 
+## V10 正式发布 · 两种画幅统一验收
+
+**新片使用 main 的 [验收程序](../../lib/v10rc/RELEASE.md)。旧标签和影片分支只用于研究和复拍。** 不得将旧导出器、试拍文件、项目自填的 final.json 或单纯的文件摘要当作正式签核。16:9 和 2:1 均须由隔离审核方依次签核静帧、粗剪、成片，执行 lib/v10rc/deliver.py。缺任一项必须标 HOLD。未经授权不得发布。仓库内程序本身无法阻止直接推送，服务器保护状态需另查。
+
 ## 同类仙侠片 · 《一剑凌霄》网络定稿
 
-涉及御剑、天阙或复拍《一剑凌霄》，从 [ascent-cloud-v1 制作包](https://github.com/lance-baba/all-movie/tree/ascent-cloud-v1/lab/ascentfilm) 启动。先读包内的 README.md、REUSE.md 和 skills/cinematic/SKILL.md。旧 guard 分支与天阙 1.0 基础标签没有这部全片。已有工作区保留原样，在新目录获取固定版本。
+涉及御剑、天阙或复拍《一剑凌霄》，仅复拍历史片时从 [ascent-cloud-v1 制作包](https://github.com/lance-baba/all-movie/tree/ascent-cloud-v1/lab/ascentfilm) 启动。先读包内的 README.md、REUSE.md 和 skills/cinematic/SKILL.md。旧 guard 分支与天阙 1.0 基础标签没有这部全片。已有工作区保留原样，在新目录获取固定版本。
 
 ```bash
 git clone --depth 1 --branch ascent-cloud-v1 https://github.com/lance-baba/all-movie.git ascent-kit
@@ -16,7 +20,7 @@ work=$(mktemp -d)
 bash lib/v10rc/start "$work/base-check" && python -B lib/v10kit/verify.py --render && python -B lab/ascentfilm/verify_final.py --render
 ```
 
-原片复拍继续按制作包执行。新片从该版本另建分支和项目目录，保留基准文件，按下方流程独立审片。六帧匹配只能证明参考环境可复现，不能给新片签核。无需将这套题材、人物、时长或镜头路线套用到其他项目。
+原片复拍继续按制作包执行。新片从 main 另建分支和项目目录，保留基准文件，按下方流程独立审片。六帧匹配只能证明参考环境可复现，不能给新片签核。无需将这套题材、人物、时长或镜头路线套用到其他项目。
 
 ## 其他项目的通用入口
 
@@ -30,12 +34,12 @@ bash lib/v10rc/start "$run/base-check"
 这会重建三景、比对解码摘要并跑制作和收片回归。新题材必须单独验证。要复现[踏风四景静帧实验](../../lab/sky-gate/)时可改为 `bash lib/v10rc/start "$run/sky" sky`。不得用已有片、草图或角色签核补齐新场景的证据。 sky 路径完成复查后返回 3 表示 HOLD，禁止继续出片。
 
 - 原 studio 的正式动态只接受适配过的流程。粗剪必须包含每一镜的风险帧。投稿前审核原尺寸、灰模、侧视、开关和手机图。每个场景单独写明失败位置。有一项不合格即内部返修。
-- 新影片出片统一用 `python lib/v10rc/deliver.py films/片名 已审母版.mp4 新路径.mp4`。它调用 archive release，检查包清单、批次签核、文件内容、尺寸、帧率、总帧及解码。只有其导出的本地母版可以进入发布流程。发布仍需用户授权。未知引擎、缺证或运行错误一律报告 HOLD，禁止直接把 ffmpeg 输出上传。
+- 新影片出片统一用 `python lib/v10rc/deliver.py films/片名 已审母版.mp4 新路径.mp4`。2:1 另外调用 archive release，检查包清单、批次签核、文件内容、尺寸、帧率、总帧及解码。只有其导出的本地母版可以进入发布流程。发布仍需用户授权。未知引擎、缺证或运行错误一律报告 HOLD，禁止直接把 ffmpeg 输出上传。
 - 此入口不会发送文件，也不能拦截绕开项目工具的手动 git push。旧片专用路径和既有签核不可移用。汇报时分别列出环境校准、逐景静帧、原速试拍、正式收片，未完成的写明未通过。
 
 ## 先证明拿到的是同一套工具
 
-此技能依赖完整 Git 工程，包括链接文件、光照程序、模型、参照与检查器。仙侠题材使用上方固定制作包，不要切到旧 guard。其他题材换环境或换版先执行下面的校准。复拍旧片时直接遵循该片锁定版本。
+此技能依赖完整 Git 工程，包括链接文件、光照程序、模型、参照与检查器。仙侠题材使用上方固定制作包，不要切到旧 guard。旧工程换环境或换版先执行下面的校准。复拍旧片时直接遵循该片锁定版本。
 
 1. 在项目根运行 `git rev-parse HEAD`，查看 `lib/v10/lock.json`。旧分支也有同名技能。如果只有本文、缺 lib/v10rc/start、目录不全或找不到 10-rc1，在新的空路径检出这个版本，原工程不动。
 2. 上方启动命令已完成时无需重复校准。分步排错时按[环境和版本](../../lib/v10/README.md)检查依赖。不要假设有上次的编译产物。以下命令使用 Bash，每次选择新的目录。

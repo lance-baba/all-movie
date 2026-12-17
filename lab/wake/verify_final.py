@@ -1,4 +1,4 @@
-"""Verify the approved web cut and/or rerender six reference frames without caches."""
+"""Verify the historical candidate and/or rerender six reference frames without caches."""
 import argparse
 import hashlib
 import json
@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-FINAL = json.loads((HERE / 'final.json').read_text())
+FINAL = json.loads((HERE / 'legacy-3153a30.json').read_text())
 
 
 def verify(path, expected):
@@ -41,10 +41,11 @@ if __name__ == '__main__':
     parser.add_argument('--render', action='store_true')
     args = parser.parse_args()
     for name, digest in FINAL['inputs'].items():
-        verify(HERE / name, digest)
-    print('PASS reference inputs')
+        if name not in ('verify_final.py','index.html','web_export.py'):
+            verify(HERE / name, digest)
+    print('MATCH historical rendering inputs only; no approval')
     if args.movie:
         verify(args.movie, FINAL['sha256'])
-        print('PASS approved MP4', FINAL['sha256'])
+        print('MATCH candidate only', FINAL['sha256'])
     if args.render:
         render()

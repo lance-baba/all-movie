@@ -13,6 +13,10 @@ def route(film):
     if film==ROOT/'films'/film.name and history.get(film.name)==key:
         return 'historical'
     cfg=json.loads(path.read_text())
+    if cfg.get('engine')=='sky-v10':
+        need(cfg.get('workflow')=='V10' and cfg.get('media')=='motion'
+             and cfg.get('height',0)*16==9*cfg.get('width',0),'invalid web profile')
+        return 'web-release'
     need(cfg.get('engine')=='cinema-08-09' and cfg.get('workflow')=='V9.5'
          and cfg.get('media')=='motion','unregistered motion pipeline, no release adapter')
     need(cfg.get('fps')==24 and cfg.get('strata',0)>=7,'invalid production profile')

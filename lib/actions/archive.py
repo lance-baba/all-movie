@@ -287,7 +287,15 @@ def main():
         if args.cmd!='check':
             sys.path.insert(0,str(HERE.parent/'v10rc'))
             from dispatch import route
-            if route(args.film)=='audit-release':
+            adapter=route(args.film)
+            need(adapter!='web-release','use deliver.py for web releases')
+            if adapter=='audit-release':
+                import release_gate
+                cfg=read(args.film/'profile.json')
+                cfg['height']=cfg['width']//2
+                manifest=read(args.film/'acceptance/release.json')
+                master=file(args.film,manifest['name'])
+                release_gate.verify(args.film,master,adapter,cfg)
                 subprocess.run([sys.executable,HERE.parent/"v10rc/studio.py","audit-release",args.film],check=True)
             subprocess.run([sys.executable,MOVIE,'check',args.film,args.cmd],check=True)
     elif args.cmd=='prepare':

@@ -1,0 +1,14 @@
+{
+  "status": "HOLD",
+  "movie": "dafbb318fec279ed58b8cb4a5ae6c24e6ed3a358aad5e261c0b05f2fc6d07754",
+  "technical": 888,
+  "roughFrames": 444,
+  "rough": "aec23f6e6a8e8f34af1baf51826327bc8dc96b5224839f2333351d3c15885aa2",
+  "muted": "cae0cf51ee2cb7fd4159cd729f80135bd4fce354c0a3d64f033764680eefa825",
+  "gates": {
+    "deliver": "pilot cannot release",
+    "compat": "pilot cannot release",
+    "archive": "actions.json",
+    "batch": "technical pilot only"
+  }
+}

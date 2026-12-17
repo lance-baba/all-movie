@@ -293,6 +293,13 @@ def main():
     cache=args.cache.resolve()
     data,rows,key,cfg=plan(args.study,args.plan,cache)
     print('batch key',key)
+    if args.command in ('pilot','batch'):
+        import release_gate
+        from dispatch import route
+        project=args.plan.resolve().parent
+        need(args.plan.name=='profile.json' and route(project)=='audit-release','registered profile required')
+        release_gate.verify(project,None,'audit-release',dict(data,height=data['width']//2),
+                            'stills' if args.command=='pilot' else 'rough')
     if args.command=='pilot':
         i=args.shot
         need(i is not None and 0<=i<len(rows),'select one shot')
