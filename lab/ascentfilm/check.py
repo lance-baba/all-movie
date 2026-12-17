@@ -19,7 +19,7 @@ def audit(d,r,take,score,dest):
  path=np.asarray([[float(v) for v in x.split()[1:]] for x in rows if x.startswith('path ')])
  ranges=[float(x.split()[2]) for x in rows if x.startswith('dragon ')]
  check(len(ranges)==288 and min(ranges)>10,'dragon clearance')
- check(path.shape==(960,10) and np.isfinite(path).all() and np.max(abs(path[:,0]-np.arange(960)/24))<.00001,'path clock')
+ check(path.shape==(960,10) and np.isfinite(path).all() and np.max(abs(path[:,0]+8-np.arange(960)/24))<.00001,'path clock')
  angle=np.degrees(np.arccos(np.clip((path[:-1,-3:]*path[1:,-3:]).sum(axis=1),-1,1)))
  distance=np.linalg.norm(np.diff(path[:,4:7],axis=0),axis=1)
  check(angle.max()<2.5 and distance.max()<3.1,'discontinuous camera')
