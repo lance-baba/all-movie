@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu -o pipefail
+cd "$(dirname "$0")"/../..
+: "${D:?set D to output directory}"
+mkdir -p "$D"
+if [[ $1 == build ]]; then
+ g++ -std=c++17 -O3 -ffast-math -fopenmp -Wno-narrowing -I lab/daylight -I lib/v10/vendor lab/aquila/main.cpp -l:libembree4.so.4 -o "$D/bird"
+ exit
+fi
+"$D/bird" "$1" "$2" "$3" "$4" | ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s "$3x$(($3*9/16))" -i - -q:v 1 -frames:v 1 "$D/$5.jpg"

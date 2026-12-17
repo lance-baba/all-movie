@@ -1,0 +1,29 @@
+{
+  "scope": "internal still study only",
+  "release": "HOLD",
+  "records": [
+    {
+      "subject": "A01 金雕滑翔全身静帧",
+      "structure": "肩到腕连续，外翼分叉，尾羽相互覆盖",
+      "material": "暖褐后颈，深色翼尖，浅色羽轴，翼下保留暗部",
+      "difference": "0 尾扇过于齐整，1 收足细节偏简",
+      "frames": [
+        0,
+        1
+      ],
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:015_Wild_Golden_Eagle_in_flight_at_Pfyn-Finges_%28Switzerland%29_Photo_by_Giles_Laurent.jpg",
+        "https://commons.wikimedia.org/wiki/File:Aquila_chrysaetos_La_Canada_2012-01-14.jpg",
+        "https://commons.wikimedia.org/wiki/File:Steinadler_Aquila_chrysaetos_closeup2_Richard_Bartz.jpg",
+        "https://commons.wikimedia.org/wiki/File:Golden_Eagle_in_flight_-_5.jpg",
+        "https://commons.wikimedia.org/wiki/File:Aquila_chrysaetos_3_%28Martin_Mecnarowski%29.jpg"
+      ],
+      "board": "534694fb78c6b22007550b6e6325ebf2496e906b1237cd7073e1a549d7f5cf54",
+      "decision": "approve"
+    }
+  ],
+  "images": {
+    "rgb1.jpg": "b509dbb48dc967a8ecc205f4da2285d010ca68f977329456026ea54fc466c7f5",
+    "rgb0.jpg": "ee3c488d06fc5dee6e79136da9da24b530c1383397991df024e9bc237e82a530"
+  }
+}
