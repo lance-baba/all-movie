@@ -1,0 +1,35 @@
+{
+  "title": "一剑凌霄 · 云上天阙",
+  "status": "用户全片审看通过，原文件定稿",
+  "scope": "本片 16:9 网络版及同类作品画质参照，不含新版镜头签核或通用发行认证",
+  "source": "f29fdd41a213f7f43064317e7c12db65802449f8",
+  "pages": "8e235d822d29d24913e89d476a9db06a9b8caa86",
+  "path": "ascent-cloud/leap.mp4",
+  "sha256": "994a9870c29185f8563a847bafafae0c5c7cb559361e0d20ef240d6260040e94",
+  "size": 64345135,
+  "frames": 960,
+  "fps": 24,
+  "width": 1280,
+  "height": 720,
+  "spp": 4,
+  "rgb": {
+    "48": "74a5e68034b9b36269948355cfdee31df37227f1d33fc6f738739b5589003957",
+    "240": "6e0a1de544e8b0cba26b4a37f9930eab72cda2faecc3ed5c5b1b182d88cd7711",
+    "345": "d0d51d7725fc44a0e982ee0dfc0dd8ede071bcacc41eb56677c00688ff08aa09",
+    "448": "93632beb4915170cc90557cb4de6c8298003a5da18b0536a3ebdad0f7c16012a",
+    "675": "d26d5750815e13cd2b336c25f69cde46f92ccd8c4078a53d4666aae7b3fa5983",
+    "937": "e2471314759a928b6bf71ce59e28982e39c7e8ee9c2f0214a6b47e0b049bfb13"
+  },
+  "inputs": {
+    "build.py": "b988e47617113918c6862a2358f24d39bc52a82d54363a6ce230d04843919b9c",
+    "route.in": "07af63a191ac82835f8e6a3305cb76d573ec4feaf848cee9d28e2914dda6f868",
+    "music.py": "17d09fb26a544e4e82020e0fc525e408fa1e07b61f0498cdd9732151f3766218",
+    "metrics.json": "d22963cbb4e07a94a4a2187ed5c9e133d4705735ac97d01c1974bb6a3a37cc76",
+    "scope.json": "bafc68f9c2289591ea4ea7570bfa045929b2c9dab38144a72465c439ec82a224",
+    "takes.json": "658281d4db14de27891fda524c10a1e3ca99763082ba2ed49c654d144e2b8554",
+    "../ascend/sets.in": "4b26421b441cd3831571198c1e68054c1d3e51fc89e331739ffc2c223776de1f",
+    "../ascend/haze.in": "af00c1ad644166a74db025a700e4b35f724f564631adec5492388c1f8911e907",
+    "../heaven/score/bank.json": "04d39ba6846b245b63861c142a1791daff7803cf92acefcd8b129a45e12690c3",
+    "../heaven/score/stage.py": "08760191edf1ac0f3162322c06dbd1eb67300212e0461aa9273529d3a1e7d25d"
+  }
+}

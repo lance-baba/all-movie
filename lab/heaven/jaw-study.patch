@@ -1,0 +1,38 @@
+diff --git a/lab/heaven/creatures.h b/lab/heaven/creatures.h
+index 0e0cf04..381a3f8 100644
+--- a/lab/heaven/creatures.h
++++ b/lab/heaven/creatures.h
+@@ -136,7 +136,7 @@ void riverDragon(float t){
+   float s=f*12.8f,g=ease(2,7,s),nose=pulse(10.84,1.47,s);
+   float w=(4.08-.92*g+.33*nose+.24*pulse(4,1.63,s))*sqrtf(1-ease(10.86,12.81,s));
+   float line=-1.91+.39*nose-.22*pulse(6.7,1.51,s);
+-  float h=lower?(.80+.51*(1-g)-.14*nose+.09*sin(2*s)):(3.01-1.96*g+.38*nose);
++  float h=lower?(.87+.47*(1-g)-.09*nose+.047*sin(2*s)):(3.01-1.96*g+.38*nose);
+   float y=lower?line-.18-h-gape*ease(3,12,s):line+h;
+   float b=sin(a),x=cos(a);
+   return V((lower?.88:1)*w*copysign(powf(abs(x),.87),x),
+@@ -180,16 +180,19 @@ void riverDragon(float t){
+   }
+   // The mandible carries a darker lip, scalloped scales and a fringe at the chin.
+   for(int i=0;i<31;i++){
+-   float f=.044+.028*i,df=.031;
++   float f=.044+.028*i,df=.028;
++   float fade=ease(.91,.72,f);
+    auto chin=[&](float s,float a){return muzzle(1,s,j>0?a:PI-a);};
+    V root=chin(f,.4);
+-   pipe(root,chin(f+df,.4),.097,M(0x412824),7);
++   pipe(root,chin(f+df,.4),.078*fade,M(0x48312c),7,.078*ease(.91,.72,f+df),false);
+    for(int k=0;k<5;k++){
+     float a=.32-.257*k,s=f+.014*(k%2);
+-    V c=chin(s,a)+V(.103*j,.104*a,0);
+-    M tone=M(mix(rgb(0x204447),rgb(0xb59b64),.091*k+.46*hash2(i,k)),54);
++    V c=chin(s,a)+V(.072*j,.073*a,0)*fade;
++    if(fade<.038)continue;
++    V tint=mix(rgb(0x355650),rgb(0xaa9767),sat(.28-.39*sinf(a)+.33*N(f*7.912,(a<0?TAU+a:a)*1.324)));
++    M tone=M(mix(tint,mix(rgb(0x254b49),rgb(0xb59b64),.091*k+.46*hash2(i,k)),fade),54);
+     for(int m=0;m<8;m++){
+-     auto edge=[&](float phi){return chin(s+.020*cosf(phi),a+.178*sinf(phi));};
++     auto edge=[&](float phi){return chin(s+.020*cosf(phi)*fade,a+.178*sinf(phi)*fade);};
+      tri(c,edge(m*TAU/8),edge((m+1)*TAU/8),tone.scale(.84+.22*cosf(m*TAU/8)));
+     }
+    }

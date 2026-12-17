@@ -1,0 +1,25 @@
+// Local +X follows the animal from muzzle to tail. Positive world Z approaches the viewer.
+Frame passage(float t){
+ float s=1.68;
+ V root(9-10*ease(10.08,11.52,t),64+33*ease(10.16,11.68,t)+32*ease(9.65,7.4,t),-241+35*(t-11));
+ return {root,-Z*s,Y*s,X*s};
+}
+void probePass(int f,float t){
+ Frame g=passage(t);
+ float closest=1e6,clearance=1e6;
+ V h=g.pt(spineAt(t,0)),d=h-eye;
+ for(int j=0;j<=182;j++){
+  V p=g.pt(spineAt(t,j));
+  closest=min(closest,(p-eye).len());
+  if(f<165||f>325||j%2)continue;
+  // Conservative samples on axes and diagonals, not a swept mesh proof.
+  for(int k=0;k<14;k++){
+   V dir=k<6?(k%3==0?X:k%3==1?Y:Z)*(k<3?1:-1):
+     V((k-6)&1?1:-1,(k-6)&2?1:-1,(k-6)&4?1:-1).unit();
+   RTCRayHit hit{};hit.ray=ray(p,dir,24);hit.hit.geomID=RTC_INVALID_GEOMETRY_ID;
+   rtcIntersect1(world,&hit);if(hit.hit.geomID!=RTC_INVALID_GEOMETRY_ID)if(hit.ray.tfar<clearance){clearance=hit.ray.tfar;if(j%2==0&&clearance<14)fprintf(stderr,"hit,%d,%d,%.3f,%.1f,%.1f,%.1f\n",f,j,clearance,p.x,p.y,p.z);}
+  }
+ }
+ float depth=d.dot(dirV);
+ fprintf(stderr,"pass,%d,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f\n",f,closest,clearance,h.x,h.y,h.z,depth,d.dot(rightV)/depth/fov,d.dot(upV)/depth/fov);
+}

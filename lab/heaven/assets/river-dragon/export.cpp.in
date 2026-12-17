@@ -1,0 +1,53 @@
+#define DRAGON_CAGE
+static FILE* plates=nullptr;
+template<class Panels>
+void saveCage(const vector<V>& vertices,const Panels& panels){
+ FILE* out=fopen("net.bin","wb");if(!out)abort();
+ int sizes[]={int(vertices.size()),int(panels.size())};
+ fwrite(sizes,4,2,out);for(V v:vertices){v=v+F.o;fwrite(&v,sizeof(V),1,out);}
+ for(auto q:panels){int face[]={q.a,q.b,q.c,q.d,q.branch};fwrite(face,4,5,out);}
+ if(fclose(out))abort();
+}
+template<class Roots> void saveRoots(const Roots& roots){
+ FILE* out=fopen("bindings.bin","wb");if(!out)abort();
+ for(auto r:roots){
+  float values[]={float(r.panel),r.u,r.w,r.gap};
+  fwrite(values,4,4,out);
+ }
+ if(fclose(out))abort();
+}
+#include "creatures.h"
+V journey(float){abort();} // cranes are outside this single-asset export
+int main(int argc,char** argv){
+ if(argc!=3)return 1;
+ float t=atoi(argv[1])/24.f;
+ if(atoi(argv[2])==2){plates=fopen("plates.bin","wb");if(!plates)abort();}
+ F.o=-spineAt(t,0);riverDragon(t);
+ if(plates && fclose(plates))abort();
+ if(atoi(argv[2])==3){
+  FILE *file=fopen("coat.bin","wb");if(!file)abort();
+  for(auto m:Keratin::coats){
+   float values[]={m.rough,m.patina,m.axis.x,m.axis.y,m.axis.z};
+   fwrite(values,4,5,file);
+  }
+  if(fclose(file))abort();
+ }
+ if(atoi(argv[2])==1){
+  FILE* file=fopen("mesh.bin","wb");if(!file)abort();
+  auto& s=sets[0];
+  for(size_t i=0;i<s.tri.size();i++){
+   auto face=s.tri[i];auto mat=s.mat[i];V color=mat.c;
+   V n=(face.b-face.a).cross(face.c-face.a).unit();
+   if(n.dot(n)<.1)continue;
+   for(V p:{face.a,face.b,face.c}){
+    V normal=n,c=color;
+    if(mat.k==57){
+     Hide h=hideCorners.at(int(color.x));normal=h.n;c=h.c;
+     color=V(color.y,color.z,color.x);
+    }
+    V fields[]={p,normal,c};fwrite(fields,sizeof(V),3,file);
+   }
+  }
+  if(fclose(file))abort();
+ }
+}

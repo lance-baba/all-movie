@@ -1,0 +1,60 @@
+{
+  "source": {
+    "build.py": "0e244ec2fd3f98d292fa8a7c89277742d050e3045a1f7cf21fccaeb7d592d5b8",
+    "capture.py": "8e0a4f565fb0bf3652ffb4c0934cd66c5e324b3a1bc382745e8bface53907be6",
+    "world.in": "ae05ac488d162c815c77acdde453427b5741cb4fa22970862a8b45dd4212f10f",
+    "skin.in": "fbaad6488cdc89e53adbb128fff176a8fa863d4231af8f70de636bdc8f38d15c"
+  },
+  "calibration": "a665635cff76943744e837c10376ac6cc3d8b08ce7f8cbbc8f4bcca5f5d120a9",
+  "forms": "907807e662481176e44255da915191ef59bead3162f7c9163248836f4f7aee01",
+  "rgb": {
+    "87-hero.png": "bd8068a81dd58f2628e6eba4062e79e17007b2c36f57b9065123366b05ae6d69",
+    "87-clay.png": "dc43798c99a656aee26912ddb4729db3aedf5eed433bc341de4429b8fd14bb98",
+    "87-clayLeft.png": "fa8ec9520ebb85ae278ebd972827be8b6e065bc2f9b10cc7cbcdcd0676f99fb3",
+    "87-side.png": "8e41f3b9621f4776ee5270bada12f18dfcef03677e1c445148b2ff81d84d47bc",
+    "87-clear.png": "7f90c50c9f768c4e044500a9a43fbf250cfb7e8af74faa4b52367c8fdaa068ba",
+    "87-mobile.png": "08ddcaff452120db2eb5e9951d760c82050d004a127ec761d6c6c3e99008b9de",
+    "194-hero.png": "fe18eb45eb7d23d34d687e52f637c92896ed40002b409953d91353b9b2f5d975",
+    "194-clay.png": "edd0babff4372970d6740faa5585c07bf8f818cae0d7cb3cc9ffbe6d62f66503",
+    "194-clayLeft.png": "2c4d2e070bbf6bf883319ae0ad13b5129ab3487d0b300f7e64342e7ae56376d9",
+    "194-side.png": "34608af1f04ac0ef88792952d4dfb5e25930a323f820790220ea35971e4caf28",
+    "194-clear.png": "0e2e3c18e80ec1cef250de3ddc05f0b7cb304e71ded06a02c38eba00d73f5775",
+    "194-mobile.png": "48d2cd40d149fb71e8f904dda82bea269615b0e97a74d28db1deacd06cc9ecfe",
+    "888-hero.png": "50ebfdc24266d4ccbafdca66c2bc27fea27fc84762420a95ae430d9e40f3b57b",
+    "888-clay.png": "4a2bd0aec7afcd7876cf249ce9f26297f576b328bdb17805b04a5b806300c190",
+    "888-clayLeft.png": "0999461337f5122761a4dc0ff3817b86dd5d92d9612af72dfa5648a8438a2c29",
+    "888-side.png": "35c46a06012173572c587606c2584248b84f016f10d45c067015cebedc1ec204",
+    "888-clear.png": "c7d80e8cc536b395e21b56e47560a96a6b53a213608b57fde2d7a233b7c9fefe",
+    "888-mobile.png": "3b6dde49dd06bd8cd9dec7f1e19b259f1b281ec8595a59daf30116227f6d5653"
+  },
+  "metrics": {
+    "87": {
+      "air": 23.83556,
+      "side": 13.59203,
+      "clay": 13.03368,
+      "phone": 8.72079,
+      "sigma": 56.77726,
+      "clip": 0.0
+    },
+    "194": {
+      "air": 23.73752,
+      "side": 12.0198,
+      "clay": 13.87477,
+      "phone": 7.21242,
+      "sigma": 52.76802,
+      "clip": 0.0
+    },
+    "888": {
+      "air": 59.30279,
+      "side": 2.92589,
+      "clay": 3.27066,
+      "phone": 2.62731,
+      "sigma": 39.45734,
+      "clip": 0.0
+    }
+  },
+  "path": "deb927be84652d521a77cbc45d1dd0621b7637f525aaec6c7f5823f653fb0491",
+  "angle": 1.36304,
+  "step": 2.64159,
+  "policy": "a37629b4a711ea47ec540e7594bda0c77e053b30359c808eba0f61abdcac9172"
+}

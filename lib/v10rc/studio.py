@@ -242,6 +242,32 @@ def main():
     for opt in ('plan','cache','trials','output'):ap.add_argument('--'+opt,type=Path)
     ap.add_argument('--shot',type=int)
     args=ap.parse_args()
+    if args.study.resolve() in ((ROOT/'lab/leap').resolve(), (ROOT/'lab/ascentfilm').resolve(), (ROOT/'lab/wake').resolve()):
+        need(args.command in ('screen','pilot','check') and args.cache,'leap: one technical pilot only')
+        cache=args.cache.resolve()
+        driver='check.py' if args.command=='check' else 'pilot.py'
+        command=[sys.executable,'-B',str(args.study.resolve()/driver),str(cache/'ref'),str(cache/'replay')]
+        if args.command!='screen':
+            need(args.trials and args.shot==0,'leap: --trials and --shot 0 required')
+            command.append(str(args.trials.resolve()))
+        if args.command=='check':
+            need(args.output,'leap: --output required')
+            command.extend([str(cache/'score.wav'),str(args.output.resolve())])
+        sp.run(command,check=True)
+        return
+    # One scoped pilot. No flight batch or release.
+    if args.study.resolve() in [(ROOT/'lab/heaven'/n).resolve() for n in ('flight','rush','crown')]+[(ROOT/'lab/ascend').resolve(),(ROOT/'lab/beyond').resolve()]:
+        if args.command in ('pilot','check'):
+            need(args.study.resolve().name in ('flight','crown'),'unapproved study: stills only')
+            need(args.cache and args.trials and args.shot==0,'flight pilot requires --cache --trials --shot 0')
+            driver='pilot.py' if args.command=='pilot' else 'audit_trial.py'
+            sp.run([sys.executable,'-B',str(args.study.resolve()/driver),
+                    str(args.cache.resolve()),str(args.trials.resolve())],check=True)
+            return
+        need(args.command in ('screen','submit') and args.cache,'flight stills require --cache')
+        sp.run([sys.executable,'-B',str(args.study.resolve()/'inspect_pass.py'),args.command,
+                str(args.cache.resolve()),*([str(args.output.resolve())] if args.output else [])],check=True)
+        return
     if args.command in ('screen','submit') and (args.study/'proof.json').exists() and not (args.study/'profile.json').exists():
         import sky_screen
         import veto_sky
@@ -267,6 +293,13 @@ def main():
     cache=args.cache.resolve()
     data,rows,key,cfg=plan(args.study,args.plan,cache)
     print('batch key',key)
+    if args.command in ('pilot','batch'):
+        import release_gate
+        from dispatch import route
+        project=args.plan.resolve().parent
+        need(args.plan.name=='profile.json' and route(project)=='audit-release','registered profile required')
+        release_gate.verify(project,None,'audit-release',dict(data,height=data['width']//2),
+                            'stills' if args.command=='pilot' else 'rough')
     if args.command=='pilot':
         i=args.shot
         need(i is not None and 0<=i<len(rows),'select one shot')

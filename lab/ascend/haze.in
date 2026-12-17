@@ -1,0 +1,14 @@
+// Sample actual visibility toward the sun, at the same world points for both builds.
+if(T<7 && u<101){
+ float mid=T<5?.016:.042;
+ airD+=mid*ease(100,23,u);
+ float vis=0;
+ if(u<50){
+  for(int ss=0;ss<7;ss++){
+   V point=eye+d*(t-step+(ss+.5f)*step/7);
+   vis+=blocked(point,sun,87)?0.f:1.f/7;
+  }
+  col=mix(V(.068,.123,.16),V(.58,.61,.54)+solar*(T<5?.24:.47),vis*(.28+.72*powf(sat(d.dot(sun)),5)));
+ }
+ water=0;
+}

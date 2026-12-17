@@ -1,0 +1,609 @@
+const M kunHide(0x26515e,55),finMat(0x253c50,56);
+const V seal(0,265,-172);
+float spanAt(float z){
+ float u=(z+520)/820;
+ return 104*sqrtf(sat(1-powf(1-u,14)))*(.075+.925*ease(1,.24,u));
+}
+float axisY(float z){return 141+115*ease(37,316,z)+32*sin(z*.011)*ease(-90,190,z);}
+V hideAt(float z,float a){
+ float width=spanAt(z);
+ float radius=width*(1+.008*sin(13*a+.08*z)+.013*(fb(z*.127,8*sin(a)+5*cosf(a),4)-.48));
+ return V(0,axisY(z),z)+V(sin(a),.735*cos(a),0)*radius;
+}
+void leviathan(){
+ V last[384];
+ for(int i=0;i<=1200;i++){
+  float z=-520+820*powf(i/1200.f,1.39);
+  V prev,left;
+  for(int j=0;j<=320;j++){
+   V b=hideAt(z,TAU*j/320);
+   if(i&&j)quad(prev,last[j],b,left,kunHide);
+   prev=last[j];last[j]=b;left=b;
+  }
+ }
+ for(int sign:{-1,1}){
+  // Mouth corner drifts upward into the cheek.
+  V a;
+  for(int j=0;j<=200;j++){
+   float f=j*.005,z=-520+149*f;
+   float angle=1.73+.082*sin(PI*f)+.035*f;
+   V b=hideAt(z,angle*sign);b.x*=1.001;
+   if(j)pipe(a,b,.09+1.10*sin(PI*f),M(0x0a1821),9,-1,false);
+   a=b;
+  }
+  for(int layer=0;layer<2;layer++){
+   for(int i=0;i<=156;i++){
+    float u=i/156.f;V previous,left;
+    for(int j=0;j<=52;j++){
+     float th=j*TAU/52;
+     float r=sqrtf(1.001-u);
+     V b=layer?V(sign*(80+197*u),128-38*sin(PI*u)-30*u*u,-306+146*u+58*r*cos(th)+57*u*u):
+         V(sign*(1+126*u),axisY(300)+19*sin(PI*u)+74*u,294+72*u+33*r*cos(th)+22*sin(PI*u));
+     b.y+=(layer?14:7)*r*sin(th)+.62*sin(th*21+2*u)*r;
+     if(i&&j)quad(previous,last[j],b,left,finMat);
+     previous=last[j];last[j]=b;left=b;
+    }
+   }
+  }
+  for(int i=0;i<1280;i++){
+   float z=R(-502,-232),a=R(.39,1.78)*sign;
+   if(abs(z+395)<23&&abs(a)<1.83&&abs(a)>1.24)continue;
+   V b=hideAt(z,a);float w=R(.05,.53);
+   oval(b,{w*.64,w,w*1.63},i%5?kunHide:M(0x4b5450,ROCK),8,.28);
+  }
+ }
+ // Raised ocular ridges around a convex cornea.
+ V border[361];
+ for(int i=0;i<=100;i++){
+  float u=i*.01;V a,left;
+  for(int j=0;j<=360;j++){
+   float t=j*TAU/360,st=sin(t),ct=cos(t);
+   float dy=(5.75+29*u)*st*(.53+.47*abs(st)),dz=(12.4+44*u)*ct;
+   dy+=.047*dz+u*1.7*sin(t*4+u*6)+.5*st;
+   float z=-395+dz;
+   float depth=spanAt(z)*sqrtf(sat(1-powf((dy+2)/76,2)));
+   float h=fb(dy*.27,dz*.26,4);
+   float fold=sin(44*u+3*sin(3*t)+2*h+4*u*sin(7*t));
+   float ridge=7.5*expf(-4*u)+5.9*pulse(.19,.12,u)*max(0.f,st)+.9*fold*(1-u)+2.1*(h-.56)-3*u;
+   V b(depth+ridge,143+dy,z);
+   if(j&&i)quad(a,border[j],b,left,kunHide);
+   a=border[j];border[j]=b;left=b;
+  }
+ }
+ Frame save=place({105,143,-395},X*4.4,Y*8.9,Z*15);
+ V rows[145];
+ for(int i=0;i<=72;i++){
+  float y=PI*i/72;V left,prev;
+  for(int j=0;j<=144;j++){
+   V b=disk(j*TAU/144)*sin(y)+Y*cos(y);
+   if(i&&j)quad(prev,rows[j],b,left,M(0xffffff,57));
+   prev=rows[j];rows[j]=b;left=b;
+  }
+ }
+ F=save;
+}
+void terraces(){
+ seed=4829;
+ // Continuous weathered saddle below the districts.
+ auto saddle=[](float x,float z){
+   float base=fb(x*.036,z*.021,6),crag=fb(z*.056,x*.076,6);
+   float h=225+(base-.43)*56+crag*8;
+   float lip=abs(x)+13*crag+12*base;
+   float m=ease(124,64,lip)*ease(-402,-308,z)*ease(48,5,z);
+   float low=151+14*base+15*sin(z*.056);
+   x*=(1-.38*ease(-82,65,z))*(.91+.12*crag+.04*sin(z*.1));
+   return V(x,low+(h-low)*m,z);
+ };
+ V line[441];
+ for(int j=0;j<=780;j++){
+   V a,b;
+   for(int i=0;i<=440;i++){
+    V p=saddle(i*.44-96.8,j*.58-387);
+    if(i&&j)quad(a,line[i],p,b,M(p.y<192?0x404347:0x3d462e,ROCK));
+    a=line[i];line[i]=p;b=p;
+   }
+ }
+ for(int i=0;i<590;i++){
+  float x=R(47,91)*(i%2?1:-1),z=R(-347,46);V a=saddle(x,z);
+  if(a.y>180)pine(a,R(4,17));
+ }
+
+ for(int k=0;k<8;k++)for(int j:{-1,1}){
+  float z=13-k*47, x=j*(48+11*sin(k*2+j)+(k==4?48:k==5?29:0));
+  V p(x,221+R(2,26),z);if(k==1||k==5)p.y+=14;if(k==3&&j<0)p.x-=14;
+  spur(p,24,48,59);
+  if(k%3==0)palace(p,k==3?.71:.91,2,true);else if(k%3==1)lookout(p,.3*j,.75);else belfry(p);
+  for(int i=0;i<12;i++)cypress(p+disk(i*2.4)*R(14,19),R(5,15),i%2?0xb64d1d:0x6a792c);
+  if(k%2==0)fall(p+V(j*18,-3,5),47,6);
+ }
+ for(int i=0;i<140;i++){
+  float z=R(-324,22);
+  float x=R(64,83)*(i%2?-1:1);
+  V p=saddle(x,z);
+  if(p.y>183){
+   oval(p,V(R(3,8),R(4,12),R(4,12)),M(0x424438,ROCK),14,.36);
+   mountainPine(p,R(9,25));
+  }
+ }
+ for(int k=0;k<5;k++){
+  V v(0,226,-66*k+10);
+  spur(v,39,38,55);
+  gallery(v,0,7,8,8,true);
+ }
+ for(int j:{-1,1}){
+  V v=seal+X*31*j;
+  pipe(v-Y*62,v+Y*29,3,vermilion,16);
+  for(int i=-5;i<6;i++)pipe(v+Y*(i*6),v+Y*(i*6+.87),3.36,gold,20);
+  palace(v+Y*27,.9,3,true);
+ }
+ V g=seal+Y*29;
+ box(g,{76,3.9,9},ebony);roof(g+Y*3,32,8,6,true);
+ // Inverted mountain growing down from its own upper forest.
+ for(int j:{-1,1}){
+  Frame save=place(V(92*j,394+19*j,-438),X,-Y,-Z);
+  spur({},49,62,80);palace({},.92,3,true);
+  for(int k=0;k<20;k++)cypress(disk(k*2.4)*36,R(9,17),0x685832);
+  F=save;
+ }
+ // Lifted fragments and their own little groves echo the upside-down peaks.
+ for(int j:{-1,1})for(int k=0;k<39;k++){
+  V a(j*R(32,131),R(295,415),R(-488,-375));
+  float r=R(.65,5.1);
+  oval(a,{r,r*1.57,r},rock,12,.42);
+  if(k%4==0)pine(a+Y*r,r*1.7);
+  for(int u=0;u<16;u++)oval(a+ball()*r*R(1,3),V(.68,1.49,.98)*R(.13,.61),rock,6,.26);
+ }
+ for(int i=0;i<4;i++)ridgeBand(330,-1170-i*205,2110,235+87*i,95);
+ for(int i=0;i<2;i++){
+  Frame background=place({0,0,0},-Z,Y,X);
+  ridgeBand(410,-602-i*215,2460,363+101*i,96);
+  F=background;
+ }
+ // Different heights break the silhouette where the forest meets the skin.
+ for(int i=0;i<115;i++){
+   float z=R(-322,-27),x=R(68,79);
+   V p=saddle(x,z);
+   if(p.y>179){
+    float h=R(6,21);
+    oval(p,V(8,h,11),M(0x434934,ROCK),16,.39);
+    for(int j=0;j<3;j++)pine(p+Y*h*.83+disk(j*2.4)*3,R(5,18));
+   }
+ }
+}
+// Processional causeways follow a catenary between shrine peaks.
+void passage(V a,V b,float sag){
+ V oldV;
+ V side=(b-a).cross(Y).unit();
+ for(int i=0;i<=80;i++){
+   float u=i/80.f;
+   V v=mix(a,b,u)-Y*(sag*4*u*(1-u));
+   if(i){
+    beam(oldV,v,4.4,.7,old);
+    for(int j:{-1,1}){
+      V h=side*(2.12*j);
+      pipe(oldV+h+Y*1.7,v+h+Y*1.7,.16,gold,5);
+      pipe(oldV+h,v+h,.33,vermilion,6);
+      if(i%2==0)pipe(v+h,v+h+Y*2,.15,old,5);
+      if(i%8==0)lantern(v+h-Y*1.76,.77);
+    }
+   }
+   oldV=v;
+ }
+}
+void archipelago(){
+ seed=997;
+ auto isle=[](V a,float r,float ht,int floors){
+   spur(a,r,ht,45);
+   for(int i=0;i<32;i++){
+    V b=a+disk(i*2.4)*R(.65,.9)*r;
+    if(i%3)pine(b,R(.16,.54)*r);
+    else cypress(b,R(.23,.46)*r,i%2?0xaf350f:0xe89535);
+   }
+   float s=r*.023;
+   if(!floors)lookout(a,.39,s);
+   else for(int i=0;i<floors;i++){
+     float m=1-.076*i;
+     tier(a+Y*(i*11*s),r*.69*m,s*9,max(4,int(s*8)),false);
+   }
+ };
+ V last;
+ for(int i=-3;i<=3;i++){
+   float x=i*108;
+   V a(x,315+57*cos(i*2.4)+i*8,-672+78*sin(i*1.3));
+   isle(a,i?R(32,55):76,i?235:385,i?2+i%2:5);
+   if(i>-3)passage(last,a,21);
+   last=a;
+ }
+ for(int j:{-1,1}){
+   V p(80*j,292+13*j,-406);
+   isle(p,22,61,2);
+   passage(p,V(92*j,394+19*j,-438),9);
+   for(int i=0;i<5;i++){
+     V b(135*j+R(-26,26),R(186,251),-303+108*i);
+     if(j<0&&i<3)isle(b,R(14,25),R(41,90),i%2);
+   }
+ }
+ passage({-80,279,-406},{80,305,-406},19);
+ for(int i=0;i<11;i++){
+   V a(-R(270,470),R(245,465),-544+i*98);
+   isle(a,R(33,87),R(310,510),i%5);
+   if(i)passage(last,a,25);
+   last=a;
+ }
+ for(int j:{-1,1})for(int i=0;i<4;i++){
+   V a(342+39*i,164+34*i+27*j,-163+j*(364-24*i));
+   isle(a,34-3*i,238-i*17,3-i);
+   if(i)passage(last,a,19);
+   last=a;
+ }
+}
+void procession(float t){
+ seed=550;
+ for(int j:{-1,1})for(int k=0;k<176;k++){
+  float f=R(),a=f*TAU+t*.087;
+  V p(j*(18+113*f+R(-15,15)),239+128*f+R(-24,23)+4*sin(a),-282-97*f+R(-25,25));
+  float r=R(.22,.94);
+  V push=drift(t,p);
+  float lag=t-8.14-(p-V(-4,319,-331)).len();
+  float sway=ease(0,.55,lag)*ease(5,2,lag)*sin(4.7*lag+f*3);
+  float roll=j*(.017*abs(push.x)+.30*sway);
+  V center=p+push*(.81+.2*r)+Y*(3*sway+2*sin(t*1.3+k))+X*(4*j*sway);
+  Frame saved=place(center,X*cos(roll)+Y*sin(roll),Y*cos(roll)-X*sin(roll),Z);
+  lantern({},r);F=saved;
+ }
+ for(int k=0;k<127;k++){
+  float u=R(),a=u*TAU+t*.12;
+  V p(316+R(-73,74),115+52*cos(a)+R(-12,12),-498+690*u);
+  crane(p,R(2,5),t*3+k,V(0,6.24*sin(a),-1));
+ }
+}
+void tides(float t){
+ seed=80;
+ for(int j:{-1,1}){
+  for(int k=0;k<173;k++){
+   float offset=R(-12,12),phase=R(0,TAU),f=R(.028,.82);
+   V a;for(int i=0;i<=132;i++){
+    float u=i/132.f,ang=u*PI*.86;
+    V b(j*(61-31*sin(ang)+offset*(.71+.25*cos(ang*2))+1.3*sin(phase+ang*3)),218+(176+19*j)*u,-310-122*u*u+11*sin(ang*2)+R(-.15,.15)+.76*offset+6*sin(phase));
+    b=b+shear(t,u,j);b.x+=.38*sin(u*34-t*4+phase);
+    if(i)pipe(a,b,f*(.74+.26*sin(u*37-t*5+phase)),M(0x65a4aa,58),4,-1,false);
+    a=b;
+   }
+  }
+  for(int k=0;k<3950;k++){
+   float u=fmodf(R()+t*.128f,1.f),a=u*PI*.86;
+   V b(j*(61-31*sin(a)+R(-18,18)),218+(176+19*j)*u,-310-122*u*u+11*sin(2*a)+R(-19,19));
+   b=b+shear(t,u,j)*1.22;pipe(b,b+Y*R(.14,1.5)-X*(j*.57*cos(a)),R(.03,.16),k%5?M(0x9abfc6,58):ice.scale(.42),4,.014,false);
+  }
+ }
+}
+// Sword plumes are ruled surfaces with a hot spine and dark overlapping vanes.
+#include "contact.h"
+size_t wingEnd,ashEnd;
+void spell(float t){
+ wingEnd=ashEnd=sets[0].tri.size();
+ seed=714;
+ float rise=ease(4.2,8,t),burst=ease(.36,3.08,t);
+ float size=(.06+.94*burst)*(.90+.49*rise)*ease(12,9,t);
+ if(size<=.001)return;
+ float heave=0;
+ for(float h:{1.88f,3.54f,5.16f,6.57f,8.16f,9.68f,10.89f})
+   heave+=-1.66*pulse(h-.18,.28,t)+3.67*pulse(h+.39,.36,t);
+ float bank=.145*sin(t*3.34)*burst-.16*pulse(5.68,.39,t);
+ V heart(1+3*sin(t*1.77)+2*sin(rise*4),269+rise*46+heave+ease(8,12,t)*114,-199-132*rise-80*ease(8,12,t));
+ Frame prev=place(heart,(X*cos(bank)+Y*sin(bank))*size,(Y*cos(bank)-X*sin(bank))*size,Z*size);
+ M white=glow({5.8,2.1,.45}),hot=glow({3.5,.55,.03}),red=glow({2,.098,.012});
+ auto plume=[&](V a,V b,V c,V d,float w,float shade){
+   V p,q,g;
+   for(int k=0;k<=24;k++){
+    float s=k/24.f,l=1-s;
+    V v=a*(l*l*l)+b*(3*s*l*l)+c*(3*s*s*l)+d*(s*s*s);
+    V tan=(b-a)*(l*l)+(c-b)*(2*l*s)+(d-c)*(s*s);
+    V n=V(-tan.y,tan.x,.11*tan.x).unit();
+    float r=w*(.015+powf(sinf(PI*s*.9999),.78f))*(1-.52*s);
+    V h=v+n*r,e=v-n*r*.67;
+    if(k){
+     quad(p,h,v,g,glow(V(1.54,.18,.03)*((.26+1.1*l)*shade)));
+     quad(g,v,e,q,glow(V(.82,.035,.006)*shade));
+     pipe(g+Z*.04,v+Z*.04,(.024+.052*w)*(.25+l),shade>.64?white:hot,4,-1,false);
+    }
+    p=h;q=e;g=v;
+   }
+ };
+ // Independent primaries trail the shoulder. A short powered downstroke,
+ // then a flexed and swept recovery, then a longer glide.
+ auto pose=[](float at){
+    float p=0;
+    for(float h:{1.88f,3.54f,5.16f,6.57f,8.16f,9.68f,10.89f}){
+      float s=at-h,amp=h==8.16f?1.26f:(h==6.57f?.78f:.91f);
+      p+=amp*(.82*pulse(-.32,.34,s)-1.07*pulse(.21,.286,s));
+    }
+    return p;
+ };
+ auto joint=[&](V v,int j,float arm){
+    float delay=.162*arm+.036*(j<0);
+    float h=pose(t-delay);
+    float fold=sat((pose(t-delay+.14)-pose(t-delay-.14))*.79);
+    float theta=h*(.55+.28*arm);
+    float dx=abs(v.x),dy=v.y;
+    float spread=.99-.29*fold*arm;
+    return V(j*(dx*cos(theta)-dy*sin(theta))*spread,
+      dx*sin(theta)+dy*cos(theta),v.z+arm*(fold*9-2*h)+1.12*sin(5.1*t-arm*3)*arm);
+ };
+ for(int j:{-1,1}){
+   for(int row=0;row<3;row++)for(int i=0;i<24-row*5;i++){
+    float u=i/(23.f-row*5),ext=(1-.22*row)*R(.94,1.06);
+    V a(j*(.15+u*4),u*1.34,row*.59);
+    V b=joint({3+u*7,3+u*3,1+row*.64},j,.18);
+    V c=joint({(9+u*6)*ext,(-6+14*u)*ext,1+row*.63},j,.57);
+    V d=joint({(7+19*u)*ext,(-10+23*u+2*sin(u*TAU))*ext,4*u-5+row*.68},j,.72+.28*u);
+    plume(a,b,c,d,R(.43,1.12),R(.16,.89)+.16*row);
+   }
+   for(int k=0;k<16;k++){
+    float y=R(-6,9),x=R(16,28);
+    curve({},joint({9,7,0},j,.18),joint({x*.68,y-5,0},j,.57),joint({x,y,2},j,.96),R(.017,.056),k%2?red:hot,32,.025);
+   }
+ }
+ for(int i=-9;i<=9;i++){
+   float x=i*.94;
+   plume({0,0,0},{-5+x*.78,-6,3},{5+x+2*sin(4*t),-9+sin(t*4),6},{-2+x*1.63+3*sin(t*4-1+i*.12),-21+abs(x)*1.35+sin(i)+2.7*sin(4.2*t-2+i*.13),9+3*sin(t*2+i)},R(.18,.71),R(.26,.98));
+ }
+ // Overlapping breast coverts sweep out of the throat and curl into the train.
+ for(int j:{-1,1})for(int k=0;k<9;k++){
+   float u=k/8.f;
+   plume({-.93,3.12,2.7},{-1+j*u*2.83,1.6,3.12},{j*(.65+2.5*u),-1.57,3.33},
+     {j*(.54+3.8*u)-1,-6.1+4*u,4.1},.29,.22+.43*u);
+ }
+ for(int i=-5;i<=5;i++){
+   float u=i*.2;
+   plume({-.38+u*.38,.54,3.29},{-2.5+u*.95,3.18,3.4},{-1.82+u*.75,5.49,3.41},{1+u*.01,6,3.42},.24,.33+.34*u);
+ }
+ // Tapered crown, swept eye and hooked bill.
+ for(int i=0;i<13;i++){
+   float u=i/12.f;
+   plume({1.72,6.13,3.29},{.14,6.65+u*1.62,3.21},{-3.23,4.38+u*3.5,2.6},
+     {-6-u*4,5.18+u*6.8+1.47*sin(8*u),2.32},.14+.25*u,.14+.62*u);
+ }
+ for(int i=0;i<7;i++){
+   float u=i/6.f;
+   plume({.98,6.23,3.49},{-.23,6.62,3.55},{-1.18,6.38-u,3.59},{-3.34+u,5.28-u*3.2,3.32},.34,.12+.31*u);
+ }
+ M rust=glow({.83,.079,.012});
+ oval({.87,6.07,3.56},{1.16,.58,.47},rust,20);
+ curve({1.12,6.13,3.76},{2.48,6.39,3.72},{3.37,5.78,3.7},{3.24,5.08,3.69},.34,hot,14,.03);
+ curve({1.27,5.94,3.84},{2,5.53,3.79},{2.35,5.72,3.83},{2.87,5.61,3.82},.17,rust,12,.03);
+ plume({1.81,6.03,4.09},{.64,6.48,4.09},{-.25,6.62,4.12},{-1.91,7.44,4.11},.29,.02);
+ curve({1.84,6.16,4.21},{1.1,6.45,4.26},{-.18,6.84,4.15},{-1.59,7.27,4.19},.085,white);
+ oval({1.28,6.22,4.25},{.155,.097,.099},white,10);
+ for(int j:{-1,1})for(int i=0;i<5;i++){
+   float k=i*.25;
+   plume({-.42,-1.44,3},{j*(7+3*k),-6,6},{j*(11+3*k),-1+2*k,5},{j*(16+k*7),-14-3*sin(t+i),11},.25,.25+.31*k);
+ }
+ F=prev;
+ wingEnd=sets[0].tri.size();
+ // Cinders trace the expanding rim, dispersed by the two waterfalls.
+ for(int i=0;i<1470;i++){
+   float a=R(0,TAU),k=R(.77,1.12),u=(t-8.14)*k;
+   V d=V(cos(a),.61*sin(a),.43*sin(3*a));
+   V b=V(-4,319,-331)+d*(u*96)+ball()*(2+abs(u)*9);
+   float length=R(.14,2.7);if(u>0&&u<1.67)pipe(b,b+d*length,.12*ease(1.67,.61,u),hot,4,.002,false);
+ }
+ ashEnd=sets[0].tri.size();
+ seed=150;
+ for(int i=0;i<220;i++){
+  float u=fmodf(t*.32+R(),1.f),a=i*2.4+u*1.36;
+  V n=dir(a),v=dir(a+1.57);
+  float r=R(10,18)*(1.02-.83*u);
+  V b=heart+Z*(50-50*u)+V(n.x,n.y*.67,0)*r;
+  V d=(-Z+v*.32-n*.22).unit();
+  float h=R(.72,3.66);
+  float fade=ease(4.45,3.6,t)*ease(0,.075,u)*ease(1,.89,u);
+  float tail=R(2,8); if(fade<.01)continue;
+  pipe(b,b+d*h,.088*fade,i%4?white:hot,5,.001,false);
+  pipe(b,b-d*tail,.048*fade,hot,4,.001,false);
+  pipe(b-n*.35,b+n*.35,.061*fade,gold,5);
+ }
+ for(int i=0;i<1820;i++){
+   float a=i*2.4,r=R(2,21),u=fmodf(R()+t*.46f,1.f);
+   V b=heart+dir(a)*r*size+Z*R(-8,-1)*size+Y*(u*3);
+   pipe(b,b+dir(a)*R(.05,.6)*size,R(.014,.079),i%3?hot:white,3,.001,false);
+ }
+}
+// Blinking shell follows the cornea. With both lids raised the original
+// static close-up is unobstructed. No edits to the camera or actor.
+void blink(float t){
+ float f=lidLift(t);
+ if(f>=.99999)return;
+ for(int s:{-1,1}){
+  V last[37];
+  for(int i=0;i<=144;i++){
+   float x=i/72.f-1;
+   float h=sqrtf(max(0.f,1-x*x));
+   V a,b;
+   for(int j=0;j<=36;j++){
+    float u=j/36.f,l=mix(.078f+.076f*x,float(s)*1.01f,f);
+    float v=mix(l,float(s),u);
+    float r=h*sqrtf(max(0.f,1-v*v));
+    float depth=105+4.49*r+(.45+.17*cos(33*u+2*sin(5*x)))*r*(1-f)+.21*pulse(.06,.048,u)*r;
+    V p(depth,143+v*8.91*h,-395+x*15.08);
+    if(i&&j)quad(a,last[j],p,b,M(0x1f4651,59));
+    a=last[j];last[j]=p;b=p;
+   }
+  }
+ }
+}
+// One feather breaks free. Its curved wake falls through the bridge
+// and grazes the sleeping animal before the reaction reaches the eye.
+Path sparkPath={{9.1,{-5,330,-343}},{10.5,{0,369,-395}},{11.6,{11,347,-412}},{13.1,{4,298,-398}},{14.2,{19,257,-417}},{15.3,{15,231,-468}},{16.6,{44,208,-522}},{17.85,{76,171,-528}},{18.7,{83,156,-496}},{19.8,{102,145,-455}},{21.25,{113,144,-396}}};
+void emberWake(float t){
+ if(t<=9.2||t>=22)return;
+ float span=ease(9.2,10.47,t)*ease(21.97,20.76,t);
+ seed=356;
+ for(int i=0;i<19;i++){
+  float a=i*2.4,r=R(.21,2.18);
+  V back;
+  for(int j=0;j<=52;j++){
+    float s=j/52.f,at=max(9.12f,t-s*1.19f);
+    V c=path(sparkPath,min(at,21.25f));
+    V p=c+V(cos(a+at*4),sin(a+at*4),cos(a*3+at*4))*(r*span*(.12+1.85*s));
+    if(j)pipe(back,p,(.017+.123*(1-s))*span,glow(V(6,1.68,.19)*(1.1-s)),4,-1,false);
+    back=p;
+  }
+ }
+ for(int k=0;k<410;k++){
+    float s=fmodf(R()+t*.64f,1.f);
+    V b=path(sparkPath,clamp(t-s*1.7f,9.12f,21.25f));
+    V u=ball();
+    V p=b+u*(s*12*span);
+    pipe(p,p+u*.39*span,.094*span*(1-s),ember,4,.001,false);
+ }
+}
+Path course={{0,{-5,255,-32}},{3,{4,260,-93}},{5.8,{0,265,-172}},{8,{-5,268,-228}},{10,{1,288,-267}},{12.5,{0,292,-326}},{15,{23,254,-411}},{18,{115,214,-502}},{21,{151,151,-446}},{23,{149,143,-403}},{25,{179,147,-364}},{28,{319,171,-349}},{33,{608,250,-282}},{37,{822,325,-255}}};
+Path aimTrack={{0,{0,268,-172}},{4,{0,264,-172}},{5.8,{0,275,-263}},{8,{0,328,-405}},{10,{0,348,-415}},{12.5,{5,324,-440}},{15,{63,221,-490}},{18,{129,145,-499}},{20,{111,136,-436}},{22,{105,143,-395}},{25,{98,152,-388}},{28,{36,177,-278}},{33,{0,181,-159}},{37,{0,174,-116}}};
+// A hanging bronze chime. The tongue and shoulder rotate about the hanger.
+void chimePass(float t){
+ if(t<10||t>22)return;
+ seed=684;
+ float dt=max(t-15.3f,0.f),kick=sin(dt*3.6f)*expf(-dt*.6f);
+ float flare=ease(15.22,15.38,t)*ease(17.4,15.56,t);
+ V top(8,271,-477);
+ for(int j:{-1,1}){
+   V a=top+X*j*112+Y*32;
+   curve(a,a-Y*22,top+X*j*43,top,.64,bronze,40,1);
+   curve(a-Y*3,a-Y*31,top+X*j*43-Y*9,top,.24,gold,40,1);
+   for(int i=1;i<20;i++){
+     float u=i/20.f; V b=top+X*(j*112*u)+Y*(32*u*u);
+     float len=8+9*sin(u*PI)+5*cos(i*1.7);
+     V c=b-Y*len+Z*(kick*3);
+     pipe(b,c,.085,bronze,5);lantern(c,.94);
+     curve(c,c-Y*3,c+Z*6-Y*5,c+Z*8-Y*9+X*sin(t*4+i)*2,.22,vermilion,10,.33);
+   }
+ }
+ float a=.19*kick;
+ Frame save=place(top,X,V(0,cos(a),sin(a)),V(0,-sin(a),cos(a)));
+ pipe({},-Y*18,.64,bronze,12);oval(-Y*16,{3,3,3},gold,20);
+ auto pt=[](float u,float h){
+   float r=6.85+2.88*powf(1-h,6)+.76*(1-h)-4*powf(h,12);
+   return disk(u)*r+Y*(-40.35+21.7*h+.54*cos(8*u)*powf(1-h,12));};
+ M patina(0x447269,METAL);
+ for(int i=0;i<96;i++){
+   float u=i*TAU/96,v=(i+1)*TAU/96;
+   for(int j=0;j<24;j++){
+     float h=j/24.f,k=(j+1)/24.f;
+     quad(pt(u,h),pt(v,h),pt(v,k),pt(u,k),j%6==0?bronze:patina.scale(.73+.23*sin(i*1.57)));
+   }
+   for(float h:{0.f,.09f,.25f,.71f,.81f,.93f})
+     pipe(pt(u,h),pt(v,h),h==0?.42:.19,flare>.05?glow(V(5,1.35,.14)*flare+V(.42,.21,.056)):gold,6);
+   if(i%4==0)for(int j=0;j<4;j++)oval(pt(u,.32+j*.10),V(.53),gold,10);
+   if(i%12==2)pipe(pt(u,.25),pt(u,.71),.23,gold,6);
+ }
+ pipe(-Y*20,-Y*43,.52,old,9);oval(-Y*42,{2,2.5,2},gold,14);
+ F=save;
+ for(int i=0;i<680;i++){
+    float s=dt-R(0,.32);V v=ball()*R(5,33)+V(9,3,-8);
+    if(s>0&&s<1.57){
+      V p=V(15,231,-468)+v*s-Y*(10*s*s);
+      pipe(p,p+v*.043,.097*ease(1.57,.3,s),glow({4,1.27,.17}),4,.001,false);
+    }
+ }
+ for(int i=0;i<46;i++){
+    float side=i%2?1:-1,x=R(0,24),y=R(-17,8),z=R(-26,5),k=R(.65,1.3);
+    float s=max(0.f,t-15.25f-.012f*x),rise=k*18*s*s/(.65+s);
+    V p=V(16+side*(9+x)+side*rise,218+y+rise*1.15,-491+z-7*(t-15)+rise*.5);
+    V velocity=V(side*rise*2,rise*2.3,-7+rise);
+    crane(p,R(1.2,2.9),5*t+i,-velocity.unit());
+ }
+}
+V riderAt(float t){
+ V cam=path(course,t);
+ float roll=.045*sin(t*1.43)+.22*pulse(8,1,t)-.34*pulse(14,1.65,t)+.26*pulse(18,1.96,t);
+ V look=(path(aimTrack,t)-cam).unit();
+ float q=ease(14,21.95,t),ang=-1.92*q;
+ look=mix(look,V(sin(ang),-.21-.28*sin(q*PI),-cos(ang)),ease(13,16,t)*ease(22.85,20.5,t));
+ camera(cam,cam+look,roll,.785+.13*pulse(11,2,t)-.14*pulse(23,2,t)-.1*ease(29,37,t));
+ float dist=7.4+9*ease(5,10,t)+4*ease(14,18,t)-9*ease(19,22,t)+6*ease(25,33,t);
+ V pos=eye+dirV*dist-Y*1.00+upV*(-.104*dist)+rightV*(dist*(-.235+.19*pulse(10,4,t)));
+ return pos;
+}
+void animate(float t,bool warm){
+ T=26+t;seed=117;
+ V before=riderAt(max(0.f,t-.075f)),after=riderAt(min(37.f,t+.075f));
+ V pos=riderAt(t);
+ V velocity=after-before;
+ V z=-V(velocity.x,velocity.y*.56,velocity.z).unit(),x=Y.cross(z).unit();
+ V normal=z.cross(x);
+ if(getenv("ROUTE")){
+   fprintf(stderr,"cam %.6f %.6f %.6f %.6f %.6f %.6f %.6f\n",t,eye.x,eye.y,eye.z,dirV.x,dirV.y,dirV.z);
+ }
+ swap(sets[0],sets[2]);sets[0].tri.clear();sets[0].mat.clear();
+ if(getenv("ROUTE")){
+   for(V center:{eye,pos}){
+    for(int i=0;i<52;i++){
+     V d=(disk(i*2.4)+Y*sin(i*1.63)).unit();
+     auto r=ray(center,d,1.6);rtcOccluded1(world,&r);
+     if(r.tfar<0){fprintf(stderr,"hit %.3f\n",t);break;}
+    }
+   }
+   swap(sets[0],sets[2]);return;
+ }
+ Frame init=place(pos,x,normal,z);
+ traveller({},0,0,0,0,0,0,1);
+ if(!warm){
+  Frame save=place(V(0,-.021,.95),X*2.05,Y,Z*3.43);
+  blade(.75);F=save;
+  for(int j:{-1,1})curve({j*.14,-.022,.89},{j*.12,-.04,1.49},{j*.25,.11,2.42},{j*.23,-.19,3.86},.017,ice.scale(.48));
+ }
+ F=init;
+ if(warm){swap(sets[0],sets[2]);return;}
+ size_t riderEnd=sets[0].tri.size();
+ if(t<12)spell(t);
+ if(getenv("CLEAR")){
+   swap(sets[0],sets[2]);
+   int hits=contact(0,riderEnd,"hero",t,pos,0);
+   if(t<12){
+     hits+=contact(riderEnd,wingEnd,"wings",t,pos,6);
+     hits+=contact(ashEnd,sets[2].tri.size(),"swords",t,pos,6);
+   }
+   fprintf(stderr,"geometry %.6f %d\n",t,hits);
+   return;
+ }
+ tides(t);procession(t);blink(t);emberWake(t);chimePass(t);
+ for(int i=0;i<75;i++){
+   float u=i*2.4+t*.12;
+   V a(103+67*cos(u),176+19*sin(i*4.37),-312+203*sin(u));
+   crane(a,2.17,3*t+i,{67*sin(u),0,-203*cos(u)});
+ }
+ for(int i=26;i<78;i++){
+  int k=i%26-13,g=i/26;float u=t-5-g*11;
+  crane(V(14*u+3.2*k,273+sin(i*1.63)*6+u*2-37*g,-187-93*g+abs(k)*4-5*u),1.43,3.9*t+i,V(-14,-2,5));
+ }
+ swap(sets[0],sets[2]);motion();
+ fprintf(stderr,"nose %f %f %f %f\n",t,-z.x,-z.y,-z.z);
+ fprintf(stderr,"track %f %f %f %f %f %f %f %f %f %f\n",t,eye.x,eye.y,eye.z,dirV.x,dirV.y,dirV.z,pos.x,pos.y,pos.z);
+}
+int main(int argc,char**argv){
+ int w=atoi(argv[1]),s=atoi(argv[2]);scene=2;flash=0;exposure=1.08;
+ atmosphere({-.36,.38,-.89},{4.18,3.15,2.19},{.33,.44,.57},{.53,.68,.81},{.08,.23,.44},.003);
+ leviathan();terraces();archipelago();commit();dev=rtcNewDevice("threads=3");beginLight();
+ if(getenv("ROUTE")){for(int i=0;i<=888;i++)animate(i/24.f,false);return 0;}
+ if(getenv("CLEAR")){for(int i=0;i<288;i++)animate(i/24.f,false);return 0;}
+ if(getenv("FORMS")){
+  motion();clayOnly=true;
+  for(V v:{V(800,70,0),V(85,860,60),V(740,201,-535)}){
+    V c(0,192,-91);camera(c+v,c,0,1.11);draw(640,1);
+  }
+  return 0;
+ }
+ int prev=-1;
+ for(int i=3;i<argc;i++){
+  int f=atoi(argv[i]);if(f<=prev||f>888)return 1;
+  for(int j=prev+1;j<f;j++)animate(j/24.f,true);
+  prev=f;animate(f/24.f,false);
+  V e=eye;for(int j=0;j<(getenv("CHECKS")?6:1);j++){
+    eye=e+rightV*(j==2?-.4:j==3?.4:0);clayOnly=j==1||j==2;clearAir=j==4;
+    if(!clayOnly&&!clearAir)atmospherePass();
+    draw(j?384:w,j?1:s);
+  }
+  fprintf(stderr,"done %d\n",f);
+ }
+}

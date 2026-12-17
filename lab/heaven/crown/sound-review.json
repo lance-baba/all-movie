@@ -1,0 +1,23 @@
+{
+  "source": "c7f09fb5ca9bee10863ffdcf77886b4b1e3845135d3cff052fb548a6a0f44510",
+  "picture": "SHA256=f4e74982975d3ceafe3bc755c449012882698117de18ae7b976e61275df5ffe4",
+  "mux": "63a99ae9f53d1cc34672fd363c5df5ef76a9c76cc1341e4c60e6ba2520da7ba0",
+  "ascent.mp4": {
+    "LUFS": -16.6,
+    "LRA": 5.6,
+    "dBTP": -2.1,
+    "mono_dB": -1.43
+  },
+  "music.m4a": {
+    "LUFS": -16.9,
+    "LRA": 6.1,
+    "dBTP": -2.0,
+    "mono_dB": -1.45
+  },
+  "foley.m4a": {
+    "LUFS": -22.2,
+    "LRA": 11.1,
+    "dBTP": -2.1,
+    "mono_dB": -0.86
+  }
+}

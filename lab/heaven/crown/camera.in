@@ -1,0 +1,10 @@
+ float rush=ease(21.8,30.3,t);
+ V drift=V(184*rush, 72*ease(24,30,t),-32*rush);
+ p=p+drift;cam=cam+drift;
+ float turn=ease(13.42,15.1,t)*ease(19.2,16.5,t);
+ gaze.y-=.24*pulse(2.61,1.27,t);
+ float top=ease(19.4,23.9,t);
+ gaze=mix(gaze,V(-.15,.11,-1),turn);
+ V target=V(60,278+188*ease(23,30,t),-829-291*ease(22.7,30,t));
+ gaze=mix(gaze,(target-cam).unit(),top);
+ camera(cam,cam+gaze,bank*.36*(1-rush)-.076*pulse(18.2,1.6,t)+.22*turn-.13*pulse(22.8,1.23,t),.838+.087*pass-.163*ease(20,24,t)+.18*rush);

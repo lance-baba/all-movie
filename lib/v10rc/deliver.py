@@ -17,30 +17,47 @@ def match(film,src):
     h=sha(src)
     need(sums.read_text().splitlines().count(h+'  '+src.name)==1,'unreviewed bytes')
     return h
+import release_gate as gate
+
 def deliver(film,src,out):
-    need(route(film)=='audit-release','historical profile cannot issue a new release')
-    need(out.suffix=='.mp4' and not out.exists(),'need a new MP4 path')
-    subprocess.run([sys.executable,ROOT/'lib/actions/archive.py','release',film],check=True)
-    cfg=json.loads((film/'profile.json').read_text())
-    h=match(film,src)
+    try:return _deliver(film,src,out)
+    except (KeyError,TypeError,IndexError) as e:raise ValueError("HOLD malformed proof "+str(e)) from e
+
+def _deliver(film,src,out):
+    need(out.suffix=='.mp4' and not out.exists() and not out.is_symlink(),'need a new MP4 path')
+    kind=route(film)
+    need(kind in ('audit-release','web-release'),'historical profile cannot issue a new release')
+    cfg=gate.read(film/'profile.json')
+    if kind=='audit-release':
+        cfg['height']=cfg['width']//2
+    else:
+        scope=gate.read(gate.file(film,'scope.json'))
+        need(scope['scope']=='production','pilot cannot release')
+        need(scope['probes']==gate.read(gate.file(film,'metrics.json'))['screen'],'screen mismatch')
+    h=gate.verify(film,src,kind,cfg)
+    if kind=='audit-release':
+        subprocess.run([sys.executable,ROOT/'lib/actions/archive.py','release',film],check=True)
+        need(match(film,src)==h,'archive and signed master differ')
+    else:
+        m=gate.read(film/'metrics.json')
+        need(m['sha256']==h and m['frames']==cfg['frames'] and m['fps']==cfg['fps']
+             and m['dimensions']==[cfg['width'],cfg['height']],'web metrics drift')
+        need(gate.read(film/'acceptance/batch.json')['screen']==m['screen'],'batch screen drift')
     with tempfile.TemporaryDirectory(dir=out.parent) as t:
         dst=Path(t)/'master.mp4'
         import shutil
         shutil.copyfile(src,dst)
         need(sha(dst)==h,'file changed while staging')
-        data=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_frames',
-              '-show_streams','-of','json',dst]))
-        video,=[s for s in data['streams'] if s['codec_type']=='video']
-        need(Fraction(video['avg_frame_rate'])==Fraction(video['r_frame_rate'])==cfg['fps']
-             and int(video['nb_read_frames'])==cfg['frames']
-             and video['width']==cfg['width'] and video['height']==cfg['width']//2,'not approved master spec')
-        subprocess.run(['ffmpeg','-xerror','-v','error','-i',dst,'-f','null','-'],check=True)
-        need(match(film,src)==h,'master changed')
+        gate.technical(dst,cfg)
+        need(sha(dst)==h==sha(src),'master changed')
         out.hardlink_to(dst)
     print('Export only, no upload',h)
-if __name__=='__main__':
+
+def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('film','src','out'):p.add_argument(k,type=Path)
     a=p.parse_args()
     try:deliver(a.film,a.src,a.out)
-    except (ValueError,KeyError,OSError,subprocess.CalledProcessError) as e:sys.exit('HOLD '+str(e))
+    except (ValueError,KeyError,TypeError,IndexError,OSError,subprocess.CalledProcessError) as e:
+        sys.exit('HOLD '+str(e))
+if __name__=='__main__':main()

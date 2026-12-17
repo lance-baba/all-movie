@@ -1,0 +1,41 @@
+int main(int argc,char**argv){
+ if(argc!=4)return 2;
+ int shot=atoi(argv[1]),width=atoi(argv[2]),mode=atoi(argv[3]);
+ if(width<=0||width%64||width>4096||shot<1||shot>(mode?4:5)||mode<0||mode>2)return 2;
+ scene=2;seed=4735;T=(shot==4?3:shot)*3.14159;flash=0;exposure=1.03;
+ V o(-.54,1.42,1),v(.135,.024,-1);
+ if(shot==2){o={-.22,1.42,0};v={.036,.091,-1};}
+ if(shot==3){o={0,141,2};v={-.067,-.22,-1};}
+ if(shot==4){o={0,142,16};v={-.067,-.43,-1};}
+ camera(o,o+v,shot==2?.114:shot==3?-.17:0,.846);
+ if(!mode){
+   clayOnly=true;
+   if(shot==1)cottage({},0,1);
+   if(shot==2)bamboo({},12,.12);
+   if(shot==3)blade(.72);
+   if(shot==4)crane({},1,.4,Z);
+   if(shot==5)palace({},.48,1,true);
+ }else{
+   atmosphere(shot==1?V(-.24,.31,-1):shot==2?V(.29,.34,-1):V(-.36,.26,-1),
+    shot==1?V(4.8,2.91,1.36):V(4.3,3.78,2.53),V(.32,.406,.52),V(.74,.78,.83),V(.09,.23,.37),.003);
+   if(shot==1)hamlets();
+   if(shot==2)forest();
+   if(shot>=3)firstLight(shot==3);
+   for(int i=0;i<3;i++)ridgeBand(340,-327-i*315,1260,173+i*109,58);
+ }
+ commit();dev=rtcNewDevice("threads=3");motion();
+ if(!mode){
+   float d=shot==1?12:shot==2?17:shot==3?1.97:shot==4?3:35;
+   V c=shot==1?Y*2:shot==2?Y*6:shot==3?-Z*.7:shot==5?Y*3:V();
+   for(V axis:{Z,V(.84,.33,.45),V(0,1,.01)}){
+    camera(c+axis*d,c,0,.88);draw(512,4);}
+   return 0;
+ }
+ beginLight();
+ for(int j=0;j<(mode==2?8:1);j++){
+  eye=o+rightV*((j==2?-1:j==3||j==6?1:0)*(shot==3?.17:.43));
+  clayOnly=j>0&&j<4;clearAir=j==4;
+  if(!clayOnly&&!clearAir)atmospherePass();
+  draw(j==0?width:j==7?384:512,j==0&&mode==2?9:4);
+ }
+}

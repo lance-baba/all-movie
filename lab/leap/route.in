@@ -1,0 +1,148 @@
+constexpr float ground=140.41;
+void crossing(){
+ seed=4735;firstLight(false);
+ seed=3381;
+ panel({0,ground,36.33},X*33,-Z*42,M(0x59462c,28));
+ for(int j:{-1,1}){
+  for(int i=0;i<148;i++)bamboo({j*R(2.15,13),ground-.14,R(15.75,56)},R(9,21),R(.065,.15));
+  for(int i=0;i<48;i++)wildGarden({j*R(2.22,7),ground,R(16.8,49)},R(.27,.68));
+  for(int i=0;i<840;i++){
+   V p(j*R(1.44,4.4),ground-.064,R(16,51));
+   oval(p,V(.96,.64,1.21)*R(.048,.26),rock.scale(R(.34,.95)),7,.26);
+  }
+ }
+ for(int i=0;i<6200;i++){
+  V p(R(-3.2,3.2),ground+.012,R(15.5,50)),d=disk(R(0,TAU)),n=d.cross(Y);
+  quad(p,p+d*.094+n*.013,p+d*.22+Y*.008,p+d*.098-n*.012,M(0xb17937,LEAF).scale(R(.28,1.29)));
+ }
+ for(int i=0;i<27;i++){
+  V p((i%2?1:-1)*1.12+R(-.18,.18),ground+.005,R(16,46));
+  for(int k=0;k<5;k++)oval(p+Z*R(-.46,.46)+X*R(-.09,.09),{R(.07,.19),.004,R(.14,.41)},M(0x271c13,WATER),9,.16);
+ }
+ for(int k=0;k<4;k++)for(int j:{-1,1}){
+  V p(j*(73+29*sin(k*2.6+j)),142+36*k+24*j,-235-69*k+j*15);
+  spur(p,32,300,90);
+  if(k%2==0){palace(p,.64,1+k/2,true);fall(p+V(-j*9,-3,23),135,5);}
+  else belfry(p);
+ }
+ for(int j=0;j<3;j++){
+  V l(-3,ground+.11,.36*j+27.18);pipe(l,l+X*6+Y*(.22+j*.08),.115,old,13);}
+ for(int i=-100;i<100;i+=40){
+   box({float(i),-126,-187},{6,198,8},rock);
+   box({float(i),-46,-426},{6,170,8},rock);
+   box({float(i),-68,-642},{6,301,8},rock);
+ }
+ bridge(-187,128,-100,100,true);
+ bridge(-426,198,-100,100,true);
+ V heart(0,261,-837);
+ spur(heart,164,411,127);palace(heart,2.29,4,true);
+ for(int i=0;i<5;i++)for(int j:{-1,1}){
+  V p(j*(94+i*36),219+i*22+j*18,-614-i*57+j*21);
+  spur(p,49,420,101);lookout(p,.14*j,1.12);
+  if(i==1)belfry(p);else if(i==3)moonGarden(p,.2,1.5);else palace(p,1.12+.12*i,2+i%3,false);
+  if(i%2==0)fall(p+V(-j*12,-4,39),245,9);
+  for(int z=0;z<14;z++)cypress(p+disk(z*2.4)*34,14+R(0,19),z%3?0x9b3217:0xd59133);
+ }
+ bridge(-642,238,-140,140,true);gallery({0,238,-642},0,18,10,14,true);
+ pilgrimSteps({0,262,-731},{0,238,-643},21);
+ for(int i=0;i<3;i++)ridgeBand(400,-1290-250*i,2180,415+i*144,83);
+}
+V flight(float t){
+ float u=t-4;
+ float lift=1.04*pulse(2.05,.25,t);
+ if(t<4)lift=4.16*sat((t-1.56)/.96)*sat((2.52-t)/.96);
+ if(t<6.4)return {0,ground+(u<0?lift:6.1*u-4.905*u*u),14.65-6.5*u};
+ static Path track={{5.9,{0,134.29,2.3}},{6.4,{0,126.797,-.95}},{6.78,{0,123,-4.1}},{7.38,{.3,123.6,-12}},{8.6,{2,128,-45}},{9.9,{-8,122,-101}},{11.3,{8,110,-182}},{12.6,{-5,123,-254}},{14,{0,164,-333}},{15.65,{1,222,-421}},{17,{0,269,-479}},{19.99,{0,299,-565}},{21,{0,304,-589}}};
+ return path(track,t);
+}
+void frame(float t,bool warm=false){
+ T=t+12.69;seed=875;
+ V p=flight(t);
+ float view=ease(7.2,9.3,t),back=ease(15.6,18.32,t),far=ease(17.5,20.35,t);
+ float run=(1-ease(3.94,4.32,t))*(1-ease(1.47,1.79,t)*ease(2.55,2.25,t));
+ float phase=(t-4)*12.94+2.49;
+ float jump=ease(1.49,1.91,t)*ease(2.55,2.1,t);
+ float side=1.81*sin(PI*view)+1.58*sin(PI*back);
+ V f=(flight(t+.12)-flight(t-.12)).unit();
+ V z=-V(f.x,0,f.z).unit(),x=Y.cross(z);
+ float bank=.16*pulse(9.6,.68,t)-.195*pulse(10.99,.63,t)+.18*pulse(12.25,.61,t);
+ float lift=pulse(5.63,.87,t),catching=pulse(6.52,.145,t);
+ float chase=1-view+back;
+ float arm=(t<12?4.65+.73*sin(t*1.3)+1.35*lift:4.72)*chase+far*10.4;
+ V o=p+z*(arm-.78*(1-chase))+x*(side-.43*(1-view)-1.62*lift)+Y*(1.54+.46*chase+lift*2.78+far*2.32+.35*sin(PI*view)+.032*run*cos(2*phase)-catching*.17);
+ V look=mix(-z,V(0,-.03,-1),.53);
+ look.y=-.213-.315*lift-.08*pulse(6.61,.44,t)+.054*pulse(4.3,.46,t);
+ look=mix(look,V(f.x*.68,clamp(f.y*.83f,-.32f,.53f)-.149f,-1),view*(1-back));
+ look=mix(look,V(0,-.189+.121*far,-1),back);
+ look=look-x*(side*.152-.071*(1-view)-.236*lift);
+ // Drop beside the lead boot, keeping the bridge on the same side.
+ float reveal=ease(4.83,6.29,t)*ease(8.38,6.43,t);
+ float yaw=.89*reveal;
+ o=o+x*(-arm*sin(yaw)+1.42*lift*reveal)+z*(arm*(cos(yaw)-1))-Y*(1.22*reveal+lift*reveal);
+ look=mix(look,(p+Y*.84-o).unit(),reveal);
+ camera(o,o+look,bank+.039*sin(t*1.8)*(1-back),.789+.09*lift+.075*view-.124*back+.155*far);
+ swap(sets[0],sets[2]);sets[0].tri.clear();sets[0].mat.clear();
+ Frame store=place(p,x,Y,z);
+ traveller({},0,phase,run,jump*.69,.081*pulse(1.48,.12,t)+.103*pulse(2.57,.13,t)+.136*pulse(3.92,.13,t),.32*jump,1);
+ if(warm){F=store;swap(sets[0],sets[2]);return;}
+ if(t>5.12){
+  float gap=1-ease(5.46,6.37,t);
+  Frame b=place(V(4*gap,-.021-6.4*gap,.95+gap*1.1),X*2.05,Y,Z*3.43);
+  blade(.56+.36*pulse(6.42,.18,t));F=b;
+  b=place(V(4*gap,-6.4*gap,1.1*gap));
+  for(int j:{-1,1}){
+   V a(j*.14,-.022,.89);
+   curve(a,a+Z*.88-X*j*.11,a+Z*2.32+Y*(.18*sin(6*t)),a+Z*3.85+X*j*.28-Y*.27,.016,ice.scale(.39));
+  }
+ }
+ F=store;
+ // Shards of condensation are emitted at the instant the downward motion breaks.
+ if(t>=6.37&&t<7.23){
+  float a=t-6.37;
+  for(int n=0;n<103;n++){
+    float u=hash2(n,4),r=hash2(7,n);
+    V d=disk(n*2.4);
+    V start=flight(6.37)+d*(.08+a*(3+r*4.7))+Z*(.54-r*.98-a*6)+Y*(a*(-18+u*5)-a*a*4.9);
+    pipe(start,start+d*.09+Y*.04,.013*ease(.95,.2,a),ice.scale(u*.43),4,.002);
+  }
+ }
+ for(int i=0;i<28;i++){
+   float s=t-(i<14?9.4:14.2),q=i%14-7;
+   V at=V(8*s+q*3, (i<14?120:191)+sin(q)*6+s*1.3,(i<14?-115:-349)-abs(q)*5+s*1.8);
+   crane(at,1.12,5*t+1.72*i,V(-1,0,-.25));
+ }
+ swap(sets[0],sets[2]);motion();
+ fprintf(stderr,"path %f %f %f %f %f %f %f %f %f %f\n",t,p.x,p.y,p.z,eye.x,eye.y,eye.z,dirV.x,dirV.y,dirV.z);
+}
+int main(int argc,char**argv){
+ int w=atoi(argv[1]),s=atoi(argv[2]);if(w%64||w<256||w>1600)return 1;
+ scene=2;flash=0;exposure=1.075;
+ atmosphere({-.335,.33,-1},{4.8,3.77,2.32},{.33,.411,.53},{.74,.81,.85},{.085,.246,.44},.003);
+ crossing();commit();dev=rtcNewDevice("threads=3");beginLight();
+ int previous=-1;
+ for(int j=3;j<argc;j++){
+  int i=atoi(argv[j]);if(i<=previous||i>=480)return 2;
+  // Never sample a stateful garment by jumping directly to the requested pose.
+  for(int k=previous+1;k<i;k++)frame(k/24.f,true);
+  previous=i;
+  double start=omp_get_wtime();frame(i/24.f);
+  int hits=0;
+  for(int k=0;k<44;k++){
+   V u=disk(k*2.4)+Y*sin(k*2.13);
+   auto ray0=ray(eye,u.unit(),.29);rtcOccluded1(world,&ray0);rtcOccluded1(actors,&ray0);if(ray0.tfar<0)hits++;
+  }
+  if(hits)fprintf(stderr,"danger %d %d\n",i,hits);
+  for(int k=0;k<16;k++){
+   auto r=ray(flight(i/24.f)+Y,disk(k*.392699),.62);rtcOccluded1(world,&r);
+   if(r.tfar<0)fprintf(stderr,"body %d %d\n",i,k);
+  }
+  if(getenv("PATH_ONLY"))continue;
+  V initial=eye;
+  for(int k=0;k<(getenv("CHECKS")?6:1);k++){
+   eye=initial+rightV*(k==2?-.29:k==3?.29:0);
+   clayOnly=k==1||k==2;clearAir=k==4;
+   if(!clayOnly&&!clearAir)atmospherePass();
+   draw(k?384:w,k?1:s);
+  }fprintf(stderr,"done %d %.3f\n",i,omp_get_wtime()-start);
+ }
+}

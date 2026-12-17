@@ -1,0 +1,152 @@
+{
+  "screen": "11db259b79b4f842d83b00f14210cbec09f256f6085b09cb296641ef22d704f5",
+  "forms": {
+    "cottage": {
+      "passed": true,
+      "note": "侧面屋脊、前檐、底部石脚可分辨，仅沿街看。"
+    },
+    "bamboo": {
+      "passed": true,
+      "note": "节处加粗，枝梢外挑，单竿疏，按群落用。"
+    },
+    "jade": {
+      "passed": true,
+      "note": "侧面有厚度，俯视尖端收拢，限定为下沿引导物。"
+    },
+    "crane": {
+      "passed": true,
+      "note": "分羽、长颈与后足能区分，限定远景。"
+    },
+    "hall": {
+      "passed": true,
+      "note": "侧翼上翘，柱列和檐下空间可见，只用于隔谷远看。"
+    }
+  },
+  "scenes": {
+    "1": {
+      "reviewer": "Codex · 制作方静帧内审",
+      "geometry": {
+        "passed": true,
+        "note": "檐口、门和柴堆有前后关系"
+      },
+      "material": {
+        "passed": true,
+        "note": "湿泥和车辙水洼反射分离，窗纸亮度较整齐"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "逆光穿过树冠，墙面暗部还在"
+      },
+      "scale": {
+        "passed": true,
+        "note": "篱笆低于窗，路宽可供奔跑"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "第一人称保持地面高度，无剑"
+      },
+      "phone": {
+        "passed": true,
+        "note": "缩图里灯影和泥路可读"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "原景别檐草和泥水破开直线，路边折叶偏硬，不能单独推近"
+      }
+    },
+    "2": {
+      "reviewer": "Codex · 制作方静帧内审",
+      "geometry": {
+        "passed": true,
+        "note": "偏移后树干前后遮挡改变"
+      },
+      "material": {
+        "passed": true,
+        "note": "竹节、落叶、水面分层"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "去雾后光束退去，林冠可读"
+      },
+      "scale": {
+        "passed": true,
+        "note": "近竿框住跑道，远竿缩进林深"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "保持眼高，轻微侧倾，无飞行提示"
+      },
+      "phone": {
+        "passed": true,
+        "note": "竹间亮处指向路径尽头"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "林冠疏密打破排列，粉花仍有折面，限现有视距"
+      }
+    },
+    "3": {
+      "reviewer": "Codex · 制作方静帧内审",
+      "geometry": {
+        "passed": true,
+        "note": "两侧松树已落到岩坡，山殿下方可见支撑"
+      },
+      "material": {
+        "passed": true,
+        "note": "屋瓦暗、檐线亮，青纹和石壁可分"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "左上日光分开山峰，右坡保留亮面"
+      },
+      "scale": {
+        "passed": true,
+        "note": "近剑、鹤群、山殿三个距离成立"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "崖沿退出，山殿仍在左侧，视线抬高"
+      },
+      "phone": {
+        "passed": true,
+        "note": "下沿剑尖和右侧鹤群可辨"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "岩壁被松冠和雾打断，远山轮廓较整，限远景"
+      }
+    },
+    "4": {
+      "reviewer": "Codex · 制作方静帧内审",
+      "geometry": {
+        "passed": true,
+        "note": "崖边连续起伏，脚边有碎石遮挡"
+      },
+      "material": {
+        "passed": true,
+        "note": "崖口岩面有干湿色差，草丛压暗"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "雾在谷底聚集，近处轮廓清楚"
+      },
+      "scale": {
+        "passed": true,
+        "note": "近崖与对面山殿的落差可读"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "与飞行共用山殿和鹤群，脚下尚无剑"
+      },
+      "phone": {
+        "passed": true,
+        "note": "崖沿留在画面下方，谷口可读"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "修复右侧树根悬空，碎石仍不适合作脚部近摄"
+      }
+    }
+  },
+  "scope": "仅当前静帧景别送审，未经用户签核"
+}

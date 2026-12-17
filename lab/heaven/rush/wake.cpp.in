@@ -1,0 +1,13 @@
+// Shock of displaced fog travels from the bow out to the valley walls.
+float displaced(V p){
+ if(p.z < -440 || p.z > -182 || p.y<8 || p.y>119 || abs(p.x)>95)return 0;
+ float lag=T-11-(p.z+241-18)/35;
+ float arc=p.x-9-6*sin(.034*p.z);
+ float r=sqrtf(arc*arc+(p.y-58)*(p.y-58)*1.62);
+ float age=ease(-.26,1.42,lag);
+ float sweep=r-38*age;
+ float v=fb(sweep*.062+.026*p.z,p.y*.082+.13*T,4);
+ float roll=.087*ease(17,3,abs(sweep-11+12*(v-.48)))*age*ease(3.5,1.52,lag);
+ float veil=.038*ease(115,48,abs(p.z+345))*ease(47,9,abs(p.y-59))*ease(0,30,sweep+19);
+ return (roll+veil)*ease(.27,.74,v)*ease(96,68,abs(p.x))*ease(-182,-213,p.z)*ease(-440,-410,p.z);
+}

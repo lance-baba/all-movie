@@ -1,0 +1,460 @@
+{
+  "screen": "6b008751d822fdfc114984757503135730acf05370f5d1163a1f798c1f4c3b07",
+  "forms": {
+    "belfry": {
+      "passed": true,
+      "note": "檐角分层，作为横过时的体量参照"
+    },
+    "cloister": {
+      "passed": true,
+      "note": "连续柱廊向桥头收束"
+    },
+    "crane": {
+      "passed": true,
+      "note": "翼展与尾羽轮廓可辨"
+    },
+    "dragon": {
+      "passed": true,
+      "note": "保留长躯与弯颈，限中远景"
+    },
+    "fir": {
+      "passed": true,
+      "note": "树冠层次在山脊作远景"
+    },
+    "instrument": {
+      "passed": true,
+      "note": "保留环架，远处地标"
+    },
+    "ledge": {
+      "passed": true,
+      "note": "侧面岩壁轮廓用于山谷背景"
+    },
+    "lintel": {
+      "passed": true,
+      "note": "斗拱可辨，用于出檐遮挡"
+    },
+    "moon-gate": {
+      "passed": true,
+      "note": "圆洞保持，远景"
+    },
+    "open": {
+      "passed": true,
+      "note": "口部张合轮廓仅用于侧掠"
+    },
+    "relaxed": {
+      "passed": true,
+      "note": "闭合口鼻有厚度"
+    },
+    "scapula-214": {
+      "passed": true,
+      "note": "肩根共面，限常规景别"
+    },
+    "scapula-235": {
+      "passed": true,
+      "note": "屈腕连贯，拒绝满屏近景的限制仍保留"
+    },
+    "steps": {
+      "passed": true,
+      "note": "踏步层叠，远景陪衬"
+    },
+    "terrace": {
+      "passed": true,
+      "note": "平台和重檐可区分"
+    },
+    "town": {
+      "passed": true,
+      "note": "建筑群只用于远景"
+    },
+    "turn": {
+      "passed": true,
+      "note": "转向时角须可辨"
+    },
+    "citadel": {
+      "passed": true,
+      "note": "四层屋檐逐层退台，远处使用"
+    },
+    "crossing": {
+      "passed": true,
+      "note": "桥拱与立柱相接，接入山谷"
+    },
+    "gatehouse": {
+      "passed": true,
+      "note": "两重门廊轮廓可读"
+    }
+  },
+  "scenes": {
+    "24": {
+      "reviewer": "Codex · 长阶金阙静帧内审",
+      "geometry": {
+        "passed": true,
+        "note": "岩壁分列两侧"
+      },
+      "material": {
+        "passed": true,
+        "note": "水面倒映日轮"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "右崖有暖色光斑"
+      },
+      "scale": {
+        "passed": true,
+        "note": "远桥压小"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "以峡谷引入"
+      },
+      "phone": {
+        "passed": true,
+        "note": "水面亮线清晰"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "松枝打散岩边"
+      }
+    },
+    "88": {
+      "reviewer": "Codex · 长阶金阙静帧内审",
+      "geometry": {
+        "passed": true,
+        "note": "左瀑布落入河谷"
+      },
+      "material": {
+        "passed": true,
+        "note": "水波细碎"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "雾中远桥有灰阶"
+      },
+      "scale": {
+        "passed": true,
+        "note": "崖间瀑布较窄"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "接近门下"
+      },
+      "phone": {
+        "passed": true,
+        "note": "暗树与白水分开"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "岸线连贯"
+      }
+    },
+    "132": {
+      "reviewer": "Codex · 长阶金阙静帧内审",
+      "geometry": {
+        "passed": true,
+        "note": "檐下斗拱可见"
+      },
+      "material": {
+        "passed": true,
+        "note": "金轮边缘清晰"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "暗檐框住亮谷"
+      },
+      "scale": {
+        "passed": true,
+        "note": "近门对远桥"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "将要出檐"
+      },
+      "phone": {
+        "passed": true,
+        "note": "日轮醒目"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "河面无直切边"
+      }
+    },
+    "214": {
+      "reviewer": "Codex · 长阶金阙静帧内审",
+      "geometry": {
+        "passed": true,
+        "note": "侧面颌角完整"
+      },
+      "material": {
+        "passed": true,
+        "note": "青鳞分色"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "鬃毛逆光"
+      },
+      "scale": {
+        "passed": true,
+        "note": "龙身跨塔"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "延续旧机位"
+      },
+      "phone": {
+        "passed": true,
+        "note": "头部侧影清楚"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "未用正面特写"
+      }
+    },
+    "235": {
+      "reviewer": "Codex · 长阶金阙静帧内审",
+      "geometry": {
+        "passed": true,
+        "note": "低头与栏杆分离"
+      },
+      "material": {
+        "passed": true,
+        "note": "颈部鳞面转暗"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "肩部受光"
+      },
+      "scale": {
+        "passed": true,
+        "note": "对照廊柱"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "低掠"
+      },
+      "phone": {
+        "passed": true,
+        "note": "须部略暗"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "未见接缝"
+      }
+    },
+    "320": {
+      "reviewer": "Codex · 长阶金阙静帧内审",
+      "geometry": {
+        "passed": true,
+        "note": "亭台压在石柱上"
+      },
+      "material": {
+        "passed": true,
+        "note": "瓦面明暗有别"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "岩面亮部有层次"
+      },
+      "scale": {
+        "passed": true,
+        "note": "桥拱与倒影成环"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "开始离桥"
+      },
+      "phone": {
+        "passed": true,
+        "note": "前亭清楚"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "桥基入水"
+      }
+    },
+    "429": {
+      "reviewer": "Codex · 长阶金阙静帧内审",
+      "geometry": {
+        "passed": true,
+        "note": "仪环与台座相接"
+      },
+      "material": {
+        "passed": true,
+        "note": "树冠细碎"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "雾遮半坡"
+      },
+      "scale": {
+        "passed": true,
+        "note": "环与殿宇同框"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "爬升见天"
+      },
+      "phone": {
+        "passed": true,
+        "note": "铜环轮廓明确"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "崖面林木有层次"
+      }
+    },
+    "459": {
+      "reviewer": "Codex · 长阶金阙静帧内审",
+      "geometry": {
+        "passed": true,
+        "note": "球环经纬可分"
+      },
+      "material": {
+        "passed": true,
+        "note": "金叶衬暗屋面"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "云层略亮仍见远山"
+      },
+      "scale": {
+        "passed": true,
+        "note": "大殿露出上层"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "上仰"
+      },
+      "phone": {
+        "passed": true,
+        "note": "左环右树"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "雾前后关系顺畅"
+      }
+    },
+    "521": {
+      "reviewer": "Codex · 长阶金阙静帧内审",
+      "geometry": {
+        "passed": true,
+        "note": "鹤翼展开可读"
+      },
+      "material": {
+        "passed": true,
+        "note": "白羽黑翎分开"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "光带绕过台阶"
+      },
+      "scale": {
+        "passed": true,
+        "note": "近鹤衬建筑"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "视线转向中轴"
+      },
+      "phone": {
+        "passed": true,
+        "note": "双鹤可辨"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "翼尾轮廓独立"
+      }
+    },
+    "590": {
+      "reviewer": "Codex · 长阶金阙静帧内审",
+      "geometry": {
+        "passed": true,
+        "note": "阶梯贯穿殿前"
+      },
+      "material": {
+        "passed": true,
+        "note": "屋脊辅以暖灯"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "侧雾稍浓"
+      },
+      "scale": {
+        "passed": true,
+        "note": "高差可辨"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "沿轴线推进"
+      },
+      "phone": {
+        "passed": true,
+        "note": "台阶中心清楚"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "两翼有遮挡变化"
+      }
+    },
+    "649": {
+      "reviewer": "Codex · 长阶金阙静帧内审",
+      "geometry": {
+        "passed": true,
+        "note": "主殿两翼展开"
+      },
+      "material": {
+        "passed": true,
+        "note": "屋瓦暗金分明"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "云气穿过下院"
+      },
+      "scale": {
+        "passed": true,
+        "note": "高树显出尺度"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "横向绕行"
+      },
+      "phone": {
+        "passed": true,
+        "note": "远殿檐线清楚"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "重檐有重复但不成平面"
+      }
+    },
+    "719": {
+      "reviewer": "Codex · 长阶金阙静帧内审",
+      "geometry": {
+        "passed": true,
+        "note": "古树在殿后展开"
+      },
+      "material": {
+        "passed": true,
+        "note": "山脊与檐口分层"
+      },
+      "lighting": {
+        "passed": true,
+        "note": "树梢受光"
+      },
+      "scale": {
+        "passed": true,
+        "note": "山峰衬上院"
+      },
+      "continuity": {
+        "passed": true,
+        "note": "回稳收束"
+      },
+      "phone": {
+        "passed": true,
+        "note": "中心主楼清楚"
+      },
+      "model_look_absent": {
+        "passed": true,
+        "note": "树枝规则感仍在，限远景"
+      }
+    }
+  },
+  "scope": "仅送审静帧。原资产无光造型复查一致，沿用对应评语。"
+}

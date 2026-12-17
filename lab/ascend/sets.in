@@ -1,0 +1,178 @@
+// First-person geography. Every scene has a true ground plane and independent lighting.
+void cottage(V p,float angle,float scale){
+ Frame back=place(p,disk(angle)*scale,Y*scale,disk(angle+PI/2)*scale);
+ M earth(0xb99a70,CONCRETE);
+ box(Y*1.4,{6,2.8,5},earth);
+ for(int j:{-1,1}){
+   V top(0,4.14,0),edge(0,2.25,j*3.25);
+   tri(top+X*3*j,X*3*j+Y*2.8+Z*2.5,X*3*j+Y*2.8-Z*2.5,earth);
+   box3((top+edge)*.5,X*7.4,Y*.2,top-edge,old.scale(.42));
+   for(int i=0;i<3000;i++){
+    float u=R(-3.68,3.68),t=R(-.04,.94);
+    V b=mix(top,edge,t)+X*u+Y*R(.12,.22);
+    V e=b+(edge-top)*min(1.03f-t,R(.18,.46))+X*R(-.05,.05);
+    tri(b,e+X*.045,e-Y*.032,M(0x98704a,WOOD).scale(R(.43,1.4)));
+   }
+   for(int i=-3;i<=3;i++)pipe(edge+X*i-Y*.16,top+X*i-Y*.16,.087,old,8);
+   for(int i=0;i<24;i++)oval({R(-3,3),R(.06,.3),2.52*j},{.32,.23,.21},rock.scale(R(.5,1.1)),8,.23);
+ }
+ for(float x:{-2.9f,-1.1f,.29f,2.9f})pipe({x,0,2.59},{x,2.86,2.59},.097,old.scale(.51),10);
+ box({-.41,1.08,2.54},{1.22,2.16,.12},ebony);
+ for(int i=0;i<6;i++)box({-.91+i*.196,1.06,2.616},{.184,2.09,.06},old.scale(R(.38,.75)));
+ box({1.47,1.46,2.54},{1.49,1,.12},glow({1.56,.59,.12}));
+ for(int i=-4;i<=4;i++)box({1.47+.19*i,1.46,2.63},{.047,1.15,.06},ebony);
+ for(int i=-1;i<=1;i++)box({1.47,1.46+.51*i,2.63},{1.64,.084,.11},old);
+ pipe({-3.48,2.32,3.11},{3.48,2.32,3.11},.106,old);
+ for(int i=0;i<80;i++)pipe({-2.24,R(.09,.54),R(2.65,3.11)},{-2.24+R(.65,1),R(.09,.54),R(2.65,3.11)},.05,old,6);
+ for(int i=0;i<26;i++)pipe({1.4+R(-.08,.08),.07+i*.031,2.83},{2.53,.08+i*.031,2.91},.064,old.scale(R(.4,.93)),7);
+ pipe({-2.4,2.31,3.11},{-2.4,1.98,3.11},.012,ebony);
+ oval({-2.4,1.79,3.11},{.145,.204,.145},glow({3.8,.61,.09}),14);
+ for(int k:{-1,1})ring({-2.4,1.79+.154*k,3.11},X,Z,.097,.021,bronze,16);
+ F=back;
+}
+void bamboo(V p,float h,float r){
+ V tilt=ball()*h*.112;tilt.y=0;
+ auto joint=[&](float t){return p+Y*h*t+tilt*t*t;};
+ int count=int(h/.49);
+ M m=M(0x687b39,WOOD).scale(R(.68,1.45));
+ for(int i=0;i<count;i++){
+  float f=float(i)/count;
+  V a=joint(f),b=joint(float(i+1)/count);
+  float w=r*(1-.81*f*f);
+  pipe(a,b,w,m,10,.986*w,false);
+  pipe(a,a+Y*.023,w*1.106,m.scale(1.46),10,w);
+  if(f<.23||R(0,1)>.52)continue;
+  V u=disk(i*2.42+p.x);V q=a+u*R(.57,1.68)+Y*R(.28,1.46);
+  pipe(a,q,w*.23,m,5,.005);
+  for(int k=0;k<8;k++){
+   V start=mix(a,q,R(.14,1)),end=start+disk(k*2.4)*.61+Y*R(.03,.54);
+   pipe(start,end,.009,m,3,.002,false);
+   for(int n=0;n<11;n++){
+    V root=mix(start,end,n*.1),v=disk(.29*k+n*2.6)*R(.136,.38),side=Y.cross(v)*.081;
+    V mid=root+v*.45+Y*.034,tip=root+v-Y*R(.01,.15);
+    quad(root,mid+side,tip,mid-side,M(n%3?0x60923d:0xa5ac42,LEAF).scale(R(.46,1.19)));
+   }
+  }
+ }
+}
+void verge(bool grove){
+ panel({0,0,-74},X*340,-Z*323,M(grove?0x50432d:0x886549,28));
+ for(int j:{-1,1}){
+ for(int i=0;i<18000;i++){
+  V p(j*R(1.04,15),-.014,R(-52,4));float size=R(.08,.47)*(.23+N(p.x,p.z));
+  for(int k=0;k<6;k++){
+   V side=disk(2.4*k+i);
+   M grass=M(grove?0x788d38:0xa79941,LEAF).scale(R(.35,1.22));
+   float f=size*(.7+.38*sin(k*17+i));
+   V tip=p+side*f*.77+Y*f*.7+X*f*.32,mid=p+side*f*.21+Y*f*.64+X*f*.096;
+   V w=side.cross(Y)*(.031*f);
+   quad(p-w,p+w,mid+w,mid-w,grass);
+   tri(mid-w,mid+w,tip,grass.scale(1.3));}
+ }
+ for(int i=0;i<300;i++){
+  V p(j*R(1.22,6),-.04,R(-43,2));
+  oval(p,V(1,.58,1.33)*R(.06,.34),rock.scale(R(.38,.99)),7,.27);
+ }
+ }
+ for(int i=0;i<(grove?6000:1900);i++){
+  V p(R(-1.9,1.9),0,R(-32,2));V d=disk(R(0,6.28));
+  if(grove){V n=d.cross(Y);quad(p+Y*.016,p+d*.094+n*.013+Y*.013,p+d*.22+Y*.018,p+d*.098-n*.012+Y*.012,M(0xa17a39,LEAF).scale(R(.4,1.3)));}
+  else oval(p,V(.9,.46,1)*R(.004,.027),rock.scale(R(.4,1.12)),5,.24);
+ }
+ for(int i=0;i<34;i++){
+  V p((i%2?1:-1)*.85+R(-.18,.18),.006,R(-24,0));
+  for(int k=0;k<8;k++)oval(p+Z*R(-.46,.46)+X*R(-.09,.09),{R(.071,.22),.004,R(.14,.5)},M(0x271c13,WATER),9,.16);
+ }
+}
+void hamlets(){
+ verge(false);
+ for(int k=0;k<14;k++)twig({R(-12,12),0,R(-68,-44)},Y*R(3,11),.38,5,0x925324);
+ for(int k=0;k<4;k++)cottage({k*7-7,0,-38-k*3},.32,.88);
+ for(int k=0;k<3;k++)twig({-3.8,0,-9.7},V(1.7,4.9,-1),.23,5,0xb35522);
+ for(int j:{-1,1}){
+ for(int k=0;k<7;k++){
+  V p(j*R(5.7,7.3),0,-k*11-5-j*2);
+  if(k!=2)cottage(p,j*1.23+R(-.22,.22),R(.86,1.2));
+  willow(p+Z*4.6+X*j*1.7,R(6,11),k%2?0xa66423:0x5d6326);
+  mountainPine(p+X*j*7,R(8,18));
+ }
+ for(int k=0;k<91;k++){
+  V p(j*(2.23+.22*sin(k*.24)),0,-.42*k);
+  if(k%22<9)continue;
+  pipe(p,p+X*R(-.14,.14)+Y*R(.48,1.04),R(.037,.081),old.scale(.65),7);
+  if(k%22<21)for(float y:{.23f,.46f})pipe(p+Y*y,p+Y*(y+.027)-Z*.48,.032,old,6);
+ }
+ }
+}
+void forest(){
+ verge(true);
+ for(int j:{-1,1})for(int i=0;i<530;i++){
+  V p(j*R(1.47,24),-.2,R(-74,6));
+  bamboo(p,R(8,21),R(.047,.155));
+ }
+ for(int i=0;i<117;i++)wildGarden({(i%2?1:-1)*R(1.6,7),0,R(-38,-3)},R(.19,.59));
+}
+// Select a real vertex on the upper slope. The crown rarely reaches the nominal radius.
+V rootAt(int start,V target){
+ V best;float cost=1e30;
+ for(int i=start;i<int(cliffPoints.size());i++){
+  V d=cliffPoints[i]-target;
+  float v=d.x*d.x+d.z*d.z+.21*d.y*d.y;
+  if(v<cost){best=cliffPoints[i];cost=v;}
+ }
+ return best;
+}
+void firstLight(bool riding){
+ for(int j:{-1,1})for(int k=0;k<10;k++){
+  float r=R(14,43);
+  V p(j*(r+R(24,99)),R(9,179),-34*k);
+  int first=cliffPoints.size();
+  spur(p,r,320,65);
+  for(int n=0;n<20;n++){
+   V oldSite=p+disk(n*2.4)*r*.72-Y*3;
+   float height=R(7,23);auto local=seed;
+   mountainPine(rootAt(first,p+disk(n*2.4)*r*(.45+.33*sin(n*13.7))-Y*6),height*.87);
+   seed=local;int bunch=hypotf(oldSite.x,oldSite.z+130)<145?9:3;
+   for(int z=0;z<1+12*(1+bunch*4);z++)R();
+  }
+  if(k%3==0)fall(p+V(-j*r*.54,-4,r*.72),188,9);
+ }
+ V h(-50,96,-137);
+ int hill=cliffPoints.size();
+ spur(h,18,190,91);palace(h,.48,1,true);
+ auto saved=seed;
+ for(int k=0;k<23;k++)mountainPine(rootAt(hill,h+V(R(-16,16),-3,R(-16,-7))),R(4,13));
+ seed=saved;
+ for(int i=0;i<17;i++)crane({R(-28,35),R(95,125),R(-119,-41)},1.38,i*.76,X);
+ for(int k=0;k<4;k++)spur({-120+k*91,48,-250-37*k},56,240,78);
+ auto state=seed;
+ auto lip=[](float x,float z){
+  float t=fb(x*2,z*2,6),b=fb(x*.84,z*.73,4);
+  float end=13.86+.92*(b-.44)+.19*sin(x*3);
+  return V(x,140.41+.26*(t-.5)+.47*(b-.5)-max(0.f,end-z)*4,z);};
+ for(int i=-156;i<156;i++)for(int j=0;j<144;j++){
+  float x=i*.027,z=12.9+j*.027;
+  quad(lip(x,z),lip(x,z+.027),lip(x+.027,z+.027),lip(x+.027,z),rock.scale(.66));
+ }
+ for(int i=0;i<1950;i++){
+  V p=lip(R(-3,3),R(13.75,16.2));
+  if(abs(p.x)<1.32+.37*sin(p.z*4)){
+   oval(p,V(.8,.44,1)*R(.003,.047),rock.scale(R(.42,1.14)),8,.18);continue;}
+  for(int j=0;j<9;j++){
+   V v=disk(j*2.4+i),w=v.cross(Y)*.009;
+   float h=R(.06,.36);
+   V m=p+v*h*.23+Y*h*.67,tip=p+v*h*.88+Y*h*.79;
+   M g=M(0x445522,LEAF).scale(R(.21,.71));
+   quad(p-w,p+w,m+w,m-w,g);tri(m-w,m+w,tip,g);}
+ }
+ for(int k=0;k<3;k++)box(h-Y*(.39+k*.81),V(21-k,.88,15-k),rock.scale(.68));
+ for(int k=-4;k<=4;k++){
+  V foot=h+V(k*2.4,-2,6.9);
+  pipe(foot,foot-Y*18,.38,old.scale(.72),8);
+  pipe(foot-Y*4,foot-Z*4,.22,old,8);
+ }
+ seed=state;
+ if(!riding)return;
+ Frame orig=place(eye-upV*.42+dirV*.37+rightV*.095,rightV*.63,upV*.94,-dirV*1.59);
+ blade(.33);F=orig;
+}

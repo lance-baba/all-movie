@@ -1,0 +1,26 @@
+{
+  "rock_solves": {
+    "reference": 1628051,
+    "optimized": 195043
+  },
+  "source": "dd658e03d3700eb4190ae12e7118d060cc5d68c575889aaa28b76bd94763140c",
+  "identical_rgb": 88,
+  "reference_seconds": {
+    "setup": 24.265135,
+    "main_views": 45.176364,
+    "all_views_after_setup": 73.499875,
+    "whole_run": 97.76501
+  },
+  "optimized_seconds": {
+    "setup": 13.692491,
+    "main_views": 41.288337,
+    "all_views_after_setup": 57.593222,
+    "whole_run": 71.285713
+  },
+  "seconds_saved_percent": {
+    "setup": 43.57,
+    "main_views": 8.61,
+    "all_views_after_setup": 21.64,
+    "whole_run": 27.08
+  }
+}

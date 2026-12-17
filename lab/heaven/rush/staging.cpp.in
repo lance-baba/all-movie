@@ -1,0 +1,30 @@
+void courts(){
+ auto oldSeed=seed;seed=24763;
+ // Preserve the central arch. Layer a low western crossing and an elevated
+ // inhabited east arcade behind it, with an offset sanctuary on each approach.
+ bridge(-409,23,-140,140,false);
+ bridge(-486,51,-140,140,true);
+ gallery({43,24,-409},0,9,7,7,false);
+ for(int j:{-1,1}){
+   V shelf(j*37,34,-320);
+   lookout(shelf,.17*j,.59);
+   palace(shelf,.47,j>0?2:1,true);
+   for(int n=0;n<4;n++)mountainPine(shelf+V(j*(10+n*2),-1,7-n*4),7+n*1.7);
+ }
+ V west(-73,78,-369),east(82,48,-422),far(-91,116,-577);
+ for(V p:{west,east,far}){
+   spur(p,34,220,84);lookout(p,.21,1.14);
+   for(int k=0;k<11;k++)mountainPine(p+disk(2.4*k)*27-Y*2,9+8*hash2(k,12));
+ }
+ palace(west,.82,3,true);
+ palace(east,.94,2,true);
+ palace(far,1.44,4,false);
+ gallery({-41,52,-404},-.99,8,8,8,true);
+ pilgrimSteps({46,24,-409},{63,48,-423},5);
+ // Near bank for parallax, a narrow slot remains on axis.
+ V near(54,21,-269);
+ spur(near,20,128,82);lookout(near,.48,.72);
+ palace(near,.57,2,true);
+ for(int n=0;n<7;n++)cypress(near+disk(n*2.4)*16,10+6*hash2(n,32),n%3?0x425322:0xac4123);
+ seed=oldSeed;
+}

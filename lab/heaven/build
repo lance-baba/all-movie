@@ -1,0 +1,47 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+out=$(realpath -m "$1")
+mkdir -p "$out"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+cp films/skyroad/*.h "$tmp/"
+sed -i "/if(scene!=0){tri(a,a+b/d" "$tmp/life.h"
+sed -i "s/V e=p+d;pipe(p,e,r,old,6,r*.63,false);/V e=p+d;V mid=mix(p,e,.51)+disk(p.x+p.z)*r*.82;pipe(p,mid,r,old,10,r*.76,false);pipe(mid,e,r*.78,old,9,r*.58,false);if(n>=4)for(int k=0;k<8;k++)pipe(p+disk(k*2.4)*r*.74,p+d*.69,r*.42,old.scale(.62),5,r*.069,false);/" "$tmp/life.h"
+cp lab/sky-gate/{*.h,main.cpp} "$tmp/"
+sed -i 's/airborne=wind::air(T),riding=wind::ride(T),bank=wind::bank(T)/airborne=0,riding=0,bank=0/;s/float sweep=ease(16.68,17.56,T)/float sweep=0/;s/sh=sh+V(.006\*j/if(!scene)sh=sh+V(.006*j/' "$tmp/runner.h"
+sed -i 's/if(open<=0)return;/open=1;fold=1;if(scene==3)fold=1-ease(4.48,5.62,T)*ease(9.16,7.53,T);if(scene==2)fold=1-.89*pulse(13.25,2.1,T);if(scene==4)fold=1-ease(22.16,24.57,T);/' "$tmp/serene.h"
+sed -i 's/flight=ease(16.6,19.6,t)/flight=scene==4?ease(23,19,t):1.f/' "$tmp/loom.h"
+sed -i 's/if(T>=19.5)/if(scene||T>=19.5)/' "$tmp/tailoring.h"
+sed -i 's/gust+=15\*ease(19.6,23.5,t);/gust+=15;/' "$tmp/locks.h"
+cp lab/heaven/{*.h,main.cpp} "$tmp/"
+sed -i "s/1.74,.44,.088/.82,.226,.045/;s/if(near)lantern(tip-Y*1.22,.31);/if(near&&i%2==0)lantern(tip-Y*1.22,.132);/" "$tmp/palace.h"
+sed -i 's/sky2(d),d,320/sky2(d),d,1400/g;s/t<210/t<680/;s/49:240/49:620/;s/k==LIGHT)return fog(c,d,t\*\.88f)/k==LIGHT)return fog(c,d,t)/;s/if(scene==3)c=/if(scene==2)c=mix(c,skyDay(d),.89);if(scene==3)c=/' "$tmp/core.h"
+sed -i '/^void atmosphere(/i #include "sunrise.h"' "$tmp/core.h"
+sed -i "s/t<115/t<174/;s/t<21)/t<135)/;s/if(k==ROCK)c=c\*(.59+.7\*N(g\*1.8,h\*\.21));/if(k==ROCK){float vein=fb(x*.7+z*.32,y*.18+z*.22,5);float crack=abs(vein-.47); c=c*(.42+.91*vein)*(.39+.61*ease(.001,.038,crack));}/" "$tmp/core.h"
+# The study owns these hooks. Do not patch any shared renderer in place.
+sed -i '
+ /^V raycolor(/i #include "stone.h"\n#include "keratin.h"
+ /V q=p+n\*max(.001f,t\*.000024f);/a\ if(k==57)c=livingSkin(c,r.hit.u,r.hit.v,d,n); if(k==50)c=cliffSurface(p,n,d,n,c,r.hit.u,r.hit.v,t); if(k==51)c=gateWood(p,n,c); if(k==52)return fog(lampShade(p,n,d,c),d,t);
+ /return fog(c\*(.28+.78\*N(3\*g/c\ return fog(spill(p,c,t),d,t);}
+ /V diffuse=sets\[h.hit.geomID\]/a\    if(sets[h.hit.geomID].mat[h.hit.primID].k==50)diffuse=rgb(0x615953);
+ /^ return fog(a,d,t);/i\ if(k==57)a=Keratin::plate(a,c,m.c,r.hit.u,r.hit.v,q,n,d,li,t); if(k==55)a=Keratin::fiber(a,c,n,d,q,li,sets[r.hit.geomID].tri[r.hit.primID]); if(k==51||k==53||k==54||k==56){float h=sat(n.dot((sun-d).unit()));float rim=powf(1-sat(-n.dot(d)),3);a=a+solar*(li*powf(h,k==54?46:19)*(k==54?.31:.093))+c*(rim*(k==55?.63:.23));}
+' "$tmp/core.h"
+sed -i 's/glow({.82,.226,.045})/M(V(.86,.192,.038),52)/;s/for(float h:{10.7f,12.36f})/if(fancy)coffers();for(float h:{10.7f,12.36f})/;/^void arch(/i #include "coffer.h"' "$tmp/palace.h"
+sed -i 's/ring({0,11.63,1.13}/if(fancy)sunDisk();else ring({0,11.63,1.13}/;s/ring({0,11.63,1.145}/if(!fancy)ring({0,11.63,1.145}/' "$tmp/palace.h"
+grep -q 'cliffSurface(p,n' "$tmp/core.h"
+grep -q 'spill(p,c' "$tmp/core.h"
+grep -q 'if(fancy)coffers' "$tmp/palace.h"
+# Both density envelopes have zero support here. Keep the signed source intact.
+sed -i '/^float cloud(V p){/a\ if(!referencePass \&\& p.y>48 \&\& (p.y<175 || p.y>429 || (p.z>-554 \&\& abs(p.x)<139)))return 0;' "$tmp/air.h"
+sed -i '/^V fog(V c,V d,float t)/i #include "cascade.h"
+s/return scatter(c,d,t);/return riverMist(c,d,t);/' "$tmp/core.h"
+grep -q 'return riverMist' "$tmp/core.h"
+sed -i '
+  /if(li>0&&t<135)/i\ V wallFill=ambient*(.58+.42*n.y);if(k==50)cliffLight(m.c,r.hit.u,r.hit.v,n,li,wallFill);
+ /V amb=ambient\*(.58+.42\*n.y);/a\ if(k==50)amb=wallFill;
+ s/if(!secondary\&\&t<174/if(k!=50\&\&!secondary\&\&t<174/
+' "$tmp/core.h"
+grep -q 'cliffLight(m.c' "$tmp/core.h"
+grep -q 'k!=50&&!secondary' "$tmp/core.h"
+g++ -DJADE -DJADE_PERFORMANCE -DJADE_LEAP -DJADE_PROFILE -DRIDGE -DLOOM -DCHIFFON -DBREEZE -DSERENE -DJADE_WIND -O3 -march=native -ffast-math -fopenmp -std=c++17 -Wno-narrowing -I"$tmp" -Ilab/daylight -Ilib/v10/vendor "$tmp/main.cpp" -l:libembree4.so.4 -o "$out/heaven"

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一剑凌霄 · 云上天阙 | ALL MOVIE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#203c3a,transparent 65%),#091415;color:#eee9d8;font:16px/1.7 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:5svh 4vw}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}small,footer{font:12px/1.6 ui-monospace,monospace;color:#adc8bf;letter-spacing:.09em}
+header{border-bottom:1px solid #738d8450;padding-bottom:16px}header b{font:14px Georgia;letter-spacing:.28em;color:#e9c785}
+h1{font:500 clamp(33px,6vw,62px)/1.4 "Songti SC",STSong,serif;letter-spacing:.11em;margin:4vh 0 2vh}i{font-size:.5em;font-style:normal;color:#e9c785}video{width:100%;display:block;aspect-ratio:16/9;background:#050a0b;box-shadow:0 14px 42px #0005}
+nav{margin:24px 0}a{color:#e8cf9c;text-underline-offset:.35em}button{background:#1c3331;border:1px solid #89b1a860;color:#e1eee6;border-radius:4px;padding:.68em .93em;font:inherit;cursor:pointer}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}section button{text-align:left;font-size:14px}button small{display:block;color:#e0c68d}footer{margin-top:34px;padding-top:18px;border-top:1px solid #738d8450}
+@media(max-width:600px){section{grid-template-columns:repeat(2,1fr)}video{width:100vw;margin-left:-4vw}nav{font-size:14px}}
+</style>
+<main><header><b>ALL MOVIE</b><small>天阙　/　720P</small></header>
+<h1>一剑凌霄 <i>云上天阙</i></h1>
+<video controls playsinline preload="metadata" poster="poster.jpg" src="leap.mp4"></video>
+<nav><a href="leap.mp4">直接播放 MP4 ↗</a><a href="leap.mp4" download="一剑凌霄-720p.mp4">下载高清版 ↓</a></nav>
+<section aria-label="跳转到片段">
+<button data-s="0"><small>00:00</small>山村晨光</button>
+<button data-s="6"><small>00:06</small>竹林疾行</button>
+<button data-s="12"><small>00:12</small>纵身御剑</button>
+<button data-s="17"><small>00:17</small>飞越群山</button>
+<button data-s="25"><small>00:25</small>青龙过境</button>
+<button data-s="34"><small>00:34</small>云上天阙</button>
+</section>
+<nav><button id="slow">半速看接剑</button><a href="../first-ascent-hd/">回看《初御》 ↗</a></nav>
+<footer><span>720p　·　一镜到底　·　40 秒　·　24 FPS　·　立体声</span><a href="https://github.com/lance-baba/all-movie/tree/research/heaven-longtake/lab/ascentfilm">制作记录 ↗</a></footer>
+</main>
+<script>
+const player=document.querySelector('video');
+const slow=document.querySelector('#slow')
+function speed(on){
+  player.playbackRate=on ? .5 : 1
+  slow.textContent=on ? '恢复原速' : '半速看接剑'
+}
+function start(t){player.currentTime=t;player.play().catch(()=>{})}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{speed(false);start(+b.dataset.s)})
+slow.onclick=()=>{
+  if(player.playbackRate===.5) speed(false)
+  else {speed(true);start(13.5)}
+}
+player.ontimeupdate=()=>{if(player.playbackRate===.5 && (player.currentTime>15.5 || player.currentTime<13.4))speed(false)}
+</script></html>

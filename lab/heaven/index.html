@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>问天 · 《一剑凌霄》天阙篇 | 管弦配乐试听</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 100% 0,#234343,transparent 60%),#0a191d;color:#ecf1e9;font:16px system-ui,sans-serif;min-height:100vh}main{width:min(100%,630px);margin:auto;padding:34px 6%}header,footer,nav,.line,button{display:flex;align-items:center;justify-content:space-between;gap:8px}small,header,footer{font:12px monospace;letter-spacing:2px;color:#b8cec7}header{border-bottom:1px solid #b0d3bf33;padding-bottom:18px}header span,a,.on,time{color:#ecc685}h1{font:48px 'Songti SC',serif;letter-spacing:10px;margin:30px 0 8px}p{color:#c6d6cf;font-size:14px;line-height:1.7}nav{margin:23px 0 14px}nav button{padding:9px 2px!important;white-space:nowrap}button{cursor:pointer;font:inherit;border:1px solid #89b2ab55;color:inherit;border-radius:20px;padding:9px;background:none;flex:1;justify-content:center;font-size:14px}button[aria-pressed=true]{background:#edd4a2;color:#112928}audio{display:block;width:100%;height:49px;color-scheme:dark}svg{width:100%;display:block;overflow:visible;margin:0 auto 6px}article{padding:6px 0 16px;border-bottom:1px solid #b0d3bf33;margin-bottom:14px}.line{width:100%;border:none;border-radius:0;padding:10px 0;gap:14px;text-align:left;justify-content:flex-start}.line span{flex:1;font-size:14px}.line b{font-weight:500;font-size:16px;margin-right:8px}time{font:13px monospace}footer{margin:24px 0 0;letter-spacing:0}a{text-underline-offset:5px}#error{color:#ffc895}@media(min-width:640px){main{padding:45px 40px}}@media(max-width:374px){.line span{font-size:12px}.line{gap:7px}}
+</style>
+<main><header><span>一剑凌霄 / 天阙</span>管弦配乐 · 24 秒</header>
+<h1>问天</h1><p>一声长笛问山，一座天宫作答。<br>点下面的段落试听，切换音轨可对比同一时刻。</p>
+<nav aria-label="音轨"><button aria-pressed="true" data-track="ask-sky">新混音</button><button aria-pressed="false" data-track="ask-music">纯配乐</button><button aria-pressed="false" data-track="ask-foley">音效</button><button aria-pressed="false" data-track="sky">旧混音</button></nav>
+<audio id="sound" controls preload="metadata" src="ask-sky.mp3"></audio>
+<div id="error" role="status"></div>
+<article>
+<svg viewBox="0 0 480 104" role="img" aria-label="主观视角高度曲线，后段爬升约四百米">
+<defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#d8b878" stop-opacity=".35"/><stop offset="1" stop-color="#d8b878" stop-opacity="0"/></linearGradient></defs>
+<path d="M0 25H480 M0 57H480 M0 89H480" stroke="#dee7dc33" stroke-dasharray="3 5"/>
+<path id="fill" fill="url(#wash)"/><path id="trace" stroke="#daba83" stroke-width="2" fill="none"/>
+<circle id="mark" r="4" cx="0" cy="89" fill="#fff4c7"/></svg>
+<div class="line" style="justify-content:space-between;padding:0"><small>飞行高度示意</small><small id="height">起点</small></div></article>
+<section aria-label="跳转试听">
+<button class="line" data-sec="0"><time>00:00.0</time><span><b>入峡</b>听长笛吹出第一句</span>›</button>
+<button class="line" data-sec="3.6"><time>00:03.6</time><span><b>逐风</b>短弓和鼓点催着剑走</span>›</button>
+<button class="line" data-sec="6.5"><time>00:06.5</time><span><b>穿门</b>先收声，再听山门一钟</span>›</button>
+<button class="line" data-sec="8.3"><time>00:08.3</time><span><b>遇龙</b>低铜管下，龙吟从右到左</span>›</button>
+<button class="line" data-sec="14.1"><time>00:14.1</time><span><b>越桥</b>竖琴落下，长笛独自飞起</span>›</button>
+<button class="line" data-sec="16.2"><time>00:16.2</time><span><b>开云</b>弦乐与圆号接回开头那句</span>›</button>
+<button class="line" data-sec="21.3"><time>00:21.3</time><span><b>凌霄</b>全奏落定，余音随钟声散开</span>›</button>
+</section>
+<footer><a href="../heaven-route/?v=flight3">看运镜示意 ↗</a><a id="direct" href="ask-sky.mp3">打开当前 MP3 ↗</a></footer>
+<p>《问天》原创数字管弦配乐 · 仅声音与示意图<br>管弦采样来自 <a href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 CE</a>，筝声和环境音由代码合成。</p>
+<a download href="ask-music.flac">下载纯配乐 FLAC · 24 位 / 48 kHz</a>
+</main>
+<script>
+const $=s=>document.querySelector(s),a=$('#sound'),tracks=[...document.querySelectorAll('nav button')],marks=[...document.querySelectorAll('[data-sec]')];
+const heights=HEIGHT_SERIES;
+const point=i=>[i*480/(heights.length-1),88-(heights[i]-heights[0])*.16];
+const path='M'+heights.map((_,i)=>point(i).join(',')).join(' L');
+$('#fill').setAttribute('d',path+'V104H0Z');$('#trace').setAttribute('d',path);
+function show(){
+ const i=Math.min(heights.length-1,Math.round(a.currentTime*24)),[x,y]=point(i);
+ $('#mark').setAttribute('cx',x);$('#mark').setAttribute('cy',y);
+ const n=Math.round(heights[i]-heights[0]);
+ $('#height').textContent=n?'相对起点 '+(n>0?'+':'')+n+' 米':'起点';
+ marks.forEach((b,k)=>b.classList.toggle('on',+b.dataset.sec<=a.currentTime&&(!marks[k+1]||+marks[k+1].dataset.sec>a.currentTime)));
+}
+function start(){a.play().catch(e=>{if(e.name!=='AbortError')$('#error').textContent='请点播放器的播放键，或直接打开 MP3。'})}
+tracks.forEach(b=>b.onclick=()=>{
+ const t=a.ended?0:a.currentTime;
+ if(b.getAttribute('aria-pressed')==='true'){start();return}
+ tracks.forEach(btn=>btn.setAttribute('aria-pressed',btn===b));
+ $('#direct').href=a.src=b.dataset.track+'.mp3';a.currentTime=t;
+ start();
+});
+marks.forEach(b=>b.onclick=()=>{a.currentTime=+b.dataset.sec;start()});
+a.ontimeupdate=show;a.onplaying=()=>$('#error').textContent='';a.onerror=()=>$('#error').textContent='当前网络无法播放，请直接打开 MP3。';show();
+</script></html>

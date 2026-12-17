@@ -1,0 +1,21 @@
+// Shared clock in seconds. Air, hanging lights and both water channels
+// sample the same travelling pressure field at their own rest coordinates.
+float impact(float t,float r){
+ float a=t-8.14f-r/96.f;
+ return ease(-.18f,.32f,a)*ease(3.6f,1.05f,a)-.19f*pulse(3.82f,.69f,a);
+}
+V drift(float t,V p){
+ V d=p-V(-4,319,-331);
+ float q=impact(t,d.len());
+ return V((p.x<0?-1:1)*34,12+8*sin(.05*d.x),-12)*q;
+}
+V stream(float u,int j){
+ float a=u*PI*.86;
+ return V(j*(61-31*sin(a)),218+(176+19*j)*u,-310-122*u*u+11*sin(2*a));
+}
+V shear(float t,float u,int j){
+ V a=stream(u,j);
+ float w=ease(0,.32,u)*ease(1,.73,u);
+ return drift(t,a)*(w*(1+.12*sin(12*u-4*t+j)));
+}
+float lidLift(float t){return ease(21.38,22.77,t)+.038*pulse(21.1,.13,t);}

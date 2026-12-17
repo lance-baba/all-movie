@@ -1,0 +1,21 @@
+// Edge rays against the opaque static BVH. Only call after swapping set 0 back.
+int contact(size_t lo,size_t hi,const char *kind,float t,V pos,float margin){
+ int hits=0;V witness;float nearest=1e8;
+ for(size_t i=lo;i<hi;i++){
+   auto f=sets[2].tri[i];
+   V p=f.c;
+   for(V end:{f.a,f.b,f.c}){
+     V v=end-p; float l=v.len();
+     if(l>.0007){
+        if(margin>0){
+          V closest=p+v*sat((pos-p).dot(v)/(l*l));
+          nearest=min(nearest,(closest-pos).len());
+        }
+        if(blocked(p,v*(1/l),l)){witness=p;hits++;}
+     }
+     p=end;
+   }
+ }
+ if(hits||nearest<margin)fprintf(stderr,"overlap %s %.4f %d %.2f %.2f %.2f near %.2f\n",kind,t,hits,witness.x,witness.y,witness.z,nearest);
+ return hits+(nearest<margin);
+}

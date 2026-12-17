@@ -1,0 +1,7 @@
+V spineAt(float t,float s){
+ float wave=.062*s-2.03*(t-10.11);
+ float bend=ease(0,38,s);
+ float arc=max(0.f,s-46.f)*.011;
+ float neck=.28*s*ease(29,0,s);
+ return {min(s,46.f)+87*sin(arc),.12*s+86*(1-cos(arc))+5.2*bend*sin(wave-.85),neck+7*bend*sin(wave)};
+}

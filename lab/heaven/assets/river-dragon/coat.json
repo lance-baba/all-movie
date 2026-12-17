@@ -1,0 +1,21 @@
+{
+  "plates": 16700,
+  "frames": 44,
+  "columns": [
+    "panel",
+    "u",
+    "w",
+    "minimum spacing",
+    "base roughness",
+    "patch",
+    "tangent X",
+    "tangent Y",
+    "tangent Z"
+  ],
+  "roughness_p0_p50_p100": [
+    0.320583313703537,
+    0.4550073742866516,
+    0.6651523113250732
+  ],
+  "fixed_sha256": "25ac92a3654ca24a2d398974d9cfaf605b838704aaaf389d7d094dfe821470dd"
+}
