@@ -33,6 +33,10 @@ sed -i 's/airborne=0,riding=0,bank=0/airborne=wind::air(T),riding=wind::ride(T),
       a.c=a.c+V(.016,.006,.001)*f*(a.tr*step*ease(26,29,T)*ease(36,32,T));
     }
     float sunlit=1;""")
+    air=air.replace('float h=min(float(AZ)',"""if(t>900 && eye.x>180){
+   c=mix(c,mist,ease(1040,1590,t)*ease(180,560,eye.x));
+ }
+ float h=min(float(AZ)""")
     (b/'air.h').write_text(air)
     # Keep a low cloud sea around the belly, avoiding the upper city.
     sh=sh.replace('p.y<175 || p.y>429 || (p.z>-554 && abs(p.x)<139)','p.y>149')

@@ -256,7 +256,7 @@ def main():
         sp.run(command,check=True)
         return
     # One scoped pilot. No flight batch or release.
-    if args.study.resolve() in [(ROOT/'lab/heaven'/n).resolve() for n in ('flight','rush','crown')]+[(ROOT/'lab/ascend').resolve()]:
+    if args.study.resolve() in [(ROOT/'lab/heaven'/n).resolve() for n in ('flight','rush','crown')]+[(ROOT/'lab/ascend').resolve(),(ROOT/'lab/beyond').resolve()]:
         if args.command in ('pilot','check'):
             need(args.study.resolve().name in ('flight','crown'),'unapproved study: stills only')
             need(args.cache and args.trials and args.shot==0,'flight pilot requires --cache --trials --shot 0')

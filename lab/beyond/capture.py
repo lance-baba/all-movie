@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image
 from build import build, lighting
 HERE = Path(__file__).resolve().parent
-FRAMES = [48, 87, 194, 231, 473, 553, 776, 888]
+FRAMES = [48, 87, 194, 231, 473, 553, 865, 888]
 VIEWS = ['hero','clay','clayLeft','side','clear','mobile']
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
