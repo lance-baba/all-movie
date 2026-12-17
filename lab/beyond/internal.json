@@ -2,134 +2,102 @@
   "selected": [
     "87",
     "194",
-    "553",
     "888"
   ],
-  "forms": "三视图核对鲸背、城体、鳍根与尾翼间的关系。仅审静态姿态。",
-  "screen": "815eee06003543385b3aab7d86d785db2c389fe114c909398dda1f2b00bad3ef",
+  "forms": "三视灰模检查云鲲与悬岛群之间的前后关系。尾部已移除两根重叠浮峰，云下可见区外仍有柱脚。仅审当前静帧。",
+  "screen": "454931e6e5648b40e7ceed19af6f68ddd9d7d2cffb00408461fbaf899f03b0f6",
   "scenes": {
     "87": {
-      "reviewer": "Codex · 静帧内审",
+      "reviewer": "Codex · 剑羽与山城静帧内审",
       "geometry": {
         "passed": true,
-        "note": "门环位于双柱间，鹤群穿过"
+        "note": "双翼在天门双柱内舒展，侧面可见冠羽与钩喙"
       },
       "material": {
         "passed": true,
-        "note": "金纹与柱身明暗分层"
+        "note": "朱红羽片与亮金羽轴分层，胸前保留流苏状剑羽"
       },
       "lighting": {
         "passed": true,
-        "note": "暖色散射保留人物轮廓"
+        "note": "压低门前雾光后逆光仍可辨凤首"
       },
       "scale": {
         "passed": true,
-        "note": "剑尖和人对照大门"
+        "note": "少年在左翼下方，门柱和鹤群提供尺度"
       },
       "continuity": {
         "passed": true,
-        "note": "门后已看见水道"
+        "note": "两股水道已在凤冠后露出"
       },
       "phone": {
         "passed": true,
-        "note": "红带蓝衣和金环分离"
+        "note": "缩图可分蓝衣与朱凤"
       },
       "model_look_absent": {
         "passed": true,
-        "note": "前后景遮挡自然，边缘细光线动态需查"
+        "note": "尾部多束分叉并有近远交叠，属符咒造型，细光动态待验"
       }
     },
     "194": {
-      "reviewer": "Codex · 静帧内审",
+      "reviewer": "Codex · 剑羽与山城静帧内审",
       "geometry": {
         "passed": true,
-        "note": "倒悬宫顶和下方远山方向相反"
+        "note": "悬桥在少年下方串起两端山台"
       },
       "material": {
         "passed": true,
-        "note": "水丝和悬岩粗糙面有区分，水柱仍偏直"
+        "note": "冷色天河与暖色灯渡区分开，水面仍偏直"
       },
       "lighting": {
         "passed": true,
-        "note": "侧逆光透过飞沫"
+        "note": "冠羽在天空上有暗边，暖光落在深色山体前"
       },
       "scale": {
         "passed": true,
-        "note": "人物夹在水道间，留出天隙"
+        "note": "桥面路灯和零散石块对照天河宽度"
       },
       "continuity": {
         "passed": true,
-        "note": "延续门内的瀑布"
+        "note": "原有凤形在门后继续引路"
       },
       "phone": {
         "passed": true,
-        "note": "天际仍能看清人影"
+        "note": "少年和主翼间留有空隙"
       },
       "model_look_absent": {
         "passed": true,
-        "note": "碎岩打散两侧对称轮廓，需动态确认水向"
-      }
-    },
-    "553": {
-      "reviewer": "Codex · 静帧内审",
-      "geometry": {
-        "passed": true,
-        "note": "眉弓环绕眼球，左侧人物未遮瞳"
-      },
-      "material": {
-        "passed": true,
-        "note": "角膜环境反射与放射状虹膜可分辨"
-      },
-      "lighting": {
-        "passed": true,
-        "note": "亮斑没有遮住金圈"
-      },
-      "scale": {
-        "passed": true,
-        "note": "瞳孔接近人高"
-      },
-      "continuity": {
-        "passed": true,
-        "note": "金圈呼应门阵"
-      },
-      "phone": {
-        "passed": true,
-        "note": "瞳孔与金圈清楚"
-      },
-      "model_look_absent": {
-        "passed": true,
-        "note": "眼周有起伏与皮纹，正圆虹膜刻意风格化，动态还需查眼睑"
+        "note": "灯群随空间远近变化，倒悬建筑轮廓可辨，动态须检查水花和羽尖"
       }
     },
     "888": {
-      "reviewer": "Codex · 静帧内审",
+      "reviewer": "Codex · 剑羽与山城静帧内审",
       "geometry": {
         "passed": true,
-        "note": "尾尖已在画内，鳍和城池均可辨"
+        "note": "尾尖留出空隙，腹鳍与两岸断崖分离"
       },
       "material": {
         "passed": true,
-        "note": "岩层与鲲皮分开"
+        "note": "鲲皮斑纹与林带下方石层有区别"
       },
       "lighting": {
         "passed": true,
-        "note": "雾中背城和金环仍可读"
+        "note": "近侧山体、城、远峰有清晰雾深差异"
       },
       "scale": {
         "passed": true,
-        "note": "人物、楼阁、鲸体三级参照"
+        "note": "云下鹤群及檐顶对照鲲体"
       },
       "continuity": {
         "passed": true,
-        "note": "眼睛、门阵和倒悬水道同框"
+        "note": "右上方水道仍留在画内"
       },
       "phone": {
         "passed": true,
-        "note": "横屏缩图仍能看出鲸背驮城"
+        "note": "手机缩略图仍能找到主角与鲸眼"
       },
       "model_look_absent": {
         "passed": true,
-        "note": "鳍根过渡连续，远景通过，腹部和尾鳍动态待验证"
+        "note": "云层和群峰掩映轮廓，远峰仍有相似柱形，侧向飞行动势待验"
       }
     }
   }
