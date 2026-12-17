@@ -1,10 +1,19 @@
 # All Movie 新短片
 
-## V10 天阙项目入口
+## 同类仙侠片 · 《一剑凌霄》网络定稿
 
-仙侠、御剑或天阙资产复用优先按 [天阙 1.0](lib/v10kit/) 运行。独立获取用标签 v10-tianque-1.0，已有新版工程保留当前分支。原 guard 分支本身不含这套资产。下方通用校准、逐镜及收片要求继续执行。
+涉及御剑、天阙或复拍《一剑凌霄》，从 [ascent-cloud-v1 制作包](https://github.com/lance-baba/all-movie/tree/ascent-cloud-v1/lab/ascentfilm) 启动。先读包内的 README.md、REUSE.md 和 skills/cinematic/SKILL.md。旧 guard 分支与天阙 1.0 基础标签没有这部全片。已有工作区保留原样，在新目录获取固定版本。
 
-## 换 Agent 的第一条命令
+```bash
+git clone --depth 1 --branch ascent-cloud-v1 https://github.com/lance-baba/all-movie.git ascent-kit
+cd ascent-kit
+work=$(mktemp -d)
+bash lib/v10rc/start "$work/base-check" && python -B lib/v10kit/verify.py --render && python -B lab/ascentfilm/verify_final.py --render
+```
+
+原片复拍继续按制作包执行。新片从该版本另建分支和项目目录，保留基准文件，按下方流程独立审片。六帧匹配只能证明参考环境可复现，不能给新片签核。无需将这套题材、人物、时长或镜头路线套用到其他项目。
+
+## 其他项目的通用入口
 
 使用本仓库完整的 `cinematic-v10-guard` 分支或含这套门禁的主线。只复拍历史基准才使用旧 RC1 标签。先执行以下命令，保留输出目录和提交号。
 
@@ -23,7 +32,7 @@ bash lib/v10rc/start "$run/base-check"
 
 [唯一制作入口](skills/cinematic/SKILL.md) · [干净环境复拍](lib/v10/) · [测量与限制](lib/v10/REPORT.md) · [手机对照试拍](https://lance-baba.github.io/all-movie/v10-lab/) · [逐帧版](https://lance-baba.github.io/all-movie/v10-lab/frames.html)
 
-纯代码工程先按上方入口确认仓库和版本。请从完整的 `cinematic-v10-guard` 分支启动，或使用带同版锁的主线。不要只安装一个 Markdown 文件。用 `python lib/v10/movie.py demo 新目录` 从头重建并核对三景，再动自己的镜头。校准失败先报告具体缺项，禁止改用简模冒充通过。V10 候选仅开放三景技术试拍。新布景仍须独立验形、审光和取得静帧确认，原版母版、动作与正式入库门槛继续执行。旧片按原锁复拍。
+纯代码工程先按上方入口确认仓库和版本。通用项目请从完整的 `cinematic-v10-guard` 分支启动，或使用带同版锁的主线。不要只安装一个 Markdown 文件。用 `python lib/v10/movie.py demo 新目录` 从头重建并核对三景，再动自己的镜头。校准失败先报告具体缺项，禁止改用简模冒充通过。V10 候选仅开放三景技术试拍。新布景仍须独立验形、审光和取得静帧确认，原版母版、动作与正式入库门槛继续执行。旧片按原锁复拍。
 
 ## Cinematic 1.7 · 双轨制作
 

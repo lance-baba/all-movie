@@ -1,6 +1,10 @@
 # 一剑凌霄 · 云上天阙
 
-[全片审看版](https://lance-baba.github.io/all-movie/ascent-cloud/) · [MP4](https://lance-baba.github.io/all-movie/ascent-cloud/leap.mp4) · [接剑试拍](../leap/)
+[网络定稿](https://lance-baba.github.io/all-movie/ascent-cloud/) · [MP4](https://lance-baba.github.io/all-movie/ascent-cloud/leap.mp4) · [接剑试拍](../leap/)
+
+[复用手册](REUSE.md) · [定稿指纹](final.json) · 固定标签 `ascent-cloud-v1`
+
+原 MP4 保持不变。运行 `python -B lab/ascentfilm/verify_final.py --movie 文件路径` 核对下载文件，另加 `--render` 可从头编译复查六帧。定稿状态单独保存在 final.json，原试拍历史和门禁记录保留。
 
 40 秒，1280×720，24 fps，960 个不同的三维渲染帧，每像素 4 采样。声音含 CC0 单音重编的乐队、合成筝、脚步、风和龙吟，无对白。沿用天阙的程序化资产，不读人物照片、视频或图片底板。编译时在独立目录拼接代码，未改写天阙基线。
 
@@ -43,6 +47,6 @@ python -B lib/v10rc/studio.py check lab/ascentfilm --cache "$d" --trials "$d/run
 
 局部动画时间比影片时间少 8 秒。龙沿原先的脊线做侧向穿越，模型在画外开始计算。镜头防碰撞和脊线最短距离是风险提示，不能证明每根鬃毛都不穿插。初御服装需从零开始逐帧积分，直接跳到接剑帧会改变结果。关键图包含正片、两种灰模、偏移机位、去雾图及小屏图。新镜头需要独立验证，不沿用本片的 scope.json。
 
-此目录只开放独立的 screen、pilot、check 流程。检查包括画面锚点、连续运动、解码、封装前后视频流、立体声峰值与时长。全片审看版与 V9.5 的 2:1 发行母版分开，未给全库开启批量收片权限。
+此目录只开放独立的 screen、pilot、check 流程。检查包括画面锚点、连续运动、解码、封装前后视频流、立体声峰值与时长。本次网络定稿与 V9.5 的 2:1 发行母版分开，未给全库开启批量收片权限。
 
-本次全片记录见 metrics.json。成片用 FFmpeg 按正常速度解码，画面按时间抽帧检查，未做人工全片实时试听。混音测得 -13.5 LUFS，真峰值 -1.6 dB。镜头至龙脊最近约 23.2 米。远端逆光会削弱龙身与云海的对比度。
+本次全片记录见 metrics.json。成片用 FFmpeg 按正常速度解码，画面按时间抽帧检查，用户已看完全片并确认定稿，制作方未另做人工全片试听。混音测得 -13.5 LUFS，真峰值 -1.6 dB。镜头至龙脊最近约 23.2 米。远端逆光会削弱龙身与云海的对比度。
