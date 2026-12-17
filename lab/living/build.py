@@ -12,13 +12,12 @@ def build(dst):
         w=Path(path)
         for f in ('contact.in','gust.in'):shutil.copy(base.wake/f,w)
         s=(base.wake/'world.in').read_text()
-        a,b=s.index(' // Overlapping breast'),s.index(' F=prev;',s.index(' // Overlapping breast'))
-        s=s[:a]+(here/'bird.in').read_text()+s[b:]
-        s=s.replace('V h=v+n*r,e=v-n*r*.67;', 'v=v+Z*(r*.51);V h=v+n*r-Z*(r*.47),e=v-n*r*.77-Z*(r*.38);')
-        s=s.replace('glow(V(1.54,.18,.03)*((.26+1.1*l)*shade))','M(V(1.36,.24,.018)*((.36+1.1*l)*shade),47)').replace('glow(V(.82,.035,.006)*shade)','M(V(.92,.109,.019)*shade,47)')
-        s=s.replace('(.024+.052*w)*(.25+l),shade>.64?white:hot','(.012+.033*w)*(.31+l),shade>.77?hot:red').replace('R(.43,1.12)','R(.76,1.56)').replace('R(.18,.71)','R(.25,.81)')
-        s=s.replace('float ridge=7.5','float furrow=fb(dy*.73,dz*.42,4);float ridge=7.5').replace('.9*fold*(1-u)','(.38*fold+.97*(furrow-.5)+.44*sin(78*u+7*h+3*furrow))*(1-u)')
-        s=s.replace('return V(0,axisY(z),z)+','radius+=ease(20,90,width)*(2.5*(fb(z*.066,13*cos(a),4)-.5)+.49*sin(64*a+fb(z*.07,14*cos(a),3)*4)*ease(1.6,2.25,abs(a)));return V(0,axisY(z),z)+')
+        s=s.replace('void spell(float t){','void spell(float t){\n vanes.clear();')
+        (w/'gust.in').write_text((w/'gust.in').read_text()+'\nstruct Vane{V a,b;bool train;};vector<Vane> vanes;\n')
+        a=s.index(' auto plume=')
+        b=s.index(' F=prev;',a)
+        clock=s[s.index(' auto pose=',a):s.index(' auto joint=',a)]
+        s=s[:a]+clock+(here/'bird.in').read_text()+s[b:]
         s=s.replace("wingEnd=sets[0].tri.size();", "wingEnd=sets[0].tri.size(); if(none_of(sets[0].mat.begin(),sets[0].mat.end(),[](M m){return m.k==47;}))abort();")
         # The mouth crease belongs to the continuous skin, not a tube crossing it.
         i=s.index('  // Mouth corner')

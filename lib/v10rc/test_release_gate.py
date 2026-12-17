@@ -61,6 +61,15 @@ class Protocol(unittest.TestCase):
                     files[field]=g.sha(r/(field+'.mp4'))
                     continue
                 record={'sampling':self.log,'risk_review':[4]}.get(field,['fixture'])
+                if field=='visual_refs':
+                    from PIL import Image
+                    board=r/'board.png'
+                    Image.new('RGB',(640,360)).save(board)
+                    h=g.sha(board)
+                    board.rename(r/(h+'.png'))
+                    record=[dict(subject='fixture',frames=[4],structure='shape',material='texture',
+                        difference='tone',decision='approve',board=h,
+                        sources=['https://example.org/a','https://example.org/b'])]
                 p=r/(field+'.json')
                 write(p,dict(plan=g.sha(r/'plan.json'),stage=field,passed=True,records=record,movie=movie,
                       speed=1,frames=12,spp=spp,screen='screen'))
@@ -134,3 +143,23 @@ class Protocol(unittest.TestCase):
             else:self.assertEqual(deliver.route(self.f),'web-release')
         write(self.f/'profile.json',dict(self.cfg,engine='cinema-08-09',workflow='V9.5',strata=7))
         self.blocked()
+
+class References(unittest.TestCase):
+    def test_board_and_coverage(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            p=root/'board.png'
+            Image.new('RGB',(640,360)).save(p)
+            h=g.sha(p)
+            p=p.rename(root/(h+'.png'))
+            row=dict(subject='wing',structure='wrist',material='barbs',difference='ends',
+                     decision='approve',sources=['https://a.org/1','https://b.org/2'],
+                     frames=[4],board=h)
+            g.visual_refs(root,[row],[4])
+            for change in [dict(decision='reject'),dict(sources=row['sources'][:1]),
+                           dict(material=''),dict(frames=[3]),dict(board='0'*64)]:
+                with self.assertRaises(ValueError):g.visual_refs(root,[dict(row,**change)],[4])
+            with self.assertRaises(ValueError):g.visual_refs(root,[row],[4,5])
+            p.write_bytes(b'changed')
+            with self.assertRaises(ValueError):g.visual_refs(root,[row],[4])

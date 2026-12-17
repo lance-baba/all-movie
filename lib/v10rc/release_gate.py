@@ -7,7 +7,7 @@ from dispatch import need, ROOT
 
 TRUST = Path('/etc/all-movie/v10-reviewers')
 STAGES = {
-    'stills': ('calibration','form','capture','replay','screen','submit','protected_regions'),
+    'stills': ('calibration','form','capture','replay','screen','submit','protected_regions','visual_refs'),
     'rough': ('rough_audio','rough_muted','pilot','risk_review','sampling'),
     'release': ('batch','motion','actions','playback','art','audio','package')
 }
@@ -69,6 +69,31 @@ def sampling(plan, log):
 def video_hash(p):
     return sp.check_output(['ffmpeg','-v','error','-xerror','-i',p,'-map','0:v:0','-c','copy','-f','hash','-'])
 
+def visual_refs(root, rows, risks):
+    """Reviewer signs the reference comparison, not a count of attachments."""
+    from PIL import Image
+    need(isinstance(rows,list) and rows,'visual comparison absent')
+    covered=set()
+    for row in rows:
+        need(isinstance(row,dict) and row.get('decision')=='approve','visual reject')
+        for key in ('subject','structure','material','difference'):
+            need(isinstance(row.get(key),str) and row[key].strip(),'missing '+key)
+        refs=row.get('sources')
+        need(isinstance(refs,list) and len(refs)>=2 and
+             all(isinstance(u,str) and re.fullmatch(r'https://[^/ ]+/[^ ]+',u) for u in refs)
+             and len(set(refs))==len(refs),'reference sources')
+        frames=row.get('frames')
+        need(isinstance(frames,list) and frames and all(type(i)==int and i in risks for i in frames),'reference frames')
+        covered.update(frames)
+        digest=row.get('board')
+        need(isinstance(digest,str) and re.fullmatch('[a-f0-9]{64}',digest),'board digest')
+        board=file(root,digest+'.png')
+        need(sha(board)==digest,'changed visual board')
+        with Image.open(board) as image:
+            need(image.format=='PNG' and min(image.size)>=320,'visual board format')
+            image.verify()
+    need(covered==set(risks),'visual coverage')
+
 def verify(film,src,kind,cfg,until='release'):
     need(until in STAGES,'unknown stage')
     film=film.resolve()
@@ -108,6 +133,8 @@ def verify(film,src,kind,cfg,until='release'):
                 item=read(f)
                 need(item['stage']==field and item['plan']==sha(root/'plan.json') and
                      item['passed'] is True and item['records'],'invalid '+field)
+                if field=='visual_refs':
+                    visual_refs(root,item['records'],plan['risks'])
                 evidence[field]=item
         if stage=='rough':
             rough=plan['rough']

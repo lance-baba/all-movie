@@ -34,3 +34,9 @@ python lib/v10rc/protect.py gh-pages "$PUBLISH_APP_ID"
 ```
 
 以上只打印规则。管理员核对 App 数字 ID 后分别加 --apply 安装并回读生效状态。限制分支创建、更新、强推和删除，仅允许所指定的 App 绕过。规则安装后须用无管理权的普通制作身份验证写入被服务器拒绝。还须限制 Pages 配置、工作流权限及其他发布渠道。规则不约束可删除规则的管理员。验证前不宣称远端已防绕过。
+
+## 视觉参照补充协议（研发分支）
+
+两种画幅的 stills.files 均须包含 visual_refs。按原协议绑定 visual_refs.json 和 plan。records 为数组，所有记录合并覆盖全部 plan.risks。每项填写 subject（主体）、structure（轮廓及连接）、material（材质与光照）、difference（仍有差距的具体位置）、frames（风险帧整数列表）、sources（至少两个不同的 HTTPS 来源链接）、board（并排审查图文件 SHA256）、decision（仅 approve 放行）。将 PNG 原件放在 acceptance/<摘要>.png，短边至少 320。仅在授权范围内保存参照，审查图可留在隔离审核目录，不随片公开。
+
+审核人逐一核对来源、参照与实际帧、缩小轮廓和灰模。程序仅检查材料、覆盖、哈希和签名，不能判断审美或发现伪造内容。旧签核不自动迁移。历史版本保留旧协议。启用本分支前需同步升级外部审核器。

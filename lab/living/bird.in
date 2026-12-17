@@ -1,56 +1,93 @@
- // Continuous breast, neck and skull. Positive z faces the approach.
- V rings[65];
- for(int i=0;i<=128;i++){
-   float u=i/128.f,y=-5+12.52*u;
-   float turn=ease(.2,.99,u);
-   float x=-1.18*pulse(3.6,2.2,y)+1.11*ease(4,6.55,y)+turn*.19*sin(t*4);
-   float z=1+2.97*ease(-4,5,y);
-   float r=(.82+1.6*pulse(-.26,2.73,y)+.65*pulse(6.32,1.03,y))*sqrtf(ease(-5,-2,y)*ease(7.52,6.42,y));
-   V old,prevRing;
-   for(int k=0;k<=64;k++){
-     float a=k*TAU/64,rr=r*(1+.028*sin(17*a+y*3));
-     V v(x+rr*cos(a),y,z+rr*sin(a)*1.12);
-     if(i%5==0&&i>17&&i<104&&k>=3&&k<31&&k%2==0){
-        float sway=.18*sin(41*i+23*k)+.26*cos(a);
-        float h=.94+.22*sin(i*11+k*31);
-        V down=V(sway,-h,.16);
-        V out=V(cos(a),0,sin(a));
-        plume(v-out*.14,v+out*.42+down*.22,v+out*.36+down*.64,v+down+out*.19,
-              .26+.12*pulse(.2,2.7,y),.16+.46*ease(-2,6,y)+.12*cos(17*i+k*35));
+ // Crown, mantle, and breast have distinct pigment families.
+ V rus(.46,.035,.014),wine(.14,.014,.021),golden(.93,.36,.044),blue(.012,.105,.119),umber(.049,.019,.026),creamFeather(.95,.71,.29);
+ auto feather=[&](V a,V b,V c,V e,float width,V root,V tip,float exponent=.52f){
+   int id=vanes.size();vanes.push_back({root,tip,e.y< -10});
+   V prev[7];
+   for(int i=0;i<=24;i++){
+     float u=i/24.f,l=1-u;
+     V p=a*(l*l*l)+b*(3*l*l*u)+c*(3*l*u*u)+e*(u*u*u);
+     V tangent=(b-a)*(l*l)+(c-b)*(2*l*u)+(e-c)*(u*u);
+     V side=V(-tangent.y,tangent.x,0).unit();
+     float w=width*(e.y< -10?(.79+.41*pulse(.85,.13,u)):1)*powf(.001+sin(PI*(.065+.935*u)),exponent);
+     V left,corner;
+     for(int j=0;j<=6;j++){
+       float v=(j-3)/3.f;
+       V q=p+side*(w*v*(1+.13*v))+Z*(w*(.22-.29*v*v));
+       if(i&&j){
+          tri(corner,left,q,M(V(id,i,j),46));
+          tri(q,prev[j],corner,M(V(id,-i,j),46));
+       }
+       corner=prev[j];prev[j]=q;left=q;
      }
-     if(i&&k)quad(old,v,rings[k],prevRing,M(V(.45+.35*ease(-2,7,y),.063,.014),47));
-     prevRing=rings[k];rings[k]=v;old=v;
+   }
+ };
+ // Wing stations from shoulder through wrist. Only the hand carries separated primaries.
+ for(int sign:{-1,1}){
+   auto wing=[&](float x,float y,float z){
+     float u=x/25,beat=pose(t-.169*u-.027*(sign<0));
+     float theta=.14+beat*(.56+.17*u);
+     float fold=sat((pose(t-.16*u+.14)-pose(t-.16*u-.14))*.68);
+     return V(sign*(x*cos(theta)-y*sin(theta))*(1-.235*fold*u),x*sin(theta)+y*cos(theta),z+u*(fold*7-2*beat));
+   };
+   auto plane=[&](float u,float v){
+     float arch=3.6*sin(2.61*u);
+     return wing(.44+16*u+2*v,1.28+arch+.21*sin(23*u)-v*(5.67+1.35*sin(PI*u)),.95+1.25*sin(PI*v)-u-v*.61);
+   };
+   for(int i=0;i<48;i++)for(int j=0;j<10;j++){
+     float u=i/48.f,v=j*.1f;
+     quad(plane(u,v),plane(u+1/48.f,v),plane(u+1/48.f,v+.1),plane(u,v+.1),M(wine,47));
+   }
+   for(int i=0;i<10;i++){
+     float u=i/9.f,dx=18+8.2*sin(u*2.46)+.76*sin(i*21),dy=-4.17+11.9*u+.22*sin(i*2);
+     feather(plane(.46+.25*u,.67-.58*u),wing(15,-1+6*u,1.72),wing(dx-4.7,dy-2.4*u,1.27),wing(dx,dy,.21),1.31-.72*u,mix(wine,rus,u),mix(blue,wine,.31+.45*u),.64);
+   }
+   for(int i=0;i<19;i++){
+     float u=i/18.f;
+     feather(plane(.74*u,.33),plane(.84*u,.61)+Z,plane(.9*u,.96)+Z,wing(2+17*u,-5.07+2*u+.27*sin(9*i),.33),.98,rus,mix(blue,umber,.48+.32*sin(i)),.32);
+   }
+   for(int row=0;row<4;row++)for(int i=0;i<27;i++){
+     float u=(i+.39*(row%2))/27,v=row*.184;
+     V color=row==0?mix(rus,golden,.43+.28*sin(i*2)):(row==1?rus:(row==2?wine:blue));
+     feather(plane(u,v),plane(u,v+.12)+Z*.86,plane(u,v+.28)+Z*.84,plane(u,v+.39+.06*sin(i*4+row*3))+Z*.44+X*(sign*(.21+u*.4)),.63+.14*cos(17*i+row),color*.61,mix(color,row==3?golden:rus,.25+.11*sin(i)),.54);
    }
  }
- // Shoulder contour and staggered rows of greater and lesser coverts.
- for(int j:{-1,1}){
-   for(int row=0;row<4;row++)for(int k=0;k<26;k++){
-     float u=(k+.32*(row%2))/26.f;
-     float arm=.12+.57*u;
-     float x=1+u*14,y=1.43+u*5.2+1.72*sin(u*PI)+.32*sin(k*7.8+row*14),z=2.15+row*.52-1.8*u;
-     float h=(6.6-row*1.36+.62*sin(k*16+row*7))*(1-.32*u);
-     V a=joint({x,y,z},j,arm);
-     V b=joint({x+1,y+.25,z+.9},j,arm+.03);
-     V c=joint({x+1.9,y-h*.69,z+1.24},j,arm+.10);
-     V e=joint({x+2.3+1.85*u,y-h+.23*sin(k*11),z+.51},j,arm+.14);
-     plume(a,b,c,e,.79-.055*row,.18+.076*row+.17*sin(k*17+row*6));
-   }
-   for(int i=0;i<24;i++){
-      float f=i/23.f;
-      plume({-.66,3.1-4*f,3.5},{j*(1.7+f),3-4*f,5.15},{j*(1.08+f),1-4*f,4.93},
-             {j*(.12+f*1.51),-1.2-4*f,4.14},.5,.18+.29*f);
+ // Layered tail fan and five long paired vanes leaving a single rump.
+ for(int i=-7;i<=7;i++){
+    float x=i/7.f;
+    feather({0,-2,0},{2*x,-5,1},{5*x,-7,.3},{x*6,-11.4+4*x*x,-2},.79,wine,mix(blue,golden,.16+.19*abs(x)),.42);
+ }
+ for(int i=-2;i<=2;i++){
+   float x=i*.5,wave=sin(3*t+.73*i);
+   feather({x,-3,1},{x*1.91-2.8,-9,3},{x*5.26+1.7+wave,-16+3*x*x,5},{-3+8.5*x+1.5*wave,-23+10*x*x+wave,2+i},1.01-.21*abs(x),rus,mix(blue,wine,.35+.22*x),.33);
+ }
+ // Curved sections, continuous from coverts into the nape.
+ V ring[81];
+ for(int i=0;i<=144;i++){
+   float y=-5+13.6*i/144;
+   float neck=ease(.3,6.2,y);
+   float x=-1.3*pulse(4.37,2.24,y)+1.65*ease(5,7.96,y);
+   float r=(.93+1.77*pulse(-.08,2.9,y)+.62*pulse(7.54,1.1,y))*sqrtf(ease(-5,-1,y)*ease(8.6,7.6,y));
+   V prior,left;
+   for(int j=0;j<=80;j++){
+     float a=j*TAU/80;
+     float scallop=sin(y*9+1.48*cos(19*a)+.51*sin(5*a+y));
+     V q=V(x,y,1.32+2.19*neck)+V(cos(a),0,sin(a)*1.18)*(r*(1+.019*scallop+.017*sin(34*a+y)));
+     V col=mix(wine,rus,ease(-4,1,y));
+     col=mix(col,golden,ease(1.8,6.3,y)*(.57+.36*sin(a)));
+     col=mix(col,creamFeather,ease(6.35,7.7,y))*(.84+.125*scallop+.1*cos(21*a));
+     if(i&&j)quad(prior,left,q,ring[j],M(col,47));
+     prior=ring[j];ring[j]=q;left=q;
    }
  }
- for(int i=0;i<11;i++){
-   float u=i*.1;
-   plume({.91,6.7,4.19},{.23,7.73+u,4.3},{-2.6,6.6+u*2.9,3.7},
-     {-4.2-u*3,5.9+u*5.45+.64*sin(t*5+u*3),3},.28+.19*u,.23+.58*u);
+ for(int i=0;i<7;i++){
+   float u=i/6.f;
+   feather({1,7.9,3.6},{-.22,8.6+.92*u,4},{-2.8,6+u*5,3},{-3.2-u*3,6.9+u*2.95+sin(4*t+u*3),2},.32,creamFeather,mix(rus,golden,u));
  }
- M horn(V(.85,.39,.052),47),dark(V(.019,.005,.003),47);
- curve({1.44,6.39,4.18},{2.52,6.55,4.24},{3.59,6.36,4.18},{3.27,5.35,4.06},.48,horn,24,.02);
- curve({1.49,6,4.23},{2.26,5.51,4.21},{2.8,5.89,4.16},{3.12,5.92,4.13},.22,dark,18,.045);
- oval({1.13,6.37,5.42},{.51,.28,.17},dark,20);
- oval({1.27,6.37,5.55},{.218,.19,.14},hot,16);
- oval({1.31,6.38,5.64},{.12,.155,.077},dark,16);
- oval({1.38,6.46,5.72},V(.057),white,10);
- plume({1.92,6.46,5.42},{1,6.95,5.64},{.12,6.76,5.24},{-.91,7.02,4.96},.25,.84);
+ M bill(V(.52,.22,.035),47),dark(V(.009,.004,.003),47);
+ curve({2,7.53,3.92},{3.3,7.85,4},{4.31,7.14,4},{4.01,6.6,4},.43,bill,18,.02);
+ curve({2,7.16,4},{2.8,6.84,4},{3.38,7.12,4},{3.86,7.04,4},.24,dark,16,.033);
+ feather({2.81,7.64,4.7},{1.72,7.44,5.47},{.3,7.65,5.09},{-.8,8.02,4.2},.29,umber,blue);
+ oval({1.83,7.64,5.17},{.29,.245,.21},dark,20);
+ oval({1.91,7.65,5.32},{.152,.161,.093},bill,16);
+ oval({1.94,7.66,5.39},V(.104),dark,12);
+ oval({1.986,7.706,5.48},V(.044),white,10);
