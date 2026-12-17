@@ -371,6 +371,7 @@ void spell(float t){
   V d=(-Z+v*.32-n*.22).unit();
   float h=R(.72,3.66);
   float fade=ease(12,9,t);
+  if((b-eye).len()<4.5)continue;
   pipe(b,b+d*h,.088*fade,i%4?white:hot,5,.001,false);
   pipe(b,b-d*R(2,11),.048*fade,hot,4,.001,false);
   pipe(b-n*.35,b+n*.35,.061*fade,gold,5);
@@ -432,21 +433,82 @@ void emberWake(float t){
 }
 Path course={{0,{-5,255,-32}},{3,{4,260,-93}},{5.8,{0,265,-172}},{8,{-5,268,-228}},{10,{1,288,-267}},{12.5,{0,292,-326}},{15,{23,254,-411}},{18,{115,214,-502}},{21,{151,151,-446}},{23,{149,143,-403}},{25,{179,147,-364}},{28,{319,171,-349}},{33,{608,250,-282}},{37,{822,325,-255}}};
 Path aimTrack={{0,{0,268,-172}},{4,{0,264,-172}},{5.8,{0,275,-263}},{8,{0,328,-405}},{10,{0,348,-415}},{12.5,{5,324,-440}},{15,{63,221,-490}},{18,{129,145,-499}},{20,{111,136,-436}},{22,{105,143,-395}},{25,{98,152,-388}},{28,{36,177,-278}},{33,{0,181,-159}},{37,{0,174,-116}}};
-void animate(float t,bool warm){
- T=26+t;seed=117;
+// A hanging bronze chime. The tongue and shoulder rotate about the hanger.
+void chimePass(float t){
+ if(t<10||t>22)return;
+ seed=684;
+ float dt=max(t-15.3f,0.f),kick=sin(dt*3.6f)*expf(-dt*.6f);
+ float flare=ease(15.22,15.38,t)*ease(17.4,15.56,t);
+ V top(8,271,-477);
+ for(int j:{-1,1}){
+   V a=top+X*j*112+Y*32;
+   curve(a,a-Y*22,top+X*j*43,top,.64,bronze,40,1);
+   curve(a-Y*3,a-Y*31,top+X*j*43-Y*9,top,.24,gold,40,1);
+   for(int i=1;i<20;i++){
+     float u=i/20.f; V b=top+X*(j*112*u)+Y*(32*u*u);
+     float len=8+9*sin(u*PI)+5*cos(i*1.7);
+     V c=b-Y*len+Z*(kick*3);
+     pipe(b,c,.085,bronze,5);lantern(c,.94);
+     curve(c,c-Y*3,c+Z*6-Y*5,c+Z*8-Y*9+X*sin(t*4+i)*2,.22,vermilion,10,.33);
+   }
+ }
+ float a=.19*kick;
+ Frame save=place(top,X,V(0,cos(a),sin(a)),V(0,-sin(a),cos(a)));
+ pipe({},-Y*18,.64,bronze,12);oval(-Y*16,{3,3,3},gold,20);
+ auto pt=[](float u,float h){
+   float r=6.85+2.88*powf(1-h,6)+.76*(1-h)-4*powf(h,12);
+   return disk(u)*r+Y*(-40.35+21.7*h+.54*cos(8*u)*powf(1-h,12));};
+ M patina(0x447269,METAL);
+ for(int i=0;i<96;i++){
+   float u=i*TAU/96,v=(i+1)*TAU/96;
+   for(int j=0;j<24;j++){
+     float h=j/24.f,k=(j+1)/24.f;
+     quad(pt(u,h),pt(v,h),pt(v,k),pt(u,k),j%6==0?bronze:patina.scale(.73+.23*sin(i*1.57)));
+   }
+   for(float h:{0.f,.09f,.25f,.71f,.81f,.93f})
+     pipe(pt(u,h),pt(v,h),h==0?.42:.19,flare>.05?glow(V(5,1.35,.14)*flare+V(.42,.21,.056)):gold,6);
+   if(i%4==0)for(int j=0;j<4;j++)oval(pt(u,.32+j*.10),V(.53),gold,10);
+   if(i%12==2)pipe(pt(u,.25),pt(u,.71),.23,gold,6);
+ }
+ pipe(-Y*20,-Y*43,.52,old,9);oval(-Y*42,{2,2.5,2},gold,14);
+ F=save;
+ for(int i=0;i<680;i++){
+    float s=dt-R(0,.32);V v=ball()*R(5,33)+V(9,3,-8);
+    if(s>0&&s<1.57){
+      V p=V(15,231,-468)+v*s-Y*(10*s*s);
+      pipe(p,p+v*.043,.097*ease(1.57,.3,s),glow({4,1.27,.17}),4,.001,false);
+    }
+ }
+ for(int i=0;i<46;i++){
+    float side=i%2?1:-1,x=R(0,24),y=R(-17,8),z=R(-26,5),k=R(.65,1.3);
+    float s=max(0.f,t-15.25f-.012f*x),rise=k*18*s*s/(.65+s);
+    V p=V(16+side*(9+x)+side*rise,218+y+rise*1.15,-491+z-7*(t-15)+rise*.5);
+    V velocity=V(side*rise*2,rise*2.3,-7+rise);
+    crane(p,R(1.2,2.9),5*t+i,-velocity.unit());
+ }
+}
+V riderAt(float t){
  V cam=path(course,t);
  float roll=.045*sin(t*1.43)+.22*pulse(8,1,t)-.34*pulse(14,1.65,t)+.26*pulse(18,1.96,t);
  V look=(path(aimTrack,t)-cam).unit();
  float q=ease(14,21.95,t),ang=-1.92*q;
  look=mix(look,V(sin(ang),-.21-.28*sin(q*PI),-cos(ang)),ease(13,16,t)*ease(22.85,20.5,t));
  camera(cam,cam+look,roll,.785+.13*pulse(11,2,t)-.14*pulse(23,2,t)-.1*ease(29,37,t));
+ float dist=7.4+9*ease(5,10,t)+4*ease(14,18,t)-9*ease(19,22,t)+6*ease(25,33,t);
+ V pos=eye+dirV*dist-Y*1.00+upV*(-.104*dist)+rightV*(dist*(-.235+.19*pulse(10,4,t)));
+ return pos;
+}
+void animate(float t,bool warm){
+ T=26+t;seed=117;
+ V before=riderAt(max(0.f,t-.075f)),after=riderAt(min(37.f,t+.075f));
+ V pos=riderAt(t);
+ V velocity=after-before;
+ V z=-V(velocity.x,velocity.y*.56,velocity.z).unit(),x=Y.cross(z).unit();
+ V normal=z.cross(x);
  if(getenv("ROUTE")){
    fprintf(stderr,"cam %.6f %.6f %.6f %.6f %.6f %.6f %.6f\n",t,eye.x,eye.y,eye.z,dirV.x,dirV.y,dirV.z);
  }
  swap(sets[0],sets[2]);sets[0].tri.clear();sets[0].mat.clear();
- float dist=7.4+9*ease(5,10,t)+4*ease(14,18,t)-9*ease(19,22,t)+6*ease(25,33,t);
- V pos=eye+dirV*dist-Y*1.00+upV*(-.104*dist)+rightV*(dist*(-.235+.19*pulse(10,4,t)));
- V z=V(-dirV.x,0,-dirV.z).unit(),x=Y.cross(z);
  if(getenv("ROUTE")){
    for(V center:{eye,pos}){
     for(int i=0;i<52;i++){
@@ -457,7 +519,7 @@ void animate(float t,bool warm){
    }
    swap(sets[0],sets[2]);return;
  }
- Frame init=place(pos,x,Y,z);
+ Frame init=place(pos,x,normal,z);
  traveller({},0,0,0,0,0,0,1);
  if(!warm){
   Frame save=place(V(0,-.021,.95),X*2.05,Y,Z*3.43);
@@ -467,7 +529,7 @@ void animate(float t,bool warm){
  F=init;
  if(warm){swap(sets[0],sets[2]);return;}
  if(t<12)spell(t);
- tides(t);procession(t);blink(t);emberWake(t);
+ tides(t);procession(t);blink(t);emberWake(t);chimePass(t);
  for(int i=0;i<75;i++){
    float u=i*2.4+t*.12;
    V a(103+67*cos(u),176+19*sin(i*4.37),-312+203*sin(u));
@@ -478,6 +540,7 @@ void animate(float t,bool warm){
   crane(V(14*u+3.2*k,273+sin(i*1.63)*6+u*2-37*g,-187-93*g+abs(k)*4-5*u),1.43,3.9*t+i,X);
  }
  swap(sets[0],sets[2]);motion();
+ fprintf(stderr,"nose %f %f %f %f\n",t,-z.x,-z.y,-z.z);
  fprintf(stderr,"track %f %f %f %f %f %f %f %f %f %f\n",t,eye.x,eye.y,eye.z,dirV.x,dirV.y,dirV.z,pos.x,pos.y,pos.z);
 }
 int main(int argc,char**argv){

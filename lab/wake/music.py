@@ -99,4 +99,12 @@ for i in range(13):
  x=time(.72);ph=np.cumsum((930+510*sm(x,0,.14)-390*sm(x,.21,.68))*(1+.06*sin(21*x)))/sr
  put('effects',29+rng.uniform(0,6),sin(ph)*sm(x,0,.1)*sm(x,.72,.22),.004,rng.uniform(-.75,.75))
 sparks(35.31,[62,69,74,81],.12)
+# Bronze strike synced to the lower lip, followed by wing beats.
+x=time(5.6)
+y=sum(sin(97.999*r*x)*np.exp(-x*(.72+.19*r))*g for r,g in [(1,1),(1.006,.38),(2.04,.43),(2.68,.28),(4.18,.24),(6.34,.17),(8.8,.13)])
+put('metal',15.30,y*sm(x,0,.006),.099,-.12)
+put('metal',15.59,y*sm(x,0,.08),.031,.41)
+note('gong',15.28,None,4.2,.052,ratio=.88)
+for i in range(7):
+ rush(15.63+i*.166,.41,.031,220,2350,.76*(-1)**i)
 render(stems=False)

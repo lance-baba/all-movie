@@ -18,6 +18,15 @@ def audit(d,r,take,score,dest):
  check(not any(x.startswith(('danger ','body ')) for x in rows),'contact')
  path=np.asarray([[float(v) for v in x.split()[1:]] for x in rows if x.startswith('track ')])
  check(path.shape==(888,10) and np.isfinite(path).all() and np.max(abs(path[:,0]-np.arange(888)/24))<.00001,'path clock')
+ # The camera can orbit or pull away. A rider cannot move tail first.
+ nose=np.asarray([[float(v) for v in x.split()[1:]] for x in rows if x.startswith('nose ')])
+ check(nose.shape==(888,4) and np.max(abs(nose[:,0]-path[:,0]))<.00001,'missing rider headings')
+ check(np.max(abs(np.linalg.norm(nose[:,1:],axis=1)-1))<.0001,'heading length')
+ travel=np.diff(path[:,7:10],axis=0)
+ check(np.linalg.norm(travel,axis=1).min()>.01,'stalled')
+ unit=travel/np.linalg.norm(travel,axis=1)[:,None]
+ alignment=np.minimum((nose[:-1,1:]*unit).sum(1),(nose[1:,1:]*unit).sum(1))
+ check(alignment.min()>.9,'rider heading mismatch at frame '+str(alignment.argmin()))
  angle=np.degrees(np.arccos(np.clip((path[:-1,4:7]*path[1:,4:7]).sum(axis=1),-1,1)))
  distance=np.linalg.norm(np.diff(path[:,1:4],axis=0),axis=1)
  check(angle.max()<2.5 and distance.max()<3.1,'discontinuous camera')
@@ -49,7 +58,7 @@ def audit(d,r,take,score,dest):
         prev=small
     check(not p.stdout.read() and p.wait()==0,'decode')
  check(len(hashes)==888 and min(diffs)>.2 and max(diffs)<30 and max(mae.values())<5,'cadence or drift '+str((min(diffs),max(diffs),mae)))
- metrics=dict(scope='37s continuous review',sha256=sha(movie),path=sha(take/'log'),screen=lock,frames=len(hashes),fps=24,dimensions=[W,W*9//16],seconds=batch['seconds'],maxCameraStep=round(distance.max(),4),maxAngle=round(angle.max(),4),peakDB=round(float(20*np.log10(np.max(abs(y)))),3),anchorMAE=mae,deltaRange=[min(diffs),max(diffs)])
+ metrics=dict(minForwardDot=round(float(alignment.min()),6),scope='37s continuous review',sha256=sha(movie),path=sha(take/'log'),screen=lock,frames=len(hashes),fps=24,dimensions=[W,W*9//16],seconds=batch['seconds'],maxCameraStep=round(distance.max(),4),maxAngle=round(angle.max(),4),peakDB=round(float(20*np.log10(np.max(abs(y)))),3),anchorMAE=mae,deltaRange=[min(diffs),max(diffs)])
  print(metrics)
  dest.mkdir(exist_ok=False)
  (dest/'wake.mp4').write_bytes(movie.read_bytes())
