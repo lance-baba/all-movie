@@ -15,6 +15,10 @@ def rgb(b):return hashlib.sha256(b).hexdigest()
 def measure(d,r):
  lighting.verify()
  for folder in (d,r):
+  log=(folder/'clear').read_text().splitlines()
+  check(not any(x.startswith('overlap ') for x in log),'opening collision')
+  clear=[x.split()[1:] for x in log if x.startswith('geometry ')]
+  check(len(clear)==288 and all(int(n)==0 and abs(float(t)-i/24)<1e-5 for i,(t,n) in enumerate(clear)),'incomplete opening check')
   path=(folder/'route').read_text().splitlines()
   check(len([x for x in path if x.startswith('cam ')])==889 and not any(x.startswith('hit ') for x in path),'camera clearance')
  check(sha(d/'route')==sha(r/'route'),'route drift')
@@ -31,7 +35,7 @@ def measure(d,r):
    views.append(np.asarray(im.resize((240,135)),float))
   diff=lambda i,j:np.abs(views[i]-views[j]).mean()
   check(diff(0,5)<15 and diff(1,2)>.5 and diff(3,5)>.5 and diff(4,5)>.5 and views[0].std()>10,'probe veto '+str(f))
- return dict(frames=out,source={p.name:sha(p) for p in [here/'world.in',here/'build.py',here/'probe.py',here/'skin.in',here/'gust.in']})
+ return dict(frames=out,source={p.name:sha(p) for p in [here/'world.in',here/'contact.in',here/'build.py',here/'probe.py',here/'skin.in',here/'gust.in']})
 def run(d,r,out):
  ev=measure(d,r)
  review=read(here/'scope.json')

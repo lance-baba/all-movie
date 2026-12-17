@@ -58,6 +58,7 @@ sed -i 's/airborne=0,riding=0,bank=0/airborne=wind::air(T),riding=wind::ride(T),
    c=mix(c,mist,ease(1040,1590,t)*ease(180,560,eye.x));
  }
  float h=min(float(AZ)""")
+    shutil.copy(here/"contact.in",b/"contact.h")
     (b/'air.h').write_text(air)
     # Keep a low cloud sea around the belly, avoiding the upper city.
     sh=sh.replace('p.y<175 || p.y>429 || (p.z>-554 && abs(p.x)<139)','p.y>149')

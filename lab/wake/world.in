@@ -109,7 +109,7 @@ void terraces(){
  }
 
  for(int k=0;k<8;k++)for(int j:{-1,1}){
-  float z=13-k*47, x=j*(48+11*sin(k*2+j));
+  float z=13-k*47, x=j*(48+11*sin(k*2+j)+(k==4?48:k==5?29:0));
   V p(x,221+R(2,26),z);if(k==1||k==5)p.y+=14;if(k==3&&j<0)p.x-=14;
   spur(p,24,48,59);
   if(k%3==0)palace(p,k==3?.71:.91,2,true);else if(k%3==1)lookout(p,.3*j,.75);else belfry(p);
@@ -254,7 +254,7 @@ void procession(float t){
  for(int k=0;k<127;k++){
   float u=R(),a=u*TAU+t*.12;
   V p(316+R(-73,74),115+52*cos(a)+R(-12,12),-498+690*u);
-  crane(p,R(2,5),t*3+k,V(.08,sin(a)*.31,-1));
+  crane(p,R(2,5),t*3+k,V(0,6.24*sin(a),-1));
  }
 }
 void tides(float t){
@@ -278,13 +278,20 @@ void tides(float t){
  }
 }
 // Sword plumes are ruled surfaces with a hot spine and dark overlapping vanes.
+#include "contact.h"
+size_t wingEnd,ashEnd;
 void spell(float t){
+ wingEnd=ashEnd=sets[0].tri.size();
  seed=714;
- float rise=ease(4,8,t),burst=ease(.4,3.5,t);
- float size=(.06+.94*burst)*(.99+.41*rise)*ease(12,9,t);
+ float rise=ease(4.2,8,t),burst=ease(.36,3.08,t);
+ float size=(.06+.94*burst)*(.90+.49*rise)*ease(12,9,t);
  if(size<=.001)return;
- V heart(2+9*sin(rise*4),263+rise*52+ease(8,12,t)*114,-168-163*rise-80*ease(8,12,t));
- Frame prev=place(heart,X*size,Y*size,Z*size);
+ float heave=0;
+ for(float h:{1.88f,3.54f,5.16f,6.57f,8.16f,9.68f,10.89f})
+   heave+=-1.66*pulse(h-.18,.28,t)+3.67*pulse(h+.39,.36,t);
+ float bank=.145*sin(t*3.34)*burst-.16*pulse(5.68,.39,t);
+ V heart(1+3*sin(t*1.77)+2*sin(rise*4),269+rise*46+heave+ease(8,12,t)*114,-199-132*rise-80*ease(8,12,t));
+ Frame prev=place(heart,(X*cos(bank)+Y*sin(bank))*size,(Y*cos(bank)-X*sin(bank))*size,Z*size);
  M white=glow({5.8,2.1,.45}),hot=glow({3.5,.55,.03}),red=glow({2,.098,.012});
  auto plume=[&](V a,V b,V c,V d,float w,float shade){
    V p,q,g;
@@ -303,25 +310,43 @@ void spell(float t){
     p=h;q=e;g=v;
    }
  };
- float beat=.35+sin(t*2.1)+1.37*pulse(7.79,.34,t)-3.86*pulse(8.47,.36,t);
- float stroke=beat-(.35+sin(t*2.1));
+ // Independent primaries trail the shoulder. A short powered downstroke,
+ // then a flexed and swept recovery, then a longer glide.
+ auto pose=[](float at){
+    float p=0;
+    for(float h:{1.88f,3.54f,5.16f,6.57f,8.16f,9.68f,10.89f}){
+      float s=at-h,amp=h==8.16f?1.26f:(h==6.57f?.78f:.91f);
+      p+=amp*(.82*pulse(-.32,.34,s)-1.07*pulse(.21,.286,s));
+    }
+    return p;
+ };
+ auto joint=[&](V v,int j,float arm){
+    float delay=.162*arm+.036*(j<0);
+    float h=pose(t-delay);
+    float fold=sat((pose(t-delay+.14)-pose(t-delay-.14))*.79);
+    float theta=h*(.55+.28*arm);
+    float dx=abs(v.x),dy=v.y;
+    float spread=.99-.29*fold*arm;
+    return V(j*(dx*cos(theta)-dy*sin(theta))*spread,
+      dx*sin(theta)+dy*cos(theta),v.z+arm*(fold*9-2*h)+1.12*sin(5.1*t-arm*3)*arm);
+ };
  for(int j:{-1,1}){
    for(int row=0;row<3;row++)for(int i=0;i<24-row*5;i++){
     float u=i/(23.f-row*5),ext=(1-.22*row)*R(.94,1.06);
     V a(j*(.15+u*4),u*1.34,row*.59);
-    V b(j*(3+u*7),3+u*3+beat,1+row*.64);
-    V c(j*(9+u*6)*ext,(-6+14*u+beat+stroke*u)*ext,1+row*.63);
-    V d(j*(7+19*u)*ext,(-10+23*u+3*beat+stroke*u*1.38+2*sin(u*TAU))*ext,4*u-5+row*.68);
+    V b=joint({3+u*7,3+u*3,1+row*.64},j,.18);
+    V c=joint({(9+u*6)*ext,(-6+14*u)*ext,1+row*.63},j,.57);
+    V d=joint({(7+19*u)*ext,(-10+23*u+2*sin(u*TAU))*ext,4*u-5+row*.68},j,.72+.28*u);
     plume(a,b,c,d,R(.43,1.12),R(.16,.89)+.16*row);
    }
    for(int k=0;k<16;k++){
     float y=R(-6,9),x=R(16,28);
-    curve({0,0,0},{j*9,7,0},{j*x*.68,y-5,0},{j*x,y+6*beat,2},R(.017,.056),k%2?red:hot,32,.025);
+    curve({},joint({9,7,0},j,.18),joint({x*.68,y-5,0},j,.57),joint({x,y,2},j,.96),R(.017,.056),k%2?red:hot,32,.025);
    }
  }
  for(int i=-9;i<=9;i++){
    float x=i*.94;
-   plume({0,0,0},{-5+x*.78,-6,3},{5+x,-9,6},{-2+x*1.68,-22+abs(x)*1.35+sin(i),8+2*sin(t+i)},R(.18,.71),R(.26,.98));
+   plume({0,0,0},{-5+x*.78,-6,3},{5+x+2*sin(4*t),-9+sin(t*4),6},{-2+x*1.63+3*sin(t*4-1+i*.12),-21+abs(x)*1.35+sin(i)+2.7*sin(4.2*t-2+i*.13),9+3*sin(t*2+i)},R(.18,.71),R(.26,.98));
  }
  // Overlapping breast coverts sweep out of the throat and curl into the train.
  for(int j:{-1,1})for(int k=0;k<9;k++){
@@ -355,6 +380,7 @@ void spell(float t){
    plume({-.42,-1.44,3},{j*(7+3*k),-6,6},{j*(11+3*k),-1+2*k,5},{j*(16+k*7),-14-3*sin(t+i),11},.25,.25+.31*k);
  }
  F=prev;
+ wingEnd=sets[0].tri.size();
  // Cinders trace the expanding rim, dispersed by the two waterfalls.
  for(int i=0;i<1470;i++){
    float a=R(0,TAU),k=R(.77,1.12),u=(t-8.14)*k;
@@ -362,23 +388,24 @@ void spell(float t){
    V b=V(-4,319,-331)+d*(u*96)+ball()*(2+abs(u)*9);
    float length=R(.14,2.7);if(u>0&&u<1.67)pipe(b,b+d*length,.12*ease(1.67,.61,u),hot,4,.002,false);
  }
+ ashEnd=sets[0].tri.size();
  seed=150;
  for(int i=0;i<220;i++){
   float u=fmodf(t*.32+R(),1.f),a=i*2.4+u*1.36;
   V n=dir(a),v=dir(a+1.57);
-  float r=R(10,27)*(1.21-.59*u);
-  V b=heart+Z*(88-88*u)+n*r;
+  float r=R(10,18)*(1.02-.83*u);
+  V b=heart+Z*(50-50*u)+V(n.x,n.y*.67,0)*r;
   V d=(-Z+v*.32-n*.22).unit();
   float h=R(.72,3.66);
-  float fade=ease(12,9,t);
-  if((b-eye).len()<4.5)continue;
+  float fade=ease(4.45,3.6,t)*ease(0,.075,u)*ease(1,.89,u);
+  float tail=R(2,8); if(fade<.01)continue;
   pipe(b,b+d*h,.088*fade,i%4?white:hot,5,.001,false);
-  pipe(b,b-d*R(2,11),.048*fade,hot,4,.001,false);
+  pipe(b,b-d*tail,.048*fade,hot,4,.001,false);
   pipe(b-n*.35,b+n*.35,.061*fade,gold,5);
  }
  for(int i=0;i<1820;i++){
-   float a=i*2.4,r=R(2,30),u=fmodf(R()+t*.46f,1.f);
-   V b=heart+dir(a)*r*size+Z*R(-8,25)*size+Y*(u*6);
+   float a=i*2.4,r=R(2,21),u=fmodf(R()+t*.46f,1.f);
+   V b=heart+dir(a)*r*size+Z*R(-8,-1)*size+Y*(u*3);
    pipe(b,b+dir(a)*R(.05,.6)*size,R(.014,.079),i%3?hot:white,3,.001,false);
  }
 }
@@ -528,16 +555,27 @@ void animate(float t,bool warm){
  }
  F=init;
  if(warm){swap(sets[0],sets[2]);return;}
+ size_t riderEnd=sets[0].tri.size();
  if(t<12)spell(t);
+ if(getenv("CLEAR")){
+   swap(sets[0],sets[2]);
+   int hits=contact(0,riderEnd,"hero",t,pos,0);
+   if(t<12){
+     hits+=contact(riderEnd,wingEnd,"wings",t,pos,6);
+     hits+=contact(ashEnd,sets[2].tri.size(),"swords",t,pos,6);
+   }
+   fprintf(stderr,"geometry %.6f %d\n",t,hits);
+   return;
+ }
  tides(t);procession(t);blink(t);emberWake(t);chimePass(t);
  for(int i=0;i<75;i++){
    float u=i*2.4+t*.12;
    V a(103+67*cos(u),176+19*sin(i*4.37),-312+203*sin(u));
-   crane(a,2.17,3*t+i,{-sin(u),.12,cos(u)});
+   crane(a,2.17,3*t+i,{67*sin(u),0,-203*cos(u)});
  }
- for(int i=0;i<78;i++){
+ for(int i=26;i<78;i++){
   int k=i%26-13,g=i/26;float u=t-5-g*11;
-  crane(V(14*u+3.2*k,273+sin(i*1.63)*6+u*2-37*g,-187-93*g+abs(k)*4-5*u),1.43,3.9*t+i,X);
+  crane(V(14*u+3.2*k,273+sin(i*1.63)*6+u*2-37*g,-187-93*g+abs(k)*4-5*u),1.43,3.9*t+i,V(-14,-2,5));
  }
  swap(sets[0],sets[2]);motion();
  fprintf(stderr,"nose %f %f %f %f\n",t,-z.x,-z.y,-z.z);
@@ -548,6 +586,7 @@ int main(int argc,char**argv){
  atmosphere({-.36,.38,-.89},{4.18,3.15,2.19},{.33,.44,.57},{.53,.68,.81},{.08,.23,.44},.003);
  leviathan();terraces();archipelago();commit();dev=rtcNewDevice("threads=3");beginLight();
  if(getenv("ROUTE")){for(int i=0;i<=888;i++)animate(i/24.f,false);return 0;}
+ if(getenv("CLEAR")){for(int i=0;i<288;i++)animate(i/24.f,false);return 0;}
  if(getenv("FORMS")){
   motion();clayOnly=true;
   for(V v:{V(800,70,0),V(85,860,60),V(740,201,-535)}){

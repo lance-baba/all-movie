@@ -1,0 +1,45 @@
+{
+  "scope": "16:9 web final",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "spp": 4,
+  "frames": 888,
+  "sha256": "dafbb318fec279ed58b8cb4a5ae6c24e6ed3a358aad5e261c0b05f2fc6d07754",
+  "inputs": {
+    "build.py": "eafb559dd72170e74b1aa9cbda87cea57a1786fe8ae808c374907ea008f8f828",
+    "check.py": "53bc22adc7c8645d900d283b28a27a44523b055c16b5a77a03a21b52e951f0b4",
+    "contact.in": "825a3c64363cac7ddd282a23ac5d590a7020bd62006aa81ef09ad32f4659e1fb",
+    "gust.in": "4a8d1de422f007c849ca95f550ddc3e518e5c7b060685731d441ad99f19290a1",
+    "index.html": "10500c03e1622417bd79dae12be2104ed4803c97a399aa9eed73dba6ec312200",
+    "metrics.json": "2b9c735105b996c64add7872602a49451cb2b85343e09b908e579aa702c90940",
+    "music.py": "a3c79cac6a02442ad96a24a8014928a0e17b17a5d13db821bd76a9c5cc4ab395",
+    "pilot.py": "71a5e1442ca75eb4b1148823cae3c4d0e15c114bc01b3b0546d24a0a052b3f24",
+    "probe.py": "9d0ec028047b57dd538cdced51d0020c81473b65ae296cdbc6a414ea49d25cc9",
+    "scope.json": "a9ce9ce85959bc16745a266d390e5bc34ea2de9722306222465089e6b1899c5b",
+    "skin.in": "78195ba14e1de6499cbc9e8d52b1d179e2740e078c29ec7232a27c5543fd8620",
+    "verify_final.py": "dea533b30dba48c96d2a482ddcde90d15ef3da4b074898b02bf3f59b6eaad75a",
+    "web_export.py": "75a0f7d5d26a8bd87c5e5dccc2a4be9781b31d4a5217744a33b39b3dc4870a63",
+    "world.in": "7d1311bb7b822cb1374687a0b3179d999fda5c97b5d7afb224a33df116102775"
+  },
+  "mix": "e2c1f9b4ec9101df2b4dc31226a390a4859075128631ab6a8ac0ccde98f552bc",
+  "review": {
+    "art": "dafbb318fec279ed58b8cb4a5ae6c24e6ed3a358aad5e261c0b05f2fc6d07754",
+    "playback": "dafbb318fec279ed58b8cb4a5ae6c24e6ed3a358aad5e261c0b05f2fc6d07754"
+  },
+  "rgb": {
+    "46": "95389478d4e63a1f6a317af4d035ed44e1bbf722351dc3d114b0be30e5e76c8a",
+    "129": "997a3e79331ec35ab0b636db2304553e07b20f89ab159db29be9b12d0e5e547c",
+    "204": "e032bfe699cb3543f4d7c9dcefd87006700d2c9a49d9236c173c0ac848478e1e",
+    "367": "5564cd4d65bb3ec50c69a35e388708d335bf022670f9d8e01e2e022bc2a0ff5a",
+    "535": "a855444b87525dd5c91c633c5a87d863c2839f23dfd66185bd4c2bbf2d152c64",
+    "887": "700c5d977b58ba857c01052fa402b49c9087d5504224011b435281acdcff63ac"
+  },
+  "opening_frames_checked": 288,
+  "calibration": {
+    "status": "technical trial only",
+    "report": "a5d8c142eb43ee8535a902e0e9190d9a0930fbd625edd845e21aef7c2484e5a9",
+    "movie": "5bf7348d53c8eabbc9bef65f65c0d370759c1b205417242ec1bdeefa2528a190",
+    "rgb": "526fddf61484521a2f5f8d22744d3e0ccab14e2f3c2750d7cba47a93147b8a42"
+  }
+}
