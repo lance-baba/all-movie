@@ -1,0 +1,12 @@
+if(k==47){
+ float facing=sat(-n.dot(d)),lit=sat(n.dot(sun));
+ float rim=powf(1-facing,2);
+ float occl=blocked(p+n*.014,(n+Y*.78+X*.34).unit(),1.68)?.43:1;
+ float edge=blocked(p+n*.012,(n-X*.91-Y*.24).unit(),.72)?.61:1;
+ if(lit>0&&blocked(p+n*.012,sun,46))lit*=.12;
+ float silk=powf(sat(n.dot((sun-d).unit())),14);
+ V pigment=mix(c*V(.43,.27,.61),c,sat(.17+1.04*c.y+.48*rim));
+ V light=pigment*(V(.91,.69,.54)+solar*(lit*.64)+V(2.31,1.43,.78)*rim)*occl*edge;
+ light=light+V(1,.58,.23)*(silk*.39*lit)+c*(.073+.27*rim);
+ return fog(light,d,t);
+}

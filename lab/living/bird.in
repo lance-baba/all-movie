@@ -1,0 +1,56 @@
+ // Continuous breast, neck and skull. Positive z faces the approach.
+ V rings[65];
+ for(int i=0;i<=128;i++){
+   float u=i/128.f,y=-5+12.52*u;
+   float turn=ease(.2,.99,u);
+   float x=-1.18*pulse(3.6,2.2,y)+1.11*ease(4,6.55,y)+turn*.19*sin(t*4);
+   float z=1+2.97*ease(-4,5,y);
+   float r=(.82+1.6*pulse(-.26,2.73,y)+.65*pulse(6.32,1.03,y))*sqrtf(ease(-5,-2,y)*ease(7.52,6.42,y));
+   V old,prevRing;
+   for(int k=0;k<=64;k++){
+     float a=k*TAU/64,rr=r*(1+.028*sin(17*a+y*3));
+     V v(x+rr*cos(a),y,z+rr*sin(a)*1.12);
+     if(i%5==0&&i>17&&i<104&&k>=3&&k<31&&k%2==0){
+        float sway=.18*sin(41*i+23*k)+.26*cos(a);
+        float h=.94+.22*sin(i*11+k*31);
+        V down=V(sway,-h,.16);
+        V out=V(cos(a),0,sin(a));
+        plume(v-out*.14,v+out*.42+down*.22,v+out*.36+down*.64,v+down+out*.19,
+              .26+.12*pulse(.2,2.7,y),.16+.46*ease(-2,6,y)+.12*cos(17*i+k*35));
+     }
+     if(i&&k)quad(old,v,rings[k],prevRing,M(V(.45+.35*ease(-2,7,y),.063,.014),47));
+     prevRing=rings[k];rings[k]=v;old=v;
+   }
+ }
+ // Shoulder contour and staggered rows of greater and lesser coverts.
+ for(int j:{-1,1}){
+   for(int row=0;row<4;row++)for(int k=0;k<26;k++){
+     float u=(k+.32*(row%2))/26.f;
+     float arm=.12+.57*u;
+     float x=1+u*14,y=1.43+u*5.2+1.72*sin(u*PI)+.32*sin(k*7.8+row*14),z=2.15+row*.52-1.8*u;
+     float h=(6.6-row*1.36+.62*sin(k*16+row*7))*(1-.32*u);
+     V a=joint({x,y,z},j,arm);
+     V b=joint({x+1,y+.25,z+.9},j,arm+.03);
+     V c=joint({x+1.9,y-h*.69,z+1.24},j,arm+.10);
+     V e=joint({x+2.3+1.85*u,y-h+.23*sin(k*11),z+.51},j,arm+.14);
+     plume(a,b,c,e,.79-.055*row,.18+.076*row+.17*sin(k*17+row*6));
+   }
+   for(int i=0;i<24;i++){
+      float f=i/23.f;
+      plume({-.66,3.1-4*f,3.5},{j*(1.7+f),3-4*f,5.15},{j*(1.08+f),1-4*f,4.93},
+             {j*(.12+f*1.51),-1.2-4*f,4.14},.5,.18+.29*f);
+   }
+ }
+ for(int i=0;i<11;i++){
+   float u=i*.1;
+   plume({.91,6.7,4.19},{.23,7.73+u,4.3},{-2.6,6.6+u*2.9,3.7},
+     {-4.2-u*3,5.9+u*5.45+.64*sin(t*5+u*3),3},.28+.19*u,.23+.58*u);
+ }
+ M horn(V(.85,.39,.052),47),dark(V(.019,.005,.003),47);
+ curve({1.44,6.39,4.18},{2.52,6.55,4.24},{3.59,6.36,4.18},{3.27,5.35,4.06},.48,horn,24,.02);
+ curve({1.49,6,4.23},{2.26,5.51,4.21},{2.8,5.89,4.16},{3.12,5.92,4.13},.22,dark,18,.045);
+ oval({1.13,6.37,5.42},{.51,.28,.17},dark,20);
+ oval({1.27,6.37,5.55},{.218,.19,.14},hot,16);
+ oval({1.31,6.38,5.64},{.12,.155,.077},dark,16);
+ oval({1.38,6.46,5.72},V(.057),white,10);
+ plume({1.92,6.46,5.42},{1,6.95,5.64},{.12,6.76,5.24},{-.91,7.02,4.96},.25,.84);
