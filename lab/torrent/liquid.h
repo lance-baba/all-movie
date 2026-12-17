@@ -19,7 +19,7 @@ template<class Sampler> void grid(int w,int h,int mat,Sampler eval){
 void veil(float t,int sign){
  bool sky=sign!=0;
  for(int layer=0;layer<3;layer++){
-  grid(194,sky?420:288,58,[=](float u,float v){
+  auto sample=[=](float u,float v,float t){
     float x=2*u-1,s=layer*31+sign*7;
     float age=sky?v*3.5:2.01*v, flow=age-t;
     float scale=sky?4:1;
@@ -33,10 +33,19 @@ void veil(float t,int sign){
     V p;
     if(sky){
       float q=v;
-      V base=stream(q,sign),f=shear(t-.21*x-.115*layer,q,sign);
+      // Advect the previous impulse along the path, with a short trailing response.
+      float tau=t-.14*x-.074*layer;
+      V base=stream(q,sign);
+      V f=shear(tau,q,sign)*.51+shear(tau-.115,q-.032,sign)*.32
+          +shear(tau-.27,q-.071,sign)*.17;
+      float torn=ease(.51,.87,q);
+      float gust=impact(t,(base-V(-4,319,-331)).len());
+      float fray=torn+.45*abs(gust)*abs(x);
+      f=f+V(warp*9+br*4,jet*5+br*3,warp*11)*fray;
+      th*=sat(1.2-fray*(.57-.84*br-.52*warp));
       float breadth=11+3*sin(q*9+sign*2)+5*noise(q*3,s,4)+4*layer;
       p=base+f+V(a*breadth,2*br,(layer-1)*2.4+dis*6+sign*a*4);
-      th*=ease(.02,.17,v)*ease(1,.74,v+.14*jet+.08*br);
+      th*=ease(.02,.17,v)*ease(1,.73,v+.18*jet+.08*br+.11*warp);
     }else{
       float drop=19.8*v*v+.53*x-1.21*noise(x*1.8,0,1);
       p=V(a*(4.05+.45*layer+v*.77)+.62*noise(x*3,0,0),pool+18.35-drop,
@@ -44,7 +53,29 @@ void veil(float t,int sign){
       th*=ease(1,.96,v);
     }
     return Node{p,V(a*scale*4+s,(flow*7+v*.5)*scale,th),{}};
-  });
+  };
+  grid(194,sky?420:288,58,[&](float u,float v){return sample(u,v,t);});
+  if(!sky)continue;
+  // Stable emitters. Recover launch position and velocity at birth, independent of frame rate.
+  unsigned state=1087+layer*71+sign*19;
+  auto rand01=[&](){state=1664525u*state+1013904223u;return (state>>8)/16777216.f;};
+  for(int i=0;i<2850;i++){
+    float side=rand01()<.5?-1:1;
+    float u=.5+side*(.17+.24*rand01()),v=.26+.61*rand01();
+    float life=.34+.54*rand01(),age=fmodf(t+rand01()*life,life);
+    float birth=t-age;
+    float lateral=side*(6+24*rand01()),lift=rand01()*16,depth=rand01()*30-15;
+    float size=.052+.202*powf(rand01(),3);
+    Node origin=sample(u,v,birth);
+    if(origin.attr.z<.105)continue;
+    V speed=(sample(u,v+.012,birth+.042).p-origin.p)/.042;
+    speed=speed*(78.f/(78.f+speed.len()))+V(lateral,lift,depth);
+    V pos=origin.p+speed*(age*(1-.24*age))-Y*(9*age*age);
+    float r=size*ease(0,.11,age/life)*ease(1,.56,age/life);
+    if(r<.018)continue;
+    V tail=(speed*(1-.48*age)-Y*(18*age))*(.006+.022*r);
+    pipe(pos-tail,pos+tail,r,M(0xc1e5ef,61),5,.02,false);
+  }
  }
 }
 void rapids(float t){

@@ -1,3 +1,4 @@
+if(k==61)return fog(V(.63,.84,.92)*(.72+.83*sat(n.dot(sun))),d,t);
 if((k==58&&!aqua::baseline)||(k==49&&aqua::valley)){
  using namespace aqua;
  auto A=nodes[int(c.x)],B=nodes[int(c.y)],C=nodes[int(c.z)];
