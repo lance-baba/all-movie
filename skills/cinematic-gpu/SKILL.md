@@ -5,6 +5,8 @@ description: Run the isolated V10 GPU pilot on a local NVIDIA machine, diagnose 
 
 # V10 GPU 本地研发
 
+仅接手 V10 GPU 本地研发时，先读[研发交接与当前断点](../../GPU-HANDOFF.md)。
+
 目标是验证本机三景对照。遵循用户指定的硬件、路径和安装范围。可用任何能读文件、执行命令的本地模型，或直接用命令行。无需 API 密钥或云服务。工作目录取含 lab/v10gpu/bench.py 的仓库根目录。不要在云端替用户本机跑 GPU 数据。
 
 1. 先读 lab/v10gpu/README.md，查 nvidia-smi、Python 版本、剩余空间。默认 GPU 0，确认是目标卡。缺驱动或权限时给出确切缺项，不擅自改系统。Windows 优先用 py -3.12，Linux 用 python3.12。
