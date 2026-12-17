@@ -242,7 +242,7 @@ def main():
     for opt in ('plan','cache','trials','output'):ap.add_argument('--'+opt,type=Path)
     ap.add_argument('--shot',type=int)
     args=ap.parse_args()
-    if args.study.resolve() in ((ROOT/'lab/leap').resolve(), (ROOT/'lab/ascentfilm').resolve()):
+    if args.study.resolve() in ((ROOT/'lab/leap').resolve(), (ROOT/'lab/ascentfilm').resolve(), (ROOT/'lab/wake').resolve()):
         need(args.command in ('screen','pilot','check') and args.cache,'leap: one technical pilot only')
         cache=args.cache.resolve()
         driver='check.py' if args.command=='check' else 'pilot.py'

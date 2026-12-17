@@ -1,0 +1,55 @@
+// Deep blue mineral whorls, mottled callosities and wet highlights.
+if(k==55||k==56||k==59){
+ float u=p.z+.63*p.x, v=p.y+.18*p.x;
+ float h=fb(u*.038,v*.045,5),w=fb(u*.17,v*.29+h,5);
+ float pore=fb(u*2.7,v*3.72,4);
+ float lace=fb(u*.12+3*h,v*.18+w,4);
+ float spot=ease(.66,.76,lace)*ease(.35,.65,h);
+ float band=p.y-124+7*sin(u*.017)+13*h+8*w;
+ float ivory=ease(-1,-16,band)*ease(-12,-200,p.z)*(k==56?.23:1.);
+ float lines=sin(1.48*(p.y+.00051*(p.z+313)*(p.z+313)+h)+w*.57);
+ float slit=ease(.71,.98,lines)*ivory;
+ V ink=mix(rgb(0x0e1928),rgb(0x234961),sat(h*1.54-.29));
+ ink=mix(ink,rgb(0x979f99)*(.63+.4*h),ivory);
+ ink=mix(ink,rgb(0xa8b5a5),spot*.79);
+ ink=ink*(.52+.51*w+.39*pore-.5*slit);
+ n=(n+V(pore-.5,(w-.5)*1.5,N(u*5,v*5)-.5)*.1).unit();
+ float lit=sat(n.dot(sun));
+ if(lit>0&&blocked(p+n*.065,sun,380))lit=0;
+ if(k==56)ink=mix(ink,V(.011,.045,.074),.52);
+ float rim=powf(1-sat(-d.dot(n)),3);
+ V light=ink*(V(.19,.26,.35)+ambient*(.41+.38*n.y)+solar*lit*.67)+solar*(lit*powf(sat(n.dot((sun-d).unit())),56)*(.024+.06*w))+V(.08,.21,.24)*rim;
+ float vein=abs(lace-.52);
+ if(k==55)light=light+V(.035,.51,.56)*(ease(.025,.003,vein)*ease(.49,.72,h)*ease(100,156,p.y)*.26);
+ float clock=T-26;
+ float reach=(p-V(105,143,-395)).len();
+ float wave=pulse(21.48,.78,clock+reach*.035)+.36*pulse(22.05,1.36,clock-reach*.035);
+ if(k==59){
+  float e=lidLift(clock);
+  float z=(p.z+395)/15.08;
+  float yn=(p.y-143)/(8.91*sqrtf(max(.002f,1-z*z)));
+  float gap=abs(yn-(.078+.076*z)*(1-e))-e;
+  light=light*(.23+.77*ease(0,.28,gap)) + V(.49,.17,.025)*wave*pulse(.044,.022,gap);
+ }
+ light=light+V(.74,.24,.043)*(wave*ease(.035,.004,vein)*ease(.35,.64,h));
+ return fog(light,d,t);
+}
+if(k==57){
+ float x=(p.z+395)/7.7,y=(p.y-143)/7.65,a=atan2(y,x);
+ float rad=hypotf(x,y),grain=fb(a*24,rad*6,4);
+ float s=.77+.23*sin(a*64+grain*9)+.69*grain;
+ V iris=mix(V(.96,.44,.052),V(.086,.031,.003),ease(.57,1,rad))*s;
+ iris=iris*(.43+.7*fb(19*a,rad*5,6))*(.88+.12*sin(27*rad+grain))*(.4+.6*ease(1,.42,y));
+ float contraction=.57-.19*ease(48.3,50.14,T);
+ iris=mix(V(.002,.006,.009),iris,ease(contraction-.016,contraction+.016,rad));
+ iris=iris*(.3+.7*ease(.87,.18,y))*(.28+.72*ease(47.6,48.85,T));
+ iris=iris+V(.45,.21,.04)*pulse(.83,.015,rad)*ease(47,48,T);
+ iris=mix(iris,V(.012,.032,.045),ease(.93,1.09,rad));
+ float glint=pulse(.23,.065,x)*pulse(.28,.026,y)+pulse(.48,.022,x)*pulse(.16,.019,y);
+ return fog(iris+V(.057,.093,.136)*ease(.09,.42,y+.28*fb(x*4,y*6,4))*ease(.94,.38,y)*ease(2,.4,rad)+V(4)*glint,d,t);
+}
+if(k==58){
+ float q=fb(p.x*1.7+p.z*.71,p.y*.06-T,5);
+ float v=fb(p.x*5+p.z*4,p.y*.4-6*T,3);
+ return fog(mix(V(.022,.12,.18),V(.62,.91,1.09),sat(q*1.5+v*.6-.69))*(.77+.48*sat(n.dot(sun))),d,t);
+}
