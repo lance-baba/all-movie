@@ -1,0 +1,33 @@
+{
+  "frames": [
+    154,
+    155,
+    156
+  ],
+  "reference": 64,
+  "raw": "16 unfiltered",
+  "region": [
+    90,
+    153,
+    700,
+    650
+  ],
+  "results": {
+    "8": {
+      "rmse": 0.791,
+      "temporal": 0.564
+    },
+    "16": {
+      "rmse": 0.479,
+      "temporal": 0.407
+    },
+    "32": {
+      "rmse": 0.37,
+      "temporal": 0.349
+    },
+    "raw": {
+      "rmse": 5.189,
+      "temporal": 3.98
+    }
+  }
+}

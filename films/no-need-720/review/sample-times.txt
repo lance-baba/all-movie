@@ -1,0 +1,45 @@
+726250 triangles
+12 triangles
+TIME 8 154 1.39775 0.10795
+726010 triangles
+12 triangles
+TIME 8 155 1.63964 0.11187
+725770 triangles
+12 triangles
+TIME 8 156 1.48981 0.09082
+726250 triangles
+12 triangles
+TIME 16 154 1.42756 0.09020
+726010 triangles
+12 triangles
+TIME 16 155 1.87967 0.10233
+725770 triangles
+12 triangles
+TIME 16 156 2.12311 0.09811
+726250 triangles
+12 triangles
+TIME 32 154 3.30411 0.11504
+726010 triangles
+12 triangles
+TIME 32 155 2.88212 0.10918
+725770 triangles
+12 triangles
+TIME 32 156 2.58089 0.10556
+726250 triangles
+12 triangles
+TIME 64 154 4.99200 0.11036
+726010 triangles
+12 triangles
+TIME 64 155 5.24905 0.10541
+725770 triangles
+12 triangles
+TIME 64 156 4.84172 0.12274
+726250 triangles
+12 triangles
+TIME 16 154 1.92682 0.03905
+726010 triangles
+12 triangles
+TIME 16 155 1.79519 0.04295
+725770 triangles
+12 triangles
+TIME 16 156 1.51569 0.01802
