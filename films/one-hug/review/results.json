@@ -1,0 +1,20 @@
+{
+  "technical": {
+    "decode": "review/decode.json",
+    "cuts": "review/cuts.jpg",
+    "frames": "review/frames.json",
+    "audio": "review/audio.json",
+    "playback": "review/playback.json"
+  },
+  "technical_pass": true,
+  "digest": "b6d7c22d04f508780e855855e5cd1ddc3262e963d03ba98e77d52d8d80bdb011",
+  "lock": "658dc7f9be05ec879fe52e4b51faf8f2d8626b5d897acd1da39d42d2c474ec57",
+  "normal_speed_review": {
+    "passed": false,
+    "record": "review/normal_speed_review.md"
+  },
+  "art_direction": {
+    "passed": false,
+    "record": "review/art_direction.md"
+  }
+}
