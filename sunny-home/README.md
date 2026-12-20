@@ -6,6 +6,8 @@
 
 [白猫、陶盆麦苗、出行用品 · 11 张三维试景图](kit/README.md)　·　[室内与户外取景计划](PLAN.md)
 
+[楼下的树荫 · 13 张外景试拍](courtyard/README.md)　·　[在手机上换机位](https://lance-baba.github.io/all-movie/sunny-home/courtyard/?v=courtyard01)
+
 ## 全屋俯视
 
 ![全屋俯视 1](views/map.jpg)
