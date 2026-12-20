@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ed">
+<title>晴窗家 · 先别费劲</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4ed;color:#203f37;font:16px/1.6 system-ui,"PingFang SC",sans-serif}
+main{max-width:1340px;margin:0 auto;padding:25px 4vw 38px}header,.row,.brow,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid #d6d9cd;padding-bottom:16px}h1,h2,h3,p,figure{margin:0}h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(26px,3vw,38px);line-height:1.22;letter-spacing:.08em}small,.mini,footer{font-size:13px;color:#6d7369}header small{letter-spacing:.1em;color:#97623c;font-weight:600}button,a{font:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}button{border:0;background:none;padding:0}a{text-underline-offset:4px}
+.frame{display:grid;grid-template-columns:37% 1fr;gap:3.2%;align-items:start;margin-top:26px}
+.brow{margin-bottom:14px}h2{font-size:20px;line-height:1.5}.atlas,.picture{position:relative;isolation:isolate;overflow:hidden;border-radius:15px;background:#e9e5da}
+img{display:block;width:100%;height:auto}.pin{position:absolute;transform:translate(-50%,-50%);padding:6px 11px;white-space:nowrap;line-height:1.4;color:#263e36;background:#fffaf1;border:1px solid #ffffff94;border-radius:18px;box-shadow:0 3px 10px #45271744;font-size:14px;font-weight:600}.pin[aria-pressed=true]{color:white;background:#b44922;border-color:#fff6e2}.pin:hover{outline:2px solid #fff3d399}
+.picture{display:block;width:100%;cursor:zoom-in}.picture img{aspect-ratio:2;object-fit:contain;background:#e7e2d6}.picture.vert img{aspect-ratio:auto;height:min(62vh,610px);background:#e9e5da}
+#zoomhint{position:absolute;bottom:10px;right:10px;background:#152a23bd;font-size:12px;color:white;border-radius:8px;padding:5px 10px}
+#tabs{display:flex;gap:7px;flex-wrap:wrap;padding:14px 0 8px}#tabs button,.link{white-space:nowrap;border:1px solid #ccd1c3;padding:7px 13px;border-radius:30px;font-size:14px;text-decoration:none}
+#tabs button[aria-pressed=true],.link{background:#234e43;border-color:#234e43;color:#fffdf5}.link{font-weight:500;padding:9px 16px}
+nav button{border:1px solid #b5c2b8;border-radius:50%;width:36px;height:36px;line-height:1;font-size:20px}
+h3{font-size:17px;margin-bottom:5px}.copy{border-left:3px solid #ce7649;padding:0 0 0 14px;margin-top:14px}.copy p,article p{font-size:15px;color:#515c51}
+.notes{margin-top:36px;padding-top:17px;border-top:1px solid #d6d9cd}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:17px 0 21px}
+em{color:#aa4f2e;font-style:normal;font-size:12px;letter-spacing:.12em}footer{padding-top:16px;border-top:1px solid #d6d9cd}
+dialog{max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;border:0;padding:0;background:#101913;color:white}dialog::backdrop{background:#101913}dialog img{object-fit:contain;height:calc(100% - 66px)}dialog .row{padding:15px 20px;height:66px}dialog button{position:relative;padding:3px 9px;color:white;border:1px solid #bec7be;border-radius:20px}
+@media(max-width:780px){main{padding:16px 16px 25px}.frame{display:block;margin-top:14px}.atlas{max-width:426px;margin:auto}#room{margin-top:18px;scroll-margin-top:10px}.pin{font-size:13px;padding:6px 10px}.brow{margin-bottom:9px}h2{font-size:18px}header small,.mini,footer{font-size:12px}.link{padding:8px 13px}header{padding-bottom:12px}.grid{grid-template-columns:1fr;gap:16px}#tabs button{font-size:13px;padding:8px 11px}#tabs{padding-top:11px}.copy{margin-top:8px}.notes{margin-top:24px}.picture.vert img{height:min(58vh,570px)}footer{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main>
+<header><div><small>先别费劲　／　家庭布景 01</small><h1>晴窗家</h1></div><a class="link" id="zip" download href="sunny-home.zip">下载图集 ↓</a></header>
+<div class="frame">
+<section><div class="brow"><h2>点房间看机位</h2><button class="mini" id="full">放大户型 ↗</button></div>
+<div class="atlas" id="atlas"><img width="1536" height="1536" src="views/map.jpg" alt="晴窗家俯视，厨房在左上，客厅在右上，从下方玄关进门"></div>
+</section>
+<section id="room"><div class="brow"><h2 id="scene" aria-live="polite"></h2><nav><button id="prev" aria-label="上一个机位">←</button><span id="num" class="mini"></span><button id="next" aria-label="下一个机位">→</button></nav></div>
+<button class="picture" id="picture"><img id="shot" alt="" src="views/homebase.jpg"><span id="zoomhint">看原图 ↗</span></button>
+<div id="tabs"></div>
+<div class="copy"><h3 id="story"></h3><p id="caption"></p></div>
+</section>
+</div>
+<section class="notes"><h2>三个可以开戏的地方</h2>
+<div class="grid">
+<article><em>01　餐桌 → 厨房</em><h3>“就两个碗，我来。”</h3><p>他挽起袖子，身后陆续递来盘子、锅和饭盒。手洗两个碗很顺手，餐具多了才有理由换洗碗机。先看餐桌的两张竖图，洗碗机需另配。</p></article>
+<article><em>02　卧室 → 洗衣区</em><h3>“这件先别扔。”</h3><p>毛衣袖口起球，手摘一小撮，换修剪器走过一条。刚说该换新衣的人，转身抱来自己的旧毛衣。工具和衣料要一起试拍。</p></article>
+<article><em>03　客厅 → 玄关</em><h3>“今天真没抱它。”</h3><p>延续那只猫的习惯。人还没碰猫，刚换的黑裤子就沾了一层毛。镜头转向换鞋凳，原来有人把它当成了猫窝。先找出毛从哪来，再决定清理哪儿。</p></article>
+</div></section>
+<footer><span>三维静态试景　·　7 个区域　·　20 张室内图</span><a href="#atlas">回到户型 ↑</a></footer>
+</main>
+<dialog id="light"><img id="big" alt=""><div class="row"><a id="src">打开原图 ↗</a><button id="close">关闭 ×</button></div></dialog>
+<script>
+const rooms=[
+ ['餐区',27,54,'留出两个人的手位','左侧放吃完的餐具，右侧从过道接盘子。点「早饭后」与「再来一摞」，看同一个竖屏机位怎样交代工作量。',[['homebase','餐厨全景'],['before','早饭后'],['after','再来一摞'],['table','侧面'],['return','望向客厅']]],
+ ['厨房',25,23,'红锅和绿柜，隔着餐桌也认得','端菜从两片玻璃之间走。灶台、水槽、瓷砖墙分别留给烹饪、洗涤和清洁。反拍能看到餐桌和洗衣区。',[['stove','灶台'],['reverse','回望餐桌']]],
+ ['客厅',73,27,'人坐在沙发上，猫有自己的窗台','靠窗是抓柱和小玩具。拍找东西时用茶几和沙发，拍家人接话时沿通道转向餐桌。',[['living','沙发'],['couch','竖屏'],['cat','猫抓柱'],['pass','望向餐桌']]],
+ ['洗衣区',14,78,'从待洗到叠好，中间留一块台面','衣篮在窗边，衣架、清洁用品和叠好的毛巾分开摆。需要特写时把工具放到台面前沿，拍手部和布料变化。',[['laundry','洗衣台'],['wash','竖屏']]],
+ ['卫生间',35,78,'镜子里也看得见门口','台盆可以拍水渍和清洁工具，镜子能交代家人靠近。正式拍摄前要检查演员和道具在镜中的位置。',[['bath','淋浴与台盆'],['basin','镜前竖屏']]],
+ ['玄关',55,79,'出门和回家的第一站','熟悉的钥匙盘、帆布包、拖鞋和换鞋凳。进门能望见厨房，门口的人能听见餐桌边的对话。',[['entry','换鞋凳'],['door','入户门'],['hall','进门视线']]],
+ ['卧室',77,74,'一面是床，另一面是办公桌','窗边可以拍衣物护理和床品，转身就是电脑和随手贴。书桌适合拍充电、理线和临时办公。',[['bed','床与衣柜'],['desk','书桌']]]
+];
+const $=id=>document.getElementById(id),pins=[];let zone=0,view=0;
+function zoom(file,label){$('big').src=file;$('big').alt=label;$('src').href=file;$('light').showModal()}
+function show(j,i=0,scroll=false){
+ zone=j;const [name,,,story,copy,shots]=rooms[j];view=(i+shots.length)%shots.length;
+ const [file,label]=shots[view];$('shot').src='views/'+file+'.jpg';$('shot').alt=name+' · '+label;
+ $('picture').classList.toggle('vert',['before','after','wash','basin','couch'].includes(file));
+ $('scene').textContent=name+' · '+label;$('num').textContent=(view+1)+' / '+shots.length;
+ $('story').textContent=story;$('caption').textContent=copy;
+ pins.forEach((b,k)=>b.setAttribute('aria-pressed',k===j));
+ $('tabs').replaceChildren(...shots.map(([id,title],k)=>{
+ const b=document.createElement('button');b.textContent=title;b.setAttribute('aria-pressed',k===view);b.onclick=()=>show(zone,k);return b
+ }));
+ if(scroll&&innerWidth<=780)$('room').scrollIntoView({block:'start'});
+}
+rooms.forEach(([name,x,y],i)=>{const b=document.createElement('button');b.textContent=name;b.className='pin';b.style.left=x+'%';b.style.top=y+'%';b.onclick=()=>show(i,0,true);pins.push(b);$('atlas').append(b)});
+$('prev').onclick=()=>show(zone,view-1);$('next').onclick=()=>show(zone,view+1);
+$('picture').onclick=()=>zoom($('shot').src,$('shot').alt);$('full').onclick=()=>zoom('views/map.jpg','全屋俯视');
+$('close').onclick=()=>$('light').close();$('big').onclick=()=>$('light').close();
+document.onkeydown=e=>{if(!$('light').open&&['ArrowRight','ArrowLeft'].includes(e.key))show(zone,view+(e.key==='ArrowRight'?1:-1))};
+if(location.protocol==='file:')$('zip').hidden=true;
+show(0);
+</script></body></html>

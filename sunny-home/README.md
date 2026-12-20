@@ -1,0 +1,63 @@
+# 晴窗家 · 先别费劲
+
+[点户型选房间](https://lance-baba.github.io/all-movie/sunny-home/)　[下载图集 ZIP](https://lance-baba.github.io/all-movie/sunny-home/sunny-home.zip)
+
+七个拍摄区域，二十张室内图。点击图片看大图。俯视图去掉屋顶及悬灯，只用于定位。以下是三维静态试景。
+
+## 全屋俯视
+
+![全屋俯视 1](views/map.jpg)
+
+## 餐厅
+
+![餐厅 1](views/homebase.jpg)
+
+![餐厅 2](views/table.jpg)
+
+![餐厅 3](views/before.jpg)
+
+![餐厅 4](views/after.jpg)
+
+![餐厅 5](views/return.jpg)
+
+## 厨房
+
+![厨房 1](views/stove.jpg)
+
+![厨房 2](views/reverse.jpg)
+
+## 客厅
+
+![客厅 1](views/living.jpg)
+
+![客厅 2](views/couch.jpg)
+
+![客厅 3](views/pass.jpg)
+
+![客厅 4](views/cat.jpg)
+
+## 洗衣区
+
+![洗衣区 1](views/laundry.jpg)
+
+![洗衣区 2](views/wash.jpg)
+
+## 卫生间
+
+![卫生间 1](views/bath.jpg)
+
+![卫生间 2](views/basin.jpg)
+
+## 玄关
+
+![玄关 1](views/entry.jpg)
+
+![玄关 2](views/door.jpg)
+
+![玄关 3](views/hall.jpg)
+
+## 卧室及书桌
+
+![卧室及书桌 1](views/bed.jpg)
+
+![卧室及书桌 2](views/desk.jpg)
