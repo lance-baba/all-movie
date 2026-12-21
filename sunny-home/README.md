@@ -10,6 +10,8 @@
 
 [车尾这一米 · 18 张汽车场景](parking/README.md)　·　[切换尾门和装载状态](https://lance-baba.github.io/all-movie/sunny-home/parking/)
 
+[桥边的午餐 · 20 张公园野餐试景](picnic/README.md)　·　[从一袋到两份](https://lance-baba.github.io/all-movie/sunny-home/picnic/#setup)
+
 ## 全屋俯视
 
 ![全屋俯视 1](views/map.jpg)
