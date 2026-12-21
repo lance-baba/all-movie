@@ -8,6 +8,8 @@
 
 [楼下的树荫 · 13 张外景试拍](courtyard/README.md)　·　[在手机上换机位](https://lance-baba.github.io/all-movie/sunny-home/courtyard/?v=courtyard01)
 
+[车尾这一米 · 18 张汽车场景](parking/README.md)　·　[切换尾门和装载状态](https://lance-baba.github.io/all-movie/sunny-home/parking/)
+
 ## 全屋俯视
 
 ![全屋俯视 1](views/map.jpg)
