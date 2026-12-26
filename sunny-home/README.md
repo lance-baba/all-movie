@@ -16,6 +16,8 @@
 
 [外婆的菜篮 · 16 张静态试景](homegrown/README.md)　·　[老家小院和装车前后](https://lance-baba.github.io/all-movie/sunny-home/homegrown/)
 
+[街角的两位熟人 · 22 张静态试景](corner/README.md)　·　[取件、买水果与中英店招](https://lance-baba.github.io/all-movie/sunny-home/corner/)
+
 ## 全屋俯视
 
 ![全屋俯视 1](views/map.jpg)
