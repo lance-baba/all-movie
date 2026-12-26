@@ -14,6 +14,8 @@
 
 [放学以后 · 六处新景与四名学生](after-school/README.md)　·　[选场景、切空镜、看人物](https://lance-baba.github.io/all-movie/sunny-home/after-school/)
 
+[外婆的菜篮 · 16 张静态试景](homegrown/README.md)　·　[老家小院和装车前后](https://lance-baba.github.io/all-movie/sunny-home/homegrown/)
+
 ## 全屋俯视
 
 ![全屋俯视 1](views/map.jpg)
