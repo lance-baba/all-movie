@@ -1,0 +1,32 @@
+[
+  {
+    "seconds": 180,
+    "frames": 4320,
+    "fps": 24,
+    "segments": 14,
+    "distance_m": 5.011277396310862,
+    "max_speed_m_s": 0.09945538673472472,
+    "max_pan_tilt_deg_s": 3.3398161944537,
+    "max_fov_deg_s": 1.054668426668968,
+    "max_speed_change_m_s2": 0.01897605869185365,
+    "min_lens_sample_m": 0.300000012,
+    "min_centre_depth_m": 0.727636278,
+    "min_grid_depth_m": 0.617867231,
+    "crossings": 0
+  },
+  {
+    "seconds": 540,
+    "frames": 12960,
+    "fps": 24,
+    "segments": 41,
+    "distance_m": 12.819531166562934,
+    "max_speed_m_s": 0.11154792618235199,
+    "max_pan_tilt_deg_s": 3.3398161944537,
+    "max_fov_deg_s": 1.2890391881513779,
+    "max_speed_change_m_s2": 0.021467301275442566,
+    "min_lens_sample_m": 0.300000012,
+    "min_centre_depth_m": 0.727636278,
+    "min_grid_depth_m": 0.525673449,
+    "crossings": 0
+  }
+]
