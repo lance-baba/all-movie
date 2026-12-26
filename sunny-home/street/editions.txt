@@ -1,0 +1,38 @@
+晴窗街坊 01　不能空着还
+Sunny Street 01　Never Empty
+
+中英文发布备选稿 · 短片用，未发布
+Draft copy for the short · Unpublished
+
+中文标题
+借了邻居的小推车，还的时候能空着吗？
+
+配文
+三个快递挡住了脸，周叔把自己的小车借给了隔壁果铺的米拉。
+第二回，米拉才拿了巴掌大一个包裹，周叔又把车推来了。🍊
+#邻里日常 #反转喜剧 #先别费劲
+
+置顶评论
+你家借来的饭盒，还回去的时候通常装着什么？
+
+English title
+Why Bring a Cart for One Tiny Box?
+
+Description
+Mira can’t see over her stack of parcels, so her neighbor lends her a cart.
+Next time, she’s got one tiny box. He’s still got a cart. 🍊
+#SunnyStreet #VisualComedy #Shorts
+
+Pinned comment
+If a neighbor brings you food, what goes back in the dish?
+
+封面 / Cover
+第 1 格，保留米拉探出头的脸和三层箱子，让结尾留在故事里。
+Panel 1. Keep Mira’s face and the stack of boxes in the frame.
+中文备选「门在哪儿？」  /  Optional copy “Where’s the door?”
+
+阅读和剪辑 / Reading and editing
+解压后打开 index.html，点图、轻扫或用左右键翻页。views 内为三组九格原图。places 内为八个地点的中英横版，海边没有招牌。第 4 格到了果铺，第 7 格是另一次取件。第 9 格静音。
+Open index.html after extracting the ZIP. Tap the image, swipe or use the arrow keys. The ninth panel is silent.
+audio/1.mp3 … 8.mp3 为每格英文试音。audio/dialogue.mp3 是 19.84 秒英文合成对白参考轨。两套 SRT 以参考轨对时，中文为译文，重录配音后应重新对时。
+The two subtitle files follow the 19.84 s synthetic English voice demo in audio/dialogue.mp3. Retiming will be needed for another performance.
