@@ -118,7 +118,7 @@ h1{font-size:24px}.episode,#speaker{font-size:11px}.words{padding:6px 0}#quote{f
 <div id="count" aria-live="polite"></div>
 <button id="next"><span id="more">Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16m-7 7 7-7-7-7"/></svg></button>
 </div></div></div>
-<section id="world"><div class="eyebrow" id="worldTag">The location book</div><h2 id="worldTitle">Beyond the counter</h2><p id="intro">Mira runs the fruit shop next door to Zhou’s parcel counter. Spot both carts in the first picture. Tap any view to see the details.</p><div id="postcards"></div></section>
+<section id="world"><div class="eyebrow" id="worldTag">The location book</div><h2 id="worldTitle">Beyond the counter</h2><p id="intro">Mira runs the fruit shop next door to Zhou’s parcel counter. Spot both carts in the first picture. Tap any view to see the details.</p><p><a href="../details/">Compare the eight locations before and after →</a></p><div id="postcards"></div></section>
 <section id="files"><div class="eyebrow">SUNNY STREET &nbsp;/&nbsp; 01</div><h2 id="fileTitle">Keep a copy</h2><p id="about">Ten still panels, a wordless cut, eight locations and an English script. The voice demo uses synthetic speech. Its captions are timed to the demo track.</p>
 <audio id="listenAll" preload="none" controls aria-label="Full English dialogue demo" src="audio/dialogue.mp3"></audio>
 <div class="row"><a class="download" id="zip" href="free-upgrade.zip" download><span id="save">Download the ZIP</span> ↓</a><a id="text" href="editions.txt">Read the script</a></div>
@@ -195,7 +195,7 @@ for(const [key,name] of places){
  const f=document.createElement('figure'),a=document.createElement('a'),img=document.createElement('img'),caption=document.createElement('figcaption')
  a.target='_blank';a.rel='noopener';a.className='card';img.loading='lazy';img.width=1920;img.height=960
  caption.textContent=name;img.alt=name+' — open the wide shot'
- a.href=img.src='places/'+key+'.jpg'
+ a.href=img.src='../details/views/'+key+'-hero.jpg'
  a.append(img);f.append(a,caption);$('postcards').append(f)
 }
 function choose(k){

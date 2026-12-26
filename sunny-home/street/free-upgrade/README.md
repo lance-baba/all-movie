@@ -2,6 +2,8 @@
 
 [Read with sound](https://lance-baba.github.io/all-movie/sunny-home/street/free-upgrade/) · [Try it without words](https://lance-baba.github.io/all-movie/sunny-home/street/free-upgrade/?lang=clean) · [Script](editions.txt) · [Download the English edition](https://lance-baba.github.io/all-movie/sunny-home/street/free-upgrade/free-upgrade.zip)
 
+[Compare all eight locations · Signs of Life](../details/README.md)
+
 Mira runs the fruit shop next door to Zhou’s parcel counter. Today she’s picking up three boxes. Tomorrow, just one.
 
 | Mira | Zhou | Mira |

@@ -20,6 +20,8 @@
 
 [晴窗街坊 · 不能空着还](street/README.md)　·　[中英分镜和试音](https://lance-baba.github.io/all-movie/sunny-home/street/)　·　[Free Upgrade · English](https://lance-baba.github.io/all-movie/sunny-home/street/free-upgrade/)
 
+[晴窗街坊 · 八处布景前后对照](https://lance-baba.github.io/all-movie/sunny-home/street/details/)　·　[直接看图](street/details/README.md)
+
 ## 全屋俯视
 
 ![全屋俯视 1](views/map.jpg)

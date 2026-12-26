@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf7ef">
+<title>Signs of Life · Sunny Street</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183c3a;--muted:#536967;--sand:#faf7ef;--line:#d5d6c8;--spice:#aa4526;--gap:clamp(16px,2.8vw,42px)}
+body{background:var(--sand);color:var(--ink);margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1390px;padding:0 4.5%;margin:auto}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+button{cursor:pointer;border:0;background:none;color:inherit;padding:0;font:inherit}
+button,a,input{touch-action:manipulation}
+:focus-visible{outline:3px solid #cd5d22;outline-offset:3px}
+header,footer,.row,.controls,.tools,.brand,nav{display:flex;align-items:center;justify-content:space-between}
+header{height:74px;border-bottom:1px solid var(--line)}
+.brand{gap:10px;font:bold 22px Georgia,serif;letter-spacing:-.8px}
+.brand svg{width:34px;color:#df5c32}
+.small,.eyebrow,figcaption,footer{font-size:13px;font-weight:550}
+.eyebrow{color:var(--spice);letter-spacing:.16em;text-transform:uppercase;font-size:11px;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:'';width:28px;height:1px;background:currentColor}
+h1,h2{font-family:Georgia,serif;margin:0;line-height:1.07;font-weight:400;letter-spacing:-.047em}
+h1{font-size:clamp(40px,5.4vw,74px);margin:12px 0 0}
+h2{font-size:clamp(24px,2.6vw,37px)}
+.titles{align-items:flex-end;padding:34px 0 24px}
+.titles p{margin:0 0 4px;width:min(43%,425px);color:var(--muted)}
+nav{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;padding:0 0 27px}
+nav button{padding:11px 2px 10px;font-weight:600;font-size:14px;background:#edebe0;border-radius:6px}
+nav [aria-pressed=true],.tools [aria-pressed=true]{background:var(--ink);color:white}
+.index{font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:.08em}
+.index span{color:var(--muted)}
+.panel{display:grid;grid-template-columns:minmax(0,2.29fr) 1fr;gap:var(--gap);align-items:start;border-top:1px solid var(--line);padding:20px 0}
+.head{margin:0 0 14px;min-height:48px;gap:12px}
+.controls{gap:16px}
+.arrows{display:flex;gap:8px}
+.arrows button{border-radius:50%;border:1px solid #bcc7c0;width:43px;height:43px;font-size:23px;line-height:1}
+figure{margin:0;min-width:0}
+.wide,.portrait{position:relative;background:#e3dfcf;overflow:hidden;border-radius:8px}
+.wide{aspect-ratio:2;isolation:isolate;--cut:0%}
+.portrait{display:block;aspect-ratio:9/16}
+img{width:100%;height:100%;object-fit:cover;display:block}
+#old,.rail,.handle,#slider{position:absolute;top:0;left:0}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.rail{top:0;bottom:0;left:var(--cut);width:2px;background:white;box-shadow:0 0 4px #15383f80}
+.handle{display:grid;place-items:center;left:1px;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;background:white;color:var(--ink);border-radius:50%;font-size:23px}
+#slider{width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y}
+.wide:focus-within{outline:3px solid var(--spice);outline-offset:3px}
+.ribbon{position:absolute;top:12px;color:white;padding:4px 11px;background:#143b39e3;font-weight:600;font-size:12px;border-radius:4px;pointer-events:none}
+.first{left:12px}.last{right:12px}
+[hidden]{display:none!important}
+.tools{gap:5px;background:#ece9de;padding:4px;border-radius:8px}
+.tools button{min-height:37px;min-width:75px;padding:3px 12px;border-radius:5px}
+figcaption{margin:12px 0;color:var(--muted);gap:8px}
+figcaption a{color:var(--ink);white-space:nowrap}
+.story{margin:19px 0 0;font:normal clamp(20px,1.85vw,28px)/1.37 Georgia,serif;letter-spacing:-.018em;max-width:38em}
+#tips{margin:10px 0 0;color:var(--muted);font-size:14px}
+.detail .head{margin:0 0 14px}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;gap:16px;flex-wrap:wrap;color:var(--muted)}
+footer div{display:flex;flex-wrap:wrap;gap:16px}
+@media(hover:hover){button[aria-pressed=false]:hover,.arrows button:hover{background:#d6ded3}a:hover{color:var(--spice)}}
+@media(max-width:930px){nav{grid-template-columns:repeat(4,1fr)}.panel{grid-template-columns:minmax(0,2fr) 1fr;gap:20px}.controls{gap:9px}.tools button{min-width:60px}.titles{align-items:center}.titles p{font-size:14px}}
+@media(max-width:760px){
+main{padding:0 4%}header{height:58px}.brand{font-size:20px}.brand svg{width:27px}
+.titles{padding:20px 0 14px}.titles p{display:none}h1{font-size:38px;margin:6px 0 0}
+nav{gap:5px;padding:0 0 17px}nav button{font-size:13px;padding:11px 0}
+.panel{display:block;padding:13px 0}.head{margin:0 0 10px;min-height:42px;gap:6px}
+.index{font-size:12px;white-space:nowrap;letter-spacing:0}
+.arrows{gap:5px}.arrows button{width:39px;height:39px}
+figcaption{margin:9px 0;font-size:12px}.tools{gap:2px;padding:3px}.tools button{min-width:56px;padding:2px 7px}
+.story{margin:15px 0 0;font-size:19px}
+.detail{margin:17px 0 8px;border-top:1px solid var(--line);padding:12px 0 0}
+.detail .head{margin:0 0 5px}
+.portrait{max-width:470px;margin:auto}.ribbon{font-size:11px;top:8px;padding:3px 8px}.first{left:8px}.last{right:8px}
+}
+@media(max-width:370px){nav button{font-size:12px}.head .index{display:none}.tools button{min-width:46px}.story{font-size:18px}h2{font-size:22px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand"><svg viewBox="0 0 36 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M2 21h32M7 26h22M18 1v5M4 7l4 4M32 7l-4 4M1 15l4 1M35 15l-4 1"/><path d="M8 21a10 10 0 1 1 20 0" fill="currentColor"/></svg>Sunny Street</span>
+<a class="small" id="download" download href="street-details.zip">Save all 24 images ↓</a></header>
+<div class="row titles"><div><div class="eyebrow">Location studies &nbsp; / &nbsp; Vol. 02</div><h1>Signs of Life</h1></div><p>What happened a minute ago? Look for the little things people left behind in eight corners of Sunny Street.</p></div>
+<nav aria-label="Locations" id="menu"></nav>
+<section class="panel" aria-label="Location comparison">
+<article>
+<div class="row head"><h2 id="title" aria-live="polite"></h2><div class="controls">
+<div class="index"><b id="num"></b><span> / 08</span></div>
+<div class="arrows"><button id="prev" aria-label="Previous location">←</button><button id="next" aria-label="Next location">→</button></div></div></div>
+<figure>
+<div class="wide" id="compare">
+<img id="updated" alt=""><img id="old" alt="">
+<div class="rail" id="rail" hidden><span class="handle" aria-hidden="true">↔</span></div>
+<span class="ribbon first" id="left" hidden>Before</span><span class="ribbon last" id="right">After</span>
+<input type="range" min="0" max="100" value="50" id="slider" aria-label="Share of the original picture" hidden>
+</div>
+<figcaption class="row"><div class="tools" role="group" aria-label="Comparison mode"><button id="before">Before</button><button id="split">Compare</button><button id="after" aria-pressed="true">After</button></div>
+<a href="#" id="original" target="_blank" rel="noopener">Full size</a></figcaption>
+<p id="tips" hidden>Drag the line to compare. Open the <a id="oldLink" target="_blank" rel="noopener">before</a> or <a id="newLink" target="_blank" rel="noopener">after</a> view.</p>
+</figure>
+<p class="story" id="story"></p>
+</article>
+<figure class="detail">
+<div class="row head"><div class="eyebrow">Up close</div><a class="small" id="open" target="_blank" rel="noopener">Full size</a></div>
+<a class="portrait" id="tall" target="_blank" rel="noopener"><img id="detail" alt=""></a>
+<figcaption class="row"><span id="note"></span><span>9:16</span></figcaption>
+</figure>
+</section>
+<footer><div><a href="notes.txt">Field notes</a><a id="storylink" href="https://lance-baba.github.io/all-movie/sunny-home/street/free-upgrade/">Read Free Upgrade</a></div><button id="more"></button></footer>
+<noscript>Open <a href="notes.txt">the field notes</a> for all image paths.</noscript>
+</main>
+<script>
+const data=/*LOCATIONS*/[["school", "Classroom", "Room 203", "Backpacks on, pencils down. Someone got the last triangle in just before the bell.", "A pencil, an eraser and the last problem"], ["depot", "Parcels", "Parcel Point", "Two boxes taped, the next slip half checked. Zhou keeps his scissors in a mug.", "Packing tape and an order pad"], ["fruit", "Fruit shop", "Mira’s fruit shop", "Some crates are down to a single layer. Mira keeps the paper bags within reach at the end of the stand.", "A woven basket of oranges"], ["mall", "Bookshop", "Daylight Books", "Someone left a book open beside the bookmarks. Across the aisle, a cartload of books is waiting to go back on the shelves.", "The children’s table"], ["stop", "Bus stop", "School Gate", "The next bus to the library is on the board. Whose umbrella is still on the bench?", "A bicycle outside the shelter"], ["sea", "Beach", "Breeze Bay", "The sandals stayed by the towel. The bucket made it all the way to the castle.", "A flag on the tallest tower"], ["dunes", "Dunes", "Spring Trail", "Left for camp or right for the spring? The poles are down while she checks the map.", "The trailhead map"], ["snow", "Lodge", "Pine Lodge", "The sled is parked, the mittens are off, and there’s enough wood under the window for another fire.", "Mittens on the sled"]]
+const $=id=>document.getElementById(id)
+const modes=['before','split','after']
+let i=0,mode='after'
+function paint(){
+ const cut=mode==='split'?+$('slider').value:mode==='before'?100:0
+ $('compare').style.setProperty('--cut',cut+'%')
+ $('left').hidden=cut<24
+ $('right').hidden=cut>76
+ $('original').href=cut===100?$('old').src:$('updated').src
+ $('slider').setAttribute('aria-valuetext',cut+'% before')
+}
+function toggle(next){
+ mode=next
+ for(const key of modes)$(key).setAttribute('aria-pressed',String(key===mode))
+ for(const key of ['slider','rail','tips'])$(key).hidden=mode!=='split'
+ $('original').hidden=mode==='split'
+ if(mode==='split')$('slider').value=50
+ paint()
+}
+function show(n,save=true){
+ i=(n+data.length)%data.length
+ const [key,name,title,text,detail]=data[i]
+ document.title=title+' · Signs of Life'
+ $('title').textContent=title
+ $('num').textContent=String(i+1).padStart(2,'0')
+ $('story').textContent=text
+ $('note').textContent=detail
+ $('more').textContent='Next · '+data[(i+1)%data.length][2]+' →'
+ const path='views/'+key+'-'
+ $('updated').src=$('newLink').href=path+'hero.jpg'
+ $('updated').alt=title+'. '+text
+ $('old').src=$('oldLink').href=path+'before.jpg'
+ $('old').alt='Original wide view of '+title
+ $('detail').src=$('tall').href=$('open').href=path+'detail.jpg'
+ $('detail').alt=detail+' at '+title
+ Array.from($('menu').children).forEach((button,index)=>button.setAttribute('aria-pressed',String(index===i)))
+ if(save&&location.protocol!=='file:'){
+  const url=new URL(location.href)
+  url.searchParams.set('set',key)
+  history.replaceState(null,'',url)
+ }
+ paint()
+}
+data.forEach((d,n)=>{
+ const b=document.createElement('button')
+ b.textContent=d[1]
+ b.onclick=()=>show(n)
+ $('menu').appendChild(b)
+})
+for(const m of modes)$(m).onclick=()=>toggle(m)
+$('prev').onclick=()=>show(i-1)
+$('next').onclick=()=>show(i+1)
+$('more').onclick=()=>{show(i+1);$('menu').scrollIntoView({block:'start'})}
+$('slider').oninput=paint
+if(location.protocol==='file:')$('download').hidden=true
+const key=new URLSearchParams(location.search).get('set')
+show(Math.max(0,data.findIndex(d=>d[0]===key)),false)
+toggle('after')
+</script>
+</body>
+</html>
