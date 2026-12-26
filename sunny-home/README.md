@@ -18,7 +18,7 @@
 
 [街角的两位熟人 · 22 张静态试景](corner/README.md)　·　[取件、买水果与中英店招](https://lance-baba.github.io/all-movie/sunny-home/corner/)
 
-[晴窗街坊 · 不能空着还](street/README.md)　·　[中英分镜和试音](https://lance-baba.github.io/all-movie/sunny-home/street/)　·　[English](https://lance-baba.github.io/all-movie/sunny-home/street/?lang=en)
+[晴窗街坊 · 不能空着还](street/README.md)　·　[中英分镜和试音](https://lance-baba.github.io/all-movie/sunny-home/street/)　·　[Free Upgrade · English](https://lance-baba.github.io/all-movie/sunny-home/street/free-upgrade/)
 
 ## 全屋俯视
 

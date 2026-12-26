@@ -1,6 +1,8 @@
 # 晴窗街坊 01 · 不能空着还
 
-[中文分镜](https://lance-baba.github.io/all-movie/sunny-home/street/?lang=zh)　·　[English with audio](https://lance-baba.github.io/all-movie/sunny-home/street/?lang=en)　·　[无字版](https://lance-baba.github.io/all-movie/sunny-home/street/?lang=clean)　·　[下载整组](https://lance-baba.github.io/all-movie/sunny-home/street/sunny-street.zip)
+[中文分镜](https://lance-baba.github.io/all-movie/sunny-home/street/?lang=zh)　·　[Free Upgrade · 独立英文版](https://lance-baba.github.io/all-movie/sunny-home/street/free-upgrade/)　·　[无字版](https://lance-baba.github.io/all-movie/sunny-home/street/?lang=clean)　·　[下载整组](https://lance-baba.github.io/all-movie/sunny-home/street/sunny-street.zip)
+
+这里保留初版中英对照。新版英文故事请看 [Free Upgrade](free-upgrade/README.md)，台词、画面和结尾均有调整。
 
 米拉在街角开果铺，周叔在隔壁管快递。点开每格看原图，点英文听试音。共九张静态分镜。
 
@@ -28,7 +30,7 @@
 
 </details>
 
-[八处场景中英对照](https://lance-baba.github.io/all-movie/sunny-home/street/?lang=en#world) · [发布草稿](editions.txt) · [中文译文](subtitles/zh-Hans.srt) · [English captions](subtitles/en.srt)
+[八处场景中英对照](https://lance-baba.github.io/all-movie/sunny-home/street/?lang=zh#world) · [发布草稿](editions.txt) · [中文译文](subtitles/zh-Hans.srt) · [English captions](subtitles/en.srt)
 
 [![街角驿站全景](places/depot-en.jpg)](places/depot-en.jpg)
 

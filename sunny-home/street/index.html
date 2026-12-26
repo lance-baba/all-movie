@@ -208,6 +208,13 @@ function world(){
  }
 }
 function choose(k){
+ if(k==='en'&&location.protocol!=='file:'){
+  const u=new URL('free-upgrade/',location.href)
+  if(i>0)u.searchParams.set('p',i+1+(i>=4?1:0))
+  u.hash=location.hash
+  if(mode==='en')location.replace(u);else location.assign(u)
+  return
+ }
  lang=k;if(k!=='clean')en=k==='en'
  document.documentElement.lang=en?'en':'zh-Hans'
  document.title=lang==='clean'?'Sunny Street · 01':t('不能空着还 · 晴窗街坊','Never Empty · Sunny Street')
@@ -219,7 +226,7 @@ function choose(k){
  set('intro',t('周叔管驿站，米拉开果铺。点图看全景，点图下按钮换店招、黑板和路牌。','Mr. Zhou runs the parcel depot next door to Mira’s fruit shop. Tap a picture to open it, or switch the signs below it.'))
  set('fileTitle',t('带走这组分镜','Take the story with you'))
  set('about',t('九格三维静态分镜，含中文、英文、无字原图，英文合成试音和两套字幕。点画面或左右滑动翻页。','Nine illustrated panels in English, Chinese and a wordless edition. Includes both subtitle files and a synthetic English voice demo. Tap or swipe to turn the page.'))
- set('save',t('下载图和声音 · ZIP','Download the ZIP'));set('text',t('中英发布草稿','Bilingual copy'))
+ set('save',t('下载图和声音 · ZIP','Download the ZIP'));set('text',t('初版发布草稿','Bilingual copy'))
  set('home',t('← 晴窗家总图册','← Full gallery in Chinese'))
  go(i);world()
 }
