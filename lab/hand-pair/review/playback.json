@@ -1,0 +1,17 @@
+{
+  "environment": "headless Chromium / Linux, simulated phone size, no physical iOS review",
+  "assets": {
+    "": "60d037f4363dea68b593e171a50d34e7a47a87308e3ffc96412fc5d6430588a5",
+    "demo.mp4": "4f9b4eba180b33bcf6e51af785cdd363f7bbc3708092a71605ecdb92fb92bf03",
+    "poster.jpg": "064803707e36e868512616dd7047e4632c51a4b75531f850b1803bad8dfd5a9b",
+    "viewer.js": "a58b0014eadc8e645f625f5f88f60caf54a0d2660ee7bf43e1df2d40c9490ff6",
+    "style.css": "8613caf305da5998a92c73e19c945b46d5e01baa427a895fb3e295915ba5c53a",
+    "monitor.json": "a7c674365627b7fa759f4c89306458875563f0b77116439458e344f85d820df8",
+    "pair-kit.zip": "9be97334c3a9649b29711cabaab62dfa7fd5350deaae49544a318149bc134f39"
+  },
+  "mp4": "bytes 128-139/1329531",
+  "mobileWidth": 390,
+  "playedToEnd": 9,
+  "steppedFrame": 48,
+  "errors": []
+}

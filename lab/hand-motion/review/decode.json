@@ -1,0 +1,18 @@
+{
+  "frames": 288,
+  "minMeanRGB": 113.85490451388888,
+  "maxMeanRGB": 140.34907841435185,
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 640,
+      "height": 360,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "24/1",
+      "duration": "12.000000",
+      "nb_frames": "288"
+    }
+  ]
+}

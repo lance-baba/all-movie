@@ -1,0 +1,19 @@
+{
+  "environment": "headless Chromium / Linux, simulated phone size, no physical iOS review",
+  "assets": {
+    "": "fbf33162b14d6f8096bfbb69ad2d9476a97d6b6a9ebb652d95da3c062d7d2223",
+    "demo.mp4": "3a114339a50f1e1a9d08a31c46ee9a6a53ce95e54f6dd64b8880b19f564d22bd",
+    "poster.jpg": "17ffb3426b0a4e022126d8694fa9517243795a682308053b001fac6fd512c433",
+    "viewer.js": "3162fbbe2793bc021a1afb1b920174e0c2ca5c20ac2866072de361dc8c0b4472",
+    "style.css": "1d889d2bb3d25ce5484f918942565c35d876e2211735733b5d7d88815d4b1184",
+    "monitor.json": "6a3d307e437ea65e5b1a97cea73eafadef8e7270fda041cba5fcf63607db2aac",
+    "old.mp4": "af4beffa33dc2897212e282dced621c65162e0e60aeb3a971c3b4c0c9bd484f2",
+    "hand-contact-kit.zip": "7f2969a92b2b39b774764da2b29cc59f0387bd6f2862ee6aaa050e8ea7d07681"
+  },
+  "mp4": "bytes 128-139/2670277",
+  "previous": "bytes 128-139/1205613",
+  "mobileWidth": 390,
+  "playedToEnd": 24,
+  "matchedFrame": 131,
+  "errors": []
+}

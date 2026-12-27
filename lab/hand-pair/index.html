@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>双手协同 · 拧开瓶盖</title>
+<link rel="stylesheet" href="style.css">
+<header><div><svg width="26" height="27" viewBox="0 0 26 27" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 23C4 21 5 16 2 13M8 16L7 6M13 14V2M18 15L19 4M23 9C23 14 25 21 17 24"/></svg>动作研究室</div>
+<a href="pair-kit.zip" download>下载动作包 ↓</a></header>
+<main>
+<div class="title"><h1>双手协同 · 拧开瓶盖</h1><small>P1 · 研究预览</small></div>
+<div class="workspace">
+<section class="screen">
+<video src="demo.mp4" controls playsinline muted preload="metadata" poster="poster.jpg" aria-label="双手拧瓶盖动画"></video>
+<nav id="chapters" aria-label="动作片段"><button>扶稳瓶身</button><button>旋转换握</button><button>提起瓶盖</button><button>放到桌上</button></nav>
+<div class="tools"><button id="back">‹ 上一帧</button><button id="play">播放</button><button id="next">下一帧 ›</button><button id="slow">1×</button></div>
+<div class="note">9 秒 · 无声 · 24 帧/秒 <a href="demo.mp4">单独播放 MP4 ↗</a></div>
+</section>
+<section class="readout">
+ <div class="caption"><span>BP-001</span><span id="phase">靠近</span></div>
+ <p id="tip">看左手先扶住瓶身，再看右手从上方扣住红盖。</p>
+ <div class="values"><div>转盖进度<strong id="turn">0 / 5</strong></div><div>累计拧开角度<strong id="angle">0°</strong></div></div>
+ <div class="legend">真人手套记录 <small>触觉读数之和 · N</small></div>
+ <div id="key"><span>● 左手</span><span>● 右手</span><span id="stamp"></span></div>
+ <svg id="graph" role="img" aria-label="双手触觉信号随试片时间变化" viewBox="0 0 320 104">
+ <g stroke="#ffffff24"><path d="M0 16H320M0 56H320M0 96H320"/></g>
+ <path id="left"/><path id="right"/><path id="line" d="M0 0V101" stroke="#ffffffbf"/></svg>
+ <input type="range" min="0" max="215" value="0" id="slider" aria-label="逐帧查看同步数据">
+ <div class="sub">拖动查看对应帧。曲线按试片时间对齐，角度由瓶盖模型计算。</div>
+</section>
+</div>
+<details><summary>动捕用在了哪里</summary>
+<p>对比三段“双手拧瓶盖”记录，选择第 6 号。用左右手触觉与右食指弯曲的五组峰值安排发力和回位，用两手距离与掌位辅助调整接近动作。原记录的后段触觉接近零，实际动作仍在继续。试片缩短了停顿，延后了左手松开的时刻。</p>
+<p>模型采用直径 76 毫米的瓶身和 60 毫米的盖子。手型来自原动作库，针对瓶盖重新拟合。每次转 32 度、上升 1.5 毫米。转角、螺纹、手腕路线与肘部由程序计算。触觉曲线没有换算成瓶盖扭矩。</p>
+<a href="../hands2/">上一版单手与前臂研究 ↗</a></details>
+</main>
+<footer>BrainCo CoMaR RevoHuman by BrainCo · <a href="https://huggingface.co/datasets/BrainCoTech/BrainCo-CoMaR-RevoHuman">Dataset</a> · Schulz, Benken, Muschter, Seeling, Speidel, Fitzek, Cuevas Rivera (2025) · <a href="https://doi.org/10.6084/m9.figshare.30018508.v1">Reach-to-Grasp Kinematics Dataset</a>, Figshare · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Adapted timings, signals, poses and simulated props.</footer>
+<script src="viewer.js"></script>
+</html>

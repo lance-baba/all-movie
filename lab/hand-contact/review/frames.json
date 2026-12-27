@@ -1,0 +1,68 @@
+[
+  {
+    "range": [
+      0,
+      95
+    ],
+    "minVertexGapMM": 0.025,
+    "maxCorrectionMM": 1.3422,
+    "minSkinTableMM": 22.5272,
+    "heldFrames": 25,
+    "maxHeldTipNearestVertexGapMM": 0.025
+  },
+  {
+    "range": [
+      96,
+      191
+    ],
+    "minVertexGapMM": 0.025,
+    "maxCorrectionMM": 1.9069,
+    "minSkinTableMM": 15.4227,
+    "heldFrames": 36,
+    "maxHeldTipNearestVertexGapMM": 0.025
+  },
+  {
+    "range": [
+      192,
+      287
+    ],
+    "minVertexGapMM": 0.025,
+    "maxCorrectionMM": 1.7014,
+    "minSkinTableMM": 23.5243,
+    "heldFrames": 30,
+    "maxHeldTipNearestVertexGapMM": 0.025
+  },
+  {
+    "range": [
+      288,
+      383
+    ],
+    "minVertexGapMM": 0.025,
+    "maxCorrectionMM": 1.2862,
+    "minSkinTableMM": 22.537,
+    "heldFrames": 25,
+    "maxHeldTipNearestVertexGapMM": 0.025
+  },
+  {
+    "range": [
+      384,
+      479
+    ],
+    "minVertexGapMM": 0.025,
+    "maxCorrectionMM": 1.8649,
+    "minSkinTableMM": 15.4089,
+    "heldFrames": 36,
+    "maxHeldTipNearestVertexGapMM": 0.025
+  },
+  {
+    "range": [
+      480,
+      575
+    ],
+    "minVertexGapMM": 0.025,
+    "maxCorrectionMM": 1.7021,
+    "minSkinTableMM": 23.5339,
+    "heldFrames": 30,
+    "maxHeldTipNearestVertexGapMM": 0.025
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "boneError": 1.1368683772161603e-13,
+    "wristAngleMax": 11.97105432872323,
+    "elbowMoveMax": 11.024763512835047,
+    "minHeight": 82.40100580394308,
+    "fingertipDriveMax": 1.0051
+  },
+  {
+    "boneError": 1.1368683772161603e-13,
+    "wristAngleMax": 11.048789381610455,
+    "elbowMoveMax": 10.493812838510408,
+    "minHeight": 75.09830317811037,
+    "fingertipDriveMax": 1.3699991194638728
+  },
+  {
+    "boneError": 1.1368683772161603e-13,
+    "wristAngleMax": 13.416910507583605,
+    "elbowMoveMax": 6.546740140776632,
+    "minHeight": 81.5907543899195,
+    "fingertipDriveMax": 1.209799398355703
+  }
+]

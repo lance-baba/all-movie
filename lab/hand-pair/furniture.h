@@ -1,0 +1,1 @@
+../kitchen/furniture.h

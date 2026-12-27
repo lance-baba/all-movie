@@ -1,0 +1,863 @@
+{
+  "source": "https://doi.org/10.6084/m9.figshare.30018508.v1",
+  "license": "CC BY 4.0",
+  "attempts": 976,
+  "rows": 671927,
+  "excluded": {
+    "incomplete": 21,
+    "unstable_lift": 20,
+    "no_lift": 14,
+    "clock": 5,
+    "failed": 18,
+    "ambiguous": 5,
+    "jump": 6,
+    "no_return": 27,
+    "bad_baseline": 1
+  },
+  "files": [
+    {
+      "id": 58597369,
+      "md5": "1fc188ff3b667873621c6f92f17846f1",
+      "rows": 124228
+    },
+    {
+      "id": 58597384,
+      "md5": "cba402b4626361d60e1afe7f906fdc51",
+      "rows": 141793
+    },
+    {
+      "id": 58597381,
+      "md5": "814449c7ae5c32800775448ea8576100",
+      "rows": 126992
+    },
+    {
+      "id": 58597390,
+      "md5": "0b3f958f18bb756b4373d37f4c18a13e",
+      "rows": 143095
+    },
+    {
+      "id": 58597387,
+      "md5": "b99fe9ac02c1d524997104ccc7e814aa",
+      "rows": 135819
+    }
+  ],
+  "objects": {
+    "stick": {
+      "accepted": 66,
+      "people": 5,
+      "representative": [
+        5,
+        1,
+        0,
+        3,
+        0,
+        0
+      ],
+      "median_seconds": [
+        1.011,
+        3.404,
+        1.998
+      ],
+      "median_reach_max_gap_mm": 113.1,
+      "median_hold_gap_mm": 35.8,
+      "selected_seconds": [
+        1.003,
+        3.456,
+        1.82
+      ],
+      "variants": {
+        "p1": {
+          "representative": [
+            1,
+            2,
+            7,
+            1,
+            0,
+            7
+          ],
+          "selected_seconds": [
+            1.208,
+            3.129,
+            1.999
+          ]
+        },
+        "p2": {
+          "representative": [
+            2,
+            4,
+            4,
+            3,
+            0,
+            4
+          ],
+          "selected_seconds": [
+            0.923,
+            3.125,
+            1.709
+          ]
+        },
+        "p3": {
+          "representative": [
+            3,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "selected_seconds": [
+            1.446,
+            3.211,
+            2.19
+          ]
+        },
+        "p4": {
+          "representative": [
+            4,
+            4,
+            4,
+            0,
+            1,
+            4
+          ],
+          "selected_seconds": [
+            0.966,
+            3.845,
+            2.308
+          ]
+        },
+        "p5": {
+          "representative": [
+            5,
+            1,
+            0,
+            3,
+            0,
+            0
+          ],
+          "selected_seconds": [
+            1.003,
+            3.456,
+            1.82
+          ]
+        }
+      },
+      "default": "p5"
+    },
+    "ball": {
+      "accepted": 74,
+      "people": 5,
+      "representative": [
+        5,
+        1,
+        1,
+        3,
+        0,
+        1
+      ],
+      "median_seconds": [
+        1.078,
+        3.387,
+        1.48
+      ],
+      "median_reach_max_gap_mm": 108.2,
+      "median_hold_gap_mm": 29.0,
+      "selected_seconds": [
+        1.147,
+        3.428,
+        1.587
+      ],
+      "variants": {
+        "p1": {
+          "representative": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "selected_seconds": [
+            0.888,
+            3.428,
+            1.387
+          ]
+        },
+        "p2": {
+          "representative": [
+            2,
+            4,
+            5,
+            2,
+            0,
+            5
+          ],
+          "selected_seconds": [
+            1.265,
+            3.551,
+            1.343
+          ]
+        },
+        "p3": {
+          "representative": [
+            3,
+            1,
+            1,
+            2,
+            0,
+            1
+          ],
+          "selected_seconds": [
+            1.119,
+            3.333,
+            1.545
+          ]
+        },
+        "p4": {
+          "representative": [
+            4,
+            2,
+            6,
+            3,
+            0,
+            6
+          ],
+          "selected_seconds": [
+            0.886,
+            3.381,
+            1.733
+          ]
+        },
+        "p5": {
+          "representative": [
+            5,
+            1,
+            1,
+            3,
+            0,
+            1
+          ],
+          "selected_seconds": [
+            1.147,
+            3.428,
+            1.587
+          ]
+        }
+      },
+      "default": "p5"
+    },
+    "screw": {
+      "accepted": 76,
+      "people": 5,
+      "representative": [
+        2,
+        2,
+        5,
+        3,
+        0,
+        5
+      ],
+      "median_seconds": [
+        1.197,
+        3.401,
+        1.401
+      ],
+      "median_reach_max_gap_mm": 79.7,
+      "median_hold_gap_mm": 11.8,
+      "selected_seconds": [
+        1.125,
+        3.41,
+        1.339
+      ],
+      "variants": {
+        "p1": {
+          "representative": [
+            1,
+            3,
+            1,
+            1,
+            0,
+            1
+          ],
+          "selected_seconds": [
+            1.213,
+            3.31,
+            1.243
+          ]
+        },
+        "p2": {
+          "representative": [
+            2,
+            2,
+            5,
+            3,
+            0,
+            5
+          ],
+          "selected_seconds": [
+            1.125,
+            3.41,
+            1.339
+          ]
+        },
+        "p3": {
+          "representative": [
+            3,
+            1,
+            2,
+            0,
+            0,
+            2
+          ],
+          "selected_seconds": [
+            1.106,
+            3.148,
+            1.401
+          ]
+        },
+        "p4": {
+          "representative": [
+            4,
+            4,
+            6,
+            0,
+            0,
+            6
+          ],
+          "selected_seconds": [
+            1.268,
+            3.402,
+            1.747
+          ]
+        },
+        "p5": {
+          "representative": [
+            5,
+            2,
+            5,
+            3,
+            0,
+            5
+          ],
+          "selected_seconds": [
+            1.298,
+            3.484,
+            1.485
+          ]
+        }
+      },
+      "default": "p2"
+    },
+    "box": {
+      "accepted": 359,
+      "people": 5,
+      "representative": [
+        5,
+        0,
+        1,
+        1,
+        0,
+        3
+      ],
+      "median_seconds": [
+        1.029,
+        3.433,
+        1.494
+      ],
+      "median_reach_max_gap_mm": 109.7,
+      "median_hold_gap_mm": 58.4,
+      "selected_seconds": [
+        1.28,
+        3.592,
+        1.656
+      ],
+      "variants": {
+        "p1": {
+          "representative": [
+            1,
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          "selected_seconds": [
+            1.098,
+            3.467,
+            1.349
+          ]
+        },
+        "p2": {
+          "representative": [
+            2,
+            0,
+            3,
+            1,
+            0,
+            3
+          ],
+          "selected_seconds": [
+            1.182,
+            4.313,
+            1.329
+          ]
+        },
+        "p3": {
+          "representative": [
+            3,
+            0,
+            1,
+            0,
+            0,
+            3
+          ],
+          "selected_seconds": [
+            0.965,
+            3.298,
+            1.526
+          ]
+        },
+        "p4": {
+          "representative": [
+            4,
+            2,
+            4,
+            2,
+            0,
+            4
+          ],
+          "selected_seconds": [
+            0.856,
+            3.447,
+            1.27
+          ]
+        },
+        "p5": {
+          "representative": [
+            5,
+            0,
+            1,
+            1,
+            0,
+            3
+          ],
+          "selected_seconds": [
+            1.28,
+            3.592,
+            1.656
+          ]
+        }
+      },
+      "default": "p5"
+    },
+    "knife": {
+      "accepted": 67,
+      "people": 5,
+      "representative": [
+        1,
+        4,
+        0,
+        1,
+        0,
+        0
+      ],
+      "median_seconds": [
+        1.079,
+        3.455,
+        1.696
+      ],
+      "median_reach_max_gap_mm": 111.8,
+      "median_hold_gap_mm": 75.5,
+      "selected_seconds": [
+        0.677,
+        3.455,
+        1.233
+      ],
+      "variants": {
+        "p1": {
+          "representative": [
+            1,
+            4,
+            0,
+            1,
+            0,
+            0
+          ],
+          "selected_seconds": [
+            0.677,
+            3.455,
+            1.233
+          ]
+        },
+        "p2": {
+          "representative": [
+            2,
+            1,
+            4,
+            2,
+            0,
+            4
+          ],
+          "selected_seconds": [
+            0.925,
+            3.419,
+            1.652
+          ]
+        },
+        "p3": {
+          "representative": [
+            3,
+            2,
+            3,
+            2,
+            0,
+            3
+          ],
+          "selected_seconds": [
+            1.145,
+            3.237,
+            1.29
+          ]
+        },
+        "p4": {
+          "representative": [
+            4,
+            3,
+            7,
+            2,
+            0,
+            7
+          ],
+          "selected_seconds": [
+            1.232,
+            3.373,
+            2.212
+          ]
+        },
+        "p5": {
+          "representative": [
+            5,
+            2,
+            3,
+            0,
+            0,
+            3
+          ],
+          "selected_seconds": [
+            0.72,
+            3.58,
+            1.765
+          ]
+        }
+      },
+      "default": "p1"
+    },
+    "glass": {
+      "accepted": 74,
+      "people": 5,
+      "representative": [
+        1,
+        4,
+        1,
+        1,
+        0,
+        1
+      ],
+      "median_seconds": [
+        1.175,
+        3.506,
+        1.57
+      ],
+      "median_reach_max_gap_mm": 153.2,
+      "median_hold_gap_mm": 105.0,
+      "selected_seconds": [
+        1.113,
+        3.489,
+        1.402
+      ],
+      "variants": {
+        "p1": {
+          "representative": [
+            1,
+            4,
+            1,
+            1,
+            0,
+            1
+          ],
+          "selected_seconds": [
+            1.113,
+            3.489,
+            1.402
+          ]
+        },
+        "p2": {
+          "representative": [
+            2,
+            3,
+            6,
+            3,
+            0,
+            6
+          ],
+          "selected_seconds": [
+            1.172,
+            3.009,
+            1.518
+          ]
+        },
+        "p3": {
+          "representative": [
+            3,
+            4,
+            1,
+            2,
+            0,
+            1
+          ],
+          "selected_seconds": [
+            1.1,
+            3.392,
+            1.397
+          ]
+        },
+        "p4": {
+          "representative": [
+            4,
+            3,
+            6,
+            2,
+            0,
+            6
+          ],
+          "selected_seconds": [
+            2.028,
+            3.609,
+            1.602
+          ]
+        },
+        "p5": {
+          "representative": [
+            5,
+            2,
+            2,
+            0,
+            0,
+            2
+          ],
+          "selected_seconds": [
+            1.329,
+            3.748,
+            1.986
+          ]
+        }
+      },
+      "default": "p1"
+    },
+    "assembly": {
+      "accepted": 71,
+      "people": 5,
+      "representative": [
+        1,
+        4,
+        2,
+        3,
+        0,
+        2
+      ],
+      "median_seconds": [
+        1.246,
+        3.398,
+        1.481
+      ],
+      "median_reach_max_gap_mm": 80.3,
+      "median_hold_gap_mm": 21.0,
+      "selected_seconds": [
+        0.872,
+        3.385,
+        1.088
+      ],
+      "variants": {
+        "p1": {
+          "representative": [
+            1,
+            4,
+            2,
+            3,
+            0,
+            2
+          ],
+          "selected_seconds": [
+            0.872,
+            3.385,
+            1.088
+          ]
+        },
+        "p2": {
+          "representative": [
+            2,
+            2,
+            1,
+            0,
+            0,
+            1
+          ],
+          "selected_seconds": [
+            1.238,
+            3.397,
+            1.218
+          ]
+        },
+        "p3": {
+          "representative": [
+            3,
+            1,
+            6,
+            3,
+            0,
+            6
+          ],
+          "selected_seconds": [
+            1.406,
+            3.121,
+            1.221
+          ]
+        },
+        "p4": {
+          "representative": [
+            4,
+            1,
+            6,
+            1,
+            0,
+            6
+          ],
+          "selected_seconds": [
+            1.278,
+            3.399,
+            1.724
+          ]
+        },
+        "p5": {
+          "representative": [
+            5,
+            2,
+            1,
+            0,
+            0,
+            1
+          ],
+          "selected_seconds": [
+            1.385,
+            4.272,
+            1.559
+          ]
+        }
+      },
+      "default": "p1"
+    },
+    "disk": {
+      "accepted": 72,
+      "people": 5,
+      "representative": [
+        5,
+        4,
+        3,
+        0,
+        0,
+        3
+      ],
+      "median_seconds": [
+        1.176,
+        3.379,
+        1.612
+      ],
+      "median_reach_max_gap_mm": 79.1,
+      "median_hold_gap_mm": 13.9,
+      "selected_seconds": [
+        1.25,
+        3.456,
+        1.733
+      ],
+      "variants": {
+        "p1": {
+          "representative": [
+            1,
+            1,
+            7,
+            0,
+            0,
+            7
+          ],
+          "selected_seconds": [
+            0.864,
+            3.409,
+            1.51
+          ]
+        },
+        "p2": {
+          "representative": [
+            2,
+            1,
+            7,
+            3,
+            0,
+            7
+          ],
+          "selected_seconds": [
+            1.142,
+            3.653,
+            1.649
+          ]
+        },
+        "p3": {
+          "representative": [
+            3,
+            3,
+            4,
+            0,
+            0,
+            4
+          ],
+          "selected_seconds": [
+            1.338,
+            3.115,
+            1.696
+          ]
+        },
+        "p4": {
+          "representative": [
+            4,
+            3,
+            4,
+            1,
+            0,
+            4
+          ],
+          "selected_seconds": [
+            1.529,
+            3.281,
+            1.718
+          ]
+        },
+        "p5": {
+          "representative": [
+            5,
+            4,
+            3,
+            0,
+            0,
+            3
+          ],
+          "selected_seconds": [
+            1.25,
+            3.456,
+            1.733
+          ]
+        }
+      },
+      "default": "p5"
+    }
+  },
+  "accepted": 859
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>手部动作研究室 · 掌形与手臂</title>
+<link rel="stylesheet" href="style.css">
+<header>
+ <div><svg width="26" height="27" viewBox="0 0 26 27" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 23C4 21 5 16 2 13M8 16L7 6M13 14V2M18 15L19 4M23 9C23 14 25 21 17 24"/></svg>动作研究室</div>
+ <a href="hand-contact-kit.zip" download>下载动作库 ↓</a>
+</header>
+<main>
+<div class="title"><h1>从指尖到手肘</h1><small>研究预览 · 0.2</small></div>
+<div class="workspace">
+<section class="screen">
+ <nav class="tabs" id="tabs" aria-label="查看版本和机位">
+  <button data-mode="0" aria-pressed="true">新版近景</button><button data-mode="1">手臂全景</button><button data-mode="2">旧版近景</button>
+ </nav>
+ <video src="demo.mp4" controls playsinline preload="metadata" muted poster="poster.jpg" aria-label="手指与手臂实测"></video>
+ <div class="tools"><button id="back" aria-label="前一帧">‹ 上一帧</button><button id="play">播放</button><button id="next" aria-label="后一帧">下一帧 ›</button><button id="slow">1×</button></div>
+ <div class="note">切换机位或版本可对照同一帧。<a href="demo.mp4">单独打开视频 ↗</a></div>
+</section>
+<section class="readout">
+ <div class="caption"><span id="code">HM-008</span><span id="phase">伸手</span></div>
+ <nav id="clips" aria-label="选择动作"><button data-clip="0" aria-pressed="true">捏苹果片</button><button data-clip="1">握杯子</button><button data-clip="2">抓圆果</button></nav>
+ <p id="tip">看拇指根部和掌心的连接，再看两个指腹如何夹住薄片。</p>
+ <div class="values"><div>手腕弯折<strong id="wrist">—</strong></div><div>手肘弯曲<strong id="elbow">—</strong></div></div>
+ <div class="legend">指腹形变 <small>模拟输入 · 毫米</small></div>
+ <div id="pads"></div>
+ <div class="sub" id="status">新版模型 · 按画面同步显示</div>
+</section>
+</div>
+<details><summary>这次改动了什么</summary>
+<p>沿用同一组真人手套记录。用连续表皮连接拇指、虎口和掌心，按道具表面调整指腹。根据肩膀位置、手腕位置和臂长计算肘部，再让袖口跟随。数值来自三维模拟，未测量真人受力。原始左手动捕、不同道具尺寸与全身碰撞未覆盖。</p>
+<p>新版近景和手臂全景各 12 秒，静音。旧版近景沿用 0.1 的 12 秒试片。<a href="../hands/">查看全部 40 条真人记录 ↗</a></p></details>
+</main>
+<footer>Schulz, J., Benken, F., Muschter, E., Seeling, P., Speidel, S., Fitzek, F. H. P., Cuevas Rivera, D. (2025). <a href="https://doi.org/10.6084/m9.figshare.30018508.v1">Reach-to-Grasp Kinematics Dataset</a>. Figshare · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Adapted finger tracks, simulated pads and arm.</footer>
+<script src="viewer.js"></script>
+</html>

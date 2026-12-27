@@ -1,0 +1,248 @@
+{
+  "0": {
+    "task": "unscrew_bottle_cap_with_both_hands",
+    "digest": "1b98e566189394f353d9089f4f3c1ec7a005a4fb8434fa42002f67d254e7a4a0",
+    "duration": 20.899,
+    "counts": {
+      "joint": 4180,
+      "fl": 4503,
+      "fr": 4489,
+      "pl": 2611,
+      "pr": 2610
+    },
+    "missing": {
+      "joint": 0,
+      "fl": 0,
+      "fr": 0,
+      "pl": 0,
+      "pr": 0
+    },
+    "annotations": [
+      [
+        0.0,
+        "approach",
+        "both"
+      ],
+      [
+        4.0,
+        "grasp",
+        "left"
+      ],
+      [
+        4.5,
+        "grasp",
+        "right"
+      ],
+      [
+        5.0,
+        "unscrew",
+        "both"
+      ],
+      [
+        13.0,
+        "release",
+        "left"
+      ],
+      [
+        13.5,
+        "unscrew",
+        "right"
+      ],
+      [
+        14.5,
+        "place",
+        "right"
+      ],
+      [
+        16.0,
+        "release",
+        "right"
+      ],
+      [
+        16.5,
+        "other",
+        null
+      ]
+    ]
+  },
+  "1": {
+    "task": "unscrew_bottle_cap_with_both_hands",
+    "digest": "7006fc2a1bb3ef446be2af71a1746659415730685597a99502f8206100f00644",
+    "duration": 27.733,
+    "counts": {
+      "joint": 5546,
+      "fl": 5984,
+      "fr": 5965,
+      "pl": 3466,
+      "pr": 3464
+    },
+    "missing": {
+      "joint": 0,
+      "fl": 0,
+      "fr": 0,
+      "pl": 0,
+      "pr": 0
+    },
+    "annotations": [
+      [
+        0.0,
+        "approach",
+        "both"
+      ],
+      [
+        4.5,
+        "grasp",
+        "left"
+      ],
+      [
+        5.1,
+        "grasp",
+        "right"
+      ],
+      [
+        5.6,
+        "unscrew",
+        "both"
+      ],
+      [
+        9.9,
+        "release",
+        "left"
+      ],
+      [
+        10.3,
+        "unscrew",
+        "right"
+      ],
+      [
+        17.0,
+        "grasp",
+        "left"
+      ],
+      [
+        17.4,
+        "unscrew",
+        "both"
+      ],
+      [
+        18.8,
+        "extract",
+        "right"
+      ],
+      [
+        20.4,
+        "place",
+        "right"
+      ],
+      [
+        21.8,
+        "release",
+        "right"
+      ],
+      [
+        22.4,
+        "other",
+        null
+      ]
+    ]
+  },
+  "6": {
+    "task": "unscrew_bottle_cap_with_both_hands",
+    "digest": "ba6cfd3597a2f1fc2f407402e796447998aa6d3d8f2778ae0a5dce81238a8bbf",
+    "duration": 21.966,
+    "counts": {
+      "joint": 4393,
+      "fl": 4754,
+      "fr": 4735,
+      "pl": 2744,
+      "pr": 2746
+    },
+    "missing": {
+      "joint": 0,
+      "fl": 0,
+      "fr": 0,
+      "pl": 0,
+      "pr": 0
+    },
+    "annotations": [
+      [
+        0.0,
+        "approach",
+        "both"
+      ],
+      [
+        6.6,
+        "grasp",
+        "left"
+      ],
+      [
+        6.9,
+        "grasp",
+        "right"
+      ],
+      [
+        7.2,
+        "unscrew",
+        "both"
+      ],
+      [
+        12.4,
+        "unscrew",
+        "right"
+      ],
+      [
+        13.4,
+        "extract",
+        "right"
+      ],
+      [
+        14.2,
+        "place",
+        "right"
+      ],
+      [
+        15.2,
+        "release",
+        "right"
+      ],
+      [
+        15.5,
+        "other",
+        null
+      ]
+    ],
+    "peaks_seconds": [
+      [
+        7.92,
+        8.73,
+        9.49,
+        10.22,
+        11.06
+      ],
+      [
+        7.93,
+        8.65,
+        9.31,
+        10.06,
+        11.11
+      ],
+      [
+        7.98,
+        8.78,
+        9.49,
+        10.31,
+        11.2
+      ]
+    ],
+    "column_order": [
+      "time_s",
+      "left_tactile_sum_N",
+      "right_tactile_sum_N",
+      "right_index_PIP_rad",
+      "left_index_PIP_rad",
+      "left_palm_z_m",
+      "right_palm_z_m",
+      "palm_distance_m"
+    ]
+  }
+}

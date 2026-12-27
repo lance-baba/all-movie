@@ -1,0 +1,29 @@
+[
+  {
+    "range": [
+      0,
+      95
+    ],
+    "minProxyGapMM": -0.35444314409173927,
+    "minDigitTableMM": 24.22,
+    "maxMotionMMperFrame": 17.607464026380523
+  },
+  {
+    "range": [
+      96,
+      191
+    ],
+    "minProxyGapMM": -0.06413231550271803,
+    "minDigitTableMM": 16.85,
+    "maxMotionMMperFrame": 18.226745673887955
+  },
+  {
+    "range": [
+      192,
+      287
+    ],
+    "minProxyGapMM": -0.007303664124179932,
+    "minDigitTableMM": 25.21,
+    "maxMotionMMperFrame": 13.785327442949994
+  }
+]

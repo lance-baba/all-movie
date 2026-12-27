@@ -1,0 +1,10 @@
+{
+  "turnFrames": 47,
+  "maxHeldPadDistance": 0.025,
+  "closestSkinTableMM": 8.4275,
+  "minInterHandDigitCapsuleGapMM": 68.7595780607954,
+  "maxWristBend": 43.596616375091024,
+  "maxSkinAdjustmentMM": 1.7633,
+  "minOpposingHandToLidMM": 28.73175442679171,
+  "minOpposingHandToNeckMM": 6.834906844168824
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>手部动作库 · 研究预览</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="brand"><svg width="26" height="27" viewBox="0 0 26 27" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 23C4 21 5 16 2 13M8 16L7 6M13 14V2M18 15L19 4M23 9C23 14 25 21 17 24"/></svg> 动作研究室</div><a class="download" href="hand-motion-kit.zip" download>下载动作库 ↓</a></header>
+<main>
+<section class="video">
+<div class="strap"><b>01</b> 厨房实测 <span>12 秒 · 静音</span></div>
+<video id="movie" controls playsinline preload="metadata" poster="poster.jpg" src="demo.mp4" aria-label="厨房手部三组接触演示"></video>
+<nav id="chapters"><button data-start="0" class="on">捏苹果片</button><button data-start="4">握杯子</button><button data-start="8">抓圆果</button></nav>
+</section>
+<section class="lab">
+<div class="strap"><b>02</b> 手部动作库 <span>8 类 · 40 条真人记录</span></div>
+<div id="actions"></div>
+<div id="stage">
+<div class="heading"><div><small id="code"></small><h1 id="name">捏圆片</h1></div><button id="flip">右手 ⇄</button></div>
+<canvas aria-label="可拖动旋转的三维手指关节演示"></canvas>
+<div class="legend"><span id="phase"></span><button id="reset">↺ 重置视角</button></div>
+<div class="time"><button id="play" aria-label="播放或暂停">▶</button><input aria-label="动作进度" id="scrub" type="range" min="0" max="960" value="405"><button id="speed">1×</button></div>
+</div>
+<div id="source"><label for="version">动作版本</label><select id="version"></select></div>
+<p id="info">正在加载手指轨迹…</p>
+</section>
+</main>
+<footer><details><summary>数据和使用说明</summary><p>5 位参与者，976 次尝试，859 次通过筛选。每类为每人选一条记录，拇指和食指分别用橙色、薄荷绿标记。横向或上下拖动模型可旋转。画面以手腕为中心，左手由右手镜像生成。</p>
+<p>研究预览 · 采集时的等待已缩短。道具版额外调整了手指、手腕和接触位置。影片由程序化三维渲染，非实拍。<a href="demo.mp4">单独打开 MP4</a></p></details>
+<p>Schulz, J., Benken, F., Muschter, E., Seeling, P., Speidel, S., Fitzek, F. H. P., Cuevas Rivera, D. (2025). <a href="https://doi.org/10.6084/m9.figshare.30018508.v1">Reach-to-Grasp Kinematics Dataset</a>. Figshare · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Adapted, resampled and retargeted.</p></footer>
+<script src="viewer.js"></script>
+</html>
