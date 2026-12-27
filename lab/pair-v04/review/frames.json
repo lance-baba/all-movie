@@ -1,0 +1,42 @@
+{
+  "BP-001": {
+    "frames": 216,
+    "bendDegrees": 45.48634921934805,
+    "maxElbowDeltaMM": 24.299211502075195,
+    "minSkinAboveTableMM": 8.4168,
+    "maxCorrectionMM": 1.7796,
+    "maxHeldTipGapMM": 0.025,
+    "minDigitGapMM": null,
+    "minSupportBladeGapMM": null
+  },
+  "BP-002": {
+    "frames": 144,
+    "bendDegrees": 37.060316804675374,
+    "maxElbowDeltaMM": 15.055760383605957,
+    "minSkinAboveTableMM": 0.584,
+    "maxCorrectionMM": 1.4915,
+    "maxHeldTipGapMM": 0.025,
+    "minDigitGapMM": 50.120946697975086,
+    "minSupportBladeGapMM": 33.11051940917969
+  },
+  "BP-003": {
+    "frames": 144,
+    "bendDegrees": 24.541725384822552,
+    "maxElbowDeltaMM": 15.40343952178955,
+    "minSkinAboveTableMM": 43.4189,
+    "maxCorrectionMM": 1.8063,
+    "maxHeldTipGapMM": 0.025,
+    "minDigitGapMM": 232.094377204972,
+    "minSupportBladeGapMM": null
+  },
+  "BP-004": {
+    "frames": 168,
+    "bendDegrees": 44.300424893773396,
+    "maxElbowDeltaMM": 19.919118881225586,
+    "minSkinAboveTableMM": 5.4939,
+    "maxCorrectionMM": 1.8681,
+    "maxHeldTipGapMM": 0.025,
+    "minDigitGapMM": 0.4341637334394477,
+    "minSupportBladeGapMM": null
+  }
+}
