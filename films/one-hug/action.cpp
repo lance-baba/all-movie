@@ -47,10 +47,20 @@ void pet(){
 float first(){return ramp(7.37,8.78);}
 float second(){return ramp(10.35,12.13);}
 float peel(){return t>19?ramp(20.16,21.56):ramp(9.14,10.05);}
-float tapeAway(){return 1-span(3,3.48,4.01,5.22);}
+float rampBridge(float a,float b){return smooth(sat((clockTime-a)/(b-a)));}
+const M tapeColor(0xe7b051);
+float peelFront(){return -.012-.115*ramp(4.19,4.97);}
 V strip(float x,float y){
- float u=tapeAway();
- return facePoint(x+.051*u,y+.014*u,.005+.118*u+.006*sin(u*PI)*cos((x+.06)*30));
+ // Lay flat, then lift from the right. Integrate the tangent along the bent backing.
+ float arrival=1-ramp(3,3.49),exit=ramp(4.98,5.49);
+ float start=peelFront();
+ float freePart=max(0.f,x-start);
+ float arc=min(.017f,freePart);
+ float angle=1.21f*arc/.017f;
+ float xx=x-freePart+.01405*sin(angle)+(freePart-arc)*cos(angle);
+ float z=.01405*(1-cos(angle))+(freePart-arc)*sin(angle);
+ return facePoint(xx+.01*arrival+.12*exit,y+.03*arrival-.081*exit,
+   .0043+.086*arrival+.037*exit+z+.007*(1-ramp(3.45,4.10))*sin(PI*sat((x+.127)/.115)));
 }
 V drum(){
  if(t>=19)return V(.016,1.354+.109*ramp(19.58,20.19),.338);
@@ -73,14 +83,14 @@ void transfer(){
  for(int j=0;j<435;j++){
   int side=j%2;
   float x=(side?1:-1)*R(.014,.114),y=R(1.029,1.214),a=R(-1.45,1.45),l=R(.007,.022),bow=R(-.006,.006);
-  bool patch=x>-.102&&x<-.028&&y>1.1&&y<1.164;
+  bool patch=x>-.113&&x<-.025&&y>1.11&&y<1.155;
   if(patch&&t>=5.5)continue;
   float u=side?second():first();
   bool taken=y<1.012+.217*u;
   if(taken&&((!side&&t>=10.1666)||(t>=12.5&&t<19)))continue;
   auto point=[&](float f){
    float xx=x+cos(a)*l*(f-.5),yy=y+sin(a)*l*(f-.5)+bow*sin(PI*f);
-   if(patch&&t>=3)return strip(xx,yy)+Z*.0007;
+   if(patch&&t>=4.19&&x>peelFront())return strip(xx,yy)+Z*.0012;
    if(taken){
     float dx=xx-(side?.062:-.062);
     if(tearing())return paper(dx,yy-1.01,.001);
@@ -103,6 +113,40 @@ void pinch(V tip,int s,M cloth){
     {.011,.009,.007},skin,Y,1,20,20);
  }
  form({root,tip+V(.043*s,-.037,.029),tip+V(.009*s,-.009,.016),tip+V(.005*s,.001,.009)},{.02,.014,.01,.006},skin,Y,1,22,24);
+}
+void unroll(){
+ float length=.026+.101*ramp(2.25,2.91);
+ V center(-.06,1.125,.316);
+ auto old=place(center);
+ for(float r:{.028f,.044f})grid([&](float u,float v){
+  return V(r*cos(TAU*u),(v-.5)*.05,r*sin(TAU*u));
+ },r<.03?M(0x996341):tapeColor,76,4);
+ for(float side:{-1.f,1.f})grid([&](float u,float v){
+  float r=.028+.016*v;
+  return V(r*cos(TAU*u),side*.025,r*sin(TAU*u));
+ },ivory,72,6);
+ for(float r:{.033f,.038f,.043f})ring(Y*.0252,X,Z,r,.00038,tapeColor,60);
+ box({length/2,0,.044},{length,.05,.0008},tapeColor);
+ pinch({-.037,0,0},-1,suit);
+ pinch({length,0,.044},1,suit);F=old;
+}
+void applyTape(){
+ grid([](float u,float v){return strip(-.127+.115*u,1.107+.051*v);},tapeColor,54,12);
+ float release=ramp(4.01,4.34);
+ pinch(strip(-.127,1.133)+V(-.18*release,0,.042*release),-1,suit);
+ float press=span(3.41,3.67,3.71,4.13);
+ pinch(strip(-.012-.086*press,1.133),1,suit);
+}
+void handover(){
+ float approach=rampBridge(7.24,8.1),take=rampBridge(8,8.44),withdraw=rampBridge(8.46,8.96);
+ V o=mix(V(-.33,1.21,.3),V(-.075,1.09,.308),approach);
+ o=mix(o,V(-.062,1.012,.291),withdraw);
+ auto old=place(o);roller();
+ V offset=mix(V(.275,.903,.174)-o-V(.27,0,.02),V(0,0,0),take);auto grasp=place(offset);
+ gripHand();
+ F=grasp;F=old;
+ sleeve({.197,1.385,0},{.302,1.112,.08},o+offset+V(.27,0,.02));
+ pinch(o+V(-.069-.29*withdraw,0,.014),-1,M(0xbf5843,WOOL));
 }
 void rolling(){
  auto back=place(drum());
@@ -160,18 +204,18 @@ void action(){
   }
  }
  if(t>=5.5&&t<7){
-  for(int s:{1,-1})sleeve({.197*s,1.385,0},{.253*s,1.114,.08},{.212*s,.844,.102});
+  if(clockTime>=7)supportedHand({-.212,.844,.102},{-.212,.782,.119},-Y,X);
+  for(int s:{1,-1})if(s<0||clockTime<7)sleeve({.197*s,1.385,0},{.253*s,1.114,.08},{.212*s,.844,.102});
  }
+ if(t>=2.25&&t<3){unroll();F=back;return;}
  if(t<3){
   float lift=span(.27,.9,1.15,1.35);
   V p=facePoint(-.052,1.139,.01)+V(.048,.052,.091)*lift;
   if(t>1.31)p=facePoint(.097-.21*span(1.32,1.74,1.8,2.07)-.204*ramp(2.1,2.47),1.128,.01+.06*beat(1.98,.11)+.15*ramp(2.45,2.93));
   pinch(p,1,suit);
   if(t<1.28)stroke3(p,p+V(-.012,-.009,.002),p+V(-.029,.003,.001),.0012,snow);
- }else if(t<5.5){
-  grid([](float u,float v){return strip(-.112+.092*u,1.091+.081*v);},M(0xe4b95e),12,16);
-  pinch(strip(-.022,1.132),1,suit);
- }
+ }else if(t<5.5)applyTape();
+ if(clockTime>=7&&clockTime<9)handover();
  if(t>=7&&t<12.5)rolling();
  if(t<12.5)transfer();
  F=back;

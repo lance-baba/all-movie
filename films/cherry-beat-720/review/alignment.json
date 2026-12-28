@@ -1,0 +1,7 @@
+{
+  "reference": "../cherry-beat/review/lens.csv",
+  "matched_samples": 240,
+  "absolute_max": 0.0,
+  "reference_fps": 12,
+  "master_fps": 24
+}

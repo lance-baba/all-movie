@@ -1,0 +1,90 @@
+{
+  "000.ppm": {
+    "maxChannel": 0,
+    "changedPixels": 0,
+    "meanAbsoluteChannel": 0.0
+  },
+  "017.ppm": {
+    "maxChannel": 0,
+    "changedPixels": 0,
+    "meanAbsoluteChannel": 0.0
+  },
+  "027.ppm": {
+    "maxChannel": 0,
+    "changedPixels": 0,
+    "meanAbsoluteChannel": 0.0
+  },
+  "046.ppm": {
+    "maxChannel": 0,
+    "changedPixels": 0,
+    "meanAbsoluteChannel": 0.0
+  },
+  "070.ppm": {
+    "maxChannel": 0,
+    "changedPixels": 0,
+    "meanAbsoluteChannel": 0.0
+  },
+  "096.ppm": {
+    "maxChannel": 0,
+    "changedPixels": 0,
+    "meanAbsoluteChannel": 0.0
+  },
+  "100.ppm": {
+    "maxChannel": 0,
+    "changedPixels": 0,
+    "meanAbsoluteChannel": 0.0
+  },
+  "110.ppm": {
+    "maxChannel": 0,
+    "changedPixels": 0,
+    "meanAbsoluteChannel": 0.0
+  },
+  "114.ppm": {
+    "maxChannel": 0,
+    "changedPixels": 0,
+    "meanAbsoluteChannel": 0.0
+  },
+  "124.ppm": {
+    "maxChannel": 0,
+    "changedPixels": 0,
+    "meanAbsoluteChannel": 0.0
+  },
+  "134.ppm": {
+    "maxChannel": 0,
+    "changedPixels": 0,
+    "meanAbsoluteChannel": 0.0
+  },
+  "147.ppm": {
+    "maxChannel": 0,
+    "changedPixels": 0,
+    "meanAbsoluteChannel": 0.0
+  },
+  "188.ppm": {
+    "maxChannel": 0,
+    "changedPixels": 0,
+    "meanAbsoluteChannel": 0.0
+  },
+  "194.ppm": {
+    "maxChannel": 0,
+    "changedPixels": 0,
+    "meanAbsoluteChannel": 0.0
+  },
+  "207.ppm": {
+    "maxChannel": 0,
+    "changedPixels": 0,
+    "meanAbsoluteChannel": 0.0
+  },
+  "249.ppm": {
+    "maxChannel": 0,
+    "changedPixels": 0,
+    "meanAbsoluteChannel": 0.0
+  },
+  "261.ppm": {
+    "maxChannel": 7,
+    "changedPixels": 39,
+    "meanAbsoluteChannel": 0.00035493827160493826
+  },
+  "2/volume.bin": "37ffafa13f880d2a45f493d204817d849fa99a89675bfee45c2e040a4e6648d1",
+  "mix.wav": "a08c0c3bc05ff7d14e369e705e1fe0492aa4fb8747c465ad88ca734c81d30ae7",
+  "speech": "cd8c6c6f1db2ecd35824e27a300eae30fb485d4e11eafcc044141502bed5f1a0"
+}

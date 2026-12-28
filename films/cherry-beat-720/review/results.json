@@ -1,0 +1,27 @@
+{
+  "technical": {
+    "cuts": "review/cuts.jpg",
+    "audio": "review/audio.json",
+    "frames": "review/frames.json",
+    "decode": "review/decode.json",
+    "playback": "review/playback.json"
+  },
+  "digest": "bd14f5459ad79ed6c1f7de43f98678ac5b637c2e454e94af09eecb43c569af77",
+  "lock": "504709ac498b63641d2fa53419a2b861bbc0f9a8c5ef8911b247b526470da29c",
+  "technical_pass": true,
+  "normal_speed_review": {
+    "passed": true,
+    "record": "review/normal_speed_review.md",
+    "scope": "production-side only",
+    "sha256": "32edda3f3b25582012ba284de855a70e430207e449676b5887fe58d4a56fcbb2"
+  },
+  "art_direction": {
+    "passed": true,
+    "record": "review/art_direction.md",
+    "scope": "production-side only",
+    "sha256": "cc4ebd48b73047ea83383c8442e04ad1afef7e7549cc0229cf3d253e6a20574d"
+  },
+  "audience_signoff": false,
+  "physical_phone": false,
+  "published": false
+}

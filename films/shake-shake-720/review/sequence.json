@@ -1,0 +1,111 @@
+{
+  "black": [],
+  "stalls": [
+    "[freezedetect @ 0x7fcbd4002d80] lavfi.freezedetect.freeze_start: 8.166667",
+    "[freezedetect @ 0x7fcbd4002d80] lavfi.freezedetect.freeze_start: 18.25"
+  ],
+  "exact_repeat_pairs": [],
+  "motion": [
+    {
+      "start": 0,
+      "end": 29,
+      "max_change_after": 16,
+      "mean_abs_difference": 7.138,
+      "brightness_jump": 0.62
+    },
+    {
+      "start": 30,
+      "end": 59,
+      "max_change_after": 33,
+      "mean_abs_difference": 2.848,
+      "brightness_jump": 1.24
+    },
+    {
+      "start": 60,
+      "end": 87,
+      "max_change_after": 68,
+      "mean_abs_difference": 3.226,
+      "brightness_jump": 0.51
+    },
+    {
+      "start": 88,
+      "end": 111,
+      "max_change_after": 105,
+      "mean_abs_difference": 13.672,
+      "brightness_jump": 2.06
+    },
+    {
+      "start": 112,
+      "end": 159,
+      "max_change_after": 142,
+      "mean_abs_difference": 20.809,
+      "brightness_jump": 3.34
+    },
+    {
+      "start": 160,
+      "end": 181,
+      "max_change_after": 179,
+      "mean_abs_difference": 4.79,
+      "brightness_jump": 0.99
+    },
+    {
+      "start": 182,
+      "end": 251,
+      "max_change_after": 235,
+      "mean_abs_difference": 18.146,
+      "brightness_jump": 3.23
+    },
+    {
+      "start": 252,
+      "end": 279,
+      "max_change_after": 255,
+      "mean_abs_difference": 12.993,
+      "brightness_jump": 3.76
+    },
+    {
+      "start": 280,
+      "end": 323,
+      "max_change_after": 317,
+      "mean_abs_difference": 28.782,
+      "brightness_jump": 5.38
+    },
+    {
+      "start": 324,
+      "end": 351,
+      "max_change_after": 343,
+      "mean_abs_difference": 2.955,
+      "brightness_jump": 0.47
+    },
+    {
+      "start": 352,
+      "end": 379,
+      "max_change_after": 377,
+      "mean_abs_difference": 4.972,
+      "brightness_jump": 1.4
+    },
+    {
+      "start": 380,
+      "end": 445,
+      "max_change_after": 422,
+      "mean_abs_difference": 22.211,
+      "brightness_jump": 1.85
+    },
+    {
+      "start": 446,
+      "end": 479,
+      "max_change_after": 462,
+      "mean_abs_difference": 6.331,
+      "brightness_jump": 0.88
+    }
+  ],
+  "reviewed_low_motion_seconds": [
+    [
+      8.166666666666666,
+      0.25
+    ],
+    [
+      18.25,
+      0.25
+    ]
+  ]
+}

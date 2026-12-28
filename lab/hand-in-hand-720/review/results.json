@@ -1,0 +1,18 @@
+{
+  "technical": {
+    "decode": "review/decode.json",
+    "audio": "review/audio.json",
+    "cuts": "review/cuts.jpg",
+    "frames": "review/frames.json",
+    "playback": "review/playback.json"
+  },
+  "digest": "b2502a99c358ca861415cf14241a0f18eb7e5cf2d8101dd69fc29256d1b3f2ea",
+  "lock": "24e363713189433e78591d8598c0eef4f276b20704af27552841a0018594ef1d",
+  "technical_pass": true,
+  "normal_speed_review": {
+    "passed": false
+  },
+  "art_direction": {
+    "passed": false
+  }
+}

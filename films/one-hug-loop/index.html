@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151e1b"><title>就抱一下 · 先别费劲</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151e1b;color:#fff5dc;font:15px system-ui,sans-serif}
+main{display:grid;width:min(100%,437px);margin:auto;padding: max(12px,env(safe-area-inset-top)) 15px max(18px,env(safe-area-inset-bottom));gap:13px}
+header,footer,nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+small,footer{color:#b5c1b8;font-size:13px;letter-spacing:.04em}
+h1{margin:2px 0;font-size:23px}video{display:block;margin:auto;width:min(100%,39vh);width:min(100%,max(33svh,calc((100svh - 186px)*.5625)));aspect-ratio:9/16;object-fit:contain;background:#0a0f0d;border-radius:8px}
+button{flex:1;padding:12px 4px;border-radius:8px;font:600 15px system-ui;border:0;background:#ffdb9f;color:#382410;cursor:pointer}
+button+button{background:#274137;color:#c9f4df}a{color:#d7eadf;text-underline-offset:4px;padding:6px 0}
+@media(orientation:landscape) and (max-height:530px){main{width:min(100%,680px);grid-template-columns:43% 1fr;align-items:center}video{grid-area:1/1/4/2;width:min(100%,50vh)}}
+</style></head>
+<body><main><header><div><small>先别费劲　/　极速预览</small><h1>就抱一下</h1></div><small>新版　 · 　27 秒</small></header>
+<video controls preload="metadata" playsinline poster="cover.jpg" src="film.mp4" aria-label="就抱一下，新版"></video>
+<nav><button onclick="startAt(0)">从头播放</button><button onclick="startAt(16.5)">只看结尾</button></nav>
+<footer><span>270 × 480　·　12 帧/秒</span><a href="film.mp4">直接播放</a><a href="one-hug-loop.zip" download>下载 ZIP</a></footer>
+</main><script>function startAt(s){const v=document.querySelector("video");v.currentTime=s;v.play().catch(()=>{v.controls=true})}</script></body></html>

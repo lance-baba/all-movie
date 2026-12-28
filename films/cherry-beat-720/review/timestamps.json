@@ -1,0 +1,14 @@
+{
+  "film.mp4": {
+    "frames": 480,
+    "max_error_s": 3.333333342681044e-07,
+    "frame_interval_min": 0.041665999999999315,
+    "frame_interval_max": 0.04166700000000034
+  },
+  "phone.mp4": {
+    "frames": 480,
+    "max_error_s": 3.333333342681044e-07,
+    "frame_interval_min": 0.041665999999999315,
+    "frame_interval_max": 0.04166700000000034
+  }
+}

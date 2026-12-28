@@ -1,0 +1,28 @@
+{
+  "socket": {
+    "stream": {
+      "codec_name": "h264",
+      "width": 720,
+      "height": 1280,
+      "duration": "24.500000",
+      "nb_frames": "588"
+    },
+    "peak": -3.9,
+    "LUFS": -17.6,
+    "shortfall_px": 45.0,
+    "poses": 144
+  },
+  "meal": {
+    "stream": {
+      "codec_name": "h264",
+      "width": 720,
+      "height": 1280,
+      "duration": "24.500000",
+      "nb_frames": "588"
+    },
+    "peak": -2.7,
+    "LUFS": -15.9,
+    "shortfall_px": 276.0,
+    "poses": 144
+  }
+}

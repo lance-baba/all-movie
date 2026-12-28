@@ -1,0 +1,232 @@
+{
+  "0-35": {
+    "region": "FIC",
+    "locality": "\u6674\u7a97\u5bb6\u4e09\u53f7\u53a8\u623f",
+    "edition": "zh",
+    "place": "home",
+    "climate": "indoors",
+    "season": "summer",
+    "occasion": "daily",
+    "pets": "home",
+    "scale": "none",
+    "assets": [
+      "ROOM-008",
+      "PIT-001",
+      "FOOD-011",
+      "FOOD-012",
+      "CLOTH-01",
+      "HOME-017",
+      "ACT-002"
+    ]
+  },
+  "36-75": {
+    "region": "FIC",
+    "locality": "\u6674\u7a97\u5bb6\u4e09\u53f7\u53a8\u623f",
+    "edition": "zh",
+    "place": "home",
+    "climate": "indoors",
+    "season": "summer",
+    "occasion": "daily",
+    "pets": "home",
+    "scale": "none",
+    "assets": [
+      "ROOM-008",
+      "ACT-002",
+      "ACT-003",
+      "PIT-001",
+      "FOOD-011",
+      "FOOD-012",
+      "CLOTH-01",
+      "HOME-017"
+    ]
+  },
+  "76-107": {
+    "region": "FIC",
+    "locality": "\u6674\u7a97\u5bb6\u4e09\u53f7\u53a8\u623f",
+    "edition": "zh",
+    "place": "home",
+    "climate": "indoors",
+    "season": "summer",
+    "occasion": "daily",
+    "pets": "home",
+    "scale": "none",
+    "assets": [
+      "ROOM-008",
+      "ACT-002",
+      "ACT-003",
+      "PIT-001",
+      "FOOD-011",
+      "FOOD-012",
+      "CLOTH-01",
+      "HOME-017"
+    ]
+  },
+  "108-137": {
+    "region": "FIC",
+    "locality": "\u6674\u7a97\u5bb6\u4e09\u53f7\u53a8\u623f",
+    "edition": "zh",
+    "place": "home",
+    "climate": "indoors",
+    "season": "summer",
+    "occasion": "daily",
+    "pets": "home",
+    "scale": "none",
+    "assets": [
+      "ROOM-008",
+      "ACT-002",
+      "ACT-003",
+      "PIT-001",
+      "FOOD-011",
+      "FOOD-012",
+      "CLOTH-01",
+      "HOME-017"
+    ]
+  },
+  "138-205": {
+    "region": "FIC",
+    "locality": "\u6674\u7a97\u5bb6\u4e09\u53f7\u53a8\u623f",
+    "edition": "zh",
+    "place": "home",
+    "climate": "indoors",
+    "season": "summer",
+    "occasion": "daily",
+    "pets": "home",
+    "scale": "none",
+    "assets": [
+      "ROOM-008",
+      "ACT-002",
+      "ACT-003",
+      "PIT-001",
+      "FOOD-011",
+      "FOOD-012",
+      "CLOTH-01",
+      "HOME-017"
+    ]
+  },
+  "206-235": {
+    "region": "FIC",
+    "locality": "\u6674\u7a97\u5bb6\u4e09\u53f7\u53a8\u623f",
+    "edition": "zh",
+    "place": "home",
+    "climate": "indoors",
+    "season": "summer",
+    "occasion": "daily",
+    "pets": "home",
+    "scale": "none",
+    "assets": [
+      "ROOM-008",
+      "ACT-002",
+      "ACT-003",
+      "PIT-001",
+      "FOOD-011",
+      "FOOD-012",
+      "CLOTH-01",
+      "HOME-017"
+    ]
+  },
+  "236-269": {
+    "region": "FIC",
+    "locality": "\u6674\u7a97\u5bb6\u4e09\u53f7\u53a8\u623f",
+    "edition": "zh",
+    "place": "home",
+    "climate": "indoors",
+    "season": "summer",
+    "occasion": "daily",
+    "pets": "home",
+    "scale": "none",
+    "assets": [
+      "ROOM-008",
+      "ACT-002",
+      "ACT-003",
+      "PIT-001",
+      "FOOD-011",
+      "FOOD-012",
+      "CLOTH-01",
+      "HOME-017"
+    ]
+  },
+  "270-341": {
+    "region": "FIC",
+    "locality": "\u6674\u7a97\u5bb6\u4e09\u53f7\u53a8\u623f",
+    "edition": "zh",
+    "place": "home",
+    "climate": "indoors",
+    "season": "summer",
+    "occasion": "daily",
+    "pets": "home",
+    "scale": "none",
+    "assets": [
+      "ROOM-008",
+      "ACT-002",
+      "ACT-003",
+      "PIT-001",
+      "FOOD-011",
+      "FOOD-012",
+      "CLOTH-01",
+      "HOME-017"
+    ]
+  },
+  "342-367": {
+    "region": "FIC",
+    "locality": "\u6674\u7a97\u5bb6\u4e09\u53f7\u53a8\u623f",
+    "edition": "zh",
+    "place": "home",
+    "climate": "indoors",
+    "season": "summer",
+    "occasion": "daily",
+    "pets": "home",
+    "scale": "none",
+    "assets": [
+      "ROOM-008",
+      "ACT-002",
+      "ACT-003",
+      "PIT-001",
+      "FOOD-011",
+      "FOOD-012",
+      "CLOTH-01",
+      "HOME-017"
+    ]
+  },
+  "368-405": {
+    "region": "FIC",
+    "locality": "\u6674\u7a97\u5bb6\u4e09\u53f7\u53a8\u623f",
+    "edition": "zh",
+    "place": "home",
+    "climate": "indoors",
+    "season": "summer",
+    "occasion": "daily",
+    "pets": "home",
+    "scale": "none",
+    "assets": [
+      "ROOM-008",
+      "ACT-002",
+      "ACT-003",
+      "PIT-001",
+      "FOOD-011",
+      "FOOD-012",
+      "CLOTH-01",
+      "HOME-017"
+    ]
+  },
+  "406-479": {
+    "region": "FIC",
+    "locality": "\u6674\u7a97\u5bb6\u4e09\u53f7\u53a8\u623f",
+    "edition": "zh",
+    "place": "home",
+    "climate": "indoors",
+    "season": "summer",
+    "occasion": "daily",
+    "pets": "home",
+    "scale": "none",
+    "assets": [
+      "ROOM-008",
+      "ACT-002",
+      "ACT-003",
+      "PIT-001",
+      "FOOD-011",
+      "FOOD-012",
+      "CLOTH-01",
+      "HOME-017"
+    ]
+  }
+}

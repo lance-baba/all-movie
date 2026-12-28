@@ -1,0 +1,17 @@
+{
+  "link": "https://lance-baba.github.io/all-movie/hand-in-hand/?v=5e0ac47",
+  "commit": "5e0ac4791e81e13c5a69ccedea2bbb7a6615d1d8",
+  "range": {
+    "status": 206,
+    "bytes": [
+      130000,
+      130511
+    ]
+  },
+  "remoteSha256": {
+    "index.html": "ae1b15b21b66fbf727b204e503a6d859c572f31bb4ee2adacf52aa4d3039dce8",
+    "film.mp4": "64ead4f1a401ee9699293d562ec68af45f059700fa3a0f5d677058fcbacaa704",
+    "cover.jpg": "d139546b3334cf71a3f871db4e0f7e461965aab8ca945878651020031a1025b1",
+    "hand-in-hand.zip": "3c635263bf0f52688d4be391cad813c0af77ac9ef92b8a03904b93780ff8ae31"
+  }
+}

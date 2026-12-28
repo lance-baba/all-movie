@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10231f">
+<title>各有各的好处 · 先别费劲</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10231f;color:#fff4dd;font:15px system-ui,"PingFang SC",sans-serif}
+main{width:min(94vw,460px);margin:auto;padding:14px 0 24px;text-align:center}
+header{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 3% 12px}
+h1{font-size:21px;letter-spacing:.04em;margin:0}
+small{font-size:13px;color:#ffd09b}
+video{display:block;margin:auto;width:min(100%,39vh,414px);width:min(100%,39svh,414px);aspect-ratio:9/16;border-radius:14px;background:#041512}
+nav{display:flex;justify-content:center;gap:8px;margin:12px 0 8px}
+a,button{display:inline-block;background:#2b4941;color:white;padding:11px 15px;border-radius:28px;text-decoration:none;font-family:inherit;font-size:14px;line-height:1.55;border:0;cursor:pointer}
+a:first-child{background:#ffd4a2;color:#18342c;font-weight:600}
+a:focus-visible,button:focus-visible{outline:3px solid #faca91}
+p{font-size:12px;color:#c2d2cc;margin:6px 4px;line-height:1.6}
+details{margin:13px auto;width:min(100%,382px);border-top:1px solid #355048;padding:12px 0}
+summary{cursor:pointer;color:#ffd4a2;font-size:14px}
+#post{padding:10px 5px;color:#fff4dd;font-size:16px;text-align:left;white-space:pre-wrap;user-select:all;-webkit-user-select:all}
+#pin{font-size:14px;text-align:left;margin:16px 6px 5px}
+@media(max-width:335px){nav{gap:5px}a{padding:10px 11px}h1{font-size:19px}}
+@media(orientation:landscape) and (max-height:520px){header{display:none}main{width:min(94vw,670px);display:flex;align-items:center;gap:10px;justify-content:center;padding:8px}video{width:52vh;max-width:46vw;margin:0}main>div{max-width:46vw}nav{flex-wrap:wrap}a{padding:9px 12px}}
+</style>
+</head>
+<body>
+<main>
+<header><small>先别费劲　／　720P</small><h1>各有各的好处</h1></header>
+<video controls playsinline preload="metadata" poster="cover.jpg" src="film.mp4" aria-label="各有各的好处，20 秒中文高清版"></video>
+<div>
+<nav aria-label="影片文件"><a download="shake-shake-720.mp4" href="film.mp4">下载 MP4</a><a href="film.mp4">直接播放</a><a href="cover.jpg">看封面</a></nav>
+<p>20 秒 · 720 × 1280 · 24 帧/秒 · 中文配音和字幕</p>
+<p>原创三维动画 · AI 合成配音<br>工具效果为剧情演绎，未做实物对比测试</p>
+<details><summary>快手发布文案</summary>
+<p id="post">我就想撒点儿葱花，没想让它们一块儿下来啊😂
+#先别费劲 #冻葱花 #厨房小妙招 #动画短剧</p>
+<button id="copy" type="button" aria-live="polite">复制文案</button>
+<p id="pin">推荐置顶评论<br>你家冻葱花怎么存，拿出来才不结块？</p>
+</details>
+</div>
+</main>
+<script>
+const copy = document.getElementById('copy');
+copy.addEventListener('click',async ()=>{
+  const post=document.getElementById('post');
+  try{
+    await navigator.clipboard.writeText(post.textContent);
+    copy.textContent='已复制';
+  }catch{
+    const r=document.createRange();
+    r.selectNodeContents(post);
+    const sel=window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+    copy.textContent='请长按上方文字复制';
+  }
+});
+</script>
+</body>
+</html>

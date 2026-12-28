@@ -2,7 +2,7 @@
 #include "interior.h"
 #include "talent.h"
 #include "insert.h"
-float t,speech;
+float t,speech,clockTime;
 float ramp(float a,float b){return smooth(sat((t-a)/(b-a)));}
 float span(float a,float b,float c,float d){return ramp(a,b)-ramp(c,d);}
 float beat(float a,float width){return gauss((t-a)/width);}
@@ -16,10 +16,10 @@ int main(int argc,char**argv){
  auto readBytes=[](const char*path,void* data,size_t n){
   FILE*f=fopen(path,"rb");if(!f||fread(data,1,n,f)!=n)exit(3);fclose(f);};
  readBytes("../letters",textMap,sizeof textMap);readBytes("volume.bin",probes,sizeof probes);
- float voice[264];readBytes("../speech",voice,sizeof voice);
+ float voice[288];readBytes("../speech",voice,sizeof voice);
  int w=atoi(argv[1]);
  for(int j=2;j<argc;j++){
-  int i=atoi(argv[j]);t=i/12.f;speech=voice[i];double start=omp_get_wtime();
+  int i=atoi(argv[j]);clockTime=i/12.f;t=clockTime<7?clockTime:max(6.99f,clockTime-2);speech=voice[i];double start=omp_get_wtime();
   seed=1731;F=Frame{};
   for(auto &s:sets){s.tri.clear();s.mat.clear();}
   room(false);action();camera();

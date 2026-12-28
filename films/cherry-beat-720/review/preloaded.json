@@ -1,0 +1,27 @@
+{
+  "local": true,
+  "preloaded": true,
+  "muted": true,
+  "width": 720,
+  "rate": 1,
+  "ended": 20,
+  "error": null,
+  "total": 480,
+  "dropped": 0,
+  "callbacks": 475,
+  "first": [
+    0,
+    4892,
+    1
+  ],
+  "last": [
+    19.958333,
+    25058,
+    480
+  ],
+  "small": [
+    360,
+    640,
+    20
+  ]
+}

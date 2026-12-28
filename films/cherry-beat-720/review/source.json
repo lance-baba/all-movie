@@ -1,0 +1,70 @@
+{
+  "locked_shots": 11,
+  "cuts": [
+    [
+      0,
+      35
+    ],
+    [
+      36,
+      75
+    ],
+    [
+      76,
+      107
+    ],
+    [
+      108,
+      137
+    ],
+    [
+      138,
+      205
+    ],
+    [
+      206,
+      235
+    ],
+    [
+      236,
+      269
+    ],
+    [
+      270,
+      341
+    ],
+    [
+      342,
+      367
+    ],
+    [
+      368,
+      405
+    ],
+    [
+      406,
+      479
+    ]
+  ],
+  "captions": 13,
+  "mix": "6f325c04a5b25d67ec29f02c0db8b74eba93c73bc58945d558a84ee83eec6f5e",
+  "source_wave_count": 10,
+  "mouth_samples": 480,
+  "volume": "6ba48f1ae3ba74c846a6b6d673d6c37edfe5fc80661f800c3ea858fdb3e94fda",
+  "letters": "7a840c268e6faca8fffe19f0d842e8103dd1ce056d8a81d2ba8cb2197f3ad41b",
+  "press_frames": [
+    164,
+    212,
+    240,
+    260,
+    280,
+    298,
+    316
+  ],
+  "empty_press_frames": [
+    340,
+    460,
+    474
+  ],
+  "dry_press_before_reaction_frames": 2
+}

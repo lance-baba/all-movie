@@ -25,7 +25,7 @@ with sync_playwright() as p:
  v.evaluate('v=>{v.muted=true;v.play()}')
  page.wait_for_function('document.querySelector("video").ended',timeout=35000)
  data['end']=state()
- assert state()[0]==22 and state()[4] is None
+ assert state()[0]==24 and state()[4] is None
  v.evaluate('v=>v.currentTime=8.5')
  page.wait_for_function('!document.querySelector("video").seeking')
  print('seek',state(),flush=True)

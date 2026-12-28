@@ -26,7 +26,7 @@ float lean(float time){return -.24*smooth(sat((time-9.12)/.53))+.24*smooth(sat((
 void player(int id){
  bool dad=id==1,mom=id==2;
  bool son=id==0;
- float look=mom?.22+.6*ramp(19.62,20.1):.78*ramp(13,14)-.35*ramp(17,18);
+ float look=clockTime>=7&&clockTime<9?.74f: mom?.22+.6*ramp(19.62,20.1):.78*ramp(13,14)-.35*ramp(17,18);
  float smile=mom?.04+.88*ramp(19.36,19.93):.7*span(5.45,5.8,13,14)+.89*ramp(17,17.7);
  float puzzled=1-smile,nod=.44*beat(6,.16)+.8*beat(19.93,.29);
  float tilt=.04*sin(t*4)+(mom?-.116*ramp(19.25,19.8):.13*beat(17,.4));
@@ -80,7 +80,7 @@ void player(int id){
   }
  }
  stroke3(front(.002,-.026),front(-.005,-.034,.002),front(.001,-.034,.002),.00084,0x984f49);
- float mouth=speech*(mom?.013f:.018f);
+ float mouth=(clockTime>=7&&clockTime<9?0.f:speech)*(mom?.013f:.018f);
  auto lip=[&](float u,float v){
   float x=u*2-1;
   return front(x*(.015+.007*smile),-.055+x*x*(.008*smile-.002*puzzled)+(.1-v)*mouth*(1-x*x),.0014);

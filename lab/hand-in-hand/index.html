@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#112d29">
+<title>手给我 · 先别费劲</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#112d29;color:#fff6df;font:15px -apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif}
+main{width:min(100%,450px);margin:auto;padding:max(15px,env(safe-area-inset-top)) 18px max(15px,env(safe-area-inset-bottom));display:grid;gap:14px}
+header,nav,footer,.top{display:flex;align-items:center;justify-content:space-between;gap:7px}
+header{align-items:end}
+small,footer{font-size:13px;color:#bed3c7;font-weight:400}
+small{letter-spacing:.07em}
+h1{font-size:26px;margin:3px 0 0;font-weight:650;letter-spacing:.06em}
+svg{width:19px;height:23px;vertical-align:middle;margin-right:6px}
+video{display:block;width:min(100%,37vh);width:min(100%,max(31svh,calc((100svh - 201px)*.5625)));aspect-ratio:9/16;margin:auto;background:#0d1e1b;border-radius:10px;object-fit:contain;box-shadow:0 6px 20px #021b172e}
+button{background:#ffcf83;color:#39250c;border:none;font:600 15px system-ui;cursor:pointer;flex:1;padding:12px 1px;border-radius:9px}
+button+button{background:#275047;color:#f3f6e8}
+button:active{transform:translateY(2px)}a{color:#ecf2dc;text-underline-offset:4px;padding:5px 0}
+@media(orientation:landscape) and (max-height:540px){main{width:min(100%,690px);grid-template-columns:39% 1fr;align-items:center}video{grid-area:1/1/4/2;width:min(100%,51vh)}}
+</style>
+</head>
+<body><main>
+<header><div><small><svg viewBox="0 0 20 24" fill="none" stroke="#ffd397" stroke-width="2.3" stroke-linecap="round"><path d="M4 3h12q5 1 0 5l-6 3-6-3q-5-4 0-5M10 11v5q0 9-8 4v-3M10 16q0 9 8 4v-3"/></svg>先别费劲</small><h1>手给我</h1></div><small>有声试片　·　22 秒</small></header>
+<video controls playsinline webkit-playsinline preload="metadata" poster="cover.jpg" src="film.mp4" aria-label="手给我，极速预览版"></video>
+<nav><button onclick="playFrom(0)">从头播放</button><button onclick="playFrom(5.4)">看挂袋动作</button><button onclick="playFrom(12.2)">看结尾</button></nav>
+<footer><span>270 × 480</span><a href="film.mp4">直接播放</a><a href="hand-in-hand.zip" download>下载 ZIP</a></footer>
+</main><script>
+function playFrom(t){const v=document.querySelector("video");function start(){v.currentTime=t;v.play().catch(()=>{v.controls=true})}if(v.readyState)start();else{v.addEventListener("loadedmetadata",start,{once:true});v.load()}}
+</script></body></html>

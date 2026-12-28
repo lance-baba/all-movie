@@ -1,0 +1,5 @@
+{
+  "stereo": "Integrated loudness:\n    I:         -17.0 LUFS\n    Threshold: -27.7 LUFS\n\n  Loudness range:\n    LRA:         4.7 LU\n    Threshold: -37.7 LUFS\n    LRA low:   -21.0 LUFS\n    LRA high:  -16.2 LUFS\n\n  True peak:\n    Peak:       -4.4 dBFS\n[out#0/null @ 0x561482d76140] video:103KiB audio:3752KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  240 fps=0.0 q=-0.0 Lsize=N/A time=00:00:20.00 bitrate=N/A speed=  69x",
+  "mono": "Integrated loudness:\n    I:         -20.1 LUFS\n    Threshold: -30.7 LUFS\n\n  Loudness range:\n    LRA:         4.7 LU\n    Threshold: -40.8 LUFS\n    LRA low:   -24.0 LUFS\n    LRA high:  -19.2 LUFS\n\n  True peak:\n    Peak:       -4.4 dBFS\n[out#0/null @ 0x5652ae249140] video:103KiB audio:1876KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  240 fps=0.0 q=-0.0 Lsize=N/A time=00:00:20.00 bitrate=N/A speed= 124x",
+  "aac_sha256": "9769d3e3d8b47322b6dfaa26ea9b4d1dfbb57a6d546d1d036e1f53524a352842"
+}
