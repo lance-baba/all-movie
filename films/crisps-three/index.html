@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10191b">
+<title>录音为准 · 先别费劲 02 720P</title>
+<style>
+:root{color-scheme:dark;--paper:#faf4e8;--muted:#bbbcb3;--gold:#fac476;--line:#304147}*{box-sizing:border-box}
+body{margin:0;color:var(--paper);background:#10191b;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:0 clamp(16px,4vw,48px) 40px}
+header,footer,.heading,.bar,.links,.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:74px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:800;letter-spacing:.14em}
+.brand svg{width:29px;height:29px}.num{font:600 12px ui-monospace,monospace;color:var(--gold);letter-spacing:.11em}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,44px);letter-spacing:.01em;line-height:1.3}h2{font-size:17px}
+.heading{margin:26px 0 23px;align-items:end}.meta,.sectionhead span,footer,.sectionhead time{font-size:13px;color:var(--muted)}
+.screen{background:#0e100f;box-shadow:0 10px 30px #0002;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:9px}
+video{width:100%;height:100%;display:block;object-fit:contain}
+.fallback{padding:16px 0;color:var(--gold)}.bar{margin:17px 0 24px}.bar strong{font-size:15px}
+.bar b{color:var(--gold);font:500 14px ui-monospace,monospace;letter-spacing:.03em;margin-right:13px}
+.links{gap:18px}a{color:var(--muted);font-size:14px;text-underline-offset:4px}a:hover{color:var(--paper)}
+.links a{color:var(--gold);text-decoration:none;white-space:nowrap}
+.sectionhead{border-top:1px solid var(--line);padding-top:18px;margin-bottom:12px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+button{font:inherit;cursor:pointer;text-align:left;border:1px solid var(--line);border-radius:7px;color:var(--paper);background:#182426;padding:12px 15px;min-height:73px}
+button:hover{background:#223738}button span{display:block;font:13px ui-monospace,monospace;letter-spacing:.05em;color:var(--muted);margin-bottom:5px}
+button[aria-current]{border-color:var(--gold);background:#362d22}button[aria-current] span{color:var(--gold)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+@media(min-width:900px) and (min-height:640px){.screen{max-height:68vh;margin:auto;max-width:100%}}
+@media(max-width:720px){header{height:55px}.heading{margin:19px 0 14px;display:block}.meta{margin-top:5px}.screen{border-radius:5px}.bar{margin:12px 0 16px}.links{gap:12px}.links a{font-size:13px}.bar strong{font-size:14px}.bar b{display:none}nav{grid-template-columns:1fr 1fr;gap:8px}button{padding:10px 12px;min-height:64px;font-size:15px}button span{font-size:12px}.sectionhead{padding-top:14px;margin-bottom:10px}footer{font-size:12px}footer a{font-size:12px}}
+@media(max-width:350px){.links a:last-child{display:none}button{font-size:14px}}
+details{margin-top:20px;color:var(--muted);font-size:14px}summary{cursor:pointer;width:max-content}details p{padding:8px 0}details a{margin-right:20px}
+.takes{margin-top:20px}.takes .sectionhead a{color:var(--gold);font-size:13px}.jumps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 16px}.jumps a{font-size:14px;line-height:2;text-decoration:none;color:#dfdbd2;border-bottom:1px solid #304147}.jumps a:hover{color:var(--gold)}
+video{background:#0d1012}.screen{background:#0d1012}
+@media(max-width:720px){.takes{margin-top:14px}.jumps{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}.jumps a{font-size:13px}.bar strong{max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#fac476" stroke-width="2.3"><circle cx="16" cy="16" r="14"/><path d="M7 16h2m2-4v8m5-12v16m5-12v8m2-4h2" stroke-linecap="round"/></svg>先别费劲</div><div class="num">720P &nbsp; / &nbsp; 02</div></header>
+<section class="heading"><h1>录音为准</h1><div class="meta">03:00　中文配音 · 中文字幕　建议开声音</div></section>
+<div class="screen"><video id="video" poster="cover.jpg" src="film.mp4" preload="metadata" playsinline controls aria-label="录音为准，三分钟720P"></video></div>
+<p class="fallback" id="notice" hidden>播放器未能加载，请尝试下方的 MP4 直链。</p>
+<div class="bar"><strong><b id="now">00:00</b><span id="current">六天的碗</span></strong><div class="links"><a href="film.mp4">直开 MP4 ↗</a><a href="download.mp4" download="recorder-3min.mp4">保存视频 ↓</a></div></div>
+<div class="sectionhead"><h2>分段回看</h2><span>点击跳到对应时间</span></div>
+<nav aria-label="章节">
+<button data-start="0" aria-current="true"><span>00:00</span>六天的碗</button>
+<button data-start="17.54"><span>00:17</span>盖子不对劲</button>
+<button data-start="47.35"><span>00:47</span>昨晚的录音</button>
+<button data-start="75.07"><span>01:15</span>冰箱在沙发里？</button>
+<button data-start="96.54"><span>01:36</span>拿另一罐试试</button>
+<button data-start="121.68"><span>02:01</span>还有一小片</button>
+<button data-start="145.27"><span>02:25</span>再听一遍</button>
+<button data-start="163.14"><span>02:43</span>接着放</button>
+</nav>
+<section class="takes" aria-label="动作回看"><div class="sectionhead"><h2>动作回看</h2><a href="/ep2-hd/">上一版 · 05:00 ↗</a></div><div class="jumps">
+<a href="#44">00:44　转身离开厨房</a><a href="#52.3">00:52　屈膝落座</a><a href="#75.07">01:15　手掌扫过坐垫</a><a href="#80.16">01:20　握稳提起</a><a href="#98.32">01:38　扶罐扣盖</a><a href="#124.14">02:04　翻转检查胶圈</a>
+</div></section>
+<details><summary>剧本与分镜（含结局）</summary><p>77 个镜头　·　61 句对白　·　6 处声音字幕</p><a href="lines.txt">中文剧本</a><a href="shots.jpg">分镜抽帧</a><a href="story.txt">编剧笔记</a><a href="post.txt">文案草稿</a></details>
+<footer><span>内部审片 · 合成配音</span><a href="zh.srt" download>字幕 SRT</a><a href="CREDITS.md">动作与声音署名</a></footer>
+</main>
+<script>
+const v=document.querySelector('video'), chapters=[...document.querySelectorAll('button')], notice=document.querySelector('#notice');
+function refresh(){
+ const t=v.currentTime||0, two=x=>String(Math.floor(x)).padStart(2,'0');
+ document.querySelector('#now').textContent=two(Math.floor(t/60))+':'+two(t%60);
+ const active=chapters.filter(b=>+b.dataset.start<=t).pop();
+ for(const b of chapters)if(b===active)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+ document.querySelector('#current').textContent=active.lastChild.nodeValue;
+}
+for(const b of chapters)b.onclick=()=>{v.currentTime=+b.dataset.start;refresh();if(v.getBoundingClientRect().bottom<50)v.scrollIntoView({block:'center'});
+v.play().catch(e=>{if(e.name!=='AbortError')notice.hidden=false})};
+function seekLink(){
+ const t=Number(location.hash.slice(1));
+ if(Number.isFinite(t)&&t>0&&t<180){v.currentTime=t;refresh();}
+}
+for(const a of document.querySelectorAll('.jumps a'))a.onclick=(e)=>{
+ e.preventDefault(); history.replaceState(null,'',a.hash);seekLink();v.play().catch(()=>{});v.scrollIntoView({block:'center',behavior:'smooth'});
+};
+if('mediaSession'in navigator && 'MediaMetadata'in window){
+ navigator.mediaSession.metadata=new MediaMetadata({title:'录音为准',artist:'先别费劲',artwork:[{src:'cover.jpg',type:'image/jpeg'}]});
+}
+v.onloadedmetadata=seekLink;window.onhashchange=seekLink;if(v.readyState>=1)seekLink();
+v.ontimeupdate=refresh;v.onseeked=refresh;v.onplaying=()=>notice.hidden=true;v.onerror=()=>notice.hidden=false;
+</script></body></html>

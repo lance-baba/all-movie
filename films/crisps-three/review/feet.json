@@ -1,0 +1,20 @@
+{
+  "right": {
+    "stance_pairs": 26,
+    "max_ankle_step_in_stance_m": 0.0,
+    "max_ankle_drift_seated_m": 0.0,
+    "max_step_height_m": 0.07061,
+    "kitchen_stance_pairs": 17,
+    "max_kitchen_ankle_step_m": 3.000000000030756e-06
+  },
+  "left": {
+    "stance_pairs": 24,
+    "max_ankle_step_in_stance_m": 0.0,
+    "max_ankle_drift_seated_m": 0.0,
+    "max_step_height_m": 0.07096,
+    "kitchen_stance_pairs": 15,
+    "max_kitchen_ankle_step_m": 3.999999999892978e-06
+  },
+  "peak_forward_lean_frame": 809,
+  "lowest_pelvis_frame": 820
+}
