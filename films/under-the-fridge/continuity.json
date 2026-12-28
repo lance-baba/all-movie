@@ -1,0 +1,24 @@
+{
+  "region": "FIC",
+  "locality": "晴窗家厨房",
+  "edition": "zh",
+  "place": "home",
+  "climate": "indoors",
+  "season": "spring",
+  "occasion": "daily",
+  "pets": "home",
+  "scale": "m",
+  "start": 0,
+  "end": 1079,
+  "assets": [
+    "ROOM-008",
+    "ACT-002",
+    "CAT-01",
+    "LT-NUT-01",
+    "LT-SCP-01",
+    "LT-RUL-01",
+    "LT-TOY-01",
+    "LT-KIT-01",
+    "LT-FRD-01"
+  ]
+}
