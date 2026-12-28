@@ -13,6 +13,20 @@ def check(root,mode):
         p=root/name
         require(p.is_file() and p.stat().st_size>0,'missing '+name)
         return p
+    # Registered shoots pin the shot lists with their other production inputs.
+    # Existing standalone archives have neither the flag nor a shot list.
+    assets=root/'assets.json'
+    pinned=read('lock.json').get('files',{})
+    profile=read('profile.json')
+    if assets.exists() or 'assets.json' in pinned or profile.get('asset_registry'):
+        require(assets.is_file() and pinned.get('assets.json')==hashlib.sha256(assets.read_bytes()).hexdigest(),
+                'assets.json missing or changed')
+        runner=Path(__file__).resolve().parents[2]/'assets'/'registry.py'
+        require(runner.is_file(),'missing asset registry')
+        import subprocess
+        run=subprocess.run([sys.executable,str(runner),'shoot',str(assets.resolve())],
+                           capture_output=True,text=True)
+        require(run.returncode==0,run.stderr.strip() or 'asset check failed')
     import stills
     if mode in ('stills','art'):
         stills.evidence(root,mode=='art')
