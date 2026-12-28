@@ -1,10 +1,14 @@
 # 先别费劲 · 第一集《我就吃一片》
 
-[本地播放](index.html) · [三分钟试映版](film.mp4) · [动作抽帧](review/actions.jpg) · [中文台本](PUBLISH.md) · [审片记录](REVIEW.md)
+[本地播放](index.html) · [手部前后对比](review/compare.jpg) · [三分钟试映版](film.mp4) · [动作抽帧](review/actions.jpg) · [中文台本](PUBLISH.md) · [审片记录](REVIEW.md)
 
 两人争最后一个红苹果。她先挑一片，剩下全归他。苹果多厚、皮和核留不留，全听他的。连机器的摇把都交到了他手里。
 
-横屏 16∶9，640 × 360，每秒 24 帧。一个镜头从第 0 帧算到第 4319 帧。普通话双人配音，画内没有文字标牌。字幕在最后一次编码时加入。此版用来检查三分钟的表演节奏、手部操作和运镜舒适度。审片页能直接回看六处动作，默认从头连续播放。
+横屏 16∶9，640 × 360，每秒 24 帧。一个镜头从第 0 帧算到第 4319 帧。普通话双人配音，画内没有文字标牌。字幕在最后一次编码时加入。此版用来检查三分钟的表演节奏、手部操作和运镜舒适度。审片页能直接回看十四处动作，默认从头连续播放。
+
+## 手部修订
+
+原试片见长镜头分支提交 `bb7a40a`。同一机位的三个对照时刻是第 226、290、364 帧。修订版分别处理托举、摊手和拒接。给动作不同的起手和放开时机，避免空手做出摇机器的手势。详见 [检查记录](review/hands.json)。
 
 ## 动作与镜头
 
@@ -21,7 +25,7 @@
 ## 制作
 
 - 动作由 timing.h 逐秒计算。拿红苹果用 0.64 秒，怕被抢而缩手用 0.33 秒，压扳手用 0.39 秒，拉开第二段螺旋用 0.79 秒。两轮手摇各转 18 圈。开始、放慢、换手势和停下都有独立的计时。对白保持原采样速度。
-- camera.cpp 只改变机位、朝向和视野，不随曲柄旋转。人物边说话边做事。people.h 和 portrait.h 处理双手、目光和说话表情。dialogue.py 从两路原声生成口型包络。
+- camera.cpp 只改变机位、朝向和视野，不随曲柄旋转。人物边说话边做事。people.h 和 portrait.h 处理站位、目光和说话表情。hands.h 根据上臂、前臂和道具位置计算手腕与五指，分别控制双手。dialogue.py 从两路原声生成口型包络。
 - props.h 按丝杆进度更新果皮、果核与果肉。红苹果的果肉是一条有厚度的连续螺旋，按两手间距展开。接触、变形和果皮的落点都是程序动画。刀刃路径和夹持动作属于剧情示意。
 - [资产编号](props.tsv) 和 [本集场景](continuity.json) 记录厨房、两名角色、机器、食材及其地区范围。角色使用虚构家庭设定。片中的食材与厨具为通用款。
 - [对白和语气](script.tsv)、audio 目录的合成声、[音乐和音效](post/bed.m4a) 与 [字幕](zh.srt) 单独保存。更换语言时可重新编剧并重排动作。原始动画底片没有字幕。
@@ -45,9 +49,9 @@ python ../../skills/cinematic/gate.py . plan
 python dialogue.py
 bash build.sh
 python review/repeat.py
-python render.py > "$B/all.log" 2>&1
+python review/hands.py
 python post/mix.py
-python post/finish.py
+python post/retake.py > "$B/all.log" 2>&1
 python review/dialogue_check.py
 python review/motion.py
 python review/check.py
@@ -55,5 +59,7 @@ python review/playback.py
 python review/report.py
 sha256sum -c SHA256SUMS
 ```
+
+`post/retake.py` 直接读取已有 film.mp4 的音轨。也可以用环境变量 `AUDIO_REFERENCE` 指定上一版完整 MP4 文件。上面的混音步骤是为了核对原始录音和字幕。对照图用 `python review/compare.py 上一版.mp4` 重新生成。用 `python review/compare_clip.py 上一版.mp4 check.mp4` 生成同步对比视频。脚本默认测试本地播放页，设置 `PREVIEW_URL` 时另测带有省流版和 11 秒同步对照的审片服务。
 
 如需只复查换刀，可单独运行 `FIRST=2520 STOP=2736 TAKE=blade python render.py`。起止范围包含第 2520 帧，不含第 2736 帧。自选帧使用 `python shoot.py 95 2674 3273 3757`。修改台词、动作或场景后需要重新执行 `python plan.py`，检查样帧后再渲染。完整拍摄时每帧计算摄影机与场景的相交情况。如需单独复算所有机位，先用 `bash review/replay.sh`，再用 `python review/motion.py` 比对。

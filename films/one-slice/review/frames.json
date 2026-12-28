@@ -5,9 +5,9 @@
       4319
     ]
   ],
-  "mean_adjacent_delta": 5.102783679962158,
-  "max_adjacent_delta": 14.69251823425293,
+  "mean_adjacent_delta": 4.974691390991211,
+  "max_adjacent_delta": 14.753327369689941,
   "max_delta_frame": 4230,
-  "minimum_std": 61.49112833689255,
+  "minimum_std": 60.63777177970039,
   "duplicate_pairs": 0
 }

@@ -12,6 +12,7 @@
     "frames": 0,
     "drops": 0
   },
+  "source": "mobile.mp4",
   "end": {
     "time": 180,
     "duration": 180,
@@ -30,6 +31,96 @@
     "frames": 4320,
     "drops": 4
   },
+  "seek 9.42": {
+    "time": 9.42,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4358,
+    "drops": 4
+  },
+  "seek 12.08": {
+    "time": 12.08,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4363,
+    "drops": 4
+  },
+  "seek 15.17": {
+    "time": 15.17,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4395,
+    "drops": 4
+  },
+  "seek 39": {
+    "time": 39,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4423,
+    "drops": 4
+  },
+  "seek 54.35": {
+    "time": 54.35,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4435,
+    "drops": 4
+  },
   "seek 65.5": {
     "time": 65.5,
     "duration": 180,
@@ -45,7 +136,61 @@
         180
       ]
     ],
-    "frames": 4360,
+    "frames": 4475,
+    "drops": 4
+  },
+  "seek 83": {
+    "time": 83,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4503,
+    "drops": 4
+  },
+  "seek 106.5": {
+    "time": 106.5,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4519,
+    "drops": 4
+  },
+  "seek 118.416": {
+    "time": 118.416,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4532,
     "drops": 4
   },
   "seek 139.75": {
@@ -63,7 +208,7 @@
         180
       ]
     ],
-    "frames": 4406,
+    "frames": 4578,
     "drops": 4
   },
   "seek 156.5": {
@@ -81,29 +226,11 @@
         180
       ]
     ],
-    "frames": 4422,
+    "frames": 4594,
     "drops": 4
   },
-  "320": {
-    "time": 156.5,
-    "duration": 180,
-    "width": 640,
-    "height": 360,
-    "playbackRate": 1,
-    "error": null,
-    "overflow": 0,
-    "cssWidth": 294,
-    "played": [
-      [
-        0,
-        180
-      ]
-    ],
-    "frames": 4422,
-    "drops": 4
-  },
-  "390": {
-    "time": 156.5,
+  "seek 178.125": {
+    "time": 178.125,
     "duration": 180,
     "width": 640,
     "height": 360,
@@ -117,11 +244,47 @@
         180
       ]
     ],
-    "frames": 4422,
+    "frames": 4601,
+    "drops": 4
+  },
+  "320": {
+    "time": 178.125,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 294,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4601,
+    "drops": 4
+  },
+  "390": {
+    "time": 178.125,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4601,
     "drops": 4
   },
   "844": {
-    "time": 156.5,
+    "time": 178.125,
     "duration": 180,
     "width": 640,
     "height": 360,
@@ -135,11 +298,11 @@
         180
       ]
     ],
-    "frames": 4422,
+    "frames": 4601,
     "drops": 4
   },
   "1280": {
-    "time": 156.5,
+    "time": 178.125,
     "duration": 180,
     "width": 640,
     "height": 360,
@@ -153,115 +316,277 @@
         180
       ]
     ],
-    "frames": 4422,
+    "frames": 4601,
     "drops": 4
   },
-  "cue 60": {
-    "time": 60.00264,
+  "cue 8": {
+    "time": 8.009356,
     "duration": 180,
     "width": 640,
     "height": 360,
     "playbackRate": 1,
     "error": null,
     "overflow": 0,
-    "cssWidth": 960,
+    "cssWidth": 359,
     "played": [
       [
         0,
         180
       ]
     ],
-    "frames": 4426,
+    "frames": 4605,
     "drops": 4
   },
-  "cue 81": {
-    "time": 81.009716,
+  "cue 11": {
+    "time": 11.015817,
     "duration": 180,
     "width": 640,
     "height": 360,
     "playbackRate": 1,
     "error": null,
     "overflow": 0,
-    "cssWidth": 960,
+    "cssWidth": 359,
     "played": [
       [
         0,
         180
       ]
     ],
-    "frames": 4454,
+    "frames": 4633,
+    "drops": 4
+  },
+  "cue 14": {
+    "time": 14.006406,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4637,
+    "drops": 4
+  },
+  "cue 37": {
+    "time": 37.011677,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4665,
+    "drops": 4
+  },
+  "cue 50": {
+    "time": 50.009919,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4669,
+    "drops": 4
+  },
+  "cue 59": {
+    "time": 59.012743,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4697,
+    "drops": 4
+  },
+  "cue 64": {
+    "time": 64.009323,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4701,
+    "drops": 4
+  },
+  "cue 80": {
+    "time": 80.006982,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4705,
     "drops": 4
   },
   "cue 105": {
-    "time": 105.017935,
+    "time": 105.010774,
     "duration": 180,
     "width": 640,
     "height": 360,
     "playbackRate": 1,
     "error": null,
     "overflow": 0,
-    "cssWidth": 960,
+    "cssWidth": 359,
     "played": [
       [
         0,
         180
       ]
     ],
-    "frames": 4482,
+    "frames": 4733,
     "drops": 4
   },
-  "cue 129": {
-    "time": 129.019532,
+  "cue 117": {
+    "time": 117.008488,
     "duration": 180,
     "width": 640,
     "height": 360,
     "playbackRate": 1,
     "error": null,
     "overflow": 0,
-    "cssWidth": 960,
+    "cssWidth": 359,
     "played": [
       [
         0,
         180
       ]
     ],
-    "frames": 4510,
+    "frames": 4761,
     "drops": 4
   },
-  "cue 151": {
-    "time": 151.661894,
+  "cue 147": {
+    "time": 147.007243,
     "duration": 180,
     "width": 640,
     "height": 360,
     "playbackRate": 1,
     "error": null,
     "overflow": 0,
-    "cssWidth": 960,
+    "cssWidth": 359,
     "played": [
       [
         0,
         180
       ]
     ],
-    "frames": 4553,
+    "frames": 4789,
+    "drops": 4
+  },
+  "cue 154": {
+    "time": 154.008246,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4793,
+    "drops": 4
+  },
+  "cue 174": {
+    "time": 174.007615,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4797,
     "drops": 4
   },
   "cue 0": {
-    "time": 0.00134,
+    "time": 0.007768,
     "duration": 180,
     "width": 640,
     "height": 360,
     "playbackRate": 1,
     "error": null,
     "overflow": 0,
-    "cssWidth": 960,
+    "cssWidth": 359,
     "played": [
       [
         0,
         180
       ]
     ],
-    "frames": 4557,
+    "frames": 4801,
     "drops": 4
+  },
+  "synchronized_compare": {
+    "time": 11,
+    "duration": 11,
+    "width": 640,
+    "height": 720,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        11
+      ]
+    ],
+    "frames": 264,
+    "drops": 0
   }
 }

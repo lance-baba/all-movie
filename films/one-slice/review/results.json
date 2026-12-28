@@ -4,10 +4,11 @@
     "audio": "review/audio.json",
     "frames": "review/frames.json",
     "decode": "review/decode.json",
-    "playback": "review/playback.json"
+    "playback": "review/playback.json",
+    "hands": "review/hands.json"
   },
-  "digest": "ed65cb4406c32eeeefd6c72b5698ffdb4ef5b1b3115c79fc886a127d72051dc4",
-  "lock": "9b8c343317be993d8676f558f7a4950e6992ea6cf22788c49c7b7fede24d7a01",
+  "digest": "56dee9f2973deb6e994b8170d2839e6372f5198f66479d0689964acab0a9285e",
+  "lock": "f267fbfddc8a31a9c44580ff65e544f21b2463779137039cfcdbd690f9f597c0",
   "technical_pass": true,
   "normal_speed_review": {
     "passed": false

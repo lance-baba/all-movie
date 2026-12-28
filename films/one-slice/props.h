@@ -1,3 +1,4 @@
+const M redSkin(0xdf2526,ENAMEL),greenSkin(0x91b834,ENAMEL),meat(0xffdc84),cut(0xffecbb),shadeGold(0xcf8431);
 // Kitchen island in front of the gas range. A thin mat catches the peel.
 void dish(V p,float r,M glaze){
  auto f=place(p,X*r,Y*r,Z*r);
@@ -13,6 +14,13 @@ void counter(){
  for(int i=-4;i<=4;i++)box({0,.0004,.081*i},{1.65,.00035,.00049},M(0x794130));
  for(auto p:{redDock,limeDock})dish(p-Y*p.y,.122,p.x<0?M(0x166273,ENAMEL):M(0xf0d19a,ENAMEL));
  dish(testPiece-Y*testPiece.y,.103,M(0xeee3c9,ENAMEL));
+ // Leave two reference slices on the saucer when the top one is lifted.
+ for(int j=0;j<2;j++){
+  V p=testPiece-Y*(.014-.007*j)+X*(j?-.008:.009);
+  pipe(p-Y*.0035,p+Y*.0035,.035,cut,42);
+  ring(p,X,Z,.034,.0036,redSkin,40);
+  ring(p+Y*.0035,X,Z,.008,.0015,shadeGold,26);
+ }
  dish({.28,0,.185},.103,blue);
  auto q=pose({-.565,0,.08},-.19,0);
  for(int i=0;i<18;i++)for(int k=0;k<25;k++){
@@ -111,7 +119,6 @@ void machine(){
  F=q;
 }
 float shape(float s){return .054*powf(max(.0001f,1-s*s),.45f)*(1+.088*s);}
-const M redSkin(0xdf2526,ENAMEL),greenSkin(0x91b834,ENAMEL),meat(0xffdc84),cut(0xffecbb),shadeGold(0xcf8431);
 void whole(V centre,bool red,float turn,float peel,float lean){
  // Polar axis along X. Lenticels, stem and leaf rotate with the fruit.
  auto a=pose(centre,0,turn,lean);

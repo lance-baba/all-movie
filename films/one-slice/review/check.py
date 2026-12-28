@@ -22,7 +22,13 @@ for layout,filter in [('stereo',''),('mono','pan=mono|c0=0.5*c0+0.5*c1,')]:
  s=call('ffmpeg','-i','film.mp4','-af',filter+'ebur128=peak=true','-f','null','-').decode().split('Summary:')[-1]
  audio[layout]=s.strip()
  assert float(re.search(r'Peak:\s+([-0-9.]+)',s)[1])<0
-audio['aac_sha256']=sums[0];save('audio',audio)
+audio['aac_sha256']=sums[0]
+# Preserve the exact previous mix when the previous movie is available.
+import os
+if 'AUDIO_REFERENCE' in os.environ:
+ ref=call('ffmpeg','-v','error','-i',os.environ['AUDIO_REFERENCE'],'-vn','-c:a','copy','-f','adts','-')
+ assert hashlib.sha256(ref).hexdigest()==sums[0]
+save('audio',audio)
 buf=call('ffmpeg','-v','error','-i','film.mp4','-vf','scale=256:144','-pix_fmt','rgb24','-f','rawvideo','-')
 x=np.frombuffer(buf,np.uint8).reshape(4320,144,256,3)
 sd=min(f.std() for f in x)
@@ -39,4 +45,4 @@ def sheet(ix,w,name):
  for j,i in enumerate(ix):out.paste(Image.fromarray(x[i]),(256*(j%w),144*(j//w)))
  out.save('review/'+name+'.jpg',quality=93)
 sheet([0,97,212,363,537,725,953,1252,1325,1488,1570,1760,1990,2126,2360,2616,2825,3120,3332,3550,3668,3757,4150,4294],4,'cuts')
-sheet([7,14,21,29,1449,1467,1481,1507,1956,2034,2103,2197,3145,3273,3434,3541,3671,3712,3732,3754,4258,4276,4281,4289],4,'actions')
+sheet([95,226,286,374,724,937,1283,1305,1459,1572,1780,1990,2410,2560,2836,2987,3273,3565,3620,3757,3972,4267,4275,4294],4,'actions')

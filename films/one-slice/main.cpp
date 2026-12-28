@@ -35,6 +35,7 @@ int main(int argc,char**argv){
   for(int m=0;m<2;m++){voice[m]=voices[frame][m];syllable[m]=voices[frame][2+m];}
   for(int k=0;k<3;k++){sets[k].tri.clear();sets[k].mat.clear();}
   home::bindings.resize(nm);F=Frame{};camera();
+  if(getenv("ONLY_HANDS")){cast();continue;}
   place(origin);machine();apples();F=Frame{};cast();
   commit();
   checkRoute(frame);

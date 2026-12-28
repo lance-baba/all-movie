@@ -29,10 +29,11 @@ tr=tr.replace(' if(!(flags&8))amb=', ''' V fill=amb*c;
  return haze(a,t);''').replace('bounceDot(n,d)','(d-n*(2*d.dot(n))).dot(sun)')
 tr=tr.replace('if(k==LIGHT)return haze(c,t);','if(k==LIGHT){if(!depth)guide={n,t,0,0,V(),V()};return haze(c,t);}')
 tr=tr.replace('V sky(V d){','#include "sunlight.h"\nV sky(V d){')
+tr=tr.replace('rtcSetGeometryMask(g,i?2:1);','if(!first)rtcSetGeometryBuildQuality(g,RTC_BUILD_QUALITY_LOW);rtcSetGeometryMask(g,i?2:1);')
 # Keep the kitchen BVH across frames. Embree uses IDs 3..5 for actors.
 tr=tr.replace('auto dev=rtcNewDevice("threads=4");world=rtcNewScene(dev);','''static auto dev=rtcNewDevice("threads=4");
  static bool first=true;
- if(first){world=rtcNewScene(dev);rtcSetSceneFlags(world,RTC_SCENE_FLAG_DYNAMIC);}
+ if(first){world=rtcNewScene(dev);rtcSetSceneFlags(world,RTC_SCENE_FLAG_DYNAMIC);rtcSetSceneBuildQuality(world,RTC_BUILD_QUALITY_LOW);}
  else if(rtcGetGeometry(world,3)) rtcDetachGeometry(world,3);
  ''').replace('rtcAttachGeometryByID(world,g,i);','rtcAttachGeometryByID(world,g,i+(first?0:3));').replace('rtcCommitScene(world);rtcReleaseDevice(dev);','rtcCommitScene(world);first=false;')
 tr=tr.replace('auto m=sets[r.hit.geomID].mat[id];','auto m=(r.hit.geomID<3?permanent[r.hit.geomID]:sets[r.hit.geomID-3]).mat[id];')

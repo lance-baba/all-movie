@@ -2,10 +2,10 @@
   "frames_checked_vs_render": 4320,
   "fps": 24,
   "roll_deg": 0,
-  "distance_m": 13.46595980463205,
+  "distance_m": 13.465960432476532,
   "max_translation_m_s": 0.389400203389775,
-  "max_pan_tilt_deg_per_frame": 0.3362277349148367,
-  "max_pan_tilt_deg_s": 8.069465637956082,
+  "max_pan_tilt_deg_per_frame": 0.3363397964499304,
+  "max_pan_tilt_deg_s": 8.07215511479833,
   "peak_pan_tilt_time_s": 0.6666666666666666,
   "horizontal_fov_deg": [
     40.13786729443293,
