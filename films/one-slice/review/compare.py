@@ -16,10 +16,10 @@ def font(size):
 def compare(before, after, output):
     result = Image.new('RGB',(1290,1170),'#111d20')
     ink = ImageDraw.Draw(result)
-    for j, (file, title) in enumerate([(before,'原版'),(after,'手部修订版')]):
+    for j, (file, title) in enumerate([(before,'上版'),(after,'薄片取放修订版')]):
         x = 650*j
         ink.text((x+22,33),title,font=font(32),fill=['#e4e7e6','#ffcc73'][j],anchor='lm')
-        for k,i in enumerate([226,290,364]):
+        for k,i in enumerate([938,960,991]):
             img = frame(file,i)
             result.paste(img,(x,70+k*370))
     result.save(output,quality=95,subsampling=0)

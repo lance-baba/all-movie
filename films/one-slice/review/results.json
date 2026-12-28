@@ -7,8 +7,8 @@
     "playback": "review/playback.json",
     "hands": "review/hands.json"
   },
-  "digest": "56dee9f2973deb6e994b8170d2839e6372f5198f66479d0689964acab0a9285e",
-  "lock": "f267fbfddc8a31a9c44580ff65e544f21b2463779137039cfcdbd690f9f597c0",
+  "digest": "0f463d6ba6a14e9da9007ac3234e8604a74c43cb30f56beeb4bb46a2281c6136",
+  "lock": "38562e69fac922f27ac91344e895a4abe11d1f44a222cf33c8548bbf7363bdc4",
   "technical_pass": true,
   "normal_speed_review": {
     "passed": false

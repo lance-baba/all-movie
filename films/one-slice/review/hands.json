@@ -76,9 +76,65 @@
     57.417,
     64.507
   ],
+  "slice_length_variation_mm": [
+    0.016,
+    0.023
+  ],
+  "slice_fingers_0_1_mm": [
+    18.111,
+    18.128
+  ],
+  "slice_fingers_0_2_mm": [
+    36.069,
+    36.085
+  ],
+  "slice_fingers_0_3_mm": [
+    54.61,
+    54.628
+  ],
+  "slice_fingers_0_4_mm": [
+    21.255,
+    37.987
+  ],
+  "slice_fingers_1_2_mm": [
+    18.441,
+    18.458
+  ],
+  "slice_fingers_1_3_mm": [
+    37.374,
+    37.392
+  ],
+  "slice_fingers_1_4_mm": [
+    25.801,
+    48.022
+  ],
+  "slice_fingers_2_3_mm": [
+    18.974,
+    18.992
+  ],
+  "slice_fingers_2_4_mm": [
+    42.947,
+    59.491
+  ],
+  "slice_fingers_3_4_mm": [
+    64.614,
+    71.594
+  ],
+  "slice_wrist_degrees": [
+    5.444,
+    48.338
+  ],
   "slice_pinch_mm": [
-    23.991,
-    24.01
+    21.789,
+    21.811
+  ],
+  "slice_pad_0_to_rim_mm": [
+    9.788,
+    9.808
+  ],
+  "slice_pad_4_to_rim_mm": [
+    11.993,
+    12.007
   ],
   "green_unsupported_steps": 0,
   "red_unsupported_steps": 0,

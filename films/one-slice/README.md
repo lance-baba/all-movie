@@ -8,7 +8,7 @@
 
 ## 手部修订
 
-原试片见长镜头分支提交 `bb7a40a`。同一机位的三个对照时刻是第 226、290、364 帧。修订版分别处理托举、摊手和拒接。给动作不同的起手和放开时机，避免空手做出摇机器的手势。详见 [检查记录](review/hands.json)。
+原试片见长镜头分支提交 `bb7a40a`，首次手部复拍见 `a4afe59`。本次用同一机位的第 938、960、991 帧对照取片动作。食指先拨出一片，拇指从下面接住，举起后转腕展示厚度。详见 [逐帧检查](review/hands.json) 和 [动捕资料及试验记录](review/MOCAP.md)。
 
 ## 动作与镜头
 
@@ -60,6 +60,10 @@ python review/report.py
 sha256sum -c SHA256SUMS
 ```
 
-`post/retake.py` 直接读取已有 film.mp4 的音轨。也可以用环境变量 `AUDIO_REFERENCE` 指定上一版完整 MP4 文件。上面的混音步骤是为了核对原始录音和字幕。对照图用 `python review/compare.py 上一版.mp4` 重新生成。用 `python review/compare_clip.py 上一版.mp4 check.mp4` 生成同步对比视频。脚本默认测试本地播放页，设置 `PREVIEW_URL` 时另测带有省流版和 11 秒同步对照的审片服务。
+`post/retake.py` 直接读取已有 film.mp4 的音轨。也可以用环境变量 `AUDIO_REFERENCE` 指定上一版完整 MP4 文件。上面的混音步骤是为了核对原始录音和字幕。对照图用 `python review/compare.py 上一版.mp4` 重新生成。用 `python review/compare_clip.py 上一版.mp4 check.mp4` 生成同步对比视频。脚本默认测试本地播放页，设置 `PREVIEW_URL` 时另测带有省流版和 8 秒同步对照的审片服务。
+
+### 仅复拍捏片动作
+
+完整复现可使用上面的命令。本次修订保留了 a4afe59 的原始全片相机日志和 MP4，另用 `python post/pinch.py 上一版.mp4` 重拍 36 至 44 秒。运行前需将上版渲染日志放在 `$B/before/all.log`。脚本只适用于这一版的 24 fps、48 帧关键帧间隔和两帧解码提前量。用 `python review/splice_check.py 上一版.mp4` 对视频其余部分逐帧检查，并逐包比较整条音轨。详见 [此次比对结果](review/splice.json)。
 
 如需只复查换刀，可单独运行 `FIRST=2520 STOP=2736 TAKE=blade python render.py`。起止范围包含第 2520 帧，不含第 2736 帧。自选帧使用 `python shoot.py 95 2674 3273 3757`。修改台词、动作或场景后需要重新执行 `python plan.py`，检查样帧后再渲染。完整拍摄时每帧计算摄影机与场景的相交情况。如需单独复算所有机位，先用 `bash review/replay.sh`，再用 `python review/motion.py` 比对。

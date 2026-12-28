@@ -60,7 +60,7 @@ with sync_playwright() as p:
   v.evaluate('v=>v.play()')
   page.wait_for_function('document.querySelector("video").ended')
   data['synchronized_compare']=state()
-  assert state()['height']==720 and state()['time']==11 and state()['error'] is None
+  assert state()['height']==720 and state()['time']==8 and state()['error'] is None
  assert not errors,errors
  print(data['end'])
  Path('review/playback.json').write_text(json.dumps(data,indent=2)+'\n')

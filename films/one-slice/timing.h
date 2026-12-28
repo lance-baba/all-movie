@@ -67,5 +67,12 @@ V ribbonCentre(){
  return blend(p,V(.226,.064,.16),S(170.69,171.67),.014);
 }
 V coilEnd(float s){return ribbonCentre()+ribbonAxis()*(s*(.037+.5*extension()));}
-V samplePos(){return blend(testPiece,V(-.069,.217,-.021),on(38.32,39.05,42.06,42.79),.035);}
-float sampleTilt(){return 1.24*on(38.35,39.11,42.04,42.76);}
+// Draw one slice to the edge, lift, show its face, then show its thickness.
+V samplePos(){
+ float lift=on(38.32,39.05,42.06,42.79);
+ V rim=testPiece-X*(.030*on(38.06,38.28,42.82,43.03));
+ return blend(rim,V(-.069,.217,-.021),lift,.035);
+}
+float sampleTilt(){
+ return 1.24*on(38.35,39.11,42.04,42.76)-.64*on(40.41,41.19,41.53,42.01);
+}

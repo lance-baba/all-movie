@@ -54,9 +54,24 @@ for hand,fruit,label in [(1,1,'red'),(2,0,'green'),(1,0,'received')]:
     if hand==1: selection &= (np.arange(len(d))>=4200 if fruit==0 else np.arange(len(d))<4200)
     if label=='green': selection &= np.arange(len(d))<4275
     report(label+'_held_mm', d[selection], 55,66)
-pinch = (mode[:,1]==7)&full[:,1]
+# Distinguish sliding with the index, opposing the thumb, lifting, and letting go.
+times = np.arange(4320)/24
+working = mode[:,1]==7
+links = np.linalg.norm(np.diff(points[working,1],axis=2),axis=-1)
+report('slice_length_variation_mm', np.ptp(links,axis=0), high=.04)
+for i,j in combinations(range(5),2):
+    a = points[working,1,i,:,None]
+    b2 = points[working,1,j,None,:]
+    report(f'slice_fingers_{i}_{j}_mm',np.linalg.norm(a-b2,axis=-1).min(axis=(1,2)),17)
+report('slice_wrist_degrees',angles[working,1],0,52)
+pinch = (times>=38.32)&(times<=42.79)
+assert (working[pinch] & full[pinch,1]).all()
 pads = points[pinch,1,:,3]
-report('slice_pinch_mm',np.linalg.norm(pads[:,0]-pads[:,4],axis=-1),23,25)
+report('slice_pinch_mm',np.linalg.norm(pads[:,0]-pads[:,4],axis=-1),21.6,22)
+rim = objects[pinch,1,7] - [29,0,0]
+for j,expected in ((0,9.8),(4,12)):
+    report(f'slice_pad_{j}_to_rim_mm', np.linalg.norm(pads[:,j]-rim,axis=1),expected-.12,expected+.12)
+assert np.max(np.linalg.norm(.5*(pads[:,0]+pads[:,4])-rim,axis=1)) < 1.2
 # Check that fruit does not move independently of both the hand and spindle.
 # An apple can move while attached to the machine during a crank pass.
 for obj,name,pose in ((0,'green',3),(1,'red',3),(7,'sample',7)):

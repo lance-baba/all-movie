@@ -16,6 +16,24 @@ struct Axes{
   r=b.cross(f)*(-side);
  }
 };
+// Pick up a disc from its left rim. Rotate the palm and the opposed
+// fingertips together about the disc diameter, keeping the lengths fixed.
+struct SliceGrip {
+ float yaw,pitch,twist;
+ V offset;
+ SliceGrip(){
+  float tilt=sampleTilt();
+  V n=Y*cosf(tilt)+Z*sinf(tilt),z=Z*cosf(tilt)-Y*sinf(tilt);
+  float a=tilt/1.24;
+  V f=(X+z*mix(.73f,-.17f,a)+n*mix(-.19f,.53f,a)).unit();
+  V r0=(f.cross(n)).unit(),b0=r0.cross(f);
+  float roll=-.50*a;
+  V b=b0*cosf(roll)+r0*sinf(roll),r=f.cross(b);
+  yaw=atan2f(f.x,f.z);pitch=asinf(f.y);
+  twist=atan2f(b.dot(Y.cross(turn(yaw))),b.y/cosf(pitch));
+  offset=r*.030-b*.054+f*.115;
+ }
+};
 float gripTime(){return on(59.13,59.98,62.85,63.56)+on(79.44,80.25,97.03,97.88)+on(100.53,101.27,102.47,102.95)+on(127.69,128.45,146.71,147.50);}
 Pose targetHand(int id,int s,V shoulder){
  // Coordinates here are relative to the top of the island.
@@ -67,8 +85,12 @@ Pose targetHand(int id,int s,V shoulder){
   ask(on(11.22,11.88,12.56,13.23),{-.159,.224,-.112},.72,.42,2.76);
   ask(on(14.58,15.27,16.42,17.02),{-.243,.331,-.109},.17,1.207,1.24,.06);
 
-  float pinch=on(37.42,38.26,42.87,43.55);
-  aim(samplePos()+V(-.119,.056,-.075),.89,-.282,.71,.45,Slice,pinch,.039);
+  float pinch=on(37.42,38.04,43.05,43.55);
+  if(pinch>0){
+   SliceGrip grip;
+   V seat=samplePos()-X*.029-grip.offset;
+   aim(seat,grip.yaw,grip.pitch,grip.twist,.45,Slice,pinch,.052);
+  }
   ask(on(55.04,55.65,56.62,57.31),{-.134,.235,-.08},.63,.29,2.58);
   hold(leverTip(),.0,-.37,.1,Press,on(64.47,65.14,65.94,66.62),.028,.114,0,.143);
   point(on(71.51,71.95,73.16,73.71),{-.104,.344,-.034},.48,.34,.81);
@@ -123,19 +145,68 @@ struct Digits {
  V joint[5][4];
  float radius[5]={.009,.0093,.0088,.0078,.0115};
 };
+void thinGrip(Digits &d){
+ // Blend directions, never joint positions. Use the neutral segment lengths.
+ float closed=on(37.81,38.04,43.05,43.24);
+ float thumb=on(38.10,38.31,42.79,42.99);
+ float hold=on(37.47,38.04,43.05,43.48);
+ float elev=sampleTilt();
+ SliceGrip g;
+ Axes axes(g.yaw,g.pitch,g.twist,1);
+ V normal=Y*cosf(elev)+Z*sinf(elev);
+ V n(axes.r.dot(normal),axes.b.dot(normal),axes.f.dot(normal));
+ V center(.030,-.054,.115);
+ for(int i=0;i<5;i++){
+  V *v=d.joint[i];
+  V base=v[0],j1=v[1],j2=v[2],j3=v[3];
+  V q[4]={base,j1,j2,j3};
+  auto solve=[&](V end,V guide){
+   V axis=(end-q[1]).unit();
+   V bend=(guide-axis*guide.dot(axis)).unit();
+   float len=(end-q[1]).len(),l2=(j2-j1).len(),l3=(j3-j2).len();
+   float u=(len*len+l2*l2-l3*l3)/(2*len);
+   q[2]=q[1]+axis*u+bend*sqrtf(max(0.f,l2*l2-u*u));
+   q[3]=end;
+  };
+  if(i==0){
+   float a=.49f-.23f*(1-closed);
+   q[1]=base+V(0,-sinf(a),cosf(a))*(j1-base).len();
+   solve(center+n*(.0098+.015*(1-closed)),Z);
+  }else if(i==4){
+   V p(.031,-.020,.054);
+   q[0]=p;
+   v[0]=mix(base,p,hold);
+   q[1]=p+V(.25,-.68,.73).unit()*(j1-base).len();
+   V x(axes.r.x,axes.b.x,axes.f.x);
+   solve(center-n*.012-x*(.024f*(1-thumb)),V(.67,-1,0));
+  }else{
+   float bend=.175*float(i-1)-.025f;
+   float curl=.045*sinf((t-39.1)*4+i*.57)*on(39.1,39.6,41.5,42.05);
+   float flex[]={(.51f+.41f*(1-elev/1.24f))+bend+curl,1.98f+.70f*bend+curl,2.90f+.64f*bend+curl};
+   for(int k=0;k<3;k++)q[k+1]=q[k]+V(-.034*i,-sinf(flex[k]),cosf(flex[k]))*.028;
+  }
+  V prev=base;
+  for(int j=1;j<4;j++){
+   V old=v[j],link=old-prev;
+   float a=i==4||i==0?hold:on(37.46+.035*i,37.91+.04*i,43.09-.012*i,43.38+.028*i);
+   V dir=mix(link.unit(),(q[j]-q[j-1]).unit(),a).unit();
+   v[j]=v[j-1]+dir*link.len();
+   prev=old;
+  }
+ }
+}
 Digits fingers(Pose h,float k,int side){
  Digits d;
  float a=smooth(sat((h.weight-.28f)*1.38889f));
  if(h.mode==Crank)a=smooth(sat((h.weight-.53f)/.37f));
  bool hold=h.mode==Crank||h.mode==Carry;
- float curl=mix(.101f,h.mode==Open?h.curl:.16f,a);
+ float curl=mix(.101f,h.mode==Open?h.curl:.16f,h.mode==Slice?0:a);
  for(int i=0;i<4;i++){
   float x=.027f-.018f*i,stagger=i==3?.010:i==2?.004:i==0?.002:0;
   float z=.088-stagger;
   float length=i==0?.075:i==1?.083:i==2?.078:.064;
   float b=curl+i*.037f;
   if(h.mode==Index)b=mix(b,i==0?.025f:1.06f+.013f*i,a);
-  if(h.mode==Slice)b=mix(b,i==0?.20f:.55f+.042f*i,a);
   if(h.mode==Open)b+=.048f*gauss((i-2)*.94)*h.weight;
   V *v=d.joint[i];
   v[0]=V(x,-.002-i*.0006,z);
@@ -202,14 +273,13 @@ Digits fingers(Pose h,float k,int side){
   p={.034,-.022,.036};q={.031,-.043,.045};r={.017,-.051,.055};
   if(h.mode==Carry&&side<0)r.z-=.024f*on(54.13,54.34,54.68,55.21);
   if(h.mode==Crank)r.z-=.016f*(1-smooth(sat((h.weight-.94f)/.06f)));
- }else if(h.mode==Slice){
-  p={.041,.001,.057};q={.033,.011,.091};r={.018,.009,.126};
  }else if(h.mode==Pinch||h.mode==Press){
   p={.036,-.019,.051};q={.032,-.036,.072};r={.013,-.043,.098};
  }else if(h.mode==Top||h.mode==Base){
   p={.04,-.013,.044};q={.056,-.023,.068};r={.063,-.043,.088};
  }
  v[1]=mix(v[1],p,a);v[2]=mix(v[2],q,a);v[3]=mix(v[3],r,a);
+ if(h.mode==Slice)thinGrip(d);
  return d;
 }
 void drawDigits(Digits& d){
@@ -222,6 +292,10 @@ void drawDigits(Digits& d){
   V f=(a[3]-a[2]).unit(),fan=i==4?Y:X;
   V across=(fan-f*fan.dot(f)).unit(),out=f.cross(across);
   if(i==4&&out.x<0)out=-out;
+  if(i==4&&a[0].z>.0241){
+    form({V(.013,-.006,.023),mix(V(.016,-.011,.037),a[0],.56),a[0],mix(a[0],a[1],.4)},
+      {.017,.016,.014,.011},flesh,X,1.f,14,10);
+  }
   if(i<4){
     V p=V(a[0].x*.92,.0,.056);
     form({p,mix(p,a[0],.66),a[0]}, {.013,.0116,r*1.08f},flesh,X,1.02,10,5);
@@ -308,32 +382,6 @@ void arm(V shoulder,int s,int id,M fabric){
    v[1]=mix(v[1],local(tip+V(0,.042,-.021)),push);
    v[2]=mix(v[2],local(tip+V(0,.018,.002)),push);
    v[3]=mix(v[3],local(tip),push);
-  }
- }
- if(h.mode==Slice){
-  // Pinch the edge between opposing pads, with the other fingers free to curl.
-  V n=Y*cosf(sampleTilt())+Z*sinf(sampleTilt());
-  V p=samplePos()-X*.029;
-  auto local=[&](V u){u=u-wrist;return V(u.dot(r),u.dot(b),u.dot(f))/k;};
-  float pinch=smooth(sat((w-.62f)/.38f));
-  for(int i=1;i<4;i++){
-   auto v=hand.joint[i];
-   V u=V(-.056-.008*i,.029-.006*i,-.014-.012*i);
-   for(int j=0;j<4;j++){
-    V off=(j==0?V(-.009,.016,-.022):j==1?V(.003,.008,.006):j==2?V(-.005,-.010,.018):V(-.022,-.012,.023));
-    v[j]=mix(v[j],local(samplePos()+u+off),pinch);
-   }
-  }
-  for(int i:{0,4}){
-   auto v=hand.joint[i];
-   V tip=i==4?p+n*.013:p-n*.011;
-   V base=i==4?V(-.077,.052,-.034):V(-.047,.016,-.042);
-   V start=i==4?V(-.104,.052,-.056):V(-.065,.041,-.032);
-   v[0]=mix(v[0],local(samplePos()+start),pinch);
-   V mid=i==4?p+n*.023+V(-.024,.011,-.011):p-n*.015+V(-.015,.007,-.022);
-   v[3]=mix(v[3],local(tip),pinch);
-   v[2]=mix(v[2],local(mid),pinch);
-   v[1]=mix(v[1],local(samplePos()+base),pinch);
   }
  }
  if(getenv("ARM_LOG")){
