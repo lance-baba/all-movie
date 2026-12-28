@@ -1,0 +1,58 @@
+{
+  "environment": "Linux Chromium, headless mobile viewport, local non-loopback HTTP. No physical iPhone or remote sign-in test.",
+  "hashes": {
+    "": "61672ae76631afe8ea60445bc316e8a7aa6c703568928f29585539df8d9c82bb",
+    "cover.jpg": "f78e001255e41834a429f8efdf5866f893863a4d51e121b6e692ad210abed4b3",
+    "credits.txt": "3b1156803c6c06139bc3cffc76cb44922dcee205331cb796b0e2431c93a139f2",
+    "sofa-720.mp4": "e8d23070d03907743df00790b6045a883682752fa09aa66724f384db1247d560",
+    "download.mp4": "e8d23070d03907743df00790b6045a883682752fa09aa66724f384db1247d560"
+  },
+  "ranges": {
+    "sofa-720.mp4 0-1": "bytes 0-1/22725703",
+    "sofa-720.mp4 500000-500409": "bytes 500000-500409/22725703",
+    "sofa-720.mp4 -90": "bytes 22725613-22725702/22725703",
+    "download.mp4 0-1": "bytes 0-1/22725703",
+    "download.mp4 500000-500409": "bytes 500000-500409/22725703",
+    "download.mp4 -90": "bytes 22725613-22725702/22725703"
+  },
+  "errors": [],
+  "responsive": [
+    [
+      320,
+      320,
+      88.25,
+      480.015625,
+      220.375
+    ],
+    [
+      844,
+      844,
+      14.734375,
+      375.25,
+      202.796875
+    ],
+    [
+      390,
+      390,
+      88.25,
+      670.40625,
+      327.46875
+    ]
+  ],
+  "jumps": [
+    8.721196,
+    20.804204,
+    50.054495,
+    0.142761
+  ],
+  "elapsed": 59.88978592299827,
+  "playback": [
+    60,
+    720,
+    1280,
+    1,
+    true,
+    0
+  ],
+  "direct_seek": 56.843485
+}

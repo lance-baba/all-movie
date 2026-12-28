@@ -1,0 +1,14 @@
+{
+  "compare_to": "089c03cb206c332757f55c3daa0b6473be2aeb0905a8f07b039bf19158664314",
+  "current": "fe24575ed49945fc32b90b5b8aadb56f5fcedb5c54612087edc00ded293bdb84",
+  "total": 4320,
+  "replaced": [
+    864,
+    1055
+  ],
+  "outside_identical": 4128,
+  "changed_frames": 192,
+  "first_change": 864,
+  "last_change": 1055,
+  "audio_packets_and_timestamps_identical": true
+}

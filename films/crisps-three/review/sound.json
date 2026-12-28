@@ -1,0 +1,29 @@
+{
+  "integrated_lufs": -18.0,
+  "true_peak_dbtp": -3.2,
+  "mono_cues": [
+    {
+      "stop": 70.0,
+      "chimes_hz": [
+        989,
+        1320
+      ]
+    },
+    {
+      "stop": 138.15,
+      "chimes_hz": [
+        989,
+        1320
+      ]
+    },
+    {
+      "stop": 150.14,
+      "chimes_hz": [
+        989,
+        1320
+      ]
+    }
+  ],
+  "repeated_recording_correlation": 0.995541,
+  "handset_envelope_hz": 100
+}

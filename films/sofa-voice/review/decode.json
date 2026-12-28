@@ -1,0 +1,35 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "profile": "Main",
+      "width": 720,
+      "height": 1280,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "12/1",
+      "start_time": "0.000000",
+      "duration": "60.000000",
+      "nb_frames": "720"
+    },
+    {
+      "codec_name": "aac",
+      "profile": "LC",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "60.000000",
+      "nb_frames": "2814"
+    }
+  ],
+  "format": {
+    "tags": {
+      "title": "只卖不租 · 先别费劲",
+      "comment": "AI 合成中文配音及原创动画。手势改编自 Schulz et al. (2025), Reach-to-Grasp Kinematics Dataset, https://doi.org/10.6084/m9.figshare.30018508.v1, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "size": 22954570,
+  "fast_start": true
+}

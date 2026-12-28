@@ -1,0 +1,23 @@
+{
+  "assets": {
+    "": "9eee88c9fc3c5ab7f135d6d0abffee177bb274b84b5e5f5c66ed8854a65aadc3",
+    "cover.jpg": "965afb1ab547d18da0b9f6ebf05a341b6a399b4be33c4c208f787d5a4c58a1b1",
+    "CREDITS.md": "1dc8a9e88e96093cd993b310a0e63dd90efa607129f86067f89afe98d55db37f",
+    "zh.srt": "deb5872d4a27968be61a60d0b0abb22786f9b7eac19b1e5ff63f35d3eff05a18",
+    "film.mp4": "86cb75746103d4965a2067ad5d2891035faff0628926ba763c755efa97c79b5e"
+  },
+  "environment": "Headless Chromium on Linux, 390x844 viewport, not iOS hardware",
+  "download.mp4": "bytes 99-499/89461639",
+  "film.mp4": "bytes 99-499/89461639",
+  "starts": [
+    0.269037,
+    79.271115,
+    166.277429,
+    259.269482,
+    346.270823,
+    405.277682,
+    459.254847
+  ],
+  "playedToEnd": 540,
+  "errors": []
+}

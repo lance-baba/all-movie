@@ -1,0 +1,74 @@
+{
+  "environment": "Linux Chromium, headless mobile viewport, local non-loopback HTTP. No physical iPhone or remote sign-in test.",
+  "hashes": {
+    "": "84afc40732aaa3e00871185ecdf2360c07fdc828b8ef7deb3e816c5b10ff822a",
+    "cover.jpg": "36db07295f21b03ac5d92ddec238560e32a9b0def8a282ed0cdf0b380eda3347",
+    "credits.txt": "47596d33c7109a0a7bbb76a8e9ec4650fed5bd3cdf6305d5a3d63d092d6f1df0",
+    "script.txt": "56c09175e17c62535829067a4b84580445af6a2639f6adb6f2b56eee6a27eb64",
+    "post.txt": "d806272876985af7988a238e4957c3919ed2d73e7f5563b7c6786ed4e25724fe",
+    "zh.srt": "23281f04ef6c3c743d145b9d290be7bde733b29090f474de5a98f885f8faaa32",
+    "film.mp4": "0418a6c3ffe5521b95aa040f226480392ddff9d61aca5dc7927a3106aa8971b9",
+    "download.mp4": "0418a6c3ffe5521b95aa040f226480392ddff9d61aca5dc7927a3106aa8971b9"
+  },
+  "ranges": {
+    "film.mp4 0-1": "bytes 0-1/22954570",
+    "film.mp4 500000-500409": "bytes 500000-500409/22954570",
+    "film.mp4 -90": "bytes 22954480-22954569/22954570",
+    "download.mp4 0-1": "bytes 0-1/22954570",
+    "download.mp4 500000-500409": "bytes 500000-500409/22954570",
+    "download.mp4 -90": "bytes 22954480-22954569/22954570"
+  },
+  "errors": [],
+  "archive": {
+    "size": 23229546,
+    "sha256": "283eb118b835a9cb89698a0421322293a6e3f85077d7d4601b83cc4dbbe923e1",
+    "file_count": 6
+  },
+  "responsive": [
+    [
+      320,
+      320,
+      121.5,
+      515.296875,
+      221.515625
+    ],
+    [
+      844,
+      844,
+      14,
+      339.859375,
+      183.296875
+    ],
+    [
+      390,
+      390,
+      85.25,
+      670.40625,
+      329.15625
+    ]
+  ],
+  "copy_title": "\u6807\u9898\u3001\u6b63\u6587\u548c\u8bdd\u9898\u5df2\u590d\u5236",
+  "copy_comment": "\u7f6e\u9876\u8bc4\u8bba\u5df2\u590d\u5236",
+  "jumps": [
+    8.721394,
+    20.809951,
+    50.048837,
+    0.129738
+  ],
+  "audio_track": [
+    false,
+    1,
+    106824
+  ],
+  "elapsed": 59.89751921700372,
+  "playback": [
+    60,
+    720,
+    1280,
+    1,
+    true,
+    0
+  ],
+  "decoded_audio": 1590511,
+  "direct_seek": 56.849007
+}

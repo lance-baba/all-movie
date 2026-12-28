@@ -1,0 +1,64 @@
+{
+  "environment": "Linux Chromium, headless mobile viewport, local non-loopback HTTP. No physical iPhone or remote sign-in test.",
+  "hashes": {
+    "": "bc2a3a0a19904c77fb4fe54ef099e4346c00f98934120d0ac542b1bb26da238b",
+    "cover.jpg": "0e4b69fa362b3d5c6507dab4d88009faf6aac8f3eb4b1687fa982b60f8bf233f",
+    "credits.txt": "3b1156803c6c06139bc3cffc76cb44922dcee205331cb796b0e2431c93a139f2",
+    "sofa-60.mp4": "6ca01f1f10be4e8830cad21e008eb552b5e63abddb7bcb3255816894babc70dc",
+    "download.mp4": "6ca01f1f10be4e8830cad21e008eb552b5e63abddb7bcb3255816894babc70dc",
+    "sofa-60.zip": "3a4e41a182ff2053771f1967cb19afe1d0741cf7f25e0bf9c5ff75294b22a8d1"
+  },
+  "ranges": {
+    "sofa-60.mp4 0-1": "bytes 0-1/10074512",
+    "sofa-60.mp4 500000-500409": "bytes 500000-500409/10074512",
+    "sofa-60.mp4 -90": "bytes 10074422-10074511/10074512",
+    "download.mp4 0-1": "bytes 0-1/10074512",
+    "download.mp4 500000-500409": "bytes 500000-500409/10074512",
+    "download.mp4 -90": "bytes 10074422-10074511/10074512"
+  },
+  "errors": [],
+  "zip": [
+    "sofa-60.mp4",
+    "CREDITS.md",
+    "zh.srt"
+  ],
+  "responsive": [
+    [
+      320,
+      320,
+      124.5,
+      516.265625,
+      220.375
+    ],
+    [
+      844,
+      844,
+      14.734375,
+      375.25,
+      202.796875
+    ],
+    [
+      390,
+      390,
+      88.25,
+      670.40625,
+      327.46875
+    ]
+  ],
+  "jumps": [
+    8.714727,
+    20.806718,
+    50.052818,
+    0.124605
+  ],
+  "elapsed": 59.91451535200031,
+  "playback": [
+    60,
+    270,
+    480,
+    1,
+    true,
+    0
+  ],
+  "direct_seek": 56.838925
+}

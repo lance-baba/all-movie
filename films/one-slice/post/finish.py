@@ -1,0 +1,38 @@
+"""Render independent Chinese captions from the timed script and mux the stereo track."""
+from pathlib import Path
+import os,sys,subprocess as sp
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from dialogue import lines,b
+from PIL import Image,ImageDraw,ImageFont
+def stamp(t):
+ n=round(t*1000)
+ return f'00:{n//60000:02}:{n//1000%60:02},{n%1000:03}'
+cues=[]
+for i,s,e,who,line,_ in lines:
+ cap=lines[i+1][1]-.048 if i+1<len(lines) else 179.96
+ cues.append((s,min(cap,max(s+1.15,e+.11)),line.rstrip("。")))
+assert all(0<=s<e<=180 for s,e,line in cues)
+Path('zh.srt').write_text(''.join(f'{j}\n{stamp(s)} --> {stamp(e)}\n{text}\n\n' for j,(s,e,text) in enumerate(cues,1)).rstrip()+'\n',encoding='utf8')
+font=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',21,index=2)
+def subtitle(im,t):
+ for start,stop,line in cues:
+  if start<=t<stop:
+   w,h=im.size
+   draw=ImageDraw.Draw(im)
+   draw.text((w//2,h-27),line,anchor='mm',font=font,fill='#fffdf3',stroke_fill='#1b1e22',stroke_width=2)
+ return im
+if __name__=='__main__':
+ frame=640*360*3
+ src=b/'negative.mp4'
+ def read(*extra):return ['ffmpeg','-loglevel','error','-threads','2','-filter_threads','2','-i',src,*extra,'-vf','gblur=sigma=.48:steps=2:planes=1,scale=in_color_matrix=bt709:out_range=full,format=rgb24','-f','rawvideo','-']
+ with sp.Popen(read(),stdout=sp.PIPE) as raw,sp.Popen(['ffmpeg','-y','-loglevel','error','-filter_threads','2','-f','rawvideo','-pix_fmt','rgb24','-s','640x360','-framerate','24','-i','pipe:0','-i',b/'mix.wav','-map','0:v','-map','1:a','-vf','scale=out_color_matrix=bt709,format=yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:v','libx264','-threads','4','-preset','fast','-crf','17.5','-g','48','-af','volume=0.7dB,aresample=48000','-c:a','aac','-b:a','144k','-metadata','title=先别费劲 · 第一集 我就吃一片','-metadata:s:a:0','language=zho','-movflags','+faststart','film.mp4'],stdin=sp.PIPE) as enc:
+  for i in range(4320):
+   data=raw.stdout.read(frame)
+   if len(data)!=frame: raise ValueError(('short input',i))
+   if i==95:Image.frombytes('RGB',(640,360),data).save('cover.jpg',quality=96,subsampling=0)
+   if any(s<=i/24<e for s,e,_ in cues):
+    data=subtitle(Image.frombytes('RGB',(640,360),data),i/24).tobytes()
+   enc.stdin.write(data)
+  assert not raw.stdout.read(1) and raw.wait()==0
+  enc.stdin.close()
+  assert enc.wait()==0

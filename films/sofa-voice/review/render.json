@@ -1,0 +1,94 @@
+{
+ "crf": 19,
+ "original": "e8d23070d03907743df00790b6045a883682752fa09aa66724f384db1247d560",
+ "master": "0418a6c3ffe5521b95aa040f226480392ddff9d61aca5dc7927a3106aa8971b9",
+ "mix": "880048fd3a180f32ea91a2dfbe89f6728999dfb68f2852f957b11037513a609c",
+ "ranges": [
+  [
+   0,
+   102,
+   true
+  ],
+  [
+   103,
+   171,
+   false
+  ],
+  [
+   172,
+   200,
+   true
+  ],
+  [
+   201,
+   215,
+   false
+  ],
+  [
+   216,
+   247,
+   true
+  ],
+  [
+   248,
+   269,
+   false
+  ],
+  [
+   270,
+   293,
+   true
+  ],
+  [
+   294,
+   332,
+   false
+  ],
+  [
+   333,
+   358,
+   true
+  ],
+  [
+   359,
+   384,
+   false
+  ],
+  [
+   385,
+   598,
+   true
+  ],
+  [
+   599,
+   644,
+   false
+  ],
+  [
+   645,
+   719,
+   true
+  ]
+ ],
+ "refreshed": [
+  "Answer",
+  "Ask",
+  "Bargain",
+  "Deal",
+  "Decoy",
+  "Lend",
+  "Measure",
+  "Offer",
+  "One",
+  "Panic",
+  "Phone",
+  "Proud",
+  "Realize",
+  "Rule",
+  "Sell",
+  "Sold",
+  "Suggest",
+  "Try"
+ ],
+ "audio_bytes": 1506491
+}

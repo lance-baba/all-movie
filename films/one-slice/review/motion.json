@@ -1,0 +1,21 @@
+{
+  "frames_checked_vs_render": 4320,
+  "fps": 24,
+  "roll_deg": 0,
+  "distance_m": 13.465960432476532,
+  "max_translation_m_s": 0.389400203389775,
+  "max_pan_tilt_deg_per_frame": 0.3363397964499304,
+  "max_pan_tilt_deg_s": 8.07215511479833,
+  "peak_pan_tilt_time_s": 0.6666666666666666,
+  "horizontal_fov_deg": [
+    40.13786729443293,
+    73.56031271750126
+  ],
+  "max_fov_deg_s": 8.702268727755609,
+  "min_radial_m": 0.272,
+  "radial_probe_limit_m": 0.4,
+  "static_segment_crossings": 0,
+  "test_scope": "Segment between lens centres tested against full geometry at the arrival frame. No swept volumes.",
+  "peak_helix_extension_m": 0.288791,
+  "replayed": false
+}

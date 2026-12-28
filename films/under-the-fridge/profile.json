@@ -1,0 +1,19 @@
+{
+  "engine": "cinema-08-09",
+  "study": "../../lab/kitchen",
+  "sets": {
+    "kitchen": 3
+  },
+  "media": "motion",
+  "fps": 24,
+  "width": 960,
+  "height": 540,
+  "frames": 1080,
+  "cuts": [
+    [
+      0,
+      1079
+    ]
+  ],
+  "features": {}
+}

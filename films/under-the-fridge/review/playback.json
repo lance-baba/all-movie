@@ -1,0 +1,150 @@
+{
+  "start": {
+    "time": 0,
+    "duration": 45,
+    "width": 960,
+    "height": 540,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [],
+    "frames": 0,
+    "drops": 0
+  },
+  "end": {
+    "time": 45,
+    "duration": 45,
+    "width": 960,
+    "height": 540,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        45
+      ]
+    ],
+    "frames": 1080,
+    "drops": 4
+  },
+  "seek 19.5": {
+    "time": 19.5,
+    "duration": 45,
+    "width": 960,
+    "height": 540,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        45
+      ]
+    ],
+    "frames": 1120,
+    "drops": 4
+  },
+  "seek 29.5": {
+    "time": 29.5,
+    "duration": 45,
+    "width": 960,
+    "height": 540,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        45
+      ]
+    ],
+    "frames": 1160,
+    "drops": 4
+  },
+  "seek 41.1": {
+    "time": 41.1,
+    "duration": 45,
+    "width": 960,
+    "height": 540,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        45
+      ]
+    ],
+    "frames": 1190,
+    "drops": 4
+  },
+  "320": {
+    "time": 41.1,
+    "duration": 45,
+    "width": 960,
+    "height": 540,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 294,
+    "played": [
+      [
+        0,
+        45
+      ]
+    ],
+    "frames": 1190,
+    "drops": 4
+  },
+  "390": {
+    "time": 41.1,
+    "duration": 45,
+    "width": 960,
+    "height": 540,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        45
+      ]
+    ],
+    "frames": 1190,
+    "drops": 4
+  },
+  "844": {
+    "time": 41.1,
+    "duration": 45,
+    "width": 960,
+    "height": 540,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 693,
+    "played": [
+      [
+        0,
+        45
+      ]
+    ],
+    "frames": 1190,
+    "drops": 4
+  },
+  "1280": {
+    "time": 41.1,
+    "duration": 45,
+    "width": 960,
+    "height": 540,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 960,
+    "played": [
+      [
+        0,
+        45
+      ]
+    ],
+    "frames": 1190,
+    "drops": 4
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "video_packets_verified": 2700,
+  "sources_end_exclusive": [
+    [
+      "full",
+      0,
+      660
+    ],
+    [
+      "stride",
+      660,
+      710
+    ],
+    [
+      "full",
+      710,
+      838
+    ],
+    [
+      "firstSound",
+      838,
+      876
+    ],
+    [
+      "full",
+      876,
+      980
+    ],
+    [
+      "secondSound",
+      980,
+      1019
+    ],
+    [
+      "full",
+      1019,
+      1825
+    ],
+    [
+      "peel",
+      1825,
+      1932
+    ],
+    [
+      "full",
+      1932,
+      2700
+    ]
+  ],
+  "packet_manifest": "c6ae99d3da8afc206717cf1f672e18292c7b29261df6985842e6de82fa68adfb"
+}

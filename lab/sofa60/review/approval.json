@@ -1,0 +1,7 @@
+{
+ "proof":"f6315d52afdec666699fef6ceffcd0e6d0a8d6c68d894fe42a8a9b92e3f60e44",
+ "sets":{
+   "sunroom":{"reviewer":"Codex 本轮布景视觉检查，非真人","feedback":"连体座垫落在沙发基座上，靠背垫能和扶手分开读。窗景和柜子有层次，晨光略黄，建议在暗区加柔和补光以分清青绿色。选用本景做动画预览。","scale":true,"surface":true,"lighting":true,"composition":true,"realism":true,"passed":true},
+   "lift":{"reviewer":"Codex 本轮布景视觉检查，非真人","feedback":"侧窗、木墙、门槛和金属门反光方位相符，侧视可见轿厢深度，正视两侧门框把人眼引向中央。实际开门用全开，避开地面亮光区。选用本景做动画预览。","scale":true,"surface":true,"lighting":true,"composition":true,"realism":true,"passed":true}
+ }
+}

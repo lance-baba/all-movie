@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17191c">
+<title>谁动了我的脆片？ · 先别费劲 02 导演版</title>
+<style>
+:root{color-scheme:dark;--paper:#faf4e8;--muted:#bbbcb3;--gold:#ffc164;--line:#363c42}*{box-sizing:border-box}
+body{margin:0;color:var(--paper);background:#17191c;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:0 clamp(16px,4vw,48px) 40px}
+header,footer,.heading,.bar,.links,.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:74px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:800;letter-spacing:.14em}
+.brand svg{width:28px;height:28px}.num{font:600 12px ui-monospace,monospace;color:var(--gold);letter-spacing:.11em}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,44px);letter-spacing:.01em;line-height:1.3}h2{font-size:17px}
+.heading{margin:26px 0 23px;align-items:end}.meta,.sectionhead span,footer,.sectionhead time{font-size:13px;color:var(--muted)}
+.screen{background:#0e100f;box-shadow:0 10px 30px #0002;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:9px}
+video{width:100%;height:100%;display:block;object-fit:contain}
+.fallback{padding:16px 0;color:var(--gold)}.bar{margin:17px 0 24px}.bar strong{font-size:15px}
+.bar b{color:var(--gold);font:500 14px ui-monospace,monospace;letter-spacing:.03em;margin-right:13px}
+.links{gap:18px}a{color:var(--muted);font-size:14px;text-underline-offset:4px}a:hover{color:var(--paper)}
+.links a{color:var(--gold);text-decoration:none;white-space:nowrap}
+.sectionhead{border-top:1px solid var(--line);padding-top:18px;margin-bottom:12px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+button{font:inherit;cursor:pointer;text-align:left;border:1px solid var(--line);border-radius:7px;color:var(--paper);background:#23272c;padding:12px 15px;min-height:73px}
+button:hover{background:#30362f}button span{display:block;font:13px ui-monospace,monospace;letter-spacing:.05em;color:var(--muted);margin-bottom:5px}
+button[aria-current]{border-color:var(--gold);background:#332f23}button[aria-current] span{color:var(--gold)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+@media(min-width:900px) and (min-height:640px){.screen{max-height:68vh;margin:auto;max-width:100%}}
+@media(max-width:720px){header{height:55px}.heading{margin:19px 0 14px;display:block}.meta{margin-top:5px}.screen{border-radius:5px}.bar{margin:12px 0 16px}.links{gap:12px}.links a{font-size:13px}.bar strong{font-size:14px}.bar b{display:none}nav{grid-template-columns:1fr 1fr;gap:8px}button{padding:10px 12px;min-height:64px;font-size:15px}button span{font-size:12px}.sectionhead{padding-top:14px;margin-bottom:10px}footer{font-size:12px}footer a{font-size:12px}}
+@media(max-width:350px){.links a:last-child{display:none}button{font-size:14px}}
+details{margin-top:20px;color:var(--muted);font-size:14px}summary{cursor:pointer;width:max-content}details p{padding:8px 0}details a{margin-right:20px}
+</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#ffc164" stroke-width="2.3"><circle cx="15" cy="18" r="11"/><circle cx="15" cy="18" r="4"/><path fill="#ffc164" d="M16 7Q18 1 26 2Q24 7 16 7"/></svg>先别费劲</div><div class="num">导演版 &nbsp; / &nbsp; 02</div></header>
+<section class="heading"><h1>谁动了我的脆片？</h1><div class="meta">05:00　中文配音 · 中文字幕　审片版</div></section>
+<div class="screen"><video id="video" poster="cover.jpg" src="film.mp4" preload="metadata" playsinline controls aria-label="谁动了我的脆片，五分钟导演版"></video></div>
+<p class="fallback" id="notice" hidden>播放器未能加载，请尝试下方的 MP4 直链。</p>
+<div class="bar"><strong><b id="now">00:00</b><span id="current">电视嚼小声点</span></strong><div class="links"><a href="film.mp4">直开 MP4 ↗</a><a href="download.mp4" download="crisps-5min.mp4">保存视频 ↓</a></div></div>
+<div class="sectionhead"><h2>分段回看</h2><span>点击跳到对应时间</span></div>
+<nav aria-label="章节">
+<button data-start="0" aria-current="true"><span>00:00</span>电视嚼小声点</button>
+<button data-start="18"><span>00:18</span>出门前少了半罐</button>
+<button data-start="63"><span>01:03</span>窗台上没有</button>
+<button data-start="93"><span>01:33</span>去沙发上回忆</button>
+<button data-start="136"><span>02:16</span>昨晚按错了什么</button>
+<button data-start="157"><span>02:37</span>胶圈上的小秘密</button>
+<button data-start="223"><span>03:43</span>再看一眼罐底</button>
+<button data-start="258"><span>04:18</span>真的只拿一片？</button>
+</nav>
+<details><summary>查看分镜与对白</summary><p>全片 82 个镜头　·　76 句对白</p><a href="shots.jpg">分镜抽帧</a><a href="lines.txt">中文剧本</a><a href="/ep2/">九分钟原版</a></details>
+<footer><span>内部审片 · 合成配音</span><a href="zh.srt" download>字幕 SRT</a><a href="CREDITS.md">动作与声音署名</a></footer>
+</main>
+<script>
+const v=document.querySelector('video'), chapters=[...document.querySelectorAll('button')], notice=document.querySelector('#notice');
+function refresh(){
+ const t=Math.floor(v.currentTime||0), two=x=>String(x).padStart(2,'0');
+ document.querySelector('#now').textContent=two(Math.floor(t/60))+':'+two(t%60);
+ const active=chapters.filter(b=>+b.dataset.start<=t).pop();
+ for(const b of chapters)if(b===active)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+ document.querySelector('#current').textContent=active.lastChild.nodeValue;
+}
+for(const b of chapters)b.onclick=()=>{v.currentTime=+b.dataset.start;refresh();v.play().catch(e=>{if(e.name!=='AbortError')notice.hidden=false})};
+function seekLink(){
+ const t=Number(location.hash.slice(1));
+ if(Number.isFinite(t)&&t>0&&t<300){v.currentTime=t;refresh();}
+}
+v.onloadedmetadata=seekLink;window.onhashchange=seekLink;if(v.readyState>=1)seekLink();
+v.ontimeupdate=refresh;v.onseeked=refresh;v.onplaying=()=>notice.hidden=true;v.onerror=()=>notice.hidden=false;
+</script></body></html>

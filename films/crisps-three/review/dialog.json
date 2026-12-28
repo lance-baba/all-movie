@@ -1,0 +1,490 @@
+[
+ {
+  "id": 0,
+  "role": "M",
+  "start": 0.06,
+  "last_sample": 2.7701,
+  "end": 2.792,
+  "speech": "就吃两片，凭啥洗六天碗？"
+ },
+ {
+  "id": 1,
+  "role": "F",
+  "start": 2.88,
+  "last_sample": 5.2059,
+  "end": 5.242,
+  "speech": "野餐那罐，装了十二片。"
+ },
+ {
+  "id": 2,
+  "role": "M",
+  "start": 5.33,
+  "last_sample": 6.9226,
+  "end": 7.1126,
+  "speech": "怎么就剩六片了？"
+ },
+ {
+  "id": 3,
+  "role": "F",
+  "start": 7.53,
+  "last_sample": 8.8824,
+  "end": 9.0724,
+  "speech": "昨晚谁说的？"
+ },
+ {
+  "id": 4,
+  "role": "M",
+  "start": 9.33,
+  "last_sample": 12.0385,
+  "end": 12.122,
+  "speech": "谁偷吃一片，谁洗一天碗。"
+ },
+ {
+  "id": 5,
+  "role": "F",
+  "start": 12.21,
+  "last_sample": 14.2874,
+  "end": 14.312,
+  "speech": "正好。周一到周六。"
+ },
+ {
+  "id": 6,
+  "role": "M",
+  "start": 14.4,
+  "last_sample": 16.9541,
+  "end": 17.1441,
+  "speech": "那我这四天，替谁上的班啊？"
+ },
+ {
+  "id": 7,
+  "role": "M",
+  "start": 17.7,
+  "last_sample": 18.4388,
+  "end": 18.75,
+  "speech": "等一下。"
+ },
+ {
+  "id": 8,
+  "role": "M",
+  "start": 19.16,
+  "last_sample": 20.9504,
+  "end": 21.1404,
+  "speech": "我昨晚，没抽气啊。"
+ },
+ {
+  "id": 9,
+  "role": "F",
+  "start": 21.8,
+  "last_sample": 22.8131,
+  "end": 23.0031,
+  "speech": "你再想想。"
+ },
+ {
+  "id": 10,
+  "role": "M",
+  "start": 26.12,
+  "last_sample": 27.9988,
+  "end": 28.1888,
+  "speech": "我就把盖子扣上了。"
+ },
+ {
+  "id": 11,
+  "role": "F",
+  "start": 29.18,
+  "last_sample": 30.0696,
+  "end": 30.2596,
+  "speech": "所以呢？"
+ },
+ {
+  "id": 12,
+  "role": "M",
+  "start": 30.83,
+  "last_sample": 32.9774,
+  "end": 33.1674,
+  "speech": "你看绿盖上这小圆点。"
+ },
+ {
+  "id": 13,
+  "role": "M",
+  "start": 33.53,
+  "last_sample": 36.3119,
+  "end": 36.5019,
+  "speech": "光扣上盖，它可不会瘪下去。"
+ },
+ {
+  "id": 14,
+  "role": "F",
+  "start": 37.01,
+  "last_sample": 40.1235,
+  "end": 40.3135,
+  "speech": "没准你睡迷糊了，又给它抽上了呢？"
+ },
+ {
+  "id": 15,
+  "role": "M",
+  "start": 41.84,
+  "last_sample": 42.8765,
+  "end": 43.0665,
+  "speech": "我有证据。"
+ },
+ {
+  "id": 16,
+  "role": "F",
+  "start": 44.12,
+  "last_sample": 45.7937,
+  "end": 45.9838,
+  "speech": "你偷吃还拍视频了？"
+ },
+ {
+  "id": 17,
+  "role": "M",
+  "start": 46.44,
+  "last_sample": 48.4089,
+  "end": 48.5989,
+  "speech": "不是你非说我打呼噜吗？"
+ },
+ {
+  "id": 18,
+  "role": "M",
+  "start": 48.97,
+  "last_sample": 52.006,
+  "end": 52.196,
+  "speech": "我昨晚睡沙发，手机录了一宿。"
+ },
+ {
+  "id": 19,
+  "role": "M",
+  "start": 53.0,
+  "last_sample": 55.3436,
+  "end": 55.5336,
+  "speech": "小满，播放昨晚的录音。"
+ },
+ {
+  "id": 20,
+  "role": "F",
+  "start": 58.53,
+  "last_sample": 59.5185,
+  "end": 59.7085,
+  "speech": "听清了吧？"
+ },
+ {
+  "id": 21,
+  "role": "M",
+  "start": 60.08,
+  "last_sample": 61.9637,
+  "end": 62.1537,
+  "speech": "这个我认。听后面。"
+ },
+ {
+  "id": 22,
+  "role": "F",
+  "start": 66.08,
+  "last_sample": 67.9578,
+  "end": 68.1478,
+  "speech": "你打呼噜还带电啊？"
+ },
+ {
+  "id": 23,
+  "role": "M",
+  "start": 68.68,
+  "last_sample": 69.1193,
+  "end": 69.73,
+  "speech": "嘘。"
+ },
+ {
+  "id": 24,
+  "role": "M",
+  "start": 71.59,
+  "last_sample": 73.069,
+  "end": 73.259,
+  "speech": "听见那两声没？"
+ },
+ {
+  "id": 25,
+  "role": "F",
+  "start": 73.72,
+  "last_sample": 74.7023,
+  "end": 74.8923,
+  "speech": "冰箱也响。"
+ },
+ {
+  "id": 26,
+  "role": "M",
+  "start": 75.01,
+  "last_sample": 77.6741,
+  "end": 77.8641,
+  "speech": "这动静，就在我脑袋边上。"
+ },
+ {
+  "id": 27,
+  "role": "F",
+  "start": 79.12,
+  "last_sample": 80.2711,
+  "end": 80.4611,
+  "speech": "你找什么呢？"
+ },
+ {
+  "id": 28,
+  "role": "M",
+  "start": 81.16,
+  "last_sample": 83.7788,
+  "end": 83.9688,
+  "speech": "我昨晚翻个身，硌我一下。"
+ },
+ {
+  "id": 29,
+  "role": "M",
+  "start": 85.38,
+  "last_sample": 87.5538,
+  "end": 87.7438,
+  "speech": "嚯，你家冰箱还挺小。"
+ },
+ {
+  "id": 30,
+  "role": "F",
+  "start": 88.65,
+  "last_sample": 90.0644,
+  "end": 90.2544,
+  "speech": "你还真要查啊？"
+ },
+ {
+  "id": 31,
+  "role": "M",
+  "start": 90.61,
+  "last_sample": 93.4559,
+  "end": 93.6459,
+  "speech": "那可是四天的碗。咱录音为准。"
+ },
+ {
+  "id": 32,
+  "role": "F",
+  "start": 94.76,
+  "last_sample": 96.216,
+  "end": 96.406,
+  "speech": "行，录音为准。"
+ },
+ {
+  "id": 33,
+  "role": "M",
+  "start": 97.36,
+  "last_sample": 98.7338,
+  "end": 98.9238,
+  "speech": "就拿这罐试试。"
+ },
+ {
+  "id": 34,
+  "role": "F",
+  "start": 101.18,
+  "last_sample": 102.0543,
+  "end": 102.2443,
+  "speech": "盖紧了。"
+ },
+ {
+  "id": 35,
+  "role": "M",
+  "start": 102.77,
+  "last_sample": 104.4326,
+  "end": 104.6226,
+  "speech": "嗯。小圆点还凸着。"
+ },
+ {
+  "id": 36,
+  "role": "M",
+  "start": 105.34,
+  "last_sample": 106.5665,
+  "end": 106.7565,
+  "speech": "对着这个孔。"
+ },
+ {
+  "id": 37,
+  "role": "M",
+  "start": 108.24,
+  "last_sample": 109.2634,
+  "end": 109.4534,
+  "speech": "轻轻一按。"
+ },
+ {
+  "id": 38,
+  "role": "F",
+  "start": 113.69,
+  "last_sample": 115.7369,
+  "end": 115.912,
+  "speech": "不对啊，怎么还不停？"
+ },
+ {
+  "id": 39,
+  "role": "F",
+  "start": 116.0,
+  "last_sample": 117.9878,
+  "end": 118.032,
+  "speech": "要不周日我帮你洗？"
+ },
+ {
+  "id": 40,
+  "role": "M",
+  "start": 118.12,
+  "last_sample": 119.6925,
+  "end": 119.8825,
+  "speech": "周日本来就归你。"
+ },
+ {
+  "id": 41,
+  "role": "M",
+  "start": 120.45,
+  "last_sample": 121.7928,
+  "end": 121.932,
+  "speech": "嘘，漏气了。"
+ },
+ {
+  "id": 42,
+  "role": "F",
+  "start": 122.02,
+  "last_sample": 124.2241,
+  "end": 124.4141,
+  "speech": "等等，胶圈上有东西。"
+ },
+ {
+  "id": 43,
+  "role": "M",
+  "start": 125.27,
+  "last_sample": 126.1667,
+  "end": 126.3567,
+  "speech": "苹果皮。"
+ },
+ {
+  "id": 44,
+  "role": "F",
+  "start": 126.64,
+  "last_sample": 127.2,
+  "end": 127.69,
+  "speech": "别动。"
+ },
+ {
+  "id": 45,
+  "role": "F",
+  "start": 129.42,
+  "last_sample": 130.9606,
+  "end": 131.1506,
+  "speech": "行了，再试试。"
+ },
+ {
+  "id": 46,
+  "role": "M",
+  "start": 134.5,
+  "last_sample": 135.0899,
+  "end": 135.55,
+  "speech": "听。"
+ },
+ {
+  "id": 47,
+  "role": "F",
+  "start": 140.73,
+  "last_sample": 142.1367,
+  "end": 142.3267,
+  "speech": "还真自己停了。"
+ },
+ {
+  "id": 48,
+  "role": "M",
+  "start": 143.1,
+  "last_sample": 144.7589,
+  "end": 144.9489,
+  "speech": "小圆点也下去了。"
+ },
+ {
+  "id": 49,
+  "role": "M",
+  "start": 145.13,
+  "last_sample": 146.9731,
+  "end": 147.1631,
+  "speech": "小满，再放一遍。"
+ },
+ {
+  "id": 50,
+  "role": "M",
+  "start": 152.55,
+  "last_sample": 153.8051,
+  "end": 153.9951,
+  "speech": "我在打呼噜。"
+ },
+ {
+  "id": 51,
+  "role": "M",
+  "start": 154.22,
+  "last_sample": 156.1379,
+  "end": 156.3279,
+  "speech": "那谁在我边上抽气啊？"
+ },
+ {
+  "id": 52,
+  "role": "F",
+  "start": 157.63,
+  "last_sample": 159.8614,
+  "end": 160.0514,
+  "speech": "行，那四片是我吃的。"
+ },
+ {
+  "id": 53,
+  "role": "M",
+  "start": 160.17,
+  "last_sample": 162.6238,
+  "end": 162.8138,
+  "speech": "周三到周六，辛苦你了。"
+ },
+ {
+  "id": 54,
+  "role": "F",
+  "start": 163.14,
+  "last_sample": 164.7088,
+  "end": 164.8988,
+  "speech": "小满，接着放。"
+ },
+ {
+  "id": 55,
+  "role": "F",
+  "start": 165.95,
+  "last_sample": 167.7977,
+  "end": 167.812,
+  "speech": "完了，都第四片了。"
+ },
+ {
+  "id": 56,
+  "role": "M",
+  "start": 167.9,
+  "last_sample": 169.0303,
+  "end": 169.142,
+  "speech": "你小点声。"
+ },
+ {
+  "id": 57,
+  "role": "F",
+  "start": 169.23,
+  "last_sample": 170.9039,
+  "end": 171.0939,
+  "speech": "我那四天你包啦？"
+ },
+ {
+  "id": 58,
+  "role": "M",
+  "start": 171.32,
+  "last_sample": 174.3192,
+  "end": 174.5092,
+  "speech": "我洗，我洗。你能不能含着吃啊？"
+ },
+ {
+  "id": 59,
+  "role": "M",
+  "start": 175.21,
+  "last_sample": 176.5436,
+  "end": 176.7336,
+  "speech": "说梦话也算？"
+ },
+ {
+  "id": 60,
+  "role": "F",
+  "start": 177.34,
+  "last_sample": 178.3677,
+  "end": 178.5577,
+  "speech": "录音为准。"
+ }
+]

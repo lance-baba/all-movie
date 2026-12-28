@@ -1,0 +1,20 @@
+{
+  "technical": {
+    "decode": "review/decode.json",
+    "frames": "review/frames.json",
+    "audio": "review/audio.json",
+    "playback": "review/playback.json",
+    "cuts": "review/frames.jpg",
+    "dialogue": "review/dialogue.jpg",
+    "phone": "review/phone.jpg"
+  },
+  "digest": "872fc9145a6243e50d1a3c8f0829a5beb70575bf9b2a49a791d2aaddc9cafb3e",
+  "lock": "a16f94e57f3b7ebdf61f7004d4cf037f071ae2d62adc0c63f1ad485cefa25dc5",
+  "technical_pass": true,
+  "normal_speed_review": {
+    "passed": false
+  },
+  "art_direction": {
+    "passed": false
+  }
+}

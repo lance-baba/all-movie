@@ -1,0 +1,27 @@
+{
+  "order": [
+    0,
+    67,
+    461,
+    684,
+    716,
+    1029
+  ],
+  "repeat": [
+    1029,
+    716,
+    684,
+    461,
+    67,
+    0
+  ],
+  "identical": true,
+  "ppm_sha256": {
+    "0": "0417f3f1e2cd6316216e47bf979396b86486e8c3a1f5efe44a5039a56bed2c3e",
+    "67": "d6dbb07f2b5d83ed431dd13343bd880fda3928c5e17b99c421f8e0c61addaf25",
+    "461": "52f23ee22d0a431741d95c0639023dabd2e3e14203b297af4868beef8272b84b",
+    "684": "d8deaffc3a4fc34cdeb40a1671eb19668b90e92ea0c3526dbd9a410152af477c",
+    "716": "0949075510c86fdfbfe7a06f204caab228a0a75cb626b1b410e4054a2e45d6ba",
+    "1029": "8410ae90348eaf92d5d7643b8595113cb363e67f015ad5c632c5c6da88830954"
+  }
+}

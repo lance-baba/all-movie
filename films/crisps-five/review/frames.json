@@ -1,0 +1,11 @@
+{
+  "frames": 4500,
+  "shots": 82,
+  "luma_min": 34.16796875,
+  "luma_max": 169.20496961805554,
+  "max_in_shot_delta": 18.37185329861111,
+  "max_delta_at": 795,
+  "frozen_pairs": 0,
+  "max_camera_step_m": 0.03151620059588402,
+  "camera_intersections": 0
+}

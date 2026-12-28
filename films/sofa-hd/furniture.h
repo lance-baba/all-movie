@@ -1,0 +1,1 @@
+../../lab/sofa60/furniture.h

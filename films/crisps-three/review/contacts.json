@@ -1,0 +1,84 @@
+{
+  "units": "metres",
+  "purpose": "wrist targets and timing only, not mesh collision tests",
+  "ik_rows": 9782,
+  "frames_with_arm_rigs": 2639,
+  "arm_span": 0.614,
+  "max_reach": 0.60024,
+  "overreach_count": 0,
+  "take_matches_pose_scan": true,
+  "lap_right": {
+    "wrist_center_m": [
+      -0.599,
+      0.657,
+      -1.081
+    ],
+    "max_drift_m": 0.0
+  },
+  "lap_left": {
+    "wrist_center_m": [
+      -0.377,
+      0.646,
+      -1.053
+    ],
+    "max_drift_m": 0.0
+  },
+  "sofa": {
+    "glide_distance_x_m": 0.10751,
+    "grip_frame": 1243,
+    "pump_lift_first_possible_frame": 1244,
+    "peak_wrist_step_m": 0.06407
+  },
+  "opening_jar": [
+    0,
+    54
+  ],
+  "bite": [
+    345,
+    387
+  ],
+  "valve": [
+    476,
+    499
+  ],
+  "carry_lid": [
+    1482,
+    1524
+  ],
+  "brace_jar": [
+    1494,
+    1614
+  ],
+  "dock_pump": [
+    1569,
+    1614
+  ],
+  "press": [
+    1644,
+    1645
+  ],
+  "stop": [
+    1829,
+    1829
+  ],
+  "hold_pump": [
+    1842,
+    1968
+  ],
+  "remove_flake": [
+    1908,
+    1918
+  ],
+  "retry": [
+    1988,
+    1989
+  ],
+  "remove_pump": [
+    2090,
+    2129
+  ],
+  "indicate_seal": [
+    2142,
+    2156
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "sunroom": {
+    "frames": {
+      "hero": "80e7576522a9c1bd3b74acaac62451a14f2e2d7ab97408beba69b3ca58711a9d",
+      "side": "f5a859817ee3527370b59f168e865136faa07f41e587991f18ebdd5bfb24117a",
+      "on": "9fec3a0cecee1c4d0d32bcf663913ff5d2313a2b5e8e272c8fd479a14afe9dc5",
+      "reflection": "974a8aa4ec2c2ecea06916b1d33d6cc3bfc8aa4e547a4c630aa18f2301956eae",
+      "surface": "86549b510a3349528995331dc306152b9ea5cdefa4e084955d164c87c8bfaf09",
+      "occlusion": "743d1530939db9063c4f92e7238130b8f4bcebc4535fb05bd507e846f9049b4f",
+      "bounce": "aa09360216139db1ac7f906977959b7993b1e2b577d9c9c5a6336f8aa0adfed8"
+    },
+    "reflection": [
+      1.544537901878357,
+      0.1231536865234375
+    ],
+    "surface": [
+      2.7385940551757812,
+      0.34746551513671875
+    ],
+    "occlusion": [
+      8.257652282714844,
+      0.84661865234375
+    ],
+    "bounce": [
+      61.2286491394043,
+      0.8947906494140625
+    ]
+  },
+  "lift": {
+    "frames": {
+      "hero": "ee340d1150f6530fe6c1067c66d2ad622ef0c37199886e64bc36f8221a838a88",
+      "side": "2f2ddc9b2d2f2d83150ee807e299fc64c7893379c4e682e9df303265d8b4fc84",
+      "on": "9e95c908f5db3b67389edf8b7c168d041ce3cff9a9c0a91c619ccb800f63513f",
+      "reflection": "ecfde23c32a8e67e7d5c088c028c06d0e33d202c3d6380833a8ca32f6bdb8ac7",
+      "surface": "aa192656c66591684613e17f06742977e1027c802a6e695d84fd1dff7be5d394",
+      "occlusion": "6c1043d8c0d8a76a35d8ce52c347d7d81b9d7b57da73f93d99973012cd3a9f4b",
+      "bounce": "714bccc5edf100d3ecfb0096540d54d9a78baa430f963c133bd8dda4cb7a339c"
+    },
+    "reflection": [
+      3.780492067337036,
+      0.17504119873046875
+    ],
+    "surface": [
+      4.449666500091553,
+      0.42328643798828125
+    ],
+    "occlusion": [
+      8.678166389465332,
+      0.9046478271484375
+    ],
+    "bounce": [
+      52.68220901489258,
+      0.987823486328125
+    ]
+  }
+}

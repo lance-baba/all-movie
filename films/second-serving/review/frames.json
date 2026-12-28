@@ -1,0 +1,13 @@
+{
+  "frames": 6480,
+  "luma_min": 84.74674479166667,
+  "luma_max": 141.365234375,
+  "max_frame_delta": 20.368055555555557,
+  "max_delta_at": 601,
+  "frozen_pairs": 0,
+  "max_camera_step_m": 0.025711526598006646,
+  "camera_intersections": 0,
+  "sampled_clearance_m": 0.4,
+  "first_to_pickup": 6.983940972222222,
+  "pickup_to_last": 7.008355034722222
+}

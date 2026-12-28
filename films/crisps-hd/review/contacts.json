@@ -1,0 +1,44 @@
+{
+  "units": "metres",
+  "purpose": "wrist targets and timing only, not mesh collision tests",
+  "ik_rows": 15078,
+  "frames_with_arm_rigs": 4464,
+  "arm_span": 0.614,
+  "max_reach": 0.59891,
+  "overreach_count": 0,
+  "take_matches_pose_scan": true,
+  "lap_right": {
+    "wrist_center_m": [
+      -0.599,
+      0.657,
+      -1.081
+    ],
+    "max_drift_m": 0.0
+  },
+  "lap_left": {
+    "wrist_center_m": [
+      -0.377,
+      0.646,
+      -1.053
+    ],
+    "max_drift_m": 0.0
+  },
+  "sofa": {
+    "glide_distance_x_m": 0.10976,
+    "grip_frame": 1875,
+    "pump_lift_first_possible_frame": 1877,
+    "peak_wrist_step_m": 0.05704
+  },
+  "carry_lid": [
+    2422,
+    2494
+  ],
+  "dock_pump": [
+    2530,
+    2579
+  ],
+  "press": [
+    2630,
+    2631
+  ]
+}

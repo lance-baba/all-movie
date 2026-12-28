@@ -1,0 +1,38 @@
+{
+  "assets": {
+    "": "241fe4129796ab20255c0ea536de3b4661d4d9709736a596dbe31b68dc90bdcb",
+    "cover.jpg": "4053e9e7627285e56033f8310c3fb8172e6ebe2d15de31e4e61f921309d9668f",
+    "CREDITS.md": "6a19a75ba84abfc116e4aeba44185b207a4d74f013cc40cb99576db7d5f6150f",
+    "zh.srt": "757ae93395f3ef7b7f9e79a45957c44d1272b3b29151588e0c5707c2dd40d353",
+    "film.mp4": "2db835e2198e2c43201304b5d10e4bf64ec5db49e8143e981114abade27dcefa",
+    "shots.jpg": "5fd8744e97991d7fab8310a2aad7b63103c22d30764472444ef16ad371ea5889",
+    "lines.txt": "9e75e58679d0c57de1f5671831f086e71499a966094f5c81c0ec828ee1e9a50c",
+    "motion.mp4": "33021f1f2be1d1e3fb7d18d749d9c73b8a07fdb1c48391155e3f7a2fc3582ce2"
+  },
+  "environment": "Headless Chromium on Linux, 390x844 viewport, not iOS hardware",
+  "download.mp4": "bytes 99-499/99688513",
+  "film.mp4": "bytes 99-499/99688513",
+  "starts": [
+    0.258645,
+    18.271294,
+    63.264496,
+    93.269048,
+    136.255463,
+    157.26029,
+    223.265332,
+    258.272246
+  ],
+  "moves": [
+    92.614126,
+    103.114363,
+    116.012817,
+    124.001871,
+    171,
+    291.40542
+  ],
+  "directSeek": 195.00667,
+  "playedToEnd": 300,
+  "errors": [],
+  "sofaEntry": 116,
+  "comparisonDuration": 51.066667
+}

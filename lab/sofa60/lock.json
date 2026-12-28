@@ -1,0 +1,27 @@
+{
+  "engine": "cinema-08-09",
+  "core": "126090caf69f94beccb07cadd84b497aac55ccaf123f5b102e32b21364cdb05e",
+  "files": {
+    "../../lib/home/entry.h": "822082106de55da1b39793251acf185b0e8d09a2772c3699784f36c9f2c07da4",
+    "../../lib/home/linen.h": "82035776b27c7d7bdba5b66a722d9dbfc21fef8ae205873548567bc05248ef32",
+    "../../lib/home/objects.h": "3de96a5b9688a3d5ef4c8ef07198010d316b0f3c196b41e24319461c019bb2ff",
+    "../../lib/home/paper.h": "721be34670c7f20ddb93a90ef362cce8d4594ae9f070bed7f39e993bf9466208",
+    "../../lib/home/surface.h": "7abb0cf1011c0a17209deea56469845119b93f65504598b577fd2dc1d8119126",
+    "../../lib/home/tabletop.h": "fbb565496635b907b29088b174f89ebd1e13aef74d107ceb8216663e97e6ed3e",
+    "WORKSHEET.md": "5bcecd449eee8dea3fa65280eca015819bbb6418f75b53ca1855d01678e8fcb6",
+    "birthday.h": "2c716321113ce29c330f424338aa95d71a16c6d8dddd23d214ff196668fe490e",
+    "furniture.h": "83fd7e4f5b75533bd57ab317c116177d2289a7fc53412ad98be3de09a89140c9",
+    "garden.h": "7fb61e82f488289081fa4ee40b98f00c411d23200065a6fd0ce80d15acb33847",
+    "letters.py": "6f06d49004849a695435f5e4036af31e7c67090ec2684a600c20387de79651c0",
+    "lock.py": "25f237c8f2be2d30b5ea3534ad9b82dc7ca3390f49f7572eddee37a65a3a115a",
+    "main.cpp": "5f8875cff41bd3e32ea263087108e3cd5029a6bd2550b3e4ebfb06aa151ae031",
+    "materials.h": "ca7482082858a79a28e0cf98582a54e65f1328545ed23dd28a69b635f29a08b6",
+    "pack.py": "a9db41672be4fba129c8ad0f3432ba3ca4420b95451e90c0d9112906f23f49ec",
+    "profile.json": "e96651c3583772110da99f6778741417da89cb07b1937df8842fdc27afe9dd9a",
+    "room.h": "d7081e4276e0e1b342ea30ba95de901afca56ce6018e7b5f997a3e374c56dd17",
+    "set.h": "24af4ec812d41bfbf97cdfafd7a289ad2a135d577582e19e1cb46bbf162deb6f",
+    "shapes.h": "7b8aee3a791702138f830698e5a30920476a3642f145ecdbf58ee517ef992225",
+    "shoot.py": "36e61876c93138c272606fa48c015e558929a47d63210bcdecf479febc06537f",
+    "walls.h": "2f0b04334c479e0a631b1c460ed5de3e6dfe202fc4b1fcffaa5568cc19e0a85c"
+  }
+}
