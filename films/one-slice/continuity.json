@@ -1,0 +1,23 @@
+{
+  "region": "FIC",
+  "locality": "晴窗家厨房",
+  "edition": "zh",
+  "place": "home",
+  "climate": "indoors",
+  "season": "spring",
+  "occasion": "daily",
+  "pets": "none",
+  "scale": "m",
+  "start": 0,
+  "end": 4319,
+  "assets": [
+    "ROOM-008",
+    "LT01-01",
+    "LT01-02",
+    "LT01-03",
+    "LT01-04",
+    "LT01-05",
+    "LT01-06",
+    "LT01-07"
+  ]
+}

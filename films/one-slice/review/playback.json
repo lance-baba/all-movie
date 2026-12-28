@@ -1,0 +1,267 @@
+{
+  "start": {
+    "time": 0,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [],
+    "frames": 0,
+    "drops": 0
+  },
+  "end": {
+    "time": 180,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4320,
+    "drops": 4
+  },
+  "seek 65.5": {
+    "time": 65.5,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4360,
+    "drops": 4
+  },
+  "seek 139.75": {
+    "time": 139.75,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4406,
+    "drops": 4
+  },
+  "seek 156.5": {
+    "time": 156.5,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4422,
+    "drops": 4
+  },
+  "320": {
+    "time": 156.5,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 294,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4422,
+    "drops": 4
+  },
+  "390": {
+    "time": 156.5,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 359,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4422,
+    "drops": 4
+  },
+  "844": {
+    "time": 156.5,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 693,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4422,
+    "drops": 4
+  },
+  "1280": {
+    "time": 156.5,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 960,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4422,
+    "drops": 4
+  },
+  "cue 60": {
+    "time": 60.00264,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 960,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4426,
+    "drops": 4
+  },
+  "cue 81": {
+    "time": 81.009716,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 960,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4454,
+    "drops": 4
+  },
+  "cue 105": {
+    "time": 105.017935,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 960,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4482,
+    "drops": 4
+  },
+  "cue 129": {
+    "time": 129.019532,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 960,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4510,
+    "drops": 4
+  },
+  "cue 151": {
+    "time": 151.661894,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 960,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4553,
+    "drops": 4
+  },
+  "cue 0": {
+    "time": 0.00134,
+    "duration": 180,
+    "width": 640,
+    "height": 360,
+    "playbackRate": 1,
+    "error": null,
+    "overflow": 0,
+    "cssWidth": 960,
+    "played": [
+      [
+        0,
+        180
+      ]
+    ],
+    "frames": 4557,
+    "drops": 4
+  }
+}

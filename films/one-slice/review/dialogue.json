@@ -1,0 +1,502 @@
+{
+  "voice_clock_hz": 24000,
+  "output_seconds": 180.0,
+  "lines": [
+    {
+      "line": 1,
+      "speaker": "M",
+      "start": 0.14,
+      "end": 2.6963,
+      "subtitle_end": 2.806,
+      "spoken_frames": 62
+    },
+    {
+      "line": 2,
+      "speaker": "W",
+      "start": 2.87,
+      "end": 5.3469,
+      "subtitle_end": 5.457,
+      "spoken_frames": 59
+    },
+    {
+      "line": 3,
+      "speaker": "M",
+      "start": 5.61,
+      "end": 7.3664,
+      "subtitle_end": 7.476,
+      "spoken_frames": 42
+    },
+    {
+      "line": 4,
+      "speaker": "W",
+      "start": 8.05,
+      "end": 11.4066,
+      "subtitle_end": 11.517,
+      "spoken_frames": 81
+    },
+    {
+      "line": 5,
+      "speaker": "M",
+      "start": 11.83,
+      "end": 13.0263,
+      "subtitle_end": 13.136,
+      "spoken_frames": 29
+    },
+    {
+      "line": 6,
+      "speaker": "W",
+      "start": 14.01,
+      "end": 15.2765,
+      "subtitle_end": 15.386,
+      "spoken_frames": 31
+    },
+    {
+      "line": 7,
+      "speaker": "M",
+      "start": 16.59,
+      "end": 17.6188,
+      "subtitle_end": 17.74,
+      "spoken_frames": 25
+    },
+    {
+      "line": 8,
+      "speaker": "W",
+      "start": 19.36,
+      "end": 21.2764,
+      "subtitle_end": 21.386,
+      "spoken_frames": 46
+    },
+    {
+      "line": 9,
+      "speaker": "M",
+      "start": 21.68,
+      "end": 22.6283,
+      "subtitle_end": 22.83,
+      "spoken_frames": 23
+    },
+    {
+      "line": 10,
+      "speaker": "W",
+      "start": 23.1,
+      "end": 26.772,
+      "subtitle_end": 26.882,
+      "spoken_frames": 89
+    },
+    {
+      "line": 11,
+      "speaker": "M",
+      "start": 27.05,
+      "end": 27.4465,
+      "subtitle_end": 28.2,
+      "spoken_frames": 10
+    },
+    {
+      "line": 12,
+      "speaker": "W",
+      "start": 28.37,
+      "end": 29.2452,
+      "subtitle_end": 29.52,
+      "spoken_frames": 21
+    },
+    {
+      "line": 13,
+      "speaker": "M",
+      "start": 30.25,
+      "end": 30.8004,
+      "subtitle_end": 31.4,
+      "spoken_frames": 13
+    },
+    {
+      "line": 14,
+      "speaker": "M",
+      "start": 31.57,
+      "end": 34.8402,
+      "subtitle_end": 34.95,
+      "spoken_frames": 78
+    },
+    {
+      "line": 15,
+      "speaker": "W",
+      "start": 35.91,
+      "end": 37.4263,
+      "subtitle_end": 37.536,
+      "spoken_frames": 36
+    },
+    {
+      "line": 16,
+      "speaker": "M",
+      "start": 38.73,
+      "end": 41.2065,
+      "subtitle_end": 41.316,
+      "spoken_frames": 59
+    },
+    {
+      "line": 17,
+      "speaker": "W",
+      "start": 42.39,
+      "end": 45.1865,
+      "subtitle_end": 45.296,
+      "spoken_frames": 67
+    },
+    {
+      "line": 18,
+      "speaker": "M",
+      "start": 45.44,
+      "end": 46.7964,
+      "subtitle_end": 46.906,
+      "spoken_frames": 32
+    },
+    {
+      "line": 19,
+      "speaker": "W",
+      "start": 47.12,
+      "end": 49.3567,
+      "subtitle_end": 49.467,
+      "spoken_frames": 54
+    },
+    {
+      "line": 20,
+      "speaker": "M",
+      "start": 49.83,
+      "end": 52.2263,
+      "subtitle_end": 52.336,
+      "spoken_frames": 57
+    },
+    {
+      "line": 21,
+      "speaker": "M",
+      "start": 54.27,
+      "end": 54.7223,
+      "subtitle_end": 55.42,
+      "spoken_frames": 11
+    },
+    {
+      "line": 22,
+      "speaker": "M",
+      "start": 55.58,
+      "end": 57.173,
+      "subtitle_end": 57.283,
+      "spoken_frames": 38
+    },
+    {
+      "line": 23,
+      "speaker": "W",
+      "start": 58.56,
+      "end": 59.6763,
+      "subtitle_end": 59.786,
+      "spoken_frames": 27
+    },
+    {
+      "line": 24,
+      "speaker": "M",
+      "start": 61.32,
+      "end": 63.4642,
+      "subtitle_end": 63.574,
+      "spoken_frames": 51
+    },
+    {
+      "line": 25,
+      "speaker": "W",
+      "start": 63.79,
+      "end": 65.7048,
+      "subtitle_end": 65.815,
+      "spoken_frames": 46
+    },
+    {
+      "line": 26,
+      "speaker": "M",
+      "start": 67.08,
+      "end": 67.7965,
+      "subtitle_end": 68.23,
+      "spoken_frames": 17
+    },
+    {
+      "line": 27,
+      "speaker": "W",
+      "start": 69.2,
+      "end": 70.4753,
+      "subtitle_end": 70.58500000000001,
+      "spoken_frames": 30
+    },
+    {
+      "line": 28,
+      "speaker": "M",
+      "start": 72.42,
+      "end": 74.9725,
+      "subtitle_end": 75.083,
+      "spoken_frames": 61
+    },
+    {
+      "line": 29,
+      "speaker": "W",
+      "start": 76.29,
+      "end": 76.8444,
+      "subtitle_end": 77.44,
+      "spoken_frames": 13
+    },
+    {
+      "line": 30,
+      "speaker": "M",
+      "start": 77.87,
+      "end": 78.5744,
+      "subtitle_end": 79.02,
+      "spoken_frames": 17
+    },
+    {
+      "line": 31,
+      "speaker": "W",
+      "start": 80.43,
+      "end": 81.545,
+      "subtitle_end": 81.655,
+      "spoken_frames": 27
+    },
+    {
+      "line": 32,
+      "speaker": "M",
+      "start": 82.9,
+      "end": 85.8502,
+      "subtitle_end": 85.96000000000001,
+      "spoken_frames": 70
+    },
+    {
+      "line": 33,
+      "speaker": "M",
+      "start": 87.3,
+      "end": 89.0502,
+      "subtitle_end": 89.16,
+      "spoken_frames": 42
+    },
+    {
+      "line": 34,
+      "speaker": "W",
+      "start": 91.11,
+      "end": 92.3047,
+      "subtitle_end": 92.41499999999999,
+      "spoken_frames": 28
+    },
+    {
+      "line": 35,
+      "speaker": "M",
+      "start": 94.47,
+      "end": 95.2612,
+      "subtitle_end": 95.62,
+      "spoken_frames": 19
+    },
+    {
+      "line": 36,
+      "speaker": "M",
+      "start": 97.66,
+      "end": 99.4098,
+      "subtitle_end": 99.52000000000001,
+      "spoken_frames": 42
+    },
+    {
+      "line": 37,
+      "speaker": "M",
+      "start": 100.09,
+      "end": 101.6047,
+      "subtitle_end": 101.715,
+      "spoken_frames": 37
+    },
+    {
+      "line": 38,
+      "speaker": "W",
+      "start": 102.52,
+      "end": 103.7,
+      "subtitle_end": 103.81,
+      "spoken_frames": 29
+    },
+    {
+      "line": 39,
+      "speaker": "W",
+      "start": 105.49,
+      "end": 107.7115,
+      "subtitle_end": 107.821,
+      "spoken_frames": 53
+    },
+    {
+      "line": 40,
+      "speaker": "M",
+      "start": 109.05,
+      "end": 111.1263,
+      "subtitle_end": 111.23599999999999,
+      "spoken_frames": 50
+    },
+    {
+      "line": 41,
+      "speaker": "W",
+      "start": 111.86,
+      "end": 114.326,
+      "subtitle_end": 114.436,
+      "spoken_frames": 59
+    },
+    {
+      "line": 42,
+      "speaker": "M",
+      "start": 115.42,
+      "end": 117.8882,
+      "subtitle_end": 117.99799999999999,
+      "spoken_frames": 59
+    },
+    {
+      "line": 43,
+      "speaker": "W",
+      "start": 118.91,
+      "end": 121.3869,
+      "subtitle_end": 121.497,
+      "spoken_frames": 59
+    },
+    {
+      "line": 44,
+      "speaker": "M",
+      "start": 122.02,
+      "end": 124.5765,
+      "subtitle_end": 124.686,
+      "spoken_frames": 62
+    },
+    {
+      "line": 45,
+      "speaker": "W",
+      "start": 126.16,
+      "end": 127.1965,
+      "subtitle_end": 127.31,
+      "spoken_frames": 25
+    },
+    {
+      "line": 46,
+      "speaker": "M",
+      "start": 128.48,
+      "end": 129.9053,
+      "subtitle_end": 130.015,
+      "spoken_frames": 34
+    },
+    {
+      "line": 47,
+      "speaker": "W",
+      "start": 132.25,
+      "end": 133.1171,
+      "subtitle_end": 133.4,
+      "spoken_frames": 21
+    },
+    {
+      "line": 48,
+      "speaker": "M",
+      "start": 135.84,
+      "end": 137.9165,
+      "subtitle_end": 138.026,
+      "spoken_frames": 50
+    },
+    {
+      "line": 49,
+      "speaker": "W",
+      "start": 140.0,
+      "end": 141.8257,
+      "subtitle_end": 141.936,
+      "spoken_frames": 44
+    },
+    {
+      "line": 50,
+      "speaker": "M",
+      "start": 143.3,
+      "end": 144.6565,
+      "subtitle_end": 144.767,
+      "spoken_frames": 33
+    },
+    {
+      "line": 51,
+      "speaker": "M",
+      "start": 147.54,
+      "end": 149.6062,
+      "subtitle_end": 149.716,
+      "spoken_frames": 50
+    },
+    {
+      "line": 52,
+      "speaker": "M",
+      "start": 150.96,
+      "end": 152.2302,
+      "subtitle_end": 152.34,
+      "spoken_frames": 31
+    },
+    {
+      "line": 53,
+      "speaker": "M",
+      "start": 154.75,
+      "end": 155.2994,
+      "subtitle_end": 155.9,
+      "spoken_frames": 13
+    },
+    {
+      "line": 54,
+      "speaker": "M",
+      "start": 156.43,
+      "end": 157.7053,
+      "subtitle_end": 157.815,
+      "spoken_frames": 31
+    },
+    {
+      "line": 55,
+      "speaker": "W",
+      "start": 159.01,
+      "end": 160.1955,
+      "subtitle_end": 160.305,
+      "spoken_frames": 29
+    },
+    {
+      "line": 56,
+      "speaker": "M",
+      "start": 161.81,
+      "end": 163.7266,
+      "subtitle_end": 163.837,
+      "spoken_frames": 46
+    },
+    {
+      "line": 57,
+      "speaker": "W",
+      "start": 165.21,
+      "end": 167.3666,
+      "subtitle_end": 167.477,
+      "spoken_frames": 52
+    },
+    {
+      "line": 58,
+      "speaker": "M",
+      "start": 168.45,
+      "end": 169.5584,
+      "subtitle_end": 169.668,
+      "spoken_frames": 26
+    },
+    {
+      "line": 59,
+      "speaker": "W",
+      "start": 169.96,
+      "end": 173.2365,
+      "subtitle_end": 173.347,
+      "spoken_frames": 79
+    },
+    {
+      "line": 60,
+      "speaker": "M",
+      "start": 173.62,
+      "end": 175.0563,
+      "subtitle_end": 175.166,
+      "spoken_frames": 34
+    },
+    {
+      "line": 61,
+      "speaker": "W",
+      "start": 176.24,
+      "end": 177.3564,
+      "subtitle_end": 177.466,
+      "spoken_frames": 27
+    },
+    {
+      "line": 62,
+      "speaker": "M",
+      "start": 178.02,
+      "end": 178.895,
+      "subtitle_end": 179.17000000000002,
+      "spoken_frames": 21
+    }
+  ]
+}

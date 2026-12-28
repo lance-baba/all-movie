@@ -1,0 +1,13 @@
+{
+  "take": [
+    [
+      0,
+      4319
+    ]
+  ],
+  "mean_adjacent_delta": 5.102783679962158,
+  "max_adjacent_delta": 14.69251823425293,
+  "max_delta_frame": 4230,
+  "minimum_std": 61.49112833689255,
+  "duplicate_pairs": 0
+}

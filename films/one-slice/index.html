@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我就吃一片 · 先别费劲 第一集</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101719;color:#f4f0e8;font:16px/1.6 system-ui,"PingFang SC",sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(100%,1040px);min-width:0;padding:clamp(12px,4vw,40px)}
+header,footer{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 16px}
+header{margin-bottom:15px}footer{margin-top:12px}
+small,footer{font-size:13px;color:#afbfbd;letter-spacing:.04em}
+h1{margin:4px 0 0;font-size:clamp(22px,4vw,34px);line-height:1.3;letter-spacing:.035em}
+strong{color:#efbd61;letter-spacing:.08em;font-size:14px}
+nav{display:flex;gap:10px 15px;flex-wrap:wrap;margin-top:18px;border-top:1px solid #ffffff22;padding-top:16px}
+button{font:inherit;font-size:14px;color:#f4f0e8;border:1px solid #ffffff35;border-radius:24px;padding:5px 14px;background:#162223;cursor:pointer}
+button span{color:#efbd61;font-variant-numeric:tabular-nums;margin-right:7px}
+button:focus-visible,button:hover{border-color:#efbd61}
+video{width:100%;aspect-ratio:16/9;display:block;background:#000;box-shadow:0 16px 45px #0004;border-radius:6px}
+a{color:#f1c979;text-underline-offset:.28em}
+@media (max-height:520px) and (orientation:landscape){main{padding:0;max-width:177.7778svh}video{border-radius:0}header,footer,nav{display:none}}
+</style>
+<main>
+<header><div><strong>先别费劲</strong><h1>我就吃一片</h1></div><small>一镜到底 · 3 分钟</small></header>
+<video controls playsinline preload="metadata" poster="cover.jpg" src="film.mp4" aria-label="我就吃一片，中文配音，中文字幕"></video>
+<footer><span>第一集 · 试映版 · 横屏观看</span><a href="film.mp4" download="我就吃一片.mp4">下载 MP4</a></footer>
+<nav aria-label="回看动作">
+<button data-t="0"><span>00:00</span>最后一个红苹果</button>
+<button data-t="60"><span>01:00</span>底座打滑</button>
+<button data-t="81"><span>01:21</span>试试青的</button>
+<button data-t="105"><span>01:45</span>翻起刀架</button>
+<button data-t="129"><span>02:09</span>换红的</button>
+<button data-t="151"><span>02:31</span>挑一片</button>
+</nav>
+</main>
+<script>
+const film=document.querySelector('video')
+for (const b of document.querySelectorAll('[data-t]')) {
+  b.addEventListener('click',()=>{
+    film.currentTime=Number(b.dataset.t)
+    film.play().catch(()=>{film.focus()})
+  })
+}
+</script>
+</html>
