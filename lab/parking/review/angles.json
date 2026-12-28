@@ -1,0 +1,151 @@
+{
+  "0": {
+    "mesh.bin": "182f4d965726493be43a01d7d0c00cb7af57184c39152374b63f7a6ca5447bb1",
+    "volume.bin": "bd7e39576a01d54a465ac52d7bdabac45ba399e4cdbe1a48de889fb3b6aa8bd1",
+    "volume.cfg": "c33e144c1eb2cb46387fe1c0cc0bc6d16cad35bb83a8415336311ddd71035e76",
+    "depart": [
+      2,
+      "96a69063d54d4abae7a0ef5646b022ff85545911b48d99c0cf0753e4edfca0ea",
+      1280,
+      640,
+      4
+    ],
+    "meal": [
+      6,
+      "498c9301b59cba19dafde4488f87a14f406464478396ed2bec3f784c218d2d56",
+      720,
+      1280,
+      5
+    ],
+    "wide": [
+      1,
+      "6a8a9bae1fbade5db8c2a447db213dc4bdf8356d9cca5f0972ce3710aeab17c6",
+      1280,
+      640,
+      4
+    ],
+    "vertical": [
+      4,
+      "0171a147baf58afcaa0397d84d0007ab054a7f2f107f9fb7ab3b581a4bde6750",
+      720,
+      1280,
+      4
+    ],
+    "packed": [
+      5,
+      "db864a79a9f90a6683876e866dc007cf8bfb4616f3d84ee6dacd4cd8165322e1",
+      720,
+      1280,
+      4
+    ]
+  },
+  "1": {
+    "mesh.bin": "713fe0ca5edc99802acc7603866e1d55543cea9b6f2c7f2b4f3d24f243ee97c5",
+    "volume.bin": "0d0166cbaa57d2fbba4d0feb20881e1b06ed1d32301fde740aa5b729c780c97c",
+    "volume.cfg": "c33e144c1eb2cb46387fe1c0cc0bc6d16cad35bb83a8415336311ddd71035e76",
+    "closed": [
+      0,
+      "7f1fb63115e4cc28c050b0f9ae63657c4b47178cbf1ca9305abab0e5d0e5b09e",
+      1440,
+      720,
+      4
+    ],
+    "street": [
+      11,
+      "38c3566ab425617cdd79976b085069f55020ca77dcb4d27b8407a9b852aa3e7c",
+      1280,
+      640,
+      4
+    ]
+  },
+  "2": {
+    "mesh.bin": "dad92653aab00c0178c13b5b6dbff4dcfa4469d3a3a7fb32e57c6582ef961a09",
+    "volume.bin": "f5447fdd4f79c55d140918e89ea0b8b410f5d0f020dd51eb68d8f48a0f64a8ac",
+    "volume.cfg": "c33e144c1eb2cb46387fe1c0cc0bc6d16cad35bb83a8415336311ddd71035e76",
+    "half": [
+      0,
+      "5068df6ffb68120a3e448ee10e058685e916c787332a18a2cd93aa4e97e81759",
+      1440,
+      720,
+      4
+    ]
+  },
+  "3": {
+    "mesh.bin": "bda56ade6260c2ea2a896f6595bcfffd2fe89c0104914292ca20af05ab50f273",
+    "volume.bin": "61e7d31172a49371b99861828da3f3b4a2b80f186c7ea7100c790413a46337f9",
+    "volume.cfg": "c33e144c1eb2cb46387fe1c0cc0bc6d16cad35bb83a8415336311ddd71035e76",
+    "open": [
+      0,
+      "2e95466395e4379d45ee5a3da539a3c9d05278cb1a03220982a8c73b7a5c2d00",
+      1440,
+      720,
+      4
+    ],
+    "empty": [
+      2,
+      "148dd1689f98b5cdfda262ab7971f10412ff42a206c87e632d419bd86042905c",
+      1280,
+      640,
+      4
+    ],
+    "inside": [
+      7,
+      "dc1bc63f4124ab5f0f881f8ad27c90d8cbda6be08426555c5c8a4faaaa3d7b8d",
+      1280,
+      640,
+      4
+    ],
+    "sill": [
+      10,
+      "7c586c635d9dcec7b459f7e079da039877b82d18dda06b6d5593d82c1553f1c9",
+      1280,
+      640,
+      5
+    ],
+    "support": [
+      9,
+      "814306e3d2d627fbf528dbee5be0a035b0d0caf2d626a2e2f73718c169c8c308",
+      720,
+      1280,
+      4
+    ]
+  },
+  "4": {
+    "mesh.bin": "5d5128bdbd5f4dfcc40fac917fe388eab1ca06fa1493ea9d3cce8ff184e7e16a",
+    "volume.bin": "dfc9c1dd38e7bf27253a5d0b5b8d0d9e479e23ac76c7a08ec6056d2c0265e917",
+    "volume.cfg": "c33e144c1eb2cb46387fe1c0cc0bc6d16cad35bb83a8415336311ddd71035e76",
+    "produce": [
+      2,
+      "39528366a805c6bb167bddb1bf52cd6eb382896c4b75a6efe92ed461065abe19",
+      1280,
+      640,
+      4
+    ],
+    "market": [
+      5,
+      "f903dc39f934108a1807957d241e6610008cf3fc8373f6f7dea21a1f7e08e268",
+      720,
+      1280,
+      4
+    ],
+    "basket": [
+      3,
+      "4fdd1b3e7b27e25c5cae2f114627ffcd126389ba0b66f66aeddc304545e6bd4c",
+      1280,
+      640,
+      5
+    ]
+  },
+  "5": {
+    "mesh.bin": "e8a10230e04c9f8be2b8b3282befdddc6f2a153919826a5d3df4e45846c2978b",
+    "volume.bin": "157422d4ec51b9e160c35c57906300b566f2cfedc1b265d5f5b3f18b15c621b2",
+    "volume.cfg": "c33e144c1eb2cb46387fe1c0cc0bc6d16cad35bb83a8415336311ddd71035e76",
+    "remaining": [
+      2,
+      "4008c1d6fc1accee8c07e98d4f4f4dbd5f610a47fa1d568c2c4d957c3fac1b34",
+      1280,
+      640,
+      4
+    ]
+  }
+}

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f9f4e8"><meta name="description" content="米拉、周叔和一辆借来的小车。A nine-panel comedy from Sunny Street.">
+<title>不能空着还 · Sunny Street</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f9f4e8;--ink:#123a35;--leaf:#176752;--line:#d5d6bf;--gold:#ffba3f;--burnt:#a74412;--muted:#4f685e}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{text-underline-offset:.23em}
+button:focus-visible,a:focus-visible{outline:3px solid #bc4d0d;outline-offset:3px}
+button:disabled{opacity:.32;cursor:default}
+svg{display:block}
+[hidden]{display:none!important}
+header,.book,section,footer{margin:auto;width:min(94%,980px)}
+header,.row,nav,.pager,.download,footer,.top{display:flex;align-items:center;justify-content:space-between;gap:9px}
+header{height:76px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:9px;color:var(--leaf);font-weight:850;font-size:22px;letter-spacing:-.03em}
+.logo svg{width:37px;height:40px}
+nav{background:#e8e9d9;border-radius:24px;padding:3px;gap:0;font-size:14px;font-weight:670}
+nav button{padding:0 16px;line-height:36px;border-radius:20px}
+nav button[aria-pressed=true],#next,.download{background:var(--ink);color:var(--paper)}
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:7%;padding:32px 5%;min-height:540px}
+.top{grid-column:2;grid-row:1;padding-top:38px;align-items:flex-start;flex-direction:column-reverse;gap:18px}
+h1,h2{font-family:Georgia,'Songti SC','STSong',serif;margin:0;font-weight:750;letter-spacing:-.04em;line-height:1.14;text-wrap:balance}
+h1{font-size:clamp(36px,4.3vw,60px)}
+.episode,#speaker,.eyebrow{font-size:14px;letter-spacing:.1em;color:var(--burnt);text-transform:uppercase;font-weight:750}
+.frame{grid-row:1/4;grid-column:1;margin:auto;position:relative;width:min(100%,max(263px,calc((100svh - 148px)*.5625)));aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#ece6d6;box-shadow:0 10px 24px #2845331a,0 1px 1px #0003;touch-action:pan-y pinch-zoom}
+.frame img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+#turn{display:block;width:100%;height:100%;cursor:e-resize}
+#turn:focus-visible{outline-offset:-5px}
+#zoom{position:absolute;right:12px;top:12px;display:grid;place-items:center;background:#102d28c9;color:white;width:37px;height:37px;border-radius:50%}
+#zoom svg,#hear svg,#prev svg,#next svg{width:21px;height:21px}
+.words{grid-column:2;grid-row:2;align-self:center;padding:30px 0;position:relative}
+#quote{margin:12px 0 0;font-family:Georgia,'Songti SC',serif;font-size:clamp(25px,2.74vw,35px);font-weight:600;line-height:1.4;min-height:2.8em;text-wrap:pretty}
+#hear{display:flex;justify-content:center;align-items:center;gap:8px;height:42px;font-size:15px;font-weight:700;color:var(--leaf);border:1px solid #afc5ad;border-radius:30px;padding:0 16px;margin-top:18px}
+#hear.playing{background:#d7e7ca}
+#hear:disabled{opacity:.9;color:var(--muted);border-color:transparent;padding-left:0}
+#issue{font-size:13px;color:#8b340c}
+.controls{grid-column:2;grid-row:3;padding-bottom:26px}
+#dots{display:flex;gap:6px}
+#dots button{height:26px;flex:1;min-width:8px}
+#dots button:before{content:"";display:block;width:100%;height:5px;border-radius:4px;background:#d7dac6}
+#dots button.past:before{background:#79a792}
+#dots button[aria-current=step]:before{background:#e6791f}
+.pager{margin-top:9px}
+.pager button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:48px;border-radius:32px;font-size:16px;font-weight:700}
+#prev{border:1px solid var(--line);width:54px}
+#next{width:44%}
+#count{font-variant-numeric:tabular-nums;letter-spacing:.12em;font-size:14px;font-weight:750}
+.nodialogue .words{display:none}
+.nodialogue #title{display:none}
+.nodialogue .episode{font-size:34px}
+section{padding:38px 0;border-top:1px solid var(--line)}
+section p,footer{font-size:15px;line-height:1.7;color:var(--muted)}
+h2{font-size:clamp(27px,3.6vw,42px);margin-top:8px}
+#postcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px;margin-top:26px}
+figure{margin:0}
+figcaption{display:flex;align-items:center;gap:10px;padding:8px 0 0;font-size:17px;font-weight:720}
+figcaption span{flex:1}
+figcaption button{border:1px solid var(--line);border-radius:20px;font-size:13px;font-weight:600;padding:8px 14px}
+figcaption button:disabled{opacity:.77;cursor:text;border:0}
+.card{display:block}
+.card img{width:100%;height:auto;aspect-ratio:2;border-radius:14px;display:block;background:#ece6d6}
+.download{display:inline-flex;gap:18px;font-weight:700;padding:14px 20px;line-height:1.4;border-radius:32px;text-decoration:none}
+footer{padding:20px 0 35px;border-top:1px solid var(--line);font-size:13px;flex-wrap:wrap}
+@media(hover:hover){button:not(:disabled):hover,a:hover{filter:brightness(.9)}}
+@media(max-width:720px) and (orientation:portrait), (max-width:540px){
+header,.book,section,footer{width:min(92%,480px)}
+header{height:55px}.logo{gap:4px;font-size:16px}.logo svg{width:25px;height:29px}
+nav{font-size:12px}nav button{padding:0 11px;line-height:31px}
+.book{display:flex;flex-direction:column;padding:0 0 20px;min-height:0;gap:0}
+.top{height:47px;display:flex;flex-direction:row;align-items:center;padding:0;gap:6px}
+.episode,#speaker,.eyebrow,.nodialogue .episode{font-size:12px;letter-spacing:.055em}
+h1{font-size:23px}
+.frame{border-radius:15px;width:min(100%,max(167px,calc((100svh - 278px)*.5625)))}
+.nodialogue .frame{width:min(100%,max(167px,calc((100svh - 211px)*.5625)))}
+.nodialogue .top{display:none}.nodialogue .frame{margin-top:12px}
+.words{width:100%;display:grid;grid-template-columns:1fr auto;grid-template-rows:26px auto;align-items:center;padding:10px 0 0;min-height:94px}
+#quote{grid-row:2;grid-column:1/-1;margin:0;align-self:start;min-height:2.65em;font-size:20px;line-height:1.32;padding-top:3px}
+#hear{margin:0;grid-column:2;grid-row:1;height:34px;padding:0 10px;font-size:13px;gap:5px}
+#hear svg{width:18px}
+#issue{grid-column:1/-1}
+.controls{padding:0}.pager{margin:0}.pager button{min-height:44px}
+#postcards{grid-template-columns:1fr;gap:19px}
+section{padding:27px 0}.download{font-size:14px}.row{flex-wrap:wrap}
+}
+@media(max-width:369px){.logo{font-size:14px}.logo svg{width:20px}nav button{padding:0 7px}#quote{font-size:18px}h1{font-size:21px}#speaker{font-size:11px}}
+@media(min-width:541px) and (max-height:540px) and (orientation:landscape){
+header{height:50px}.book{min-height:0;padding:9px 2%;column-gap:2%;grid-template-columns:39% 59%}
+.frame{width:min(100%,calc((100svh - 70px)*.5625))}.top{flex-direction:row;align-items:center;gap:4px;padding:0}
+h1{font-size:24px}.episode,#speaker{font-size:11px}.words{padding:6px 0}#quote{font-size:21px;margin:4px 0}
+#hear{margin:0;height:34px}.controls{padding-bottom:0}.pager{margin-top:0}.pager button{min-height:38px}}
+</style></head>
+<body>
+<header>
+<div class="logo"><svg viewBox="0 0 42 45" aria-hidden="true"><path d="M21 14Q6 17 4 2Q21 1 21 14" fill="#317d56"/><path d="M21 14Q25 1 38 6Q33 17 21 14" fill="#78a445"/><path d="M21 14Q19 9 22 6" fill="none" stroke="#24452c" stroke-width="2.5" stroke-linecap="round"/><path d="M21 13C45 7 47 44 21 44S-2 7 21 13" fill="#f39223"/><path d="M9 25q1-5 6-6" stroke="#ffe0a3" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span id="logo">晴窗街坊</span></div>
+<nav><button id="zh" lang="zh-Hans">中文</button><button id="en" lang="en">English</button><button id="clean">无字</button></nav>
+</header>
+<main>
+<div class="book" id="book">
+<div class="top"><h1 id="title">不能空着还</h1><span id="episode" class="episode"></span></div>
+<div class="frame">
+<button id="turn"><img id="photo" width="1080" height="1920" alt="" draggable="false" fetchpriority="high"></button>
+<a id="zoom" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a>
+</div>
+<div class="words" aria-live="polite"><div id="speaker"></div><p id="quote"></p>
+<button id="hear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><span id="hearText"></span></button><span id="issue" role="alert"></span></div>
+<div class="controls">
+<div id="dots"></div><div class="pager">
+<button id="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+<div id="count" aria-live="polite"></div>
+<button id="next"><span id="more"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16m-7 7 7-7-7-7"/></svg></button>
+</div></div></div>
+<section id="world"><div class="eyebrow" id="worldTag"></div><h2 id="worldTitle"></h2><p id="intro"></p><div id="postcards"></div></section>
+<section id="files"><div class="eyebrow">SUNNY STREET &nbsp;/&nbsp; 01</div><h2 id="fileTitle"></h2><p id="about"></p>
+<div class="row"><a class="download" id="zip" href="sunny-street.zip" download><span id="save"></span> ↓</a><a id="text" href="editions.txt"></a></div>
+</section>
+</main>
+<footer><a id="home" href="../index.html"></a><a id="gh" href="https://github.com/lance-baba/all-movie/blob/gh-pages/sunny-home/street/README.md">GitHub ↗</a></footer>
+<noscript><a href="https://github.com/lance-baba/all-movie/blob/gh-pages/sunny-home/street/README.md">图文版 · Read on GitHub</a></noscript>
+<script>
+const $=id=>document.getElementById(id), set=(id,s)=>$(id).textContent=s
+const captions=[
+ ['米拉','哎，门在哪儿？','Mira','Oh! Where’s the door?','米拉抱着挡住视线的三个箱子，探头找门。','Mira peers around three boxes stacked up to her eyes.'],
+ ['周叔','来，用我的车。','Mr. Zhou','Here, take my cart.','周叔把小绿车推到她身边。','Mr. Zhou offers her a little green cart.'],
+ ['米拉','我一会儿就还你！','Mira','I’ll bring it right back!','箱子都进了绿车，米拉可以看路了。','The boxes fit in the cart. Mira can see where she’s going.'],
+ ['米拉 · 果铺','周叔，还你车。','Mira · At the shop','Here’s your cart.','在果铺门口，米拉还给周叔一车橙子。','Outside her shop, Mira returns the cart full of oranges.'],
+ ['周叔','这么多橙子，都给我？','Mr. Zhou','All these oranges? For me?','周叔睁大眼睛。','Mr. Zhou’s eyes widen.'],
+ ['米拉','借了你的车，总不能空着还吧。','Mira','I couldn’t bring it back empty.','米拉笑着看向周叔。','Mira grins at him.'],
+ ['米拉 · 下次取件','今天就这一个小件。','Mira · Next pickup','Just this little one today.','下一回只有一只小纸盒。','This time she has just one tiny parcel.'],
+ ['周叔','来，用我的车！','Mr. Zhou','Here, take my cart!','周叔推来一辆大平板车，上面只有一个小件。','He offers a huge flatbed cart for that tiny box.'],
+ ['','','','','米拉把大平板车推回来，上面只放了一颗橙子。','Mira returns the flatbed with a single orange.']
+]
+const places=[
+ ['depot','街角驿站','Parcel depot'],['fruit','晴窗果铺','Fruit shop'],['school','高二教室','High school'],['mall','商场书店','Bookstore'],['stop','放学的车站','Bus stop'],['sea','海风湾','Breeze Bay'],['dunes','落日营地','Sunset Camp'],['snow','松林小屋','Pine Lodge']
+]
+const q=new URLSearchParams(location.search), mode=q.get('lang')
+let lang=['en','zh','clean'].includes(mode)?mode:'zh',en=lang==='en'||(lang==='clean'&&navigator.language.startsWith('en')),i=Math.max(0,Math.min(8,(parseInt(q.get('p'))||1)-1))
+const say=new Audio(), t=(zh,english)=>en?english:zh
+say.preload='none'
+function pushUrl(){
+ if(location.protocol==='file:')return
+ const url=new URL(location.href)
+ url.searchParams.set('lang',lang)
+ if(i)url.searchParams.set('p',i+1);else url.searchParams.delete('p')
+ history.replaceState(null,'',url)
+}
+function audioState(on=false){
+ $('hear').classList.toggle('playing',on)
+ set('hearText',on?t('停止','Stop'):t('听英文','Listen'))
+}
+function stop(){say.pause();audioState(false)}
+say.onended=()=>audioState(false)
+$('hear').onclick=async()=>{
+ if(lang==='clean'||i>=8)return
+ if(!say.paused){stop();return}
+ const original=i
+ say.src='audio/'+(i+1)+'.mp3'
+ try{await say.play();if(i===original&&!say.paused)audioState(true)}
+ catch(e){if(e.name!=='AbortError')set('issue',t('试音未能加载，可下载素材包试听。','Audio unavailable. Try the download below.'))}
+}
+captions.forEach((_,n)=>{
+ const dot=document.createElement('button')
+ dot.onclick=()=>go(n)
+ $('dots').append(dot)
+})
+function go(n){
+ stop();i=Math.min(8,Math.max(0,n));set('issue','')
+ const clean=lang==='clean', line=captions[i]
+ $('book').classList.toggle('nodialogue',clean||i===8)
+ $('photo').alt=line[en?5:4]
+ $('photo').src=$('zoom').href='views/'+lang+(i+1)+'.jpg'
+ $('zoom').setAttribute('aria-label',t('打开原图','Open full size'))
+ $('prev').disabled=i===0
+ $('prev').setAttribute('aria-label',t('上一格','Previous panel'))
+ const next=i===8?t('再看一次','Read again'):t('下一格','Next')
+ $('turn').setAttribute('aria-label',$('photo').alt+' '+next)
+ set('more',next)
+ set('count','0'+(i+1)+' / 09')
+ set('speaker',line[en?2:0]);set('quote',line[en?3:1])
+ $('hear').disabled=i===8||clean
+ Array.from($('dots').children).forEach((b,n)=>{
+   b.setAttribute('aria-current',n===i?'step':'false')
+   b.setAttribute('aria-label',t('第 '+(n+1)+' 格','Panel '+(n+1)))
+   b.classList.toggle('past',n<i)
+ })
+ pushUrl()
+}
+function world(){
+ $('postcards').replaceChildren()
+ for(const [key,zh,name] of places){
+  const f=document.createElement('figure'),a=document.createElement('a'),img=document.createElement('img'),caption=document.createElement('figcaption'),button=document.createElement('button'),label=document.createElement('span')
+  const plain=key==='sea'
+  a.target='_blank';a.rel='noopener';a.className='card';img.loading='lazy';img.width=1920;img.height=960
+  label.textContent=t(zh,name)
+  let english=en
+  function sign(){
+   img.alt=label.textContent+(plain?'':(english?t(' · 英文',' · English'):t(' · 中文',' · Chinese')))
+   a.href=img.src='places/'+key+(plain?'-zh':english?'-en':'-zh')+'.jpg'
+   button.textContent=plain?t('无文字','Text free'):english?t('看中文','Show Chinese'):t('看英文','Show English')
+   button.disabled=plain
+  }
+  button.onclick=()=>{english=!english;sign()};sign()
+  a.append(img);caption.append(label,button);f.append(a,caption);$('postcards').append(f)
+ }
+}
+function choose(k){
+ lang=k;if(k!=='clean')en=k==='en'
+ document.documentElement.lang=en?'en':'zh-Hans'
+ document.title=lang==='clean'?'Sunny Street · 01':t('不能空着还 · 晴窗街坊','Never Empty · Sunny Street')
+ for(const id of ['zh','en','clean'])$(id).setAttribute('aria-pressed',id===lang)
+ set('clean',t('无字','No text'));set('logo',t('晴窗街坊','Sunny Street'))
+ set('title',t('不能空着还','Never Empty'));set('episode',t('第 01 话','Episode 01'))
+ set('worldTag',t('晴窗家  /  场景册','On location'))
+ set('worldTitle',t('从街角出发','Around the neighborhood'))
+ set('intro',t('周叔管驿站，米拉开果铺。点图看全景，点图下按钮换店招、黑板和路牌。','Mr. Zhou runs the parcel depot next door to Mira’s fruit shop. Tap a picture to open it, or switch the signs below it.'))
+ set('fileTitle',t('带走这组分镜','Take the story with you'))
+ set('about',t('九格三维静态分镜，含中文、英文、无字原图，英文合成试音和两套字幕。点画面或左右滑动翻页。','Nine illustrated panels in English, Chinese and a wordless edition. Includes both subtitle files and a synthetic English voice demo. Tap or swipe to turn the page.'))
+ set('save',t('下载图和声音 · ZIP','Download the ZIP'));set('text',t('中英发布草稿','Bilingual copy'))
+ set('home',t('← 晴窗家总图册','← Full gallery in Chinese'))
+ go(i);world()
+}
+for(const id of ['zh','en','clean'])$(id).onclick=()=>choose(id)
+$('prev').onclick=()=>go(i-1)
+$('next').onclick=()=>go((i+1)%9)
+let swipe=0,x,y
+$('turn').onclick=()=>{if(Date.now()-swipe>370)$('next').click()}
+$('turn').ontouchstart=e=>{x=e.touches.length===1?e.touches[0].clientX:null;y=e.touches[0].clientY}
+$('turn').ontouchend=e=>{
+ if(x==null)return
+ const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y
+ if(Math.abs(dx)>40&&Math.abs(dx)>1.2*Math.abs(dy)){swipe=Date.now();go(i+(dx<0?1:-1))}
+ x=null
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft')go(i-1)
+ if(e.key==='ArrowRight')go(i+1)
+})
+if(location.protocol==='file:'){$('zip').hidden=true;$('home').href='https://lance-baba.github.io/all-movie/sunny-home/'}
+choose(lang)
+</script>
+</body></html>

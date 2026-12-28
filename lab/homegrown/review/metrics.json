@@ -1,0 +1,56 @@
+{
+  "yard": {
+    "frames": {
+      "hero": "a691fdd2a0a0fffa5c728db61b5c736c194e0b4558bcdadf761fbcecb96b2cfa",
+      "side": "13f9ab1cc4fdeafb6bf5a466b42cddc234a93d2aaf2cc82e43d4e177dc7104ba",
+      "on": "78ebe9d43b1bc0b85005f2372024dad2e87590cb4497d739d11cc8e3d6b3fc3b",
+      "reflection": "d8d347d5296ec1bd65796cbd5b3f6ef214335c5b1ac1627a3d057bc1676d0434",
+      "surface": "8d8ebd3a024b15dda0ca4c0f1b4d6bac1e18f09dc9dc357c60b457be70ff6d91",
+      "occlusion": "71ce054380c3246d87a1a810df371324e351082cf50290272744bc3a7ef0b944",
+      "bounce": "aa02d6a3ea270d3cf1810b158b22355e7a2a8ecc4bae556ed295e24992f5f46b"
+    },
+    "reflection": [
+      1.806264877319336,
+      0.08051215277777778
+    ],
+    "surface": [
+      1.427155613899231,
+      0.20729046103395063
+    ],
+    "occlusion": [
+      13.280329704284668,
+      0.8158576871141975
+    ],
+    "bounce": [
+      9.403919219970703,
+      0.8383246527777778
+    ]
+  },
+  "car": {
+    "frames": {
+      "hero": "37b4bad1370f691fefc224fec5419c02a4fca3999cab12eae960144fa6268eed",
+      "side": "a7df14ad8caf2c6fd22b20701887ec7591de1dc8fc2e6ccc9a7b5c209c554713",
+      "on": "3a3e60788b5d9563ee73220f65f8212771cf270c997653bcbdb5755b99dd6000",
+      "reflection": "04b8082302fce52051d036d512f4e134d26aaaa94bed577fd4c54a766554d770",
+      "surface": "6566668b3b34090f5a9aad0a6ce53598ab4d6403077b49683b8f39b6e73115b8",
+      "occlusion": "45afe24fdf229a380ce828c77bfca22696c70f35a5de5a41bbd681c54641e2fc",
+      "bounce": "bfb8ac88c8dd6d1d94a46454c2dbf90f46cd468e04f7c516e9258846596a069b"
+    },
+    "reflection": [
+      5.52365255355835,
+      0.3040364583333333
+    ],
+    "surface": [
+      3.350909471511841,
+      0.2781274112654321
+    ],
+    "occlusion": [
+      13.105420112609863,
+      0.7538881655092593
+    ],
+    "bounce": [
+      7.652805805206299,
+      0.6861376350308642
+    ]
+  }
+}

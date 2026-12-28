@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf6ec"><title>街角的两位熟人 · 晴窗家</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203e33;background:#fbf6ec;font:16px/1.7 system-ui,"PingFang SC",sans-serif}main{width:min(1100px,92%);margin:0 auto}header,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}a,button{color:inherit;cursor:pointer;font:inherit;text-decoration:none}button{appearance:none;border:0;padding:0;background:none}header{font-size:14px;font-weight:bold;padding:15px 0;border-bottom:1px solid #d4d1bc}header a:first-child{display:flex;align-items:center;gap:9px}svg{width:34px}.pill{display:inline-block;padding:8px 16px;border-radius:32px;font-size:14px;background:#17493b;color:#fff7e4;font-weight:600}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.22}h1{font-size:clamp(38px,5vw,65px);letter-spacing:.025em;margin:5px 0 9px}h2{font-size:clamp(25px,4vw,39px)}h3{font-size:23px}small{color:#ab4425;font-weight:700;letter-spacing:.085em;font-size:13px}.intro{margin:30px 0 22px}.sub{color:#56695f;font-size:15px}img{display:block;width:100%}.stage{background:#163f35;color:#fff4d8;border-radius:17px;overflow:hidden}.stage .line{padding:16px 20px}.stage button{font-size:14px}#photo{aspect-ratio:2}.stage button.on{background:#ffdea0;color:#24372a}.stage nav{gap:3px;background:#0c3028;padding:4px;border-radius:24px}.stage nav button{border-radius:24px;padding:7px 16px}.stage h3{font-size:22px}.stage small{font-size:11px;color:#f5ce94}#wide{width:100%;position:relative;display:block}#wide span{position:absolute;bottom:10px;right:10px;background:#162d22c9;color:white;font-size:12px;border-radius:18px;padding:5px 11px}
+#location{display:flex;gap:22px;margin-bottom:12px;font-weight:650;font-size:17px}#location button{border-bottom:3px solid transparent;padding:3px 0}#location button.on{color:#ad3f1a;border-color:#d55326}
+#location button span{font:13px monospace;margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px;margin:18px 0 24px}.grid button{text-align:left}.grid img{border-radius:10px;aspect-ratio:9/16;object-fit:cover}.grid strong{display:block;font-size:16px;margin-top:7px}.grid span{font-size:14px;color:#52655a}section{padding:28px 0 0;margin:28px 0;border-top:1px solid #d4d1bc}.copy{padding:14px 0 2px;font-size:16px}blockquote{padding:26px 28px;margin:18px 0;background:#f1e6cc;border-radius:15px;font-size:17px}blockquote b{font-size:14px;color:#99502f;margin-right:15px}blockquote p+p{margin-top:10px}footer{padding:19px 0 43px}footer a{border-bottom:1px solid #778a7e}
+dialog{width:100vw;height:100dvh;background:#0e261f;color:white;padding:0;margin:0;max-width:none;max-height:none;border:0}dialog::backdrop{background:#0e261f}dialog nav{height:66px;padding:0 5vw;font-size:15px}dialog nav *{display:inline-block}dialog nav button,dialog nav a{background:#ffffff22;padding:8px 15px;border-radius:22px}dialog nav a{background:#fee3ab;color:#1f4738}dialog img{height:calc(100dvh - 138px);object-fit:contain}#jump{border-bottom:1px solid #678577;white-space:nowrap;font-size:14px}.extra{margin:12px 0}
+@media(max-width:680px){.intro{margin:18px 0 12px}.intro.line{flex-wrap:wrap}header{font-size:13px}.pill{padding:7px 11px;font-size:13px}#location{font-size:16px;gap:18px;margin:14px 0 9px}.stage .line{padding:10px 12px;gap:4px}.stage h3{font-size:18px}.stage nav button{padding:6px 9px;font-size:13px}.stage small{font-size:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 10px}.grid strong{font-size:15px}.grid span{font-size:13px}.copy,.sub{font-size:14px}.grid{margin-top:11px}blockquote{padding:18px 16px;font-size:15px}section{margin:18px 0;padding-top:19px}dialog nav{font-size:14px}dialog nav button,dialog nav a{padding:7px 11px}}
+header nav{gap:14px}#lang{font-size:14px;color:#17493b;font-weight:700;border-bottom:1px solid}
+header>a span{white-space:nowrap}.stage .line{gap:6px}.stage h3{line-height:1.35;margin-top:3px}#location{gap:30px}
+#location button{color:#50645e}#location .on{color:#a14120}.stage h3,.stage small{display:block}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.people{position:relative;display:block;overflow:hidden;aspect-ratio:1.16;border-radius:13px;background:#173f35}.people img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.people .actor{position:absolute;bottom:0;left:0;right:0;text-align:left;font-weight:bold;font-size:20px;color:white;background:linear-gradient(transparent,#102722ea);padding:30px 17px 12px}.actor em{float:right;font-style:normal}
+#story{margin:18px 0;background:#f2ead7;border-left:3px solid #ce5e33;padding:14px 18px;font-size:16px}
+.part{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:23px 0 15px}.part small{letter-spacing:.04em}
+#tiles img{background:#eadfc7}.grid strong{line-height:1.4}#tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+#tiles span{line-height:1.5;display:block;margin-top:4px}
+#swap{background:#1c493a;color:#ffedca;border-radius:40px;padding:12px 22px}footer{margin-top:24px;font-size:14px}
+button:hover,a:hover{filter:brightness(1.08)}button:focus-visible,a:focus-visible{outline:3px solid #e59230;outline-offset:-3px}
+dialog nav span{font-size:14px;line-height:1.3}dialog nav button{white-space:nowrap}
+@media(max-width:680px){
+header nav{gap:10px}#lang{font-size:13px}h1{font-size:clamp(30px,8.2vw,40px)}#pair{gap:10px}.people{aspect-ratio:.84}.people .actor{font-size:16px;padding:20px 11px 7px}#tiles{grid-template-columns:1fr 1fr}.part{margin:18px 0 12px}.part small{font-size:11px}
+#story{font-size:14px;margin:14px 0;padding:10px 12px}
+.stage nav button{padding:7px 10px}.stage h3{font-size:16px}
+#location{gap:18px}#location button{font-size:15px}dialog nav{padding:0 3vw;gap:5px}dialog nav a{font-size:13px}dialog nav button{font-size:13px}
+}
+@media(max-height:460px){dialog nav{height:44px}dialog img{height:calc(100dvh - 88px)}}
+@media(max-width:360px){.stage h3{font-size:14px}.stage nav button{padding:5px 7px}.stage small{font-size:9px}.part small{font-size:10px}}
+</style></head><body>
+<main>
+<header><a href="../"><svg viewBox="0 0 40 32" aria-hidden="true"><circle cx="24" cy="11" r="10" fill="#e35b30"/><path d="M1 26Q9 7 20 21Q31 31 39 17V32H1" fill="#145048"/><path d="M3 30Q15 19 23 27" fill="none" stroke="#faf3d8" stroke-width="2"/></svg><span id="brand">晴窗家</span></a><nav><button id="lang">English</button><a class="pill" id="download" href="corner.zip" download>22 张打包 ↓</a></nav></header>
+<div class="intro"><small id="issue"></small><h1 id="title">街角的两位熟人</h1><p class="sub" id="lead"></p></div>
+<div id="location"><button id="parcel"></button><button id="fruit"></button></div>
+<div class="stage">
+<button id="wide"><img id="photo" src="views/parcel-hero.jpg" alt="街角驿站"><span id="hint">看大图 ↗</span></button>
+<div class="line"><div><small id="idx"></small><h3 id="viewname"></h3></div><nav><button id="cn">中文</button><button id="en">EN</button><button id="clean"></button></nav></div>
+</div>
+<p id="story"></p>
+<div class="part"><h2 id="cast"></h2><small id="castnote"></small></div>
+<div id="pair"></div>
+<section><div class="part"><h2 id="close"></h2><small>1080 × 1920</small></div><div id="tiles" class="grid"></div>
+<button id="swap"></button></section>
+<p id="fine" class="sub"></p>
+<footer class="line"><a id="return" href="../"></a><a id="garden" href="../homegrown/"></a></footer>
+</main>
+<dialog id="viewer" aria-labelledby="caption"><nav><span id="caption"></span><button id="quit"></button></nav><img alt="" id="full"><nav><button id="prev"></button><a id="source" target="_blank" rel="noopener"></a><button id="next"></button></nav></dialog>
+<script>
+const $=id=>document.getElementById(id),files=['hero','en','empty','v2','en2','before','v3','v4','v5','v7','v6'],places=['parcel','fruit'];
+let firstVisit=true,loc=+(location.hash==='#fruit'),en=new URLSearchParams(location.search).get('lang')==='en',mode=+en,pos=0;
+const t=(a,b)=>en?b:a;
+function src(i){return 'views/'+places[loc]+'-'+files[i]+'.jpg'}
+function names(){return [
+ t('中文店招','Chinese signs'),t('英文店招','English signs'),t('全景空镜','Empty set'),
+ t('两人同框','Two-shot'),t('英文店招 · 竖屏','English two-shot'),t('竖屏空镜','Empty set'),
+ loc?t('周叔愣住了','Zhou pauses'):t('周叔递来包裹','Zhou smiles'),
+ loc?t('米拉笑眯眯','Mira smiles'):t('米拉看向包裹','Mira looks down'),
+ loc?t('一筐橙子','A crate of oranges'):t('双手托箱','Under the parcel'),
+ loc?t('周叔的手','Zhou at the handle'):t('米拉的手','Mira at the handle'),
+ loc?t('果摊近景','The fruit stand'):t('三轮组','The wheel cluster')]}
+function refresh(){
+ document.documentElement.lang=en?'en':'zh-CN';
+ const copy={
+ brand:t('晴窗家','Sunny Home'),lang:t('English','中文'),download:t('22 张打包 ↓','22 stills ↓'),
+ issue:t('晴窗家外景  06　／　三维试景','SUNNY HOME   06   /   3D STILLS'),
+ title:t('街角的两位熟人','Two shops, two friends'),
+ lead:t('周叔管驿站，米拉开果铺。他俩都是隔壁的老主顾。','Zhou runs the parcel shop. Mira sells fruit. Each is a regular at the other’s shop.'),
+ parcel:t('快递驿站','Parcel shop'),fruit:t('街角果铺','Fruit stall'),
+ hint:t('看大图 ↗','Enlarge +'),clean:t('空镜','Empty'),idx:'2560 × 1280',viewname:names()[mode],
+ story:loc?t('周叔说来买两个橙子。米拉瞧了一眼他推来的车，笑着端出了一整筐。','Zhou asked for two oranges. Mira spotted the cart and brought out a whole crate.'):t('米拉推着小车来取件。周叔一看这架势，笑了。今天就一个包裹。','Mira rolls in with a cart. Zhou can’t help smiling. Just one parcel today.'),
+ cast:t('两个人的反应','Their reactions'),castnote:t('点开看完整竖图 ↗','Tap for portraits +'),
+ close:t('竖屏机位','Vertical views'),
+ swap:loc?t('回驿站看看 ↑','Back to the parcel shop ↑'):t('去隔壁果铺看看 →','Visit the fruit stall →'),
+ fine:t('两处布景均为原创三维静帧。中英文按钮可切换全景里的店招。点大图后左右滑动，或打开原图放大细看。','Original 3D stills. Switch signs above or open a shot and swipe through the set. Open the original image to zoom in.'),
+ return:t('← 晴窗家','← Sunny Home'),garden:t('外婆的菜篮 ↗','Grandma’s basket'),
+ quit:t('关闭 ×','Close ×'),prev:t('← 上一张','← Prev'),next:t('下一张 →','Next →'),source:t('打开原图','Original')
+ };
+ for(let [id,c] of Object.entries(copy))$(id).textContent=c;
+ document.title=copy.title+' · '+copy.brand;
+ places.forEach((key,i)=>{$(key).innerHTML='<span>0'+(i+1)+'</span>'+copy[key];active(key,loc===i)});
+ ['cn','en','clean'].forEach((key,i)=>active(key,mode===i));
+ $('photo').src=src(mode);$('photo').alt=copy[places[loc]]+' · '+copy.viewname;
+ $('pair').replaceChildren();$('tiles').replaceChildren();
+ let notes=[
+ t('看站位和身高差','Where they stand'),t('同一机位，换店招','Same shot, new sign'),t('移走人物和小车','Without people or cart'),
+ loc?t('手指托在筐底','Hands under the crate'):t('拇指抵住箱子两侧','Thumbs against the sides'),
+ t('手指绕过横把','Fingers around the grip'),
+ loc?t('橙子、苹果和梨','Oranges, apples and pears'):t('低机位看轮子着地','A ground-level view')];
+ for(let j of [6,7,3,4,5,8,9,10]){
+  let b=document.createElement('button'),face=j===6||j===7;
+  let caption=face?'<span class="actor">'+names()[j]+'<em>+</em></span>':'<strong>'+names()[j]+'</strong><span>'+notes[j>=8?j-5:j-3]+'</span>';
+  b.className=face?'people':'tile';b.innerHTML='<img alt="" '+(face?'':'loading="lazy"')+' src="'+src(j)+'">'+caption;
+  b.onclick=()=>zoom(j);$(face?'pair':'tiles').append(b);
+ }
+ if(!firstVisit)history.replaceState(null,'',(en?'?lang=en':'?lang=zh')+'#'+places[loc]);firstVisit=false;
+}
+function active(k,yes){$(k).classList.toggle('on',yes);$(k).setAttribute('aria-pressed',yes)}
+function zoom(i){
+ pos=(i+files.length)%files.length;
+ if(!$('viewer').showModal){window.open(src(pos),'_blank');return}
+ $('full').alt=names()[pos];$('full').src=$('source').href=src(pos);
+ $('caption').textContent=names()[pos]+'　'+(pos+1)+' / '+files.length;
+ if(!$('viewer').open)$('viewer').showModal();
+}
+places.forEach((k,i)=>$(k).onclick=()=>{loc=i;refresh()});
+['cn','en','clean'].forEach((k,i)=>$(k).onclick=()=>{mode=i;refresh()});
+$('lang').onclick=()=>{en=!en;mode=+en;refresh()};
+$('swap').onclick=()=>{loc=1-loc;mode=+en;refresh();$('location').scrollIntoView()};
+$('wide').onclick=()=>zoom(mode);$('quit').onclick=()=>$('viewer').close();
+$('prev').onclick=()=>zoom(pos-1);$('next').onclick=()=>zoom(pos+1);
+$('viewer').onkeydown=e=>{if(e.key==='ArrowRight')zoom(pos+1);if(e.key==='ArrowLeft')zoom(pos-1)};
+let x;$('full').ontouchstart=e=>x=e.touches[0].clientX;$('full').ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>55)zoom(pos+(dx<0?1:-1))};
+refresh()
+</script></body></html>

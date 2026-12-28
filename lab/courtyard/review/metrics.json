@@ -1,0 +1,29 @@
+{
+  "bench": {
+    "frames": {
+      "hero": "15e348b62f83ec859ef160663aea4e239d3d72d1336aa8e817a14e376e0dc9db",
+      "side": "45a1d376e871077497e576c6fbe8ccf78397ac2f870d8fd9c190986a5e98d0df",
+      "on": "43f4f408f4fee114091dc1f0125412ba1d778d7f9ba73ce2e49258da3f13b316",
+      "reflection": "694d9df4663115f481af1f47ef41994901fc119fb33b5a067465089da3126d69",
+      "surface": "10a6a64ee362a65fd3d048bb9cb77d4e096475c2f8c0d1663d120c28c8ff4df2",
+      "occlusion": "c07b62fa4f2e4a96a2047f0d9d533f8b4d243109c1e948ff7392ba2b615aab1d",
+      "bounce": "27e620a5aa84f8e77fd8a67d3fb5f36e2fdff24d092adc263a3a6208d670eda6"
+    },
+    "reflection": [
+      1.4834364652633667,
+      0.055828125
+    ],
+    "surface": [
+      2.38747501373291,
+      0.320528125
+    ],
+    "occlusion": [
+      18.23398780822754,
+      0.9914125
+    ],
+    "bounce": [
+      11.739673614501953,
+      0.816521875
+    ]
+  }
+}

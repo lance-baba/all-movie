@@ -1,0 +1,18 @@
+{
+  "tracer": "3aeb3abab0bd1fb19ec32e6b31e5672414dd35d6216a4297ef069e0eba8b262b",
+  "letters": "7a840c268e6faca8fffe19f0d842e8103dd1ce056d8a81d2ba8cb2197f3ad41b",
+  "sets": {
+    "bench": {
+      "volume.bin": "ff88f2b3afec762dde8258acfe10223266d8dac1398131d52a7c5ed695308304",
+      "mesh.bin": "ba2f1cd240450519b59e526e02c77d04e7b7957a62f450878a603c55bd221d38",
+      "volume.cfg": "cacf8afa6e502bb2b383c72826ea663d96aad8c68812f5859ec73de2ca98f064",
+      "hero": "937744df11b57ea3942f06fb58b4f95bf9df1181e4caaf5f892e3464b523fe68",
+      "side": "fd8fb0191a4bbe19db1ab5e25b6d1c34a23a42997dc040a53b91cd144df31301",
+      "on": "a1ddce0f81882b9ff12c46300468d8062d13124bdea05e4dbc25ec37f9cb7fd6",
+      "reflection": "9be7325c88ded0f272bb21a2d2dcd11d82e6ca7f1c32d536d693375624d92f3c",
+      "surface": "8e3424b544bdd6215483aeaa39d1efc0737cda073c5c2fc0f6add5ba15e001ea",
+      "occlusion": "d86d92bc259353f47c78bc3b22b8e579219d70b8198cf543e9d2ac4a74168ec6",
+      "bounce": "c358938348a8cc803e664b4207b6e99cc9295424ee5ecd2d4ba35dfd1056da2d"
+    }
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "school": {
+    "frames": {
+      "hero": "da7437d307bddefb526fab39ca19e2e1d6c817532d6c53d92da9236404eb1bd4",
+      "side": "52be74e2be5e57ecafdf998376f2d30a6573f82b1032561035c60835490e4e2d",
+      "on": "7ac3ed61981ffc97fe81b991671733091a1b74abbd3e4f6881de167d631f20d5",
+      "reflection": "8ef18020eb1ec0fd1b19ba177f2417d6f32fc3043da2b53f00e4173bf761a563",
+      "surface": "a0726f9aca91cc43c4929233e51d6e1e9fbe18d5f406e3816616d4f9062441a8",
+      "occlusion": "a4835a29c3492022cc0b7ee4ab182004ccaabfded5a7831323ff2b00c2dddaf8",
+      "bounce": "d56364e540b88fc0b0e0c6ff0951517ebb96b9555b7eaa13da13bf6362fedf50"
+    },
+    "reflection": [
+      2.1734068393707275,
+      0.09381082396193771
+    ],
+    "surface": [
+      2.361884593963623,
+      0.27193041738754326
+    ],
+    "occlusion": [
+      23.833942413330078,
+      0.9774207936851211
+    ],
+    "bounce": [
+      22.32992935180664,
+      0.9621674956747405
+    ]
+  },
+  "mall": {
+    "frames": {
+      "hero": "866a073735cc7b10fec22fd50626b5db90fd65810fac17252987f73050fb219b",
+      "side": "a93212f672459c4c35207946e8436ea69e74a5c3dd0c20dbeb1790e7bf2ee5e3",
+      "on": "e53c99f624feb56340c83bf8111248457c4cf8967fb9bcf3adcf69ae9b107d9c",
+      "reflection": "849e500d33257f6b3a0389f4e2e3eded93fa1445dd2d7da3e81dd3083de61bfd",
+      "surface": "5121db36b9cd86e5d83c089d2fc009b34f3ed42fa3a04bc0f5ff42207bf18001",
+      "occlusion": "bf9f625304f1ecd752fb6e8a985fce920a38796b45ec862b37f060d699fc024a",
+      "bounce": "7080bf964c559a8d266f83c41de4c1be4e1ff0b82903c969356bef9c3bc09ce4"
+    },
+    "reflection": [
+      5.402231216430664,
+      0.2963073096885813
+    ],
+    "surface": [
+      1.6043040752410889,
+      0.1843506704152249
+    ],
+    "occlusion": [
+      13.846710205078125,
+      0.7746674956747405
+    ],
+    "bounce": [
+      15.991216659545898,
+      0.8245161115916955
+    ]
+  },
+  "sea": {
+    "frames": {
+      "hero": "91c9f86016b37bd0cc4a5cddcb0fa4ef48c56a631fcf913e8a5496153787f23a",
+      "side": "4ed6b7879f1e005186c2b6eb0fbfd9691c06ce3e7fe99bb72c6331ac5462af13",
+      "on": "7dddac5e9d326787eb174edf121f38b8056e8a2b815130ab9d4ef6cfa200fcad",
+      "reflection": "bfe6401ff9ffd44c38822e6e5b23e70885a7e9c233a452ba08eab92c2fb67d16",
+      "surface": "aa7ad04fd617870c15a98e46884c733c8ba4d9447c8bd0dc3f0a4582ec05c681",
+      "occlusion": "674568d252ac821189b98869b1a8759ed717b494144ca1d65c5ced3767f33769",
+      "bounce": "94d15b82a5cab9b56d7caddc7d4e12d0a0ed102af1b987fe3195602482b330da"
+    },
+    "reflection": [
+      8.479185104370117,
+      0.1933255839100346
+    ],
+    "surface": [
+      2.282257080078125,
+      0.17080044333910036
+    ],
+    "occlusion": [
+      1.7151906490325928,
+      0.18381001297577854
+    ],
+    "bounce": [
+      2.4524378776550293,
+      0.18334369593425606
+    ]
+  },
+  "dunes": {
+    "frames": {
+      "hero": "d31b05549472032bf7476446ce66680cecb16ad6d82381cc273bdd06b5731891",
+      "side": "5f1d7bb64d5c0f7abf2043cab315b48898ceb7a20a906b7968ab1e30c7086fec",
+      "on": "dd09be105d46da64944dd952ffa2bf0e72cda74474c142755c5572a620dd6c78",
+      "reflection": "07874d5f21d89f832e7d4a901b839c05f296f27ad0b4fc293c8d2adb73cb3e52",
+      "surface": "6dbec0f18a066ffa9e0a18cb5514d510bf0833e135061b08090868bd06c3a35b",
+      "occlusion": "d565e568cfbc1f8908117ba2270ee3a2e861f386137dc4032121c109cdb0e6f2",
+      "bounce": "e9bb523117f39e8ada0ea36526be9b04ef3be47c47cbb6b94d779ba7ce125524"
+    },
+    "reflection": [
+      0.05403871089220047,
+      0.0024194420415224916
+    ],
+    "surface": [
+      1.261464238166809,
+      0.1398275302768166
+    ],
+    "occlusion": [
+      3.025827646255493,
+      0.33691744160899656
+    ],
+    "bounce": [
+      3.4696037769317627,
+      0.31512218858131485
+    ]
+  },
+  "snow": {
+    "frames": {
+      "hero": "6dca950e04dca77f9f27ce967cb94d85b70d5d71350d8cbd70e3d8d7e810b8ab",
+      "side": "f49f3130e9053c56263df36697734f98e505658d7d36ca585a2055834eab0803",
+      "on": "2698da301ed7fd5a9b1db7f57184eae346bb16f3e69202cbd2b6f5555e2542a5",
+      "reflection": "d87353b77418f0ee394678e0bd805b600871dd1dd2e875a0116e47902d2d8697",
+      "surface": "a25e51deb1d77e9ed910e0b180aac5132c8c68b5e56168930a8f413da965e59c",
+      "occlusion": "83f93179152eb1acafda62e44e3b50656c4b1e7170846228430cb05f1dd3c941",
+      "bounce": "fdcf8287d7627c4bc49a99283fcb3a7f89d2b962fc1124d767ec31336b7ba6e3"
+    },
+    "reflection": [
+      0.016109338030219078,
+      0.002020707179930796
+    ],
+    "surface": [
+      1.5060282945632935,
+      0.17024626946366783
+    ],
+    "occlusion": [
+      8.160050392150879,
+      0.5593168793252595
+    ],
+    "bounce": [
+      12.976274490356445,
+      0.7591506271626297
+    ]
+  },
+  "stop": {
+    "frames": {
+      "hero": "86a4cf45c8b6b20b9f3f0cb971307391720b0bdd3f0476cd1651ee46019d2432",
+      "side": "bd4a190e59a429d4e249af4594ca8f33335fbd2b8f121c9896b28135c8842ed4",
+      "on": "21cad9ebac3226e04a424c052cde53ca082867334781cf8b2b887fd2bd196fb0",
+      "reflection": "8340216b9ef5c02474193750606282817257a99b204d9a1fe879d577c5176d3b",
+      "surface": "2787d7d080b5edbcd6e46feefcb1c0bc682ed6e9ab22cf22e9adf2bec1b6a7f3",
+      "occlusion": "d0f87864efd2bc99196f45ef46c2fd4ac4abf6ab2137f3e99519364910014687",
+      "bounce": "869c7167aadc582b75eefdd4fd8c3d3176d804b2e9166bf01eb7bce1d2f7b433"
+    },
+    "reflection": [
+      8.135851860046387,
+      0.46993944636678203
+    ],
+    "surface": [
+      2.5880393981933594,
+      0.3030790441176471
+    ],
+    "occlusion": [
+      7.635421276092529,
+      0.7096872296712803
+    ],
+    "bounce": [
+      7.680604457855225,
+      0.6731725778546713
+    ]
+  },
+  "depot": {
+    "frames": {
+      "hero": "726ebec3df7bd799e92eee82b2066b24f289711d10f5f5851abff9b522c0acee",
+      "side": "3ebaef0757f48b3572c8f63918b787c6283b35cd1d7ec70c1ee84880e6c16d40",
+      "on": "21f02ca8c19b83869840af7d6c9095ea39a19b66f61eed482e0411aed5537f0d",
+      "reflection": "5909bb52cdc9fa54ce4e25e404e964ef6486fa2d1e1f53810cb51094809fdeaf",
+      "surface": "c176033b5e1dfe21a359fc6857f5b503c0798ada7853c10cbfa685b0b9510b26",
+      "occlusion": "62e3732133b3747c13d3ed4a8a610c5055caab434a358828c16882d74bbe8661",
+      "bounce": "9f499010744271ec6c0c145ce8f388d4cce7d04ebdbb71f0f0be50083a7158f5"
+    },
+    "reflection": [
+      2.733099937438965,
+      0.1256960964532872
+    ],
+    "surface": [
+      1.9459837675094604,
+      0.20258434256055363
+    ],
+    "occlusion": [
+      22.45237922668457,
+      0.9523951124567474
+    ],
+    "bounce": [
+      18.844892501831055,
+      0.7818109320934256
+    ]
+  },
+  "fruit": {
+    "frames": {
+      "hero": "c01402633f6c36d1bf5b4382900ef2e97bec2315d0174d896344f8169eb0dd34",
+      "side": "886cc841512fe63e6a62d47d5ac157da25deab175d4c915b1f7091c7e38c07d0",
+      "on": "b842d0c7b2680f30f0e1e05eb6db4cc3e3aeffa8320c8d07d68a0ca0a305269b",
+      "reflection": "e99e64e49bb18f8d6c352a171ce71674bafee6066a61de090d94e85c448d6239",
+      "surface": "92606e843b48cf8aedc1ad676ce6b0bb942abf13a10dcfeedcfe615878940e21",
+      "occlusion": "5085325aa87767116d0b2263a3eb48d98e9107660dc0a61906a43a6d2bb7a9ab",
+      "bounce": "ec899a7e97079a6745d707c80360d72f6377c95a3f5442e4b61d59d391fc91f5"
+    },
+    "reflection": [
+      6.8786492347717285,
+      0.205503892733564
+    ],
+    "surface": [
+      2.7636988162994385,
+      0.34492592993079585
+    ],
+    "occlusion": [
+      8.15498161315918,
+      0.7020639597750865
+    ],
+    "bounce": [
+      7.633123397827148,
+      0.6565676362456747
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+# Free Upgrade · Stills review
+
+The original Chinese short remains separate. The English story uses a tip and a mock service upgrade. Three boxes and three oranges are visible before the next pickup. Insert 11 shows individually supported oranges instead of the original pile. Tray base 391 × 314 mm on two rim rails, centered under the three cups. The flatbed deck carries a nonslip pad and edge lips. A single orange is seated in a paper cup. Handles stay at 1.01 m. Rigid contact samples in contact-mm.tsv are local distances in millimeters. They cannot establish load stability in motion.
+
+Five fixed scene states with secondary views, no-lettering takes, and four lighting and surface ablations. Check hand support, clips, face visibility, the tiny parcel label, the cart rim and the final silhouette. The first two English lines retain the original performances. The remaining lines are newly cut draft readings. Tone varies across takes, especially the word join on “Free upgrade.” These are synthetic drafts. No lip sync, physical product claims, live audience results or animation sign-off.

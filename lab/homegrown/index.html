@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf6e9"><title>外婆的菜篮 · 晴窗家</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203e33;background:#faf6e9;font:16px/1.7 system-ui,"PingFang SC",sans-serif}main{width:min(1100px,92%);margin:0 auto}header,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}a,button{color:inherit;cursor:pointer;font:inherit;text-decoration:none}button{appearance:none;border:0;padding:0;background:none}header{font-size:14px;font-weight:bold;padding:15px 0;border-bottom:1px solid #d4d1bc}header a:first-child{display:flex;align-items:center;gap:9px}svg{width:34px}.pill{display:inline-block;padding:8px 16px;border-radius:32px;font-size:14px;background:#17493b;color:#fff7e4;font-weight:600}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.22}h1{font-size:clamp(38px,5vw,65px);letter-spacing:.025em;margin:5px 0 9px}h2{font-size:clamp(25px,4vw,39px)}h3{font-size:23px}small{color:#ab4425;font-weight:700;letter-spacing:.085em;font-size:13px}.intro{margin:30px 0 22px}.sub{color:#56695f;font-size:15px}img{display:block;width:100%}.stage{background:#163f35;color:#fff4d8;border-radius:17px;overflow:hidden}.stage .line{padding:16px 20px}.stage button{font-size:14px}#photo{aspect-ratio:2}.stage button.on{background:#ffdea0;color:#24372a}.stage nav{gap:3px;background:#0c3028;padding:4px;border-radius:24px}.stage nav button{border-radius:24px;padding:7px 16px}.stage h3{font-size:22px}.stage small{font-size:11px;color:#f5ce94}#wide{width:100%;position:relative;display:block}#wide span{position:absolute;bottom:10px;right:10px;background:#162d22c9;color:white;font-size:12px;border-radius:18px;padding:5px 11px}
+#location{display:flex;gap:22px;margin-bottom:12px;font-weight:650;font-size:17px}#location button{border-bottom:3px solid transparent;padding:3px 0}#location button.on{color:#ad3f1a;border-color:#d55326}
+#location button span{font:13px monospace;margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px;margin:18px 0 24px}.grid button{text-align:left}.grid img{border-radius:10px;aspect-ratio:9/16;object-fit:cover}.grid strong{display:block;font-size:16px;margin-top:7px}.grid span{font-size:14px;color:#52655a}section{padding:28px 0 0;margin:28px 0;border-top:1px solid #d4d1bc}.copy{padding:14px 0 2px;font-size:16px}blockquote{padding:26px 28px;margin:18px 0;background:#f1e6cc;border-radius:15px;font-size:17px}blockquote b{font-size:14px;color:#99502f;margin-right:15px}blockquote p+p{margin-top:10px}footer{padding:19px 0 43px}footer a{border-bottom:1px solid #778a7e}
+dialog{width:100vw;height:100dvh;background:#0e261f;color:white;padding:0;margin:0;max-width:none;max-height:none;border:0}dialog::backdrop{background:#0e261f}dialog nav{height:66px;padding:0 5vw;font-size:15px}dialog nav *{display:inline-block}dialog nav button,dialog nav a{background:#ffffff22;padding:8px 15px;border-radius:22px}dialog nav a{background:#fee3ab;color:#1f4738}dialog img{height:calc(100dvh - 138px);object-fit:contain}#jump{border-bottom:1px solid #678577;white-space:nowrap;font-size:14px}.extra{margin:12px 0}
+@media(max-width:680px){.intro{margin:18px 0 12px}.intro.line{flex-wrap:wrap}header{font-size:13px}.pill{padding:7px 11px;font-size:13px}#location{font-size:16px;gap:18px;margin:14px 0 9px}.stage .line{padding:10px 12px;gap:4px}.stage h3{font-size:18px}.stage nav button{padding:6px 9px;font-size:13px}.stage small{font-size:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 10px}.grid strong{font-size:15px}.grid span{font-size:13px}.copy,.sub{font-size:14px}.grid{margin-top:11px}blockquote{padding:18px 16px;font-size:15px}section{margin:18px 0;padding-top:19px}dialog nav{font-size:14px}dialog nav button,dialog nav a{padding:7px 11px}}
+</style></head>
+<body><main>
+<header><a href="../"><svg viewBox="0 0 40 32" aria-hidden="true"><circle cx="24" cy="11" r="10" fill="#e35b30"/><path d="M1 26Q9 7 20 21Q31 31 39 17V32H1" fill="#145048"/><path d="M3 30Q15 19 23 27" fill="none" stroke="#faf3d8" stroke-width="2"/></svg>晴窗家　/　先别费劲</a><a class="pill" href="homegrown.zip" download>下载 16 张 ↓</a></header>
+<div class="intro line"><div><small>晴窗家外景　05　·　三维试景</small><h1>外婆的菜篮</h1><p class="sub">从院里到车上，同一篮菜，回家时多了样东西。</p></div><a id="jump" href="#idea">看故事提案 ↓</a></div>
+<div id="location"><button id="yard"><span>01</span>老家小院</button><button id="car"><span>02</span>装车前后</button></div>
+<div class="stage">
+<button id="wide"><img id="photo" src="views/yard-hero.jpg" alt="老家小院"><span>看原图 ↗</span></button>
+<div class="line"><div><small id="idx"></small><h3 id="title"></h3></div><nav><button id="off"></button><button id="on"></button></nav></div></div>
+<p class="copy" id="info"></p>
+<div class="grid" id="tiles"></div>
+<section id="idea"><small>短剧提案　/　尚未拍摄</small><h2>《这回不蔫了》</h2>
+<p class="sub extra">临走前，外婆刚往菜篮里码好西红柿和青菜。</p>
+<blockquote>
+<p><b>外婆</b>再给你们带点儿葱？</p>
+<p><b>果果</b>别啦，上回那一大把，还没吃完就蔫了。</p>
+<p><b>外婆</b>行，知道了。</p>
+</blockquote>
+<p>车尾，果果一看，菜篮里果然没葱。镜头往旁边一移，多了一整盆。</p>
+<blockquote><p><b>外婆</b>这回，吃几根剪几根。</p></blockquote>
+<a class="pill" href="#car" id="compare">对照后备箱里的变化 ↑</a></section>
+<section><small>下次再来</small><h2>同一个院子，还能拍什么？</h2>
+<p class="extra"><strong>《只拿一个》</strong>　妈妈只许拿一个西红柿。果果从书包里掏出软尺，挨个量起了腰围。</p>
+<p class="extra"><strong>《空篮子》</strong>　妈妈让果果把空篮子还给外婆。每次果果再出来，篮子又满了。</p>
+<p class="sub">图中为原创三维静态布景与人物试装。动作、台词、软尺和后续剧情道具尚未拍摄。</p></section>
+<footer class="line"><a href="../">← 回晴窗家</a><a href="../after-school/#cast">看果果和同学们 ↗</a></footer>
+</main>
+<dialog id="viewer"><nav><span id="caption"></span><button id="quit">关闭 ×</button></nav><img alt="" id="full"><nav><button id="prev">← 上一张</button><a id="source" target="_blank" rel="noopener">打开原图</a><button id="next">下一张 →</button></nav></dialog>
+<script>
+const $=id=>document.getElementById(id),files=['empty','hero','before','v2','v3','v4','v5','v6'];
+const names=[['庭院空镜','外婆和果果','开场空镜','祖孙同框','外婆','果果','一篮菜','凳上的葱'],['只装菜篮','多一盆葱','只有菜篮','连盆带走','小葱近景','菜篮近景','俯看装车','门外停车']];
+const notes=[['看桌凳、门窗和菜地','看两人的身高与视线','花白发髻、圆眼镜、围裙','沿用黄外套和双马尾','编织提耳、青菜、西红柿','给结尾留一点提示'],['与下一张是同一机位','菜篮的位置保持不动','陶盆、泥土与葱白','跟院子里同一篮菜','看物件占用的空间','交代回程地点']];
+let loc=0,mode=1,pos=0;
+function src(j){return 'views/'+(loc?'car':'yard')+'-'+files[j]+'.jpg'}
+function choose(g,m){
+ loc=g;mode=m;
+ for(const [i,b] of ['yard','car','off','on'].entries()){let active=i%2===(i<2?loc:mode);$(b).classList.toggle('on',active);$(b).setAttribute('aria-pressed',active)}
+ $('idx').textContent=loc?'02　/　门外车道':'01　/　葡萄架下';
+ $('off').textContent=loc?'装葱前':'空镜';$('on').textContent=loc?'装葱后':'有人';
+ $('photo').src=src(mode);$('photo').alt=$('title').textContent=names[loc][mode];
+ $('info').textContent=loc?'点“装葱前”和“装葱后”，对照车里的变化。点下方竖图可放大，左右滑动换图。':'桌上是装好的菜，右边矮凳上还有一盆葱。点竖图放大，左右滑动换图。';
+ $('tiles').replaceChildren();
+ for(let j=2;j<8;j++){let b=document.createElement('button');b.innerHTML='<img alt="" loading="lazy" src="'+src(j)+'"><strong>'+names[loc][j]+'</strong><span>'+notes[loc][j-2]+'</span>';b.onclick=()=>zoom(j);$('tiles').append(b)}
+}
+function openSet(i){choose(i,i?0:1);history.replaceState(null,'',i?'#car':'#yard')}
+function zoom(j){pos=(j+8)%8;$('full').src=$('source').href=src(pos);$('caption').textContent=names[loc][pos]+'　'+(pos+1)+' / 8';if(!$('viewer').open)$('viewer').showModal()}
+$('wide').onclick=()=>zoom(mode);$('quit').onclick=()=>$('viewer').close();$('prev').onclick=()=>zoom(pos-1);$('next').onclick=()=>zoom(pos+1);
+$('viewer').onkeydown=e=>{if(e.key=='ArrowRight')zoom(pos+1);if(e.key=='ArrowLeft')zoom(pos-1)};
+let x;$('full').ontouchstart=e=>x=e.touches[0].clientX;$('full').ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>55)zoom(pos+(dx<0?1:-1))};
+$('yard').onclick=()=>openSet(0);$('car').onclick=()=>openSet(1);$('compare').onclick=()=>choose(1,0);
+$('off').onclick=()=>choose(loc,0);$('on').onclick=()=>choose(loc,1);
+choose(location.hash=='#car'?1:0,location.hash=='#car'?0:1)
+</script>
+</body></html>

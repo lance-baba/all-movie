@@ -1,0 +1,137 @@
+{
+  "map": {
+    "mesh.bin": "dbc304064498b3775b084ec353c179b6b107b72ee9744403068f3455f431b67f",
+    "volume.bin": "60779fd2776cfb66df7470c3be3079b35f410920bdf9c1fc11cfc747ed206907",
+    "volume.cfg": "ee42368185facfd17a165956512ca43b3dd0a49209ab58ed9c4b176c84058b5b",
+    "map": [
+      15,
+      "a73a6652cb439726440e9d45bfd57f9b61d8495284baf7f9ff6163fa6d642394",
+      1536,
+      1536
+    ]
+  },
+  "stacked": {
+    "mesh.bin": "e8572905ffb934ef939357deb2a9b55a142678d50fef899986fd9acb91c3f9b9",
+    "volume.bin": "249f1b10a17bcdd7619fe76d9897e2b0711f00ef4eacf0ecbb9f8ac550280b62",
+    "volume.cfg": "90d16f684324156c6f08861b3ecd9ddb8a72ebd069ba66caa2fb7603771951d4",
+    "after": [
+      14,
+      "eecb41a47f2513baded88d9a007b3301304dc37aa621df6b0af0153dead05474",
+      720,
+      1280
+    ]
+  },
+  "daily": {
+    "mesh.bin": "f05ae427a20b604e53b8638545ea9e9f4c52b81440adeabe48c3d4f3b38b760f",
+    "volume.bin": "38991641d8f7ed208f1c040b18d407b23ea104ed4174a0bed90e68b83a0472ab",
+    "volume.cfg": "90d16f684324156c6f08861b3ecd9ddb8a72ebd069ba66caa2fb7603771951d4",
+    "before": [
+      14,
+      "93e359d923255aaa258617b8f46c171f3968b99bfb0eadfda0a786e9b43c48a1",
+      720,
+      1280
+    ],
+    "living": [
+      3,
+      "384c4b909a3a26dfe4491f80597c3db99187ec2e57fffbd31f22d86df07fcfca",
+      1440,
+      720
+    ],
+    "bed": [
+      8,
+      "1605bf1b470940820926c3c5b8113510087e98482b0a3a46ae094846da4d1b77",
+      1440,
+      720
+    ],
+    "laundry": [
+      6,
+      "13b24212a7ffa1197ef8475894a8a82bcdbf0a2e95c10ded1ca3bed6783e6449",
+      1440,
+      720
+    ],
+    "bath": [
+      7,
+      "0cb5482c5fced0d9b305b512c19dc4455aeaa2ba70f959bb75e5565f4172e596",
+      1440,
+      720
+    ],
+    "entry": [
+      24,
+      "5c107002f5e1230a2e1125f88f7f5ad0b3b089e36142589985f73bcdc04c1c16",
+      1440,
+      720
+    ],
+    "stove": [
+      2,
+      "fff483fb9fe6c1c3923548105b7a33814fa8203053e84e017eec808a8ec48fca",
+      1440,
+      720
+    ],
+    "desk": [
+      9,
+      "b916318926fcf4a4057ade963c8b1030d09f2ea98456f0163fe9e517587854c6",
+      1440,
+      720
+    ],
+    "cat": [
+      22,
+      "433c8160fe66f666e8ca9680d4fac505a998402edeedb8ed6bac9c061243c84a",
+      1440,
+      720
+    ],
+    "pass": [
+      21,
+      "d75eebe933b8fbceb29ae685438e4808bbf042a6fd46c6035f795b219f0458b4",
+      1440,
+      720
+    ],
+    "return": [
+      25,
+      "7294059f348af0d861bcefd87607e6f2b2b60e31eddf11cc54eb8ece6bec7b6c",
+      1440,
+      720
+    ],
+    "reverse": [
+      19,
+      "bfb3d99591e74e7912a604965cadb5793ae04c1c72caa98fb022941061844536",
+      1440,
+      720
+    ],
+    "hall": [
+      13,
+      "5e59789dc2316cf6be26569732da260fd771e9df67f48ad4564ad7717bca8bc1",
+      1440,
+      720
+    ],
+    "wash": [
+      12,
+      "c2f7f9b78a02b85fe2e6d9ea5b27cbc62f39b5588b0af35890893e4819f794ba",
+      720,
+      1280
+    ],
+    "basin": [
+      16,
+      "476c8a5c0ce6133a61c2b0c4d4410c132135b67562fca960b3c1865cba664b75",
+      720,
+      1280
+    ],
+    "couch": [
+      18,
+      "c4c4bc9951389fc928bd1b580051f8e24a45d0fe8f81b4f8fb25b33ee8bc036c",
+      720,
+      1280
+    ],
+    "table": [
+      26,
+      "de072b07b8213882d73f010324349dc84b7e323a044fd3c80d7e5a32a7d71b95",
+      1440,
+      720
+    ],
+    "door": [
+      5,
+      "05a9c63286c57742881403cf9c406a325616110b7bac88c45fc9cd7ea2d400aa",
+      1440,
+      720
+    ]
+  }
+}

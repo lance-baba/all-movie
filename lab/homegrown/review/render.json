@@ -1,0 +1,50 @@
+{
+  "tracer": "3aeb3abab0bd1fb19ec32e6b31e5672414dd35d6216a4297ef069e0eba8b262b",
+  "letters": "7a840c268e6faca8fffe19f0d842e8103dd1ce056d8a81d2ba8cb2197f3ad41b",
+  "sets": {
+    "yard": {
+      "volume.bin": "685995de47dea228b0634605d51e56234269bb3a07d14f2e52484eeae290d699",
+      "mesh.bin": "bde363809be25ff511ff1061ebff7b4bfe6668f6b5c8af3e1ab9f03d370d3e1d",
+      "volume.cfg": "2ed15e7ae4402b054cd7ddceff91748e9eb7caa453cedaeb7bafab017ebb4ad9",
+      "hero": "4dc0b0ab5c14d9786d0d1ac44c8bb4d69a6a001cc6df61b9dffee0cd7200983e",
+      "side": "4753d7cb424e45969b033a5635f767332528fc613b3dbaac88d36796ec57dfab",
+      "on": "b3170a2df9ae52bd111213ba81ea63d2d3b3abbe152b7ef5f2d952c44b72db9e",
+      "reflection": "e4bdb4441a8008a9dfbc49e6abc74cf4e7edba6242533d69dc3d3b45b72202b6",
+      "surface": "43ebc6ab6392fa1e9c02abc087cc131405c35d6201f611bd46b6fcbc736026d2",
+      "occlusion": "4b0ef8f0682828549c42a45e9b557a29c20991f0fd9b1f933e17cb949c3c286c",
+      "bounce": "1ab50d3e8068e43f6bdb78c4e2283e9c9b3a17b5794c04ba9db7c16465c227e4",
+      "v2": "609de990d9cd9408e32c96783a2bdd12d7b94a1cbfe524e386a83a67afb5d1d3",
+      "v3": "96b6783a745dd3b0044df4da30b7191c0f3f8c216226fcabbc9b60abec3d773d",
+      "v4": "5312d60b073df1f6ff343fc5221bb6f5ceb7e76610b938acfb9a7db119619a2c",
+      "v5": "f200c60df1115b9183451494a702cdfc6e3763e9759264204d425ffefc439431",
+      "v6": "85fd108c12e527de7874d59930409bf430114850ac15f551db2eef0dcc58ccaf",
+      "empty-volume.bin": "b3e116b8638b29a09497004966a3b0692ed06881fcbe959026030ca4a52bf08e",
+      "empty-mesh.bin": "74ec9c6aeafcef1007258357dbc362e47f123e114264724ca26df9349b8b8142",
+      "empty-volume.cfg": "2ed15e7ae4402b054cd7ddceff91748e9eb7caa453cedaeb7bafab017ebb4ad9",
+      "empty": "97289f9858370de4e4f912e08ce565726b6cf937eb75d13634f60a615e280f9b",
+      "before": "4a3dbf5a515979e0511a685545f84636e92327cf78990993c4f7b2e0f881ac55"
+    },
+    "car": {
+      "volume.bin": "9ead4566a1aef3b218fc84a2870e40bc6214bdb161cd3bd3503e1ac908bd04c7",
+      "mesh.bin": "d1e688ab6b55543cdab516592183f9c1ad36b2361a488c9c1c118a0b0d87bb6d",
+      "volume.cfg": "2ed15e7ae4402b054cd7ddceff91748e9eb7caa453cedaeb7bafab017ebb4ad9",
+      "hero": "290ebcf6a9cb480bf00f598d0ab27ac3a7c87a397816bc3c9c502fd33a1522d0",
+      "side": "40325ea967cfe7f32ee58a3a9538671db2a002da1e092da81846ab253ab0e3ff",
+      "on": "f29c0d4895980094d5a70210d4dd60853d0850b260c387009576d81214969ff9",
+      "reflection": "579224c37411e5caed8ef8c68bd761635cb4270ce3b985b15baa916aa8859bd1",
+      "surface": "60a8c15e56fb920ff41141a03f7cc7eca2f70c52762d61f3e08f5d440e46d291",
+      "occlusion": "f3e851ea8de6cd0ecec2fa0717ffcbc8f9e59fc059185f5ebaf65011a1fd0ec3",
+      "bounce": "81f90c31a6a0803dee526082fd990a5935501fa94bc2ff36d2ac50694f558d83",
+      "v2": "f994f8ff79863582ae0e91c478895dee5a21c4cfbb87d91747dfb731ac0ce712",
+      "v3": "8a4372bee495bc20ae8e9c1ef75a3502af554ed903df1d78f9b69a807e32e4f6",
+      "v4": "c92238422f392e58bb6e0f08b78ed59d44696657ccfad276dcb9a425eff03011",
+      "v5": "cdb8a46560c6494d7fa4e2bdac9ef225670caa3c4f1d75379b7e89922a4f591d",
+      "v6": "5ba745aaf862f41eb9c8fc220b412c42a87b8fdaec6a04fda00a4b9be8753e8d",
+      "empty-volume.bin": "c0a765bf59b468cebda7593e443ac1ef80ee5a4c53c06f52806d929169d6e7b9",
+      "empty-mesh.bin": "c439a405654884fb68f299a929e2ad6b13cdec1228b63b92ab53481626558285",
+      "empty-volume.cfg": "2ed15e7ae4402b054cd7ddceff91748e9eb7caa453cedaeb7bafab017ebb4ad9",
+      "empty": "f202251250bc45c74219fbdbcb430fe5ac7caf15064465971752a129afd16751",
+      "before": "45d5ffc16a569ca2b82b7c1a72c8710110a24adf459a29780b00fe6f4c26858b"
+    }
+  }
+}

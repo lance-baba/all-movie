@@ -1,0 +1,7 @@
+door-lounge rays 23296 hits 0 location 0.000 0.000 0.000
+dinner-stove rays 24064 hits 0 location 0.000 0.000 0.000
+laundry rays 25088 hits 0 location 0.000 0.000 0.000
+bedroom rays 25600 hits 0 location 0.000 0.000 0.000
+vanity rays 12288 hits 0 location 0.000 0.000 0.000
+kitchen-table 1
+lounge-table 1

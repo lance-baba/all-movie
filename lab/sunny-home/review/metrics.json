@@ -1,0 +1,29 @@
+{
+  "homebase": {
+    "frames": {
+      "hero": "785c2aa01ee9f347bdd41a67a1d8a021913a4c6ead4d40ad43ae7a6bdfd73478",
+      "side": "d815df4d1aede85bba60c460083c83d4ed92603e46c6dbb38cfa91aa19905b63",
+      "on": "42af0c4154f4d3869238c48e370d1ac956bed6a69725c1106e8406f6abee22ce",
+      "reflection": "f9a2ed26863548a1a6f47eee5f76b6f81b8bf8562135dbffa30f62a8de4173d1",
+      "surface": "eb4cb8cab043fbbd49c4907d4b4e05daed4e11381179410227152733efc1bd33",
+      "occlusion": "3e6e4b6a5447039d1687acf8fff5c3253903db4d3bfbc94f39be8abbc9aec082",
+      "bounce": "588f27339699af0abb070024027d60d628808af43c7ab09764b70285fa507c9c"
+    },
+    "reflection": [
+      4.331219673156738,
+      0.30623125
+    ],
+    "surface": [
+      2.6776208877563477,
+      0.340003125
+    ],
+    "occlusion": [
+      6.042449951171875,
+      0.847290625
+    ],
+    "bounce": [
+      72.74036407470703,
+      0.938496875
+    ]
+  }
+}

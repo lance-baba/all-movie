@@ -1,0 +1,30 @@
+{
+  "engine": "cinema-08-09",
+  "core": "126090caf69f94beccb07cadd84b497aac55ccaf123f5b102e32b21364cdb05e",
+  "files": {
+    "../../lib/cinema/bake.mjs": "549afd13886b615dd7bdf7271c67a0e81c42cf59f400dd84357f837a01730cfc",
+    "../../lib/cinema/build.py": "4a4328f02e9b837c867cc377ceb4d879472353455458ee108e016b6e9ff77afe",
+    "../../lib/home/surface.h": "7abb0cf1011c0a17209deea56469845119b93f65504598b577fd2dc1d8119126",
+    "../after-school/pupils.h": "81665d436223f21deabcc3be6f2a6a1a169e39f5202a024b6bdfdd8eb42f8e43",
+    "../kitchen/finish.h": "74b6008ed5d96e2ac567ee019f3a78bc123dfc48b44a97b2d13c8a8ee8070e9e",
+    "../kitchen/materials.h": "20ec4ae117159b8033c775c71a8d4f1d4c5c07f0c726f73d72afb9b2177f9121",
+    "../kitchen/shapes.h": "7b8aee3a791702138f830698e5a30920476a3642f145ecdbf58ee517ef992225",
+    "WORKSHEET.md": "292c228ec91781b1b63807d958ce28d37083abd18f2c60c22a8abf7f07b70a08",
+    "bevel.h": "d9e5df4e29c4201e54a8f17b8e6feab9e243da44afbb22c1f4c501a668e7fac6",
+    "camera.h": "fcb8198c0a460d9fa5443cdd9ee023a0078c0f916124312953e0399ed97fe6e4",
+    "contact.h": "3d0a47c523007002537d6a5aa9c1e1d62ade0f855da9f74a54754d0f4decfc6d",
+    "guide.h": "3fb6ad8370a8ae5a77bc39ba9e464e3aec13e9fb42f2c09aa9e9961c9423c373",
+    "lens.h": "72d9fb6b6b3e3323351bde92ea60f4b658b8a5f78f47d929c411e13ca4b55765",
+    "letters.py": "b335b07ef75708c5e4d61fe85a8e436b08bc1c167543811af5dce579858b78cc",
+    "lock.py": "22520911da8786c9b16645dcab517010c16482e5003c7c3de875910304495092",
+    "main.cpp": "7956e38ae9cdf1bb5e9ec1a9a3181e2940b87fdb04201336c8c5088a182e4853",
+    "pack.py": "f5b3cf02eeebbf0316b9949f2d2e27b46b51d60baee49243ea04e026122f52fe",
+    "people.h": "b5496a2d7fe38a46e1af07d117033bd6d3bb24a3a80fbb41872f1e8c8ff5d61f",
+    "profile.json": "4c70d746d034bea7bfb31279e0a6f9e8683ed4394da42846bb893ffbc3f960e5",
+    "props.h": "bfe5348843e278b9646430aaa37d797efad980b739400a99db7944071b6d1523",
+    "run.sh": "6d692a725bd44a5f6952b18fb8cfaa706d31825dfed48bf40cdb4ce6fc40c196",
+    "shoot.py": "d745389cc69f077d21f10c54a8792ff7ab9d367c19d092780943c852cb36951d",
+    "shop.h": "7be2a1e277ffee52a2853bdc84079d64066cec13acab701c1c3ae7e0f4403bb8",
+    "stock.h": "9609d2dab1553d5452f90f1e0d47fd3a55ff6c60a4497d9aa17c098036379cbb"
+  }
+}

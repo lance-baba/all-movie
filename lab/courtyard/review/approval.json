@@ -1,0 +1,18 @@
+{
+  "proof": "5fc93a582dacd9d75b255d2d1ac0cc72fcc0106855ab8d73e39f414315816e28",
+  "gallery_commit": "da1c864035040af6b5d49fb058cf5071da7e3b11",
+  "scope": "《楼下的树荫》常驻外景静帧。未包含任何角色动作或成片。",
+  "sets": {
+    "bench": {
+      "reviewer": "项目负责人（本次对话用户）",
+      "feedback": "我看可以",
+      "basis": "用户对已展示的整版静景作出认可。五项为制作方依据 REVIEW.md、机位对照图与 clearance.txt 的复核结论，用户未单独评分。",
+      "passed": true,
+      "scale": true,
+      "surface": true,
+      "lighting": true,
+      "composition": true,
+      "realism": true
+    }
+  }
+}

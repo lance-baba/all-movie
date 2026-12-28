@@ -1,0 +1,30 @@
+{
+  "widths": {
+    "320": 320,
+    "390": 390,
+    "844": 844,
+    "1280": 1280
+  },
+  "pictures": [
+    "basket.jpg",
+    "closed.jpg",
+    "depart.jpg",
+    "empty.jpg",
+    "half.jpg",
+    "inside.jpg",
+    "market.jpg",
+    "meal.jpg",
+    "open.jpg",
+    "packed.jpg",
+    "parking.jpg",
+    "produce.jpg",
+    "remaining.jpg",
+    "sill.jpg",
+    "street.jpg",
+    "support.jpg",
+    "vertical.jpg",
+    "wide.jpg"
+  ],
+  "url": "local",
+  "errors": []
+}

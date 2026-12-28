@@ -1,0 +1,29 @@
+{
+  "picnic": {
+    "frames": {
+      "hero": "f2d2029257313aff780fe3cf10d4c68be04edecdf9c545a6c775f63fa6b5bc15",
+      "side": "eb0b8091a5e8a2222c30ee9148e7d79a483df4a7de53689ef1e1b87708391bbd",
+      "on": "750f1206737f6d9205508fca84fe943d43cab9c8f8032beed94e18d9a1702500",
+      "reflection": "02f2ea61bede4eaedecb9f7e40491cf73e6e015d5baa667a65106f94824a144f",
+      "surface": "b48839d8ef9e3c70f29032be8d98ffedd8548b117d70b6267fe1b12c49fc7bc3",
+      "occlusion": "01a7d87740ca07f467a13ec920522d59a7f570b3726c1a321860c0880fc35339",
+      "bounce": "ec9f384fe6e3d51b676459869c948166fce189b0e36ca38338a90deb82d8d7d8"
+    },
+    "reflection": [
+      9.989099502563477,
+      0.1626466049382716
+    ],
+    "surface": [
+      3.9953575134277344,
+      0.32212962962962965
+    ],
+    "occlusion": [
+      15.138838768005371,
+      0.9540509259259259
+    ],
+    "bounce": [
+      10.13441276550293,
+      0.5901157407407407
+    ]
+  }
+}

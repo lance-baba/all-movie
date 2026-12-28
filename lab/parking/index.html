@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f5ec">
+<title>车尾这一米 · 晴窗家外景 02</title>
+<style>
+:root{--paper:#f8f5ec;--pine:#163f36;--ink:#203b34;--muted:#576c61;--sep:#ccd3c5;--amber:#994021}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.68 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;margin:0}
+main{width:min(1152px,92vw);margin:auto}
+header,nav,.row,.controls,.switch,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav,.links,footer{font-size:14px;display:flex;align-items:center;flex-wrap:wrap}
+nav{padding:12px 0;border-bottom:1px solid var(--sep)}
+a,button{font:inherit;color:inherit;text-underline-offset:.25em;cursor:pointer;touch-action:manipulation}
+a{text-decoration-thickness:1px}
+nav a,footer a{padding:6px 0}
+.links{gap:14px}nav .back{font-weight:700;text-decoration:none}
+nav .zip{display:inline-flex;gap:6px;align-items:center;font-weight:600;color:var(--pine)}
+header{margin:25px 0 18px}
+.car{width:144px}
+p,h1,h2,figure{margin:0}
+h1,h2{font-family:Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif;color:var(--pine);line-height:1.25;letter-spacing:.05em}
+h1{font-size:clamp(34px,5.6vw,58px)}h2{font-size:clamp(23px,3vw,33px)}
+.eyebrow{font-size:13px;color:var(--amber);font-weight:650;letter-spacing:.14em;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14px;margin-top:9px}
+a:focus-visible,button:focus-visible{outline:3px solid #d28237;outline-offset:3px}
+a.frame{display:block;background:#dfdfcd;position:relative;cursor:zoom-in;overflow:hidden;border-radius:14px;aspect-ratio:2}
+img{display:block;width:100%;height:auto}
+a.frame:after{content:'↗';position:absolute;bottom:10px;right:10px;background:#10251fba;color:#fff;text-align:center;border-radius:50%;font:19px/32px system-ui;width:32px}
+.controls{margin:14px 0 0;flex-wrap:wrap}
+button{border:1px solid #b8c4b5;background:none;border-radius:24px;min-height:44px;padding:7px 18px;font-size:15px;font-weight:550;white-space:nowrap}
+button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+.switch{gap:6px}.explain{font-size:15px;color:var(--muted)}
+section+section{padding-top:29px;margin-top:33px;border-top:1px solid var(--sep)}
+section{scroll-margin-top:14px}
+.row{align-items:flex-end;margin-bottom:17px}
+.jump{margin:21px 0 0;display:flex;gap:19px;font-size:14px;color:var(--pine);flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.phones{grid-template-columns:repeat(5,1fr);gap:13px}
+.phones .frame{aspect-ratio:9/16}
+figcaption{font-size:14px;margin:7px 1px 0;color:var(--muted)}
+figcaption strong{font-weight:650;color:var(--ink);margin-right:.55em}
+footer{border-top:1px solid var(--sep);margin:34px 0 0;padding:16px 0 28px;color:var(--muted)}
+dialog{width:100%;max-width:100%;height:100%;max-height:100%;padding:0;margin:0;background:#071813;color:#fff;border:none}
+dialog::backdrop{background:#071813}
+dialog[open]{display:grid;grid-template-rows:auto 1fr auto}
+.bar{padding:12px 18px;font-size:15px}
+.bar button{color:white;padding:2px 15px;min-width:46px;border-color:#84938a}
+dialog img{height:100%;min-height:0;object-fit:contain;touch-action:pinch-zoom}
+.bar:last-child{padding-bottom:max(env(safe-area-inset-bottom),16px)}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:850px){
+ .phones{grid-template-columns:repeat(3,1fr)}
+ .row{display:block}.row .explain{margin-top:5px}
+ .controls{align-items:start;flex-direction:column}
+}
+@media(max-width:610px){
+ main{width:92vw}nav{font-size:13px;padding:9px 0}.car{width:88px}
+ header{margin:18px 0 15px}.sub{font-size:13px}.eyebrow{font-size:12px}
+ .grid{grid-template-columns:1fr}.phones{grid-template-columns:1fr 1fr;gap:14px 10px}
+ button{padding:7px 9px;font-size:14px;min-width:0}
+ .switch{width:100%;gap:4px}.switch button{flex:1}
+ .explain{font-size:14px}.controls{margin-top:11px;gap:7px}
+ .jump{gap:14px;margin-top:16px}.row{margin-bottom:11px}
+ section+section{margin-top:22px;padding-top:20px}
+ .frame::after{transform:scale(.85);transform-origin:100% 100%}
+ .phones figcaption strong{display:block}
+}
+@media(max-width:370px){button{font-size:13px;padding:6px 4px}.car{width:65px}header{gap:0}.jump{gap:10px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a class="back" href="../">← 晴窗家</a><a href="../courtyard/">楼下的树荫</a><a class="zip" download href="parking.zip">下载图集 ↓</a></nav>
+<header><div><p class="eyebrow">先别费劲　/　外景 02</p><h1>车尾这一米</h1>
+<p class="sub">小区停车位 · 家用 SUV · 18 张三维试景</p></div>
+<svg class="car" viewBox="0 0 164 89" aria-hidden="true" fill="none" stroke="#163f36" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+<path d="M4 72h155" opacity=".34"/><path fill="#adc7ba" d="M8 60v-9q1-8 20-11l16-19q4-5 12-5h57q5 1 7 5l10 22v19H8Z"/>
+<path fill="#f8f5ec" d="M38 39l12-16h61l7 16Z"/><path d="M68 23v16m30-16v16M72 46h8M52 46h8M117 16l22-9h18"/>
+<path d="M129 38l13-30" stroke-width="1.6"/><path d="M121 45h9" stroke="#b4512e" stroke-width="5"/>
+<circle fill="#163f36" cx="34" cy="61" r="11"/><circle fill="#163f36" cx="108" cy="61" r="11"/><path stroke="#f8f5ec" stroke-width="6" d="M34 61h.1m74 0h.1"/>
+<rect x="138" y="42" width="19" height="27" rx="3" fill="#eaa04c"/><path d="M143 42V30h8v12m-9 29h1m10 0h1"/></svg>
+</header>
+<section id="hatch"><figure><a class="frame" href="views/parking.jpg"><img width="1920" height="960" alt="橘黄色行李箱和绿色收纳袋装进车尾" src="views/parking.jpg" fetchpriority="high"></a>
+<div class="controls"><div class="switch" aria-label="尾门视角">
+<button data-view="closed">关门</button><button data-view="half">半开</button><button data-view="open">全开</button><button data-view="parking" aria-pressed="true">装好</button>
+</div><p class="explain" aria-live="polite">行李箱靠左，随行杯和饭盒放在右边。</p></div></figure>
+<div class="jump"><a href="#cargo">看装载对比</a><a href="#portrait">看竖屏</a><a href="#detail">看细节</a><a href="#angles">换个角度</a></div></section>
+<section id="cargo"><div class="row"><div><p class="eyebrow">01　/　正对后备箱</p><h2>今天带什么？</h2></div><p class="explain">同一机位，切换四种摆法。</p></div>
+<figure><a class="frame" href="views/depart.jpg"><img width="1280" height="640" src="views/depart.jpg" alt="后备箱放一只行李箱和一个收纳袋"></a>
+<div class="controls"><div class="switch" aria-label="选择行李">
+<button data-view="empty">空箱</button><button data-view="produce">买菜</button><button data-view="depart" aria-pressed="true">出游</button><button data-view="remaining">取走行李</button></div>
+<p class="explain" aria-live="polite">行李箱立放，杯子和饭盒露在袋口。</p></div></figure></section>
+<section id="portrait"><div class="row"><div><p class="eyebrow">02　/　短剧构图</p><h2>竖屏看动作位置</h2></div><p class="explain">9∶16 · 点图放大，左右滑动换图。</p></div>
+<div class="grid phones" id="mobile"></div></section>
+<section id="detail"><div class="row"><div><p class="eyebrow">03　/　近景</p><h2>伸手可及的地方</h2></div></div>
+<div class="grid" id="closeups"></div></section>
+<section id="angles"><div class="row"><div><p class="eyebrow">04　/　走位</p><h2>绕到另一边</h2></div></div>
+<div class="grid" id="landscape"></div></section>
+<footer><div class="links"><a href="../kit/">白猫与随身物件</a><a href="../">家中七区</a><a href="#hatch">回到车尾 ↑</a></div><span>原创静态布景，未演示人物搬运或行车。</span></footer></main>
+<dialog id="zoom" aria-label="全屏看图">
+<div class="bar"><span id="count"></span><a id="original" href="views/parking.jpg" target="_blank" rel="noopener">查看原图 ↗</a><button id="close">关闭</button></div>
+<img id="large" alt="">
+<div class="bar"><button id="prev" aria-label="上一张">←</button><span id="title"></span><button id="next" aria-label="下一张">→</button></div>
+</dialog>
+<script>
+const $=id=>document.getElementById(id),url=name=>'views/'+name+'.jpg';
+const shots=[
+ ['closed','尾门关闭','车尾朝向车道，后方留出装卸位置。'],
+ ['half','尾门半开','看尾门抬到一半时的高度和位置。'],
+ ['open','尾门全开','行李舱腾空，便于安排装车动作。'],
+ ['parking','准备出发','行李箱靠左，随行杯和饭盒放在右边。'],
+ ['empty','空箱','看轮拱、后排靠背和两边的置物空间。'],
+ ['produce','买菜回家','左边是面包、青菜和橘子，右边留空。'],
+ ['depart','出游装载','行李箱立放，杯子和饭盒露在袋口。'],
+ ['remaining','取走行李','行李箱已取走，收纳袋仍在原位。'],
+ ['vertical','车尾全景','交代地点'],
+ ['packed','行李入镜','看清先拿哪件'],
+ ['market','买菜回家','右边留出手位'],
+ ['meal','随身物件','看杯盖和饭盒'],
+ ['support','尾门撑杆','看两端的连接'],
+ ['basket','买菜收纳袋','可从袋口向上取物。'],
+ ['sill','下沿与锁环','看箱轮经过门槛的位置。'],
+ ['street','车身侧后方','看车位距离和车门分界。'],
+ ['wide','右后方','从背光侧交代家人所在的位置。'],
+ ['inside','从舱内往外看','适合拍打开尾门后人物的反应。']
+];
+const desc=Object.fromEntries(shots.map(s=>[s[0],s.slice(1)]));
+function card(key){
+ const fig=document.createElement('figure'),a=document.createElement('a'),pic=new Image(),cap=document.createElement('figcaption'),title=document.createElement('strong');
+ a.href=pic.src=url(key);a.className='frame';pic.loading='lazy';pic.alt=desc[key][0];
+ title.textContent=pic.alt;cap.append(title,desc[key][1]);a.append(pic);fig.append(a,cap);return fig;
+}
+for(let [i,j,k] of [[8,13,'mobile'],[13,15,'closeups'],[15,18,'landscape']])for(let [key] of shots.slice(i,j))$(k).append(card(key));
+for(let b of document.querySelectorAll('[data-view]')){
+ if(!b.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{
+  const fig=b.closest('figure'),key=b.dataset.view,a=fig.querySelector('a'),p=a.firstElementChild;
+  a.href=p.src=url(key);p.alt=desc[key][0];fig.querySelector('.explain').textContent=desc[key][1];
+  for(let other of fig.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===b));
+ };
+}
+let selected=0,modal=$('zoom');
+function show(i){
+ selected=(i+shots.length)%shots.length;
+ let [name,title]=shots[selected];
+ $('large').src=$('original').href=url(name);
+ $('large').alt=$('title').textContent=title;
+ $('count').textContent=(selected+1)+' / '+shots.length;
+}
+if(modal.showModal)for(let a of document.querySelectorAll('a.frame')){
+ a.onclick=(e)=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  e.preventDefault();show(shots.findIndex(s=>a.href.endsWith(url(s[0]))));modal.showModal();
+ };
+}
+$('close').onclick=()=>modal.close();
+$('prev').onclick=()=>show(selected-1);
+$('next').onclick=()=>show(selected+1);
+modal.onkeydown=e=>{if(e.key==='ArrowLeft')show(selected-1);if(e.key==='ArrowRight')show(selected+1)};
+let start=null;
+$('large').ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
+$('large').ontouchend=e=>{
+ if(!start||e.touches.length>0||window.visualViewport&&window.visualViewport.scale>1.05)return;
+ let dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)show(selected+(dx<0?1:-1));start=null;
+};
+</script></body></html>

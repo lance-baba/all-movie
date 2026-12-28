@@ -1,0 +1,8 @@
+basket xyz bounds -0.39018 0.73500 0.24855 / 0.13418 1.05180 0.61545 n=56104
+onions xyz bounds 1.28393 0.40350 0.18500 / 1.63738 0.95292 0.48900 n=20216
+
+basket xyz bounds -0.48118 0.67400 -0.03645 / 0.04318 0.99080 0.33045 n=56104
+onions xyz bounds 0.06493 0.67400 0.01700 / 0.41838 1.22342 0.32100 n=20216
+
+basket maximum vertex difference in metres after translation 8.58306885009874e-08
+onions maximum vertex difference in metres after translation 1.0108947745557373e-07

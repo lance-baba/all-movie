@@ -1,0 +1,89 @@
+{
+  "packed": {
+    "mesh.bin": "ba2f1cd240450519b59e526e02c77d04e7b7957a62f450878a603c55bd221d38",
+    "volume.bin": "ff88f2b3afec762dde8258acfe10223266d8dac1398131d52a7c5ed695308304",
+    "volume.cfg": "cacf8afa6e502bb2b383c72826ea663d96aad8c68812f5859ec73de2ca98f064",
+    "close": [
+      3,
+      "803a9976cf68ae38a4584ac51637cec3a9895921c62a4e169de1bd05ad4c689e",
+      1280,
+      640
+    ],
+    "vert": [
+      4,
+      "24961f6cbbebc9df0e36d90c728c000a4702b50977de997b219fe79a383e37ba",
+      720,
+      1280
+    ],
+    "cup": [
+      5,
+      "7d6507434cfb7b79c3f8bf2b63198acac933750c6691630c6645b8f8d5275f81",
+      720,
+      1280
+    ],
+    "return": [
+      7,
+      "28189be9b06831cf20f50d609d70e24603152e0cce08e7a1064485dc7193f1e0",
+      1280,
+      640
+    ],
+    "curb": [
+      8,
+      "0ffd61aad2443a8dd656cb427205c2d5739158107264f7072ec3b14c01b3a5f5",
+      1280,
+      640
+    ],
+    "bloom": [
+      13,
+      "8eae84f886932727ff25e2a48996b450fc2a2bbd149375b16e00d9c3685434f9",
+      1280,
+      640
+    ]
+  },
+  "bare": {
+    "mesh.bin": "9b2518deb6e08e345ef0825c8e56fca439e8c488662497c2f769fe09489de6c5",
+    "volume.bin": "37ffafa13f880d2a45f493d204817d849fa99a89675bfee45c2e040a4e6648d1",
+    "volume.cfg": "cacf8afa6e502bb2b383c72826ea663d96aad8c68812f5859ec73de2ca98f064",
+    "clear": [
+      0,
+      "814ec61559006e92a7ae651edb5b7e446d9fb7e6862a610d9fa1b4949cecca46",
+      1280,
+      640
+    ],
+    "walk": [
+      2,
+      "c45a70373c5501d007c01ce19e979ddd151b774fd53e5f9744e63520c76875ac",
+      1280,
+      640
+    ],
+    "side": [
+      1,
+      "278f84296ce6abcca6202aa24545fea6e95444d4c1e64f4f9beb31684e2f56bf",
+      1280,
+      640
+    ]
+  },
+  "fruit": {
+    "mesh.bin": "8ab79069bee038bfd2ebc1fb4655e40e294a18c19eef2e2855356be034b54758",
+    "volume.bin": "a873aeecb5b23713c29ae9432791cd27d323ab85790363a8b8e9e830ace00c4d",
+    "volume.cfg": "cacf8afa6e502bb2b383c72826ea663d96aad8c68812f5859ec73de2ca98f064",
+    "snack": [
+      0,
+      "3b832c8706f6ac38f9c99c66ffdb8d29658ff7f48b308c34d787935e3b60a83f",
+      1280,
+      640
+    ],
+    "picnic": [
+      12,
+      "09059a230cfc01ad9732b0947f29aeed9377f45e975100221be82e479ea76b0a",
+      720,
+      1280
+    ],
+    "top": [
+      15,
+      "81755268dbe2ae4d1d8986f5cb0c3fd795b5482c1e1a132c80becf016f3b3d65",
+      1280,
+      640
+    ]
+  }
+}

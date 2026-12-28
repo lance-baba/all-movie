@@ -1,0 +1,56 @@
+{
+  "parcel": {
+    "frames": {
+      "hero": "565132b8013780dfd4f303d82f35555d4ad1b7ecf8b9e8ccd5b0cfe3eb8d7203",
+      "side": "5d130df514410dfeb8f40bdcf0ca6b61cd5936191549720c25da3c0cdd215ed8",
+      "on": "3ec7525b416cde644a074591e1da3f1e3c93492080b72a1eb34b2af06d721c27",
+      "reflection": "2831e29d2874955018c3ae242a6cc6ae5e4c481e93c2a8699811962af918e60b",
+      "surface": "930ff62d00506ca47db3a02f1f67c1b97af9ed7c934203d445f2d9eaf3b6f7d1",
+      "occlusion": "104b52bd7159f0884e93ee96ce073f41cab1df599d7721b1d176e2c3b813265a",
+      "bounce": "b706183fafa05555be4fe7b9700cfc118c5556edb38e028f7910fd9b71614685"
+    },
+    "reflection": [
+      2.5459651947021484,
+      0.116005859375
+    ],
+    "surface": [
+      1.9477001428604126,
+      0.1985791015625
+    ],
+    "occlusion": [
+      21.62640380859375,
+      0.9531005859375
+    ],
+    "bounce": [
+      19.61679458618164,
+      0.7776806640625
+    ]
+  },
+  "fruit": {
+    "frames": {
+      "hero": "633563637f3bfce35dd707716f640a86c3babf47f46c72acd74c95ad8e5102c2",
+      "side": "f12236a2a99f0899c881c33586714d8049f1f92aa88584cd9f750ca5353e0c67",
+      "on": "057eca8ec2ef713081aa2d089c95e9872426862294eb2726c7a7a7d2b7970ac5",
+      "reflection": "57ac37876fae265d2b79e16ad4de1f7095a470fcd146066beaef86884f84eac3",
+      "surface": "429351f6b4c5a82546d116bce26d42dd33d0add1e656d8d2d79e38656c1aa81f",
+      "occlusion": "2f7a072df62584c3af2f0cb5b46e28c320d197806c521a7921dfe1b95b8457c6",
+      "bounce": "1c3d56b5ce5172e16c13ad29d6cc996158ecec46e762d0a3ea758d0e3f02e891"
+    },
+    "reflection": [
+      7.034877777099609,
+      0.207646484375
+    ],
+    "surface": [
+      2.82131028175354,
+      0.3429443359375
+    ],
+    "occlusion": [
+      8.149505615234375,
+      0.6987158203125
+    ],
+    "bounce": [
+      7.679580211639404,
+      0.65482421875
+    ]
+  }
+}

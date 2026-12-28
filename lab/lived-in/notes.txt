@@ -1,0 +1,52 @@
+SUNNY STREET    /    SIGNS OF LIFE
+Eight locations, seen a minute after someone was here.
+
+Open index.html to compare the original and revised views. Select Compare and drag the line. Select any close-up to see the image at full size. The numbered notes below also work as a guide to the views folder.
+
+01  Room 203
+Backpacks on, pencils down. Someone got the last triangle in just before the bell.
+Before     views/school-before.jpg
+After      views/school-hero.jpg
+Close-up   views/school-detail.jpg · A pencil, an eraser and the last problem
+
+02  Parcel Point
+Two boxes taped, the next slip half checked. Zhou keeps his scissors in a mug.
+Before     views/depot-before.jpg
+After      views/depot-hero.jpg
+Close-up   views/depot-detail.jpg · Packing tape and an order pad
+
+03  Mira’s fruit shop
+Some crates are down to a single layer. Mira keeps the paper bags within reach at the end of the stand.
+Before     views/fruit-before.jpg
+After      views/fruit-hero.jpg
+Close-up   views/fruit-detail.jpg · A woven basket of oranges
+
+04  Daylight Books
+Someone left a book open beside the bookmarks. Across the aisle, a cartload of books is waiting to go back on the shelves.
+Before     views/mall-before.jpg
+After      views/mall-hero.jpg
+Close-up   views/mall-detail.jpg · The children’s table
+
+05  School Gate
+The next bus to the library is on the board. Whose umbrella is still on the bench?
+Before     views/stop-before.jpg
+After      views/stop-hero.jpg
+Close-up   views/stop-detail.jpg · A bicycle outside the shelter
+
+06  Breeze Bay
+The sandals stayed by the towel. The bucket made it all the way to the castle.
+Before     views/sea-before.jpg
+After      views/sea-hero.jpg
+Close-up   views/sea-detail.jpg · A flag on the tallest tower
+
+07  Spring Trail
+Left for camp or right for the spring? The poles are down while she checks the map.
+Before     views/dunes-before.jpg
+After      views/dunes-hero.jpg
+Close-up   views/dunes-detail.jpg · The trailhead map
+
+08  Pine Lodge
+The sled is parked, the mittens are off, and there’s enough wood under the window for another fire.
+Before     views/snow-before.jpg
+After      views/snow-hero.jpg
+Close-up   views/snow-detail.jpg · Mittens on the sled

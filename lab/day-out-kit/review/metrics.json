@@ -1,0 +1,29 @@
+{
+  "outfit": {
+    "frames": {
+      "hero": "d00a860cb8257ae8af7385363ae0776bf9f61e4257afea923c5c1810d1f8ff65",
+      "side": "37949f896e1d3d2bf17af243cf4fc7be4b2765d57e548962f0fde65154f0210e",
+      "on": "e63142b65e75cb74c49386ccdc4694be554dea5786b1f7e4318d49db889ad43d",
+      "reflection": "c53983c508bc66e70887c6a2e3f1837566a82bcde4ce80b06d6babe57d57b0be",
+      "surface": "fa3b3aad31ee7b13e7df4b8df97277dddf5f9c7f5867b678aab861c2ab32504e",
+      "occlusion": "928fb251d0e3750f136a4a9ee81fe67a7bcad45884251da34d702a2aef500d3e",
+      "bounce": "81c651de5e567f90f91e602e0954e545f6027867ee40a1b78687979610dcd431"
+    },
+    "reflection": [
+      1.5808645486831665,
+      0.094715625
+    ],
+    "surface": [
+      3.3583176136016846,
+      0.477196875
+    ],
+    "occlusion": [
+      7.558192729949951,
+      0.971240625
+    ],
+    "bounce": [
+      69.98287963867188,
+      0.999534375
+    ]
+  }
+}

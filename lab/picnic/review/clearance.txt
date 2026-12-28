@@ -1,0 +1,24 @@
+state 0
+two sitting zones 364 vertical probes
+paired approaches above boxes 126 lines
+bag base 4 points
+under lids at height .073 154 lines
+errors 0
+state 1
+errors 0
+state 2
+two sitting zones 364 vertical probes
+paired approaches above boxes 126 lines
+flat mat 221 points
+errors 0
+state 3
+two sitting zones 364 vertical probes
+paired approaches above boxes 126 lines
+bag base 4 points
+errors 0
+state 4
+two sitting zones 364 vertical probes
+paired approaches above boxes 126 lines
+bag base 4 points
+under lids at height .073 154 lines
+errors 0

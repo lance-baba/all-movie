@@ -1,0 +1,28 @@
+{
+  "engine": "cinema-08-09",
+  "core": "126090caf69f94beccb07cadd84b497aac55ccaf123f5b102e32b21364cdb05e",
+  "files": {
+    "../../films/fair-share-720/portrait.cpp": "94ae352094ffdbc0efd395c3764c334b2f54cc32f60a401ee3acebce32d8bb7a",
+    "../../lib/cinema/bake.mjs": "549afd13886b615dd7bdf7271c67a0e81c42cf59f400dd84357f837a01730cfc",
+    "../../lib/cinema/build.py": "4a4328f02e9b837c867cc377ceb4d879472353455458ee108e016b6e9ff77afe",
+    "../../lib/home/surface.h": "7abb0cf1011c0a17209deea56469845119b93f65504598b577fd2dc1d8119126",
+    "../kitchen/finish.h": "74b6008ed5d96e2ac567ee019f3a78bc123dfc48b44a97b2d13c8a8ee8070e9e",
+    "../kitchen/materials.h": "20ec4ae117159b8033c775c71a8d4f1d4c5c07f0c726f73d72afb9b2177f9121",
+    "../kitchen/shapes.h": "7b8aee3a791702138f830698e5a30920476a3642f145ecdbf58ee517ef992225",
+    "WORKSHEET.md": "a83eb103dcd32af41ffa9d2dbf74c2b4467611efd1ef924a52cc006fd0ce69a5",
+    "away.h": "a949d6fb7946505d002b1afe89216df396187c76738ff37146aa799c703381b7",
+    "bevel.h": "d9e5df4e29c4201e54a8f17b8e6feab9e243da44afbb22c1f4c501a668e7fac6",
+    "camera.h": "f9c6048e5ec3b63a5c931ebb13651954844de88c628173468348064187b902e2",
+    "guide.h": "3fb6ad8370a8ae5a77bc39ba9e464e3aec13e9fb42f2c09aa9e9961c9423c373",
+    "lens.h": "72d9fb6b6b3e3323351bde92ea60f4b658b8a5f78f47d929c411e13ca4b55765",
+    "letters.py": "507d5e15fa87702b9fd99fe6325cc9dddbddd704021c39e7dc7988cf4630d01d",
+    "lock.py": "fc2fddfda6da26d492effaff3d2ec3a08bd63784144a6637596b2d8bf8c9acde",
+    "main.cpp": "0364fa7defb56b0601c9f4cf768db578cdec7b682b863347aeed974fb2ee7e1b",
+    "pack.py": "79b54849814d69c3fe3fb57169e443c832615752cd14fb3f48c4fb9bfeb19ae0",
+    "profile.json": "4c6185ac28a6ca210cbceebe9c36177b7a5a6c05bb4e173b01689858de884ed2",
+    "pupils.h": "81665d436223f21deabcc3be6f2a6a1a169e39f5202a024b6bdfdd8eb42f8e43",
+    "run.sh": "6d692a725bd44a5f6952b18fb8cfaa706d31825dfed48bf40cdb4ce6fc40c196",
+    "shoot.py": "7fb400bcbc21df3ac5d094810d8def8fd673476d6a9dc55f680c5b4a9b334cd8",
+    "town.h": "e581c3d5656ba5fa475da2bd06ceee7b825604c018c34a00fcc094f21267bfe3"
+  }
+}

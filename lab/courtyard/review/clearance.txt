@@ -1,0 +1,15 @@
+foot -1 -1  gap 0.000000 m
+foot -1 1  gap 0.000000 m
+foot 1 -1  gap 0.000000 m
+foot 1 1  gap 0.000000 m
+take 0, seat samples 20, walking rays 125, empty-seat rays 0, failures 0
+foot -1 -1  gap 0.000000 m
+foot -1 1  gap 0.000000 m
+foot 1 -1  gap 0.000000 m
+foot 1 1  gap 0.000000 m
+take 1, seat samples 20, walking rays 125, empty-seat rays 1992, failures 0
+foot -1 -1  gap 0.000000 m
+foot -1 1  gap 0.000000 m
+foot 1 -1  gap 0.000000 m
+foot 1 1  gap 0.000000 m
+take 2, seat samples 20, walking rays 125, empty-seat rays 0, failures 0

@@ -1,0 +1,29 @@
+{
+  "parking": {
+    "frames": {
+      "hero": "6e9d4c263ddb768599f5bdb3d68d3c998af323a5eacd19a1492565d889c2809c",
+      "side": "dd96b7ca1b38ed58e0e3919941b9adda83f9f888357484c2025deaf3f1d9d806",
+      "on": "7d55e68d7652b40a1e9f2f890d15d0a6be8972b824f491f509ad3695246177ed",
+      "reflection": "2fd76c0df6edbb85171288695550f7a99b7448a87dcbd90247491c171ba41a46",
+      "surface": "73407e84afef599cfecb8a041aafac03c0f20051c05d3adbfa28d79cb8133412",
+      "occlusion": "2b95271a03a6cb0421a70fab370b65642114115bfbee516e82ab011b4163fd9e",
+      "bounce": "0a1e32cd1a87507c9189f13bb016e08acdc34293938b9b136cda1e65714cfe68"
+    },
+    "reflection": [
+      3.9335880279541016,
+      0.24363811728395063
+    ],
+    "surface": [
+      5.6056365966796875,
+      0.40033564814814815
+    ],
+    "occlusion": [
+      11.887539863586426,
+      0.9316782407407408
+    ],
+    "bounce": [
+      3.5357329845428467,
+      0.5179938271604938
+    ]
+  }
+}

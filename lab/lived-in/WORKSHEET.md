@@ -1,0 +1,7 @@
+# Sunny Street · Signs of life
+
+Eight original sets with the previous Free Upgrade panoramas as fixed camera references. Keep the same cast, weather, light direction and architecture. The additions should make a place feel used between shots. Keep the gaps for the performers, carts, shop access and sightlines clear. Keep the open sky, dunes and shore. Let each new close view answer a question about what happened just before this frame. No pasted overlays, brands, personal data or non-English signage. The previous story and approved libraries stay intact.
+
+Room 203 has a marked exercise in progress. Daylight Books has a children's reading corner and a cart for shelving. The beach has a sand fort and a family's things on the mat. Footprints and a route sketch belong at the trailhead. A sled and a stack of firewood connect the snowman to Pine Lodge. The shelter has a place to wait and a bicycle near the school. Parcel Point has a real work area and a place for packing materials. Mira has baskets, produce at different stock levels and an open shop.
+
+Use metres, inherited V09 renderer and V08 bounce. Use a matching wide take, side angle, material, bounce, reflection and occlusion controls. Inspect new 9:16 compositions on mobile. Check wheel contact, desk heights, surface support, characters, negative space, sign readability, lighting and shadows. Reject unsupported props, protruding edges, items that suggest a different story, visual tangents and clutter. These are static staging assets with no sign-off for motion.

@@ -1,0 +1,32 @@
+{
+  "widths": {
+    "320": 320,
+    "390": 390,
+    "844": 844,
+    "1280": 1280
+  },
+  "pictures": [
+    "arrive.jpg",
+    "bag.jpg",
+    "closed.jpg",
+    "edge.jpg",
+    "lawn.jpg",
+    "low.jpg",
+    "lunch.jpg",
+    "orange.jpg",
+    "overhead.jpg",
+    "packed.jpg",
+    "picnic.jpg",
+    "reach.jpg",
+    "reverse.jpg",
+    "roll.jpg",
+    "rug.jpg",
+    "sandwich.jpg",
+    "space.jpg",
+    "top.jpg",
+    "vertical.jpg",
+    "wide.jpg"
+  ],
+  "url": "online",
+  "errors": []
+}
