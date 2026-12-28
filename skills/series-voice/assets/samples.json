@@ -1,0 +1,62 @@
+[
+  {
+    "file": "assets/Dylan_01_7250.wav",
+    "speaker": "Dylan",
+    "text": "三百。只卖不租。",
+    "direction": "年轻男人，爽快，自信，干脆地报价三百，停一下，强调只卖不租。",
+    "seed": 7250,
+    "source": "01_7250.wav",
+    "seconds": 1.68,
+    "post": {
+      "rate": 0.94,
+      "offset_s": 0.015,
+      "gain_db": 0.05
+    },
+    "sha256": "d69cc967e668b84074a9eddd161fe6b4709e320d525fbd7037675132636cd0ae"
+  },
+  {
+    "file": "assets/Dylan_12_7250.wav",
+    "speaker": "Dylan",
+    "text": "五十块，租我一天呗？",
+    "direction": "年轻男人，对自己刚开过的价很心虚。尴尬地跟熟人打商量，拜托租给自己一天，语速自然。",
+    "seed": 7250,
+    "source": "12_7250.wav",
+    "seconds": 2.0,
+    "post": {
+      "rate": 0.93,
+      "offset_s": 0.022,
+      "gain_db": 0.3
+    },
+    "sha256": "f955acf295ddb041ad3e9b0d0bd1cf815a1528e23bfa6451bc9318654c32fa6e"
+  },
+  {
+    "file": "assets/Serena_07_7244.wav",
+    "speaker": "Serena",
+    "text": "这底下可没洗。",
+    "direction": "妻子随口说句话，自然轻快，语速偏快，没字轻轻强调。",
+    "seed": 7244,
+    "source": "07_7244.wav",
+    "seconds": 1.6,
+    "post": {
+      "rate": 1.059,
+      "offset_s": 0,
+      "gain_db": 0.1
+    },
+    "sha256": "e28edcda0ae1eb98521c1a3e0702d8866f48338a4a7796d305882bd766950bf4"
+  },
+  {
+    "file": "assets/Serena_11_7249.wav",
+    "speaker": "Serena",
+    "text": "租回来呀！",
+    "direction": "二十八岁的妻子，平常说话自然清楚，语速稍快，带点打趣，接话很快，短促干脆。",
+    "seed": 7249,
+    "source": "11_7249.wav",
+    "seconds": 1.2,
+    "post": {
+      "rate": 1.1,
+      "offset_s": -0.032,
+      "gain_db": -0.45
+    },
+    "sha256": "befcd6c8d417638f05a9a669948a95f4a759e54de53da2e1b2782898d6c075f7"
+  }
+]
