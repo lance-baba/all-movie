@@ -1,0 +1,16 @@
+{
+  "right": {
+    "stance_pairs": 24,
+    "max_ankle_step_in_stance_m": 0.0,
+    "max_ankle_drift_seated_m": 0.0,
+    "max_step_height_m": 0.071
+  },
+  "left": {
+    "stance_pairs": 25,
+    "max_ankle_step_in_stance_m": 0.0,
+    "max_ankle_drift_seated_m": 0.0,
+    "max_step_height_m": 0.07077
+  },
+  "peak_forward_lean_frame": 1580,
+  "lowest_pelvis_frame": 1591
+}

@@ -1,0 +1,273 @@
+{
+  "streams": [
+    {
+      "index": 0,
+      "codec_name": "h264",
+      "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+      "profile": "High",
+      "codec_type": "video",
+      "codec_tag_string": "avc1",
+      "codec_tag": "0x31637661",
+      "width": 1280,
+      "height": 720,
+      "coded_width": 1280,
+      "coded_height": 720,
+      "closed_captions": 0,
+      "film_grain": 0,
+      "has_b_frames": 2,
+      "pix_fmt": "yuv420p",
+      "level": 31,
+      "chroma_location": "left",
+      "field_order": "progressive",
+      "refs": 1,
+      "is_avc": "true",
+      "nal_length_size": "4",
+      "id": "0x1",
+      "r_frame_rate": "15/1",
+      "avg_frame_rate": "15/1",
+      "time_base": "1/15000",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 4500000,
+      "duration": "300.000000",
+      "bit_rate": "2522795",
+      "bits_per_raw_sample": "8",
+      "nb_frames": "4500",
+      "extradata_size": 45,
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0,
+        "multilayer": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "VideoHandler",
+        "vendor_id": "[0][0][0][0]",
+        "encoder": "Lavc61.19.101 libx264"
+      }
+    },
+    {
+      "index": 1,
+      "codec_name": "aac",
+      "codec_long_name": "AAC (Advanced Audio Coding)",
+      "profile": "LC",
+      "codec_type": "audio",
+      "codec_tag_string": "mp4a",
+      "codec_tag": "0x6134706d",
+      "sample_fmt": "fltp",
+      "sample_rate": "48000",
+      "channels": 2,
+      "channel_layout": "stereo",
+      "bits_per_sample": 0,
+      "initial_padding": 0,
+      "id": "0x2",
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "time_base": "1/48000",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 14400000,
+      "duration": "300.000000",
+      "bit_rate": "131257",
+      "nb_frames": "14064",
+      "extradata_size": 5,
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0,
+        "multilayer": 0
+      },
+      "tags": {
+        "language": "zho",
+        "handler_name": "SoundHandler",
+        "vendor_id": "[0][0][0][0]"
+      }
+    },
+    {
+      "index": 2,
+      "codec_name": "bin_data",
+      "codec_long_name": "binary data",
+      "codec_type": "data",
+      "codec_tag_string": "text",
+      "codec_tag": "0x74786574",
+      "id": "0x3",
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "time_base": "1/1000",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 300000,
+      "duration": "300.000000",
+      "bit_rate": "6",
+      "nb_frames": "8",
+      "extradata_size": 63,
+      "disposition": {
+        "default": 0,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0,
+        "multilayer": 0
+      },
+      "tags": {
+        "language": "eng",
+        "handler_name": "SubtitleHandler"
+      }
+    }
+  ],
+  "chapters": [
+    {
+      "id": 0,
+      "time_base": "1/1000",
+      "start": 0,
+      "start_time": "0.000000",
+      "end": 18000,
+      "end_time": "18.000000",
+      "tags": {
+        "title": "电视嚼小声点"
+      }
+    },
+    {
+      "id": 1,
+      "time_base": "1/1000",
+      "start": 18000,
+      "start_time": "18.000000",
+      "end": 63000,
+      "end_time": "63.000000",
+      "tags": {
+        "title": "谁打的赌"
+      }
+    },
+    {
+      "id": 2,
+      "time_base": "1/1000",
+      "start": 63000,
+      "start_time": "63.000000",
+      "end": 93000,
+      "end_time": "93.000000",
+      "tags": {
+        "title": "小气泵呢"
+      }
+    },
+    {
+      "id": 3,
+      "time_base": "1/1000",
+      "start": 93000,
+      "start_time": "93.000000",
+      "end": 136000,
+      "end_time": "136.000000",
+      "tags": {
+        "title": "沙发上有动静"
+      }
+    },
+    {
+      "id": 4,
+      "time_base": "1/1000",
+      "start": 136000,
+      "start_time": "136.000000",
+      "end": 157000,
+      "end_time": "157.000000",
+      "tags": {
+        "title": "按错了"
+      }
+    },
+    {
+      "id": 5,
+      "time_base": "1/1000",
+      "start": 157000,
+      "start_time": "157.000000",
+      "end": 223000,
+      "end_time": "223.000000",
+      "tags": {
+        "title": "漏气的秘密"
+      }
+    },
+    {
+      "id": 6,
+      "time_base": "1/1000",
+      "start": 223000,
+      "start_time": "223.000000",
+      "end": 258000,
+      "end_time": "258.000000",
+      "tags": {
+        "title": "再看一眼罐底"
+      }
+    },
+    {
+      "id": 7,
+      "time_base": "1/1000",
+      "start": 258000,
+      "start_time": "258.000000",
+      "end": 300000,
+      "end_time": "300.000000",
+      "tags": {
+        "title": "群里投完了"
+      }
+    }
+  ],
+  "format": {
+    "filename": "film.mp4",
+    "nb_streams": 3,
+    "nb_programs": 0,
+    "nb_stream_groups": 0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "format_long_name": "QuickTime / MOV",
+    "start_time": "0.000000",
+    "duration": "300.000000",
+    "size": "99688513",
+    "bit_rate": "2658360",
+    "probe_score": 100,
+    "tags": {
+      "major_brand": "isom",
+      "minor_version": "512",
+      "compatible_brands": "isomiso2avc1mp41",
+      "title": "谁动了我的脆片？ · 谁偷吃谁跳 · 720p",
+      "artist": "先别费劲",
+      "encoder": "Lavf61.7.103"
+    }
+  }
+}
